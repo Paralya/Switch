@@ -53,12 +53,22 @@ scoreboard players operation #hours {ns}.community /= #3600 {ns}.data
 
 # Tiers reached before this game started
 execute if score #engine_state {ns}.data matches 3 if score #game_ticks {ns}.data matches {ANNOUNCE_DELAY_TICKS}.. if data storage {ns}:community ready[0] run function {ns}:community/announce_ready
+
+# No game to wait for: the tiers reached are announced to whoever is in the lobby
+execute unless score #engine_state {ns}.data matches 3 if score #players_in_lobby {ns}.data matches 1.. if data storage {ns}:community pending[0] run function {ns}:community/announce_in_lobby
+""")
+	write_function(f"{ns}:community/release_pending", f"""
+data modify storage {ns}:community ready append from storage {ns}:community pending[]
+data modify storage {ns}:community pending set value []
+""")
+	write_function(f"{ns}:community/announce_in_lobby", f"""
+function {ns}:community/release_pending
+function {ns}:community/announce_ready
 """)
 
 	# /game_started, from engine/signals/start
 	write_function(f"{ns}:community/game_started", f"""
-data modify storage {ns}:community ready append from storage {ns}:community pending[]
-data modify storage {ns}:community pending set value []
+function {ns}:community/release_pending
 
 execute if score #test_mode {ns}.data matches 1.. run return 0
 scoreboard players add #games {ns}.community 1
@@ -122,7 +132,7 @@ def write_menu() -> None:
 			"",
 			f"""execute if entity {owned} run {append} {{fr:[{{"text":"✔ ","color":"green"}},{{"text":"{name_fr}","color":"yellow"}},{{"text":"  +{tier.reward} Saphirs","color":"aqua"}}],en:[{{"text":"✔ ","color":"green"}},{{"text":"{name_en}","color":"yellow"}},{{"text":"  +{tier.reward} Sapphires","color":"aqua"}}]}}""",
 			f"""execute unless entity {owned} if score #frozen_{tier.id} {ns}.community matches 0.. run {append} {{fr:[{{"text":"✔ ","color":"dark_gray"}},{{"text":"{name_fr}","color":"gray"}},{{"text":"  réservé aux ","color":"dark_gray"}},{frozen},{{"text":" premiers inscrits","color":"dark_gray"}}],en:[{{"text":"✔ ","color":"dark_gray"}},{{"text":"{name_en}","color":"gray"}},{{"text":"  for the first ","color":"dark_gray"}},{frozen},{{"text":" registered players","color":"dark_gray"}}]}}""",
-			f"""execute if score #tier_{o} {ns}.community matches {tier.rank}.. unless score #frozen_{tier.id} {ns}.community matches 0.. run {append} {{fr:[{{"text":"✔ ","color":"gold"}},{{"text":"{name_fr}","color":"yellow"}},{{"text":"  annoncé pendant la prochaine partie","color":"gold"}}],en:[{{"text":"✔ ","color":"gold"}},{{"text":"{name_en}","color":"yellow"}},{{"text":"  announced during the next game","color":"gold"}}]}}""",
+			f"""execute if score #tier_{o} {ns}.community matches {tier.rank}.. unless score #frozen_{tier.id} {ns}.community matches 0.. run {append} {{fr:[{{"text":"✔ ","color":"gold"}},{{"text":"{name_fr}","color":"yellow"}},{{"text":"  annoncé dans un instant","color":"gold"}}],en:[{{"text":"✔ ","color":"gold"}},{{"text":"{name_en}","color":"yellow"}},{{"text":"  announced in a moment","color":"gold"}}]}}""",
 			f"""execute if score #tier_{o} {ns}.community matches {tier.rank - 1} run {append} {{fr:[{{"text":"✘ ","color":"red"}},{{"text":"{name_fr}","color":"white"}},{{"text":"  "}},{value},{{"text":" / {format_number(tier.value)}","color":"gray"}}],en:[{{"text":"✘ ","color":"red"}},{{"text":"{name_en}","color":"white"}},{{"text":"  "}},{value},{{"text":" / {format_number(tier.value)}","color":"gray"}}]}}""",
 		))
 	write_function(f"{ns}:community/menu", "\n".join(lines))
