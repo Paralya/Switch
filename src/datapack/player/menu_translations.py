@@ -130,10 +130,10 @@ tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"Others:","color":"gray"}},{links(1
 	def pages(lang: int, previous: bool, following: bool) -> str:
 		parts: list[str] = []
 		if previous:
-			parts.append(f'{{"text":"[< Page $(prev_page)] ","color":"aqua","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set $(prev)"}}}}')
+			parts.append(f'{{"text":"[< Page $(prev_page)] ","color":"aqua","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set $(prev)"}},"hover_event":{{"action":"show_text","value":"{("Page précédente", "Previous page")[lang]}"}}}}')
 		parts.append('{"text":"Page $(page) / $(pages)","color":"gray"}')
 		if following:
-			parts.append(f'{{"text":" [Page $(next_page) >]","color":"aqua","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set $(next)"}}}}')
+			parts.append(f'{{"text":" [Page $(next_page) >]","color":"aqua","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set $(next)"}},"hover_event":{{"action":"show_text","value":"{("Page suivante", "Next page")[lang]}"}}}}')
 		parts.append(f'{{"text":" [Menu]","color":"gold","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set 1"}},"hover_event":{{"action":"show_text","value":"{("Revenir au menu", "Back to the menu")[lang]}"}}}}')
 		first: str = "matches 2.." if previous else "matches 1"
 		last: str = f"< #succes_pages {ns}.data" if following else f"= #succes_pages {ns}.data"
