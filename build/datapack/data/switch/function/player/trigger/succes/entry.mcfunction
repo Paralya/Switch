@@ -28,22 +28,22 @@ execute if score #succes_category switch.data matches 3 run data modify storage 
 execute if data storage switch:temp ids[0] run function switch:player/trigger/succes/collect with storage switch:temp ids[0]
 execute if score #succes_category switch.data matches 4 run function switch:community/menu
 
-# Pages of 25 lines
+# Pages of 15 lines
 execute store result score #succes_count switch.data if data storage switch:temp succes.entries[]
 scoreboard players operation #succes_pages switch.data = #succes_count switch.data
-scoreboard players add #succes_pages switch.data 24
-scoreboard players operation #succes_pages switch.data /= #25 switch.data
+scoreboard players add #succes_pages switch.data 14
+scoreboard players operation #succes_pages switch.data /= #15 switch.data
 execute if score #succes_pages switch.data matches 0 run scoreboard players set #succes_pages switch.data 1
 execute if score #succes_page switch.data > #succes_pages switch.data run scoreboard players operation #succes_page switch.data = #succes_pages switch.data
 execute if score #succes_page switch.data matches ..0 run scoreboard players set #succes_page switch.data 1
 
 scoreboard players operation #succes_skip switch.data = #succes_page switch.data
 scoreboard players remove #succes_skip switch.data 1
-scoreboard players operation #succes_skip switch.data *= #25 switch.data
+scoreboard players operation #succes_skip switch.data *= #15 switch.data
 execute if score #succes_skip switch.data matches 1.. run function switch:player/trigger/succes/skip
 
 function switch:player/translations/trigger_succes_header
-scoreboard players set #succes_lines switch.data 25
+scoreboard players set #succes_lines switch.data 15
 execute if data storage switch:temp succes.entries[0] run function switch:player/trigger/succes/print
 
 execute if score #succes_view switch.data matches ..99 run return run function switch:player/translations/trigger_succes_categories
