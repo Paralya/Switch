@@ -18,6 +18,9 @@ GRANT_PATTERN: re.Pattern[str] = re.compile(r"advancement grant [^\n]*? only [a-
 MODE_FUNCTION: re.Pattern[str] = re.compile(r"^[a-z0-9_]+:modes/([a-z0-9_]+)/")
 """ Captures the mode owning a generated function, ex: "pitchout" in "switch:modes/pitchout/tick". """
 
+LOBBY_ADVANCEMENTS: tuple[str, ...] = ("83",)
+""" Advancements of the lobby besides the jumps, the easter eggs hunt. """
+
 
 # Functions
 def granted_by_mode() -> dict[str, list[str]]:
@@ -43,14 +46,27 @@ def granted_by_mode() -> dict[str, list[str]]:
 
 
 def write_by_mode_index() -> None:
-	""" Append the mode -> advancements index to the advancements load file. """
+	""" Append the mode -> advancements index and the menu categories to the advancements load file.
+
+	A minigame's list fills the opening view of /trigger succes, which shows one page of 25 lines.
+	"""
 	ns: str = Mem.ctx.project_id
-	entries: str = ", ".join(
-		f"{mode}:[{','.join(f'{{id:{get_id(id)}}}' for id in ids)}]"
-		for mode, ids in granted_by_mode().items()
-	)
+	by_mode: dict[str, list[str]] = granted_by_mode()
+	assert all(len(ids) <= 25 for ids in by_mode.values()), "A minigame grants more advancements than the opening page of /trigger succes shows"
+
+	in_a_mode: set[str] = {id for ids in by_mode.values() for id in ids}
+	lobby: list[str] = [str(adv["id"]) for adv in ALL_ADVANCEMENTS if adv["category"] == "jump" or adv["id"] in LOBBY_ADVANCEMENTS]
+	categories: dict[str, list[str]] = {
+		"minigames": [str(adv["id"]) for adv in ALL_ADVANCEMENTS if adv["id"] in in_a_mode],
+		"lobby": lobby,
+		"general": [str(adv["id"]) for adv in ALL_ADVANCEMENTS if adv["id"] not in in_a_mode and adv["id"] not in lobby],
+	}
+
+	def snbt(lists: dict[str, list[str]]) -> str:
+		return ", ".join(f"{name}:[{','.join(f'{{id:{get_id(id)}}}' for id in ids)}]" for name, ids in lists.items())
 	write_function(f"{ns}:{LOAD_FILE}", f"""
-# Advancements obtainable in each minigame, read by switch:player/trigger/succes/mode_section
-data modify storage {ns}:advancements by_mode set value {{{entries}}}
+# Advancements of each minigame and of each category, read by switch:player/trigger/succes/entry
+data modify storage {ns}:advancements by_mode set value {{{snbt(by_mode)}}}
+data modify storage {ns}:advancements categories set value {{{snbt(categories)}}}
 """)
 

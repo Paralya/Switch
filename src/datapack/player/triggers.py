@@ -133,7 +133,7 @@ execute unless score @s {ns}.trigger.detach matches 0 run function {ns}:player/t
 execute unless score @s {ns}.trigger.attach matches 0 run function {ns}:player/trigger/attach/main
 execute unless score @s {ns}.trigger.shop matches 0 run function {ns}:shop/trigger
 execute unless score @s {ns}.trigger.tutorial matches 0 run function {ns}:player/tutorial/next_dialogue
-execute unless score @s {ns}.trigger.succes matches 0 in minecraft:overworld run function {ns}:player/trigger/succes/entry
+execute unless score @s {ns}.trigger.succes matches 0 run function {ns}:player/trigger/succes/entry
 execute unless score @s {ns}.trigger.rating matches 0 run function {ns}:player/trigger/rating/main
 execute unless score @s {ns}.trigger.night_vision matches 0 run function {ns}:player/trigger/night_vision/main
 execute unless score @s {ns}.trigger.music matches 0 run function {ns}:player/trigger/music/main
