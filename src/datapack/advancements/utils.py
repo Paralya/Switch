@@ -7,6 +7,8 @@ import stouputils as stp
 from beet import Advancement
 from stewbeet.core import Mem, write_function
 
+from ...resource_pack.intro.text import vanilla_glyphs
+from ..community.panel import space
 from .shared_memory import (
 	ALL_ADVANCEMENTS,
 	CATEGORIES_COLOR,
@@ -31,6 +33,11 @@ execute unless data storage {ns}:advancements all run data modify storage {ns}:a
 	write_function(f"{ns}:{LOAD_FILE}", """
 # Update storages
 """)
+	# The bracketed names are padded to the widest one, so the text after them lines up in /trigger succes
+	glyphs = vanilla_glyphs()
+	def width(name: str) -> int:
+		return sum(glyphs[char].advance for char in f" [{name}] ")
+	column: int = max(width(adv["title"]) for adv in ALL_ADVANCEMENTS)
 	for adv in ALL_ADVANCEMENTS:
 		string_id: str = adv["string_id"]
 		author: str = adv["author"]
@@ -38,7 +45,7 @@ execute unless data storage {ns}:advancements all run data modify storage {ns}:a
 		name: str = adv["title"]
 		desc_fr: str = adv["desc_fr"]
 		desc_en: str = adv["desc_en"]
-		write_function(f"{ns}:{LOAD_FILE}", f"""data modify storage {ns}:advancements all[{{id:{string_id}}}] merge value {{color:"{color}", auteur:"{author}", name:"{name}", description:"{desc_fr}", desc_en:"{desc_en}"}}""")
+		write_function(f"{ns}:{LOAD_FILE}", f"""data modify storage {ns}:advancements all[{{id:{string_id}}}] merge value {{color:"{color}", auteur:"{author}", name:"{name}", pad:"{space(column - width(name))}", description:"{desc_fr}", desc_en:"{desc_en}"}}""")
 
 
 def make_update_percentages() -> None:

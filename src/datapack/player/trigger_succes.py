@@ -25,7 +25,7 @@ SUCCES_CATEGORIES: tuple[SuccesCategory, ...] = (
 
 # Functions
 def write_trigger_succes() -> None:
-	""" Write the succes trigger, a view of 25 advancements per page with the player's state of each.
+	""" Write the succes trigger, a view of 15 advancements per page with the player's state of each.
 
 	The trigger value 1 opens the running minigame to its players and the lobby to everyone else, with links to the categories.
 	"""
@@ -56,22 +56,22 @@ execute if score #succes_category {ns}.data matches 0 run function {path}/mode_i
 execute if data storage {ns}:temp ids[0] run function {path}/collect with storage {ns}:temp ids[0]
 execute if score #succes_category {ns}.data matches 4 run function {ns}:community/menu
 
-# Pages of 25 lines
+# Pages of 15 lines
 execute store result score #succes_count {ns}.data if data storage {ns}:temp succes.entries[]
 scoreboard players operation #succes_pages {ns}.data = #succes_count {ns}.data
-scoreboard players add #succes_pages {ns}.data 24
-scoreboard players operation #succes_pages {ns}.data /= #25 {ns}.data
+scoreboard players add #succes_pages {ns}.data 14
+scoreboard players operation #succes_pages {ns}.data /= #15 {ns}.data
 execute if score #succes_pages {ns}.data matches 0 run scoreboard players set #succes_pages {ns}.data 1
 execute if score #succes_page {ns}.data > #succes_pages {ns}.data run scoreboard players operation #succes_page {ns}.data = #succes_pages {ns}.data
 execute if score #succes_page {ns}.data matches ..0 run scoreboard players set #succes_page {ns}.data 1
 
 scoreboard players operation #succes_skip {ns}.data = #succes_page {ns}.data
 scoreboard players remove #succes_skip {ns}.data 1
-scoreboard players operation #succes_skip {ns}.data *= #25 {ns}.data
+scoreboard players operation #succes_skip {ns}.data *= #15 {ns}.data
 execute if score #succes_skip {ns}.data matches 1.. run function {path}/skip
 
 function {ns}:player/translations/trigger_succes_header
-scoreboard players set #succes_lines {ns}.data 25
+scoreboard players set #succes_lines {ns}.data 15
 execute if data storage {ns}:temp succes.entries[0] run function {path}/print
 
 execute if score #succes_view {ns}.data matches ..99 run return run function {ns}:player/translations/trigger_succes_categories

@@ -1,6 +1,8 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from ...resource_pack.intro.text import vanilla_glyphs
+from ..community.panel import space
 from .trigger_succes import SUCCES_CATEGORIES
 
 
@@ -88,14 +90,27 @@ $tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"➤ ","color":"yellow","hover_eve
 	hover_fr: str = rf"""{{"action":"show_text","value":[{{"text":"[$(name)]\n","color":"$(color)"}},{{"text":"$(description)\n","color":"white"}},{percent},{{"text":"% de réussite soit $(total) joueurs","color":"aqua"}},{{"text":"\n\n[Proposé par $(auteur)]","color":"gray"}}]}}"""
 	hover_en: str = rf"""{{"action":"show_text","value":[{{"text":"[$(name)]\n","color":"$(color)"}},{{"text":"$(desc_en)\n","color":"white"}},{percent},{{"text":"% success or $(total) players","color":"aqua"}},{{"text":"\n\n[Suggested by $(auteur)]","color":"gray"}}]}}"""
 	done: str = f"@s[advancements={{{ns}:visible/$(id)=true}}]"
+	glyphs = vanilla_glyphs()
+	symbol: int = max(glyphs["✔"].advance, glyphs["✘"].advance)
+
+	def mark(char: str, color: str) -> str:
+		""" A bold done or missing sign, padded to the width of the wider one so the names after it line up.
+
+		It uses the Unifont, since the packs the server sends put the Twemoji emoji in the default font, where the check mark has another width.
+		"""
+		return (
+			f'{{"text":"{char}","color":"{color}","bold":true,"font":"minecraft:uniform"}},'
+			f'{{"text":"{space(symbol - glyphs[char].advance)}","font":"{ns}:community"}}'
+		)
+
 	write_function(f"{path}/trigger_succes_line", rf"""
 # French
-$execute if entity {done} run tellraw @s[scores={{{ns}.lang=0}}] [{{"text":"✔","color":"green","hover_event":{hover_fr}}},{{"text":" [$(name)] ","color":"$(color)"}},{{"text":"avec ","color":"aqua"}},{percent},{{"text":"% de réussite","color":"aqua"}}]
-$execute unless entity {done} run tellraw @s[scores={{{ns}.lang=0}}] [{{"text":"✘","color":"red","hover_event":{hover_fr}}},{{"text":" [$(name)] ","color":"$(color)"}},{{"text":"avec ","color":"gray"}},{percent},{{"text":"% de réussite","color":"gray"}}]
+$execute if entity {done} run tellraw @s[scores={{{ns}.lang=0}}] [{{"text":"","hover_event":{hover_fr}}},{mark("✔", "green")},{{"text":" [$(name)] ","color":"$(color)"}},{{"text":"$(pad)","font":"{ns}:community"}},{{"text":"avec ","color":"aqua"}},{percent},{{"text":"% de réussite","color":"aqua"}}]
+$execute unless entity {done} run tellraw @s[scores={{{ns}.lang=0}}] [{{"text":"","hover_event":{hover_fr}}},{mark("✘", "red")},{{"text":" [$(name)] ","color":"$(color)"}},{{"text":"$(pad)","font":"{ns}:community"}},{{"text":"avec ","color":"gray"}},{percent},{{"text":"% de réussite","color":"gray"}}]
 
 # English
-$execute if entity {done} run tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"✔","color":"green","hover_event":{hover_en}}},{{"text":" [$(name)] ","color":"$(color)"}},{{"text":"with ","color":"aqua"}},{percent},{{"text":"% success","color":"aqua"}}]
-$execute unless entity {done} run tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"✘","color":"red","hover_event":{hover_en}}},{{"text":" [$(name)] ","color":"$(color)"}},{{"text":"with ","color":"gray"}},{percent},{{"text":"% success","color":"gray"}}]
+$execute if entity {done} run tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"","hover_event":{hover_en}}},{mark("✔", "green")},{{"text":" [$(name)] ","color":"$(color)"}},{{"text":"$(pad)","font":"{ns}:community"}},{{"text":"with ","color":"aqua"}},{percent},{{"text":"% success","color":"aqua"}}]
+$execute unless entity {done} run tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"","hover_event":{hover_en}}},{mark("✘", "red")},{{"text":" [$(name)] ","color":"$(color)"}},{{"text":"$(pad)","font":"{ns}:community"}},{{"text":"with ","color":"gray"}},{percent},{{"text":"% success","color":"gray"}}]
 """)
 
 	# /trigger_succes_header, the view's name and, out of the community one, how many of its advancements the player has
