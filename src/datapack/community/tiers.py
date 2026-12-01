@@ -1,4 +1,4 @@
-""" Life of a tier: reached by its counter, announced 30 seconds into the next game, then granted to every player registered before it fell.
+""" Life of a tier: reached by its counter, announced at once while the players are in the lobby or 30 seconds into the next game, then granted to every player registered before it fell.
 
 A tier reached freezes `#next_id switch.id`, the number of the newest registered player.
 A player whose `switch.id` is at most that number receives the advancement and its Sapphires, online at the announcement or at their next login.
@@ -47,7 +47,7 @@ $data modify storage {ns}:community pending append from storage {ns}:community t
 execute store result storage {ns}:community pending[-1].frozen int 1 run scoreboard players get #next_id {ns}.id
 """)
 
-	# /announce_ready, 30 seconds into a game: one chat message per tier, and the advancement to its online players
+	# /announce_ready, in the lobby or 30 seconds into a game: one chat message per tier, and the advancement to its online players
 	write_function(f"{ns}:community/announce_ready", f"""
 function {ns}:community/announce with storage {ns}:community ready[0]
 data remove storage {ns}:community ready[0]
