@@ -43,3 +43,6 @@ execute if score #sapphires_spent switch.community >= #warn_sapphires_spent swit
 # Tiers reached before this game started
 execute if score #engine_state switch.data matches 3 if score #game_ticks switch.data matches 600.. if data storage switch:community ready[0] run function switch:community/announce_ready
 
+# No game to wait for: the tiers reached are announced to whoever is in the lobby
+execute unless score #engine_state switch.data matches 3 if score #players_in_lobby switch.data matches 1.. if data storage switch:community pending[0] run function switch:community/announce_in_lobby
+

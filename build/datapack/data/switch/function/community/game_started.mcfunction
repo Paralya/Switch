@@ -6,8 +6,7 @@
 # @within	switch:engine/signals/start
 #
 
-data modify storage switch:community ready append from storage switch:community pending[]
-data modify storage switch:community pending set value []
+function switch:community/release_pending
 
 execute if score #test_mode switch.data matches 1.. run return 0
 scoreboard players add #games switch.community 1
