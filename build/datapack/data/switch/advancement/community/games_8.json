@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:filled_map"},
+		"icon": {"id": "minecraft:nether_star"},
 		"title": {"text": "Games played: 10 000","color": "#FF5555"},
 		"description": {"text": "The community played 10 000 games.\n+500 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

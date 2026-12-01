@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:emerald"},
+		"icon": {"id": "minecraft:amethyst_block"},
 		"title": {"text": "Sapphires spent: 25 000","color": "#5577FF"},
 		"description": {"text": "The community spent 25 000 Sapphires.\n+250 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

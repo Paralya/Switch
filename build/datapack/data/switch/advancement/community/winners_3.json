@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:totem_of_undying"},
+		"icon": {"id": "minecraft:golden_apple"},
 		"title": {"text": "Different winners: 25","color": "#FFD700"},
 		"description": {"text": "The community counts 25 different winners.\n+100 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

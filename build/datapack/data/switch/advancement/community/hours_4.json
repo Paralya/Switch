@@ -3,7 +3,7 @@
 		"icon": {"id": "minecraft:clock"},
 		"title": {"text": "Hours played: 500","color": "#55FF55"},
 		"description": {"text": "The community played 500 hours together.\n+150 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

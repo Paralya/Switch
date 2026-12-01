@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:skeleton_skull"},
+		"icon": {"id": "minecraft:piglin_head"},
 		"title": {"text": "Deaths: 10 000","color": "#55FFFF"},
 		"description": {"text": "The community reached 10 000 deaths.\n+200 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

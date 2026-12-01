@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:writable_book"},
+		"icon": {"id": "minecraft:goat_horn"},
 		"title": {"text": "Ratings given: 1 000","color": "#5577FF"},
 		"description": {"text": "The community rated minigames 1 000 times.\n+250 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

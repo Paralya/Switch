@@ -3,7 +3,7 @@
 		"icon": {"id": "minecraft:skeleton_skull"},
 		"title": {"text": "Deaths: 1 000","color": "#D8D8D8"},
 		"description": {"text": "The community reached 1 000 deaths.\n+75 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

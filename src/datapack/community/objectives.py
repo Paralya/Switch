@@ -54,13 +54,16 @@ class Tier:
 class Objective:
 	""" A server counter, `#<id> switch.community`, and the values at which it rewards the community. """
 	id: str
-	icon: str
 	label_fr: str
 	label_en: str
 	reached_fr: str
 	""" End of "La communauté ... !", with {n} the formatted tier value. """
 	reached_en: str
 	thresholds: tuple[int, ...]
+	parent: str
+	""" Where its first tier hangs in the tab: a branch of `community/tiers.BRANCHES`, or a tier of another objective. """
+	icons: tuple[str, ...]
+	""" The item of each tier, a vanilla id without its namespace. """
 	reached_one_fr: str = ""
 	""" Singular form of reached_fr for a tier of 1, when the plural one reads wrong. """
 	reached_one_en: str = ""
@@ -72,71 +75,97 @@ class Objective:
 
 OBJECTIVES: tuple[Objective, ...] = (
 	Objective(
-		id="games", icon="minecraft:filled_map", label_fr="Parties jouées", label_en="Games played",
+		id="games", label_fr="Parties jouées", label_en="Games played",
 		reached_fr="a joué {n} parties", reached_en="played {n} games",
 		thresholds=(50, 100, 250, 500, 1000, 2500, 5000, 10000),
+		parent="play",
+		icons=("paper", "map", "filled_map", "compass", "recovery_compass", "cartography_table", "lodestone", "nether_star"),
 	),
 	Objective(
-		id="kills", icon="minecraft:iron_sword", label_fr="Kills", label_en="Kills",
+		id="kills", label_fr="Kills", label_en="Kills",
 		reached_fr="a atteint {n} kills", reached_en="reached {n} kills",
 		thresholds=(250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000),
+		parent="fight",
+		icons=("wooden_sword", "stone_sword", "copper_sword", "iron_sword", "golden_sword", "diamond_sword", "netherite_sword", "trident", "mace"),
 	),
 	Objective(
-		id="deaths", icon="minecraft:skeleton_skull", label_fr="Morts", label_en="Deaths",
+		id="deaths", label_fr="Morts", label_en="Deaths",
 		reached_fr="a atteint {n} morts", reached_en="reached {n} deaths",
 		thresholds=(500, 1000, 2500, 5000, 10000, 25000, 50000, 100000),
+		parent="kills_1",
+		icons=("bone", "skeleton_skull", "zombie_head", "creeper_head", "piglin_head", "wither_skeleton_skull", "wither_rose", "dragon_head"),
 	),
 	Objective(
-		id="wins", icon="minecraft:gold_block", label_fr="Victoires", label_en="Victories",
+		id="wins", label_fr="Victoires", label_en="Victories",
 		reached_fr="a remporté {n} victoires", reached_en="won {n} games",
 		thresholds=(100, 250, 500, 1000, 2500, 5000, 10000, 25000),
+		parent="win",
+		icons=("copper_ingot", "iron_ingot", "gold_ingot", "emerald", "gold_block", "emerald_block", "netherite_ingot", "netherite_block"),
 	),
 	Objective(
-		id="hours", icon="minecraft:clock", label_fr="Heures de jeu", label_en="Hours played",
+		id="hours", label_fr="Heures de jeu", label_en="Hours played",
 		reached_fr="a cumulé {n} heures de jeu", reached_en="played {n} hours together",
 		thresholds=(24, 100, 250, 500, 1000, 2500, 5000, 10000),
+		parent="play",
+		icons=("torch", "lantern", "soul_lantern", "clock", "daylight_detector", "sea_lantern", "glowstone", "end_crystal"),
 	),
 	Objective(
-		id="advancements", icon="minecraft:knowledge_book", label_fr="Succès débloqués", label_en="Advancements",
+		id="advancements", label_fr="Succès débloqués", label_en="Advancements",
 		reached_fr="a débloqué {n} succès", reached_en="unlocked {n} advancements",
 		thresholds=(50, 100, 250, 500, 1000, 2500, 5000, 10000),
+		parent="achieve",
+		icons=("book", "writable_book", "written_book", "enchanted_book", "bookshelf", "lectern", "enchanting_table", "knowledge_book"),
 	),
 	Objective(
-		id="ratings", icon="minecraft:writable_book", label_fr="Notes données", label_en="Ratings given",
+		id="ratings", label_fr="Notes données", label_en="Ratings given",
 		reached_fr="a donné {n} notes aux mini-jeux", reached_en="rated minigames {n} times",
 		thresholds=(25, 50, 100, 250, 500, 1000, 2500, 5000),
+		parent="players_2",
+		icons=("feather", "ink_sac", "glow_ink_sac", "name_tag", "flower_banner_pattern", "goat_horn", "bell", "jukebox"),
 	),
 	Objective(
-		id="players", icon="minecraft:player_head", label_fr="Joueurs inscrits", label_en="Players",
+		id="players", label_fr="Joueurs inscrits", label_en="Players",
 		reached_fr="compte {n} joueurs inscrits", reached_en="counts {n} registered players",
 		thresholds=(10, 25, 50, 100, 250, 350, 500, 1000),
+		parent="gather",
+		icons=("leather_helmet", "copper_helmet", "chainmail_helmet", "iron_helmet", "golden_helmet", "diamond_helmet", "netherite_helmet", "player_head"),
 	),
 	Objective(
-		id="online_record", icon="minecraft:bell", label_fr="Record de connectés", label_en="Online record",
+		id="online_record", label_fr="Record de connectés", label_en="Online record",
 		reached_fr="a réuni {n} joueurs connectés en même temps", reached_en="gathered {n} players online at once",
 		thresholds=(5, 10, 15, 20, 30, 40, 50, 75, 100),
+		parent="players_1",
+		icons=("music_disc_13", "music_disc_cat", "music_disc_blocks", "music_disc_chirp", "music_disc_far", "music_disc_mall", "music_disc_mellohi", "music_disc_stal", "music_disc_pigstep"),
 	),
 	Objective(
-		id="winners", icon="minecraft:totem_of_undying", label_fr="Gagnants différents", label_en="Different winners",
+		id="winners", label_fr="Gagnants différents", label_en="Different winners",
 		reached_fr="compte {n} gagnants différents", reached_en="counts {n} different winners",
 		thresholds=(5, 10, 25, 50, 100, 150, 250, 500),
+		parent="wins_1",
+		icons=("rabbit_foot", "golden_carrot", "golden_apple", "cake", "totem_of_undying", "heart_of_the_sea", "enchanted_golden_apple", "dragon_egg"),
 	),
 	Objective(
-		id="jumpers", icon="minecraft:rabbit_foot", label_fr="Joueurs à 5 jumps", label_en="5-jump players",
+		id="jumpers", label_fr="Joueurs à 5 jumps", label_en="5-jump players",
 		reached_fr="compte {n} joueurs ayant fini 5 jumps", reached_en="counts {n} players who finished 5 jumps",
 		reached_one_fr="compte un premier joueur ayant fini 5 jumps", reached_one_en="counts a first player who finished 5 jumps",
 		thresholds=(1, 3, 5, 10, 15, 25, 40, 60, 100),
+		parent="advancements_1",
+		icons=("slime_ball", "slime_block", "leather_boots", "chainmail_boots", "iron_boots", "golden_boots", "diamond_boots", "netherite_boots", "elytra"),
 	),
 	Objective(
-		id="world_tour", icon="minecraft:compass", label_fr="Chaque mini-jeu joué", label_en="Each game played",
+		id="world_tour", label_fr="Chaque mini-jeu joué", label_en="Each game played",
 		reached_fr="a joué chaque mini-jeu {n} fois", reached_en="played every minigame {n} times",
 		reached_one_fr="a joué chaque mini-jeu au moins une fois", reached_one_en="played every minigame at least once",
 		thresholds=(1, 3, 5, 10, 25, 50),
+		parent="games_2",
+		icons=("oak_boat", "minecart", "saddle", "ender_pearl", "ender_eye", "end_portal_frame"),
 	),
 	Objective(
-		id="sapphires_spent", icon="minecraft:emerald", label_fr="Saphirs dépensés", label_en="Sapphires spent",
+		id="sapphires_spent", label_fr="Saphirs dépensés", label_en="Sapphires spent",
 		reached_fr="a dépensé {n} Saphirs", reached_en="spent {n} Sapphires",
 		thresholds=(500, 1000, 2500, 5000, 10000, 25000, 50000, 100000),
+		parent="achieve",
+		icons=("lapis_lazuli", "prismarine_shard", "prismarine_crystals", "amethyst_shard", "lapis_block", "amethyst_block", "diamond", "diamond_block"),
 	),
 )
 

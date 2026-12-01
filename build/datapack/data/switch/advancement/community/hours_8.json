@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:clock"},
+		"icon": {"id": "minecraft:end_crystal"},
 		"title": {"text": "Hours played: 10 000","color": "#FF5555"},
 		"description": {"text": "The community played 10 000 hours together.\n+500 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

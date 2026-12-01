@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:rabbit_foot"},
+		"icon": {"id": "minecraft:netherite_boots"},
 		"title": {"text": "5-jump players: 60","color": "#FF5555"},
 		"description": {"text": "The community counts 60 players who finished 5 jumps.\n+500 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

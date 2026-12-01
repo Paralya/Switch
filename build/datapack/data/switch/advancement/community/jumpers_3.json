@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:rabbit_foot"},
+		"icon": {"id": "minecraft:leather_boots"},
 		"title": {"text": "5-jump players: 5","color": "#FFD700"},
 		"description": {"text": "The community counts 5 players who finished 5 jumps.\n+100 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

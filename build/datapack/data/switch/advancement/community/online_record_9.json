@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:bell"},
+		"icon": {"id": "minecraft:music_disc_pigstep"},
 		"title": {"text": "Online record: 100","color": "#FF9900"},
 		"description": {"text": "The community gathered 100 players online at once.\n+750 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

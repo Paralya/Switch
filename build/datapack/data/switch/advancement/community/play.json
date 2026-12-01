@@ -1,0 +1,18 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:grass_block"},
+		"title": {"text": "Play","color": "#FF8FD8"},
+		"description": {"text": "The games and the hours the server plays together","color": "#00E5FF"},
+		"frame": "goal",
+		"show_toast": false,
+		"announce_to_chat": false,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:tick"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"parent": "switch:community/root"
+}

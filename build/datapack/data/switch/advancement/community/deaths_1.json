@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:skeleton_skull"},
+		"icon": {"id": "minecraft:bone"},
 		"title": {"text": "Deaths: 500","color": "#CD7F32"},
 		"description": {"text": "The community reached 500 deaths.\n+50 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false
@@ -17,5 +17,5 @@
 	"rewards": {
 		"function": "switch:advancements/community/50"
 	},
-	"parent": "switch:community/root"
+	"parent": "switch:community/kills_1"
 }

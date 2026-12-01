@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:writable_book"},
+		"icon": {"id": "minecraft:jukebox"},
 		"title": {"text": "Ratings given: 5 000","color": "#FF5555"},
 		"description": {"text": "The community rated minigames 5 000 times.\n+500 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

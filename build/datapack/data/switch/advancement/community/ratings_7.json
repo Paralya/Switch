@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:writable_book"},
+		"icon": {"id": "minecraft:bell"},
 		"title": {"text": "Ratings given: 2 500","color": "#C060FF"},
 		"description": {"text": "The community rated minigames 2 500 times.\n+350 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

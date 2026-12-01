@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:iron_sword"},
+		"icon": {"id": "minecraft:mace"},
 		"title": {"text": "Kills: 100 000","color": "#FF9900"},
 		"description": {"text": "The community reached 100 000 kills.\n+750 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

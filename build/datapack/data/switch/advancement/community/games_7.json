@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:filled_map"},
+		"icon": {"id": "minecraft:lodestone"},
 		"title": {"text": "Games played: 5 000","color": "#C060FF"},
 		"description": {"text": "The community played 5 000 games.\n+350 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

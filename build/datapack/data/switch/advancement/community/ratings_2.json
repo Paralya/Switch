@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:writable_book"},
+		"icon": {"id": "minecraft:ink_sac"},
 		"title": {"text": "Ratings given: 50","color": "#D8D8D8"},
 		"description": {"text": "The community rated minigames 50 times.\n+75 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

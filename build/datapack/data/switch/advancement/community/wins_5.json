@@ -3,7 +3,7 @@
 		"icon": {"id": "minecraft:gold_block"},
 		"title": {"text": "Victories: 2 500","color": "#55FFFF"},
 		"description": {"text": "The community won 2 500 games.\n+200 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:bell"},
+		"icon": {"id": "minecraft:music_disc_mall"},
 		"title": {"text": "Online record: 40","color": "#5577FF"},
 		"description": {"text": "The community gathered 40 players online at once.\n+250 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

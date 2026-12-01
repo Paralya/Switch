@@ -13,6 +13,14 @@ from .objectives import OBJECTIVES, REWARDS, TIER_COLORS, TIERS, Objective, form
 # Constants
 NEVER: int = 2147483647
 """ Next tier value of a finished objective, which no counter reaches. """
+BRANCHES: dict[str, tuple[str, str, str]] = {
+	"play": ("grass_block", "Play", "The games and the hours the server plays together"),
+	"fight": ("shield", "Fight", "Every kill, and every death it costs"),
+	"win": ("gold_nugget", "Win", "Victories, and how many players taste one"),
+	"gather": ("campfire", "Gather", "Who joins, how many at once, and what they think of the games"),
+	"achieve": ("experience_bottle", "Achieve", "Advancements, lobby jumps and the Sapphires the shops take"),
+}
+""" Themes under the root of the Community tab, by advancement id: icon, title and description. """
 
 
 # Functions
@@ -145,14 +153,31 @@ def write_advancements() -> None:
 		"requirements": [["requirement"]],
 	}), max_level=2)
 
+	for branch, (icon, title, description) in BRANCHES.items():
+		advancements[f"community/{branch}"] = set_json_encoder(Advancement({
+			"display": {
+				"icon": {"id": f"minecraft:{icon}"},
+				"title": {"text": title, "color": "light_purple"},
+				"description": {"text": description, "color": "aqua"},
+				"frame": "goal",
+				"show_toast": False,
+				"announce_to_chat": False,
+				"hidden": False,
+			},
+			"criteria": {"requirement": {"trigger": "minecraft:tick"}},
+			"requirements": [["requirement"]],
+			"parent": f"{ns}:community/root",
+		}), max_level=2)
+
 	for tier in TIERS:
 		objective: Objective = tier.objective
+		last: int = len(objective.tiers)
 		advancements[f"community/{tier.id}"] = set_json_encoder(Advancement({
 			"display": {
-				"icon": {"id": objective.icon},
+				"icon": {"id": f"minecraft:{objective.icons[tier.rank - 1]}"},
 				"title": {"text": f"{objective.label_en}: {format_number(tier.value)}", "color": tier.color},
 				"description": {"text": f"The community {tier.reached_en}.\n+{tier.reward} Sapphires to every player registered before.", "color": "aqua"},
-				"frame": "challenge",
+				"frame": "task" if 3 * tier.rank <= last else "challenge" if tier.rank > last - 2 else "goal",
 				"show_toast": True,
 				"announce_to_chat": False,
 				"hidden": False,
@@ -160,7 +185,7 @@ def write_advancements() -> None:
 			"criteria": {"requirement": {"trigger": "minecraft:impossible"}},
 			"requirements": [["requirement"]],
 			"rewards": {"function": f"{ns}:advancements/community/{tier.reward}"},
-			"parent": f"{ns}:community/{objective.id}_{tier.rank - 1}" if tier.rank > 1 else f"{ns}:community/root",
+			"parent": f"{ns}:community/{objective.id}_{tier.rank - 1}" if tier.rank > 1 else f"{ns}:community/{objective.parent}",
 		}), max_level=2)
 
 	# A hidden child every player has under each last tier, so the client draws whole chains and not only the tiers next to obtained ones

@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:player_head"},
+		"icon": {"id": "minecraft:netherite_helmet"},
 		"title": {"text": "Players: 500","color": "#C060FF"},
 		"description": {"text": "The community counts 500 registered players.\n+350 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

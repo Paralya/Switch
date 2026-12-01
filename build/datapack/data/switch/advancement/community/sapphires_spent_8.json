@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:emerald"},
+		"icon": {"id": "minecraft:diamond_block"},
 		"title": {"text": "Sapphires spent: 100 000","color": "#FF5555"},
 		"description": {"text": "The community spent 100 000 Sapphires.\n+500 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

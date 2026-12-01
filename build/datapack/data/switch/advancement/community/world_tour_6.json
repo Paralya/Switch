@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:compass"},
+		"icon": {"id": "minecraft:end_portal_frame"},
 		"title": {"text": "Each game played: 50","color": "#5577FF"},
 		"description": {"text": "The community played every minigame 50 times.\n+250 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

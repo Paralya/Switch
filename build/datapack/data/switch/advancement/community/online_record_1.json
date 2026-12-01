@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:bell"},
+		"icon": {"id": "minecraft:music_disc_13"},
 		"title": {"text": "Online record: 5","color": "#CD7F32"},
 		"description": {"text": "The community gathered 5 players online at once.\n+50 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false
@@ -17,5 +17,5 @@
 	"rewards": {
 		"function": "switch:advancements/community/50"
 	},
-	"parent": "switch:community/root"
+	"parent": "switch:community/players_1"
 }

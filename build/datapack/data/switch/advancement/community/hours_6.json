@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:clock"},
+		"icon": {"id": "minecraft:sea_lantern"},
 		"title": {"text": "Hours played: 2 500","color": "#5577FF"},
 		"description": {"text": "The community played 2 500 hours together.\n+250 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

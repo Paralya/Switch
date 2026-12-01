@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:rabbit_foot"},
+		"icon": {"id": "minecraft:elytra"},
 		"title": {"text": "5-jump players: 100","color": "#FF9900"},
 		"description": {"text": "The community counts 100 players who finished 5 jumps.\n+750 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",

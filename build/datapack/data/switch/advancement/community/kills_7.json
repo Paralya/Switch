@@ -1,9 +1,9 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:iron_sword"},
+		"icon": {"id": "minecraft:netherite_sword"},
 		"title": {"text": "Kills: 25 000","color": "#C060FF"},
 		"description": {"text": "The community reached 25 000 kills.\n+350 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "challenge",
+		"frame": "goal",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

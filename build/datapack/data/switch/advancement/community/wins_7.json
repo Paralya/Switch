@@ -1,6 +1,6 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:gold_block"},
+		"icon": {"id": "minecraft:netherite_ingot"},
 		"title": {"text": "Victories: 10 000","color": "#C060FF"},
 		"description": {"text": "The community won 10 000 games.\n+350 Sapphires to every player registered before.","color": "#00E5FF"},
 		"frame": "challenge",
