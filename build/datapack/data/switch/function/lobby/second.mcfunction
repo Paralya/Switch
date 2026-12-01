@@ -117,3 +117,6 @@ particle dolphin -15 70.1 4 0.2 0 0.2 0 2 normal
 execute unless entity 20180612-2024-2025-2026-139000000004 run summon snowball -80.42 72.20 6.05 {NoGravity:1b,UUID:uuid("20180612-2024-2025-2026-139000000004")}
 execute unless entity 20180612-2024-2025-2026-139000000005 run summon snowball -80.48 73.40 7.30 {NoGravity:1b,UUID:uuid("20180612-2024-2025-2026-139000000005")}
 
+# Community goals panel
+function switch:community/panel/second
+

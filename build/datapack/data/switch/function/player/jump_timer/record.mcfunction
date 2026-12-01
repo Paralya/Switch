@@ -9,7 +9,7 @@
 #			d1 (int)
 #			d2 (int)
 #			time (int)
-#			jump (string)
+#			times (string)
 #			player (string)
 #
 
@@ -19,10 +19,10 @@ $data modify storage switch:temp jt_input.display set value "$(s).$(d1)$(d2)s"
 # Get the current best time of the player (if any)
 $scoreboard players set #new_time switch.data $(time)
 scoreboard players set #old_time switch.data 2147483647
-$execute if data storage switch:jumps $(jump)[{name:"$(player)"}] store result score #old_time switch.data run data get storage switch:jumps $(jump)[{name:"$(player)"}].time
+$execute if data storage switch:jumps $(times)[{name:"$(player)"}] store result score #old_time switch.data run data get storage switch:jumps $(times)[{name:"$(player)"}].time
 
 # If the new time is not better, keep the old one and stop here
-$execute if score #new_time switch.data >= #old_time switch.data run data modify storage switch:temp jt_input.old_display set from storage switch:jumps $(jump)[{name:"$(player)"}].display
+$execute if score #new_time switch.data >= #old_time switch.data run data modify storage switch:temp jt_input.old_display set from storage switch:jumps $(times)[{name:"$(player)"}].display
 execute if score #new_time switch.data >= #old_time switch.data run playsound block.note_block.pling ambient @s
 execute if score #new_time switch.data >= #old_time switch.data run return run function switch:player/translations/jump_timer_no_record
 

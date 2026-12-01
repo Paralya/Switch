@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:obsidian"},
+		"title": {"text": "The Obsidian Practice","color": "#FFE60A"},
+		"description": {"text": "Finish the obsidian jump in Practice Mode","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/jumps/obsidian_practice"
+	},
+	"parent": "switch:visible/jump_practice"
+}

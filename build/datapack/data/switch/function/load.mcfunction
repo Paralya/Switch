@@ -80,7 +80,7 @@ team modify switch.tutorial prefix ["",{"text": "耢","font": "switch:renders","
 team modify switch.tutorial color gold
 
 gamerule minecraft:max_command_sequence_length 2147483647
-forceload add 0 0
+execute in minecraft:overworld run forceload add 0 0
 execute in switch:game run forceload add 0 0
 time of minecraft:overworld set 6000
 
@@ -119,6 +119,7 @@ execute unless data storage switch:main UUIDs run data modify storage switch:mai
 # Scoreboard constants, shop load, advancements, and music load
 function switch:shop/_load
 function switch:advancements/_load
+function switch:community/load
 function switch:music/load
 execute unless score #can_attach switch.data matches 0.. run scoreboard players set #can_attach switch.data 1
 execute unless score #test_mode switch.data matches 0.. run scoreboard players set #test_mode switch.data 0
@@ -163,18 +164,31 @@ execute unless data storage switch:practice players run data modify storage swit
 scoreboard objectives add switch.jump_timer dummy
 scoreboard objectives add switch.jump_timer_id dummy
 execute unless data storage switch:jumps green run data modify storage switch:jumps green set value []
+execute unless data storage switch:jumps practice.green run data modify storage switch:jumps practice.green set value []
 execute unless data storage switch:jumps white run data modify storage switch:jumps white set value []
+execute unless data storage switch:jumps practice.white run data modify storage switch:jumps practice.white set value []
 execute unless data storage switch:jumps blue run data modify storage switch:jumps blue set value []
+execute unless data storage switch:jumps practice.blue run data modify storage switch:jumps practice.blue set value []
 execute unless data storage switch:jumps yellow run data modify storage switch:jumps yellow set value []
+execute unless data storage switch:jumps practice.yellow run data modify storage switch:jumps practice.yellow set value []
 execute unless data storage switch:jumps red run data modify storage switch:jumps red set value []
+execute unless data storage switch:jumps practice.red run data modify storage switch:jumps practice.red set value []
 execute unless data storage switch:jumps brown run data modify storage switch:jumps brown set value []
+execute unless data storage switch:jumps practice.brown run data modify storage switch:jumps practice.brown set value []
 execute unless data storage switch:jumps purple run data modify storage switch:jumps purple set value []
+execute unless data storage switch:jumps practice.purple run data modify storage switch:jumps practice.purple set value []
 execute unless data storage switch:jumps dripstone run data modify storage switch:jumps dripstone set value []
+execute unless data storage switch:jumps practice.dripstone run data modify storage switch:jumps practice.dripstone set value []
 execute unless data storage switch:jumps pink run data modify storage switch:jumps pink set value []
+execute unless data storage switch:jumps practice.pink run data modify storage switch:jumps practice.pink set value []
 execute unless data storage switch:jumps bricks run data modify storage switch:jumps bricks set value []
+execute unless data storage switch:jumps practice.bricks run data modify storage switch:jumps practice.bricks set value []
 execute unless data storage switch:jumps obsidian run data modify storage switch:jumps obsidian set value []
+execute unless data storage switch:jumps practice.obsidian run data modify storage switch:jumps practice.obsidian set value []
 execute unless data storage switch:jumps duality run data modify storage switch:jumps duality set value []
+execute unless data storage switch:jumps practice.duality run data modify storage switch:jumps practice.duality set value []
 execute unless data storage switch:jumps graviglitch run data modify storage switch:jumps graviglitch set value []
+execute unless data storage switch:jumps practice.graviglitch run data modify storage switch:jumps practice.graviglitch set value []
 
 # One-time migration: the first version stored best times in ticks (20/s), we now use centiseconds
 # (100/s). Convert every existing entry once (ticks * 5 = centiseconds). The guard score persists.

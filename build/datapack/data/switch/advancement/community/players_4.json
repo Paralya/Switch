@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:player_head"},
+		"title": {"text": "Players: 100","color": "#55FF55"},
+		"description": {"text": "The community counts 100 registered players.\n+150 Sapphires to every player registered before.","color": "#00E5FF"},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": false,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/community/150"
+	},
+	"parent": "switch:community/players_3"
+}

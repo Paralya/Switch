@@ -31,4 +31,5 @@ execute if score #success switch.data matches 0 run scoreboard players operation
 $execute if score #success switch.data matches 0 store result storage switch:advancements all[{id:$(id)}].percent.int int 1 run scoreboard players get #local_total switch.data
 $execute if score #success switch.data matches 0 store result storage switch:advancements all[{id:$(id)}].percent.digits int 1 run scoreboard players get #digits switch.data
 $execute if score #success switch.data matches 0 run data modify storage switch:advancements all[{id:$(id)}].players append value {name:"$(username)"}
+execute if score #success switch.data matches 0 run scoreboard players add #advancements switch.community 1
 

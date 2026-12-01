@@ -17,6 +17,7 @@
 #			switch:advancements/update_percentages {id:"jump_duality"}
 #			switch:advancements/update_percentages {id:"jump_graviglitch"}
 #			switch:advancements/update_percentages {id:"jump_practice"}
+#			switch:advancements/update_percentages {id:"jump_obsidian_practice"}
 #			switch:advancements/update_percentages {id:"1"}
 #			switch:advancements/update_percentages {id:"2"}
 #			switch:advancements/update_percentages {id:"3"}
@@ -84,7 +85,6 @@
 #			switch:advancements/update_percentages {id:"65"}
 #			switch:advancements/update_percentages {id:"66"}
 #			switch:advancements/update_percentages {id:"67"}
-#			switch:advancements/update_percentages {id:"68"}
 #			switch:advancements/update_percentages {id:"69"}
 #			switch:advancements/update_percentages {id:"70"}
 #			switch:advancements/update_percentages {id:"71"}
@@ -94,7 +94,6 @@
 #			switch:advancements/update_percentages {id:"75"}
 #			switch:advancements/update_percentages {id:"76"}
 #			switch:advancements/update_percentages {id:"77"}
-#			switch:advancements/update_percentages {id:"78"}
 #			switch:advancements/update_percentages {id:"79"}
 #			switch:advancements/update_percentages {id:"80"}
 #			switch:advancements/update_percentages {id:"81"}

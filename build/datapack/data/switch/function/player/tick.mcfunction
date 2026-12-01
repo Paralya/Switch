@@ -26,6 +26,7 @@ scoreboard players operation @s switch.last_total_games = total_games switch.las
 
 # 1 money per kill
 execute if score @s switch.kill matches 1.. run scoreboard players operation @s switch.money += @s switch.kill
+execute if score @s switch.kill matches 1.. run scoreboard players operation #kills switch.community += @s switch.kill
 execute if score @s switch.kill matches 1.. run scoreboard players reset @s switch.kill
 
 # Detach tick at spawn

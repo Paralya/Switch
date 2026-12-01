@@ -26,3 +26,6 @@ tag @s add switch.jump_timing
 execute store result storage switch:temp jt_sw.pid int 1 run scoreboard players get @s switch.id
 function switch:player/jump_timer/stopwatch_start with storage switch:temp jt_sw
 
+# A checkpoint placed before this start could skip part of the jump
+execute if entity @s[tag=switch.practice] run function switch:player/practice/clear_checkpoints
+

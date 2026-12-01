@@ -24,7 +24,6 @@
 #			advancement switch:visible/70
 #			advancement switch:visible/72
 #			advancement switch:visible/77
-#			advancement switch:visible/78
 #			advancement switch:visible/79
 #			advancement switch:visible/81
 #

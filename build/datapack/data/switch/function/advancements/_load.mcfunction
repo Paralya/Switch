@@ -35,6 +35,8 @@ execute unless data storage switch:advancements all[{id:"jump_graviglitch"}] run
 
 execute unless data storage switch:advancements all[{id:"jump_practice"}] run data modify storage switch:advancements all append value {id:"jump_practice", percent:{int:0, digits:0}, players:[], total:0}
 
+execute unless data storage switch:advancements all[{id:"jump_obsidian_practice"}] run data modify storage switch:advancements all append value {id:"jump_obsidian_practice", percent:{int:0, digits:0}, players:[], total:0}
+
 execute unless data storage switch:advancements all[{id:1}] run data modify storage switch:advancements all append value {id:1, percent:{int:0, digits:0}, players:[], total:0}
 
 execute unless data storage switch:advancements all[{id:2}] run data modify storage switch:advancements all append value {id:2, percent:{int:0, digits:0}, players:[], total:0}
@@ -169,8 +171,6 @@ execute unless data storage switch:advancements all[{id:66}] run data modify sto
 
 execute unless data storage switch:advancements all[{id:67}] run data modify storage switch:advancements all append value {id:67, percent:{int:0, digits:0}, players:[], total:0}
 
-execute unless data storage switch:advancements all[{id:68}] run data modify storage switch:advancements all append value {id:68, percent:{int:0, digits:0}, players:[], total:0}
-
 execute unless data storage switch:advancements all[{id:69}] run data modify storage switch:advancements all append value {id:69, percent:{int:0, digits:0}, players:[], total:0}
 
 execute unless data storage switch:advancements all[{id:70}] run data modify storage switch:advancements all append value {id:70, percent:{int:0, digits:0}, players:[], total:0}
@@ -188,8 +188,6 @@ execute unless data storage switch:advancements all[{id:75}] run data modify sto
 execute unless data storage switch:advancements all[{id:76}] run data modify storage switch:advancements all append value {id:76, percent:{int:0, digits:0}, players:[], total:0}
 
 execute unless data storage switch:advancements all[{id:77}] run data modify storage switch:advancements all append value {id:77, percent:{int:0, digits:0}, players:[], total:0}
-
-execute unless data storage switch:advancements all[{id:78}] run data modify storage switch:advancements all append value {id:78, percent:{int:0, digits:0}, players:[], total:0}
 
 execute unless data storage switch:advancements all[{id:79}] run data modify storage switch:advancements all append value {id:79, percent:{int:0, digits:0}, players:[], total:0}
 
@@ -217,6 +215,7 @@ data modify storage switch:advancements all[{id:"jump_obsidian"}] merge value {c
 data modify storage switch:advancements all[{id:"jump_duality"}] merge value {color:"#2E9BFF", auteur:"Stoupy", name:"The Duality Jump", description:"Finir le jump duo pour la première fois", desc_en:"Finish the duo jump for the first time"}
 data modify storage switch:advancements all[{id:"jump_graviglitch"}] merge value {color:"#2E9BFF", auteur:"Stoupy", name:"The GraviGlitch Jump", description:"Finir le jump graviglitch pour la première fois", desc_en:"Finish the graviglitch jump for the first time"}
 data modify storage switch:advancements all[{id:"jump_practice"}] merge value {color:"#2E9BFF", auteur:"Stoupy", name:"Practice Mode", description:"Terminer un practice run d'un jump du lobby", desc_en:"Complete one practice run of a lobby jump"}
+data modify storage switch:advancements all[{id:"jump_obsidian_practice"}] merge value {color:"#2E9BFF", auteur:"Stoupy", name:"The Obsidian Practice", description:"Finir le jump obsidienne en Practice Mode", desc_en:"Finish the obsidian jump in Practice Mode"}
 data modify storage switch:advancements all[{id:1}] merge value {color:"#2EFF8B", auteur:"Stoupy", name:"Bénévolat", description:"Aider à la construction d'une map ou la création d'un mini-jeu", desc_en:"Help to build a map or create a mini-game"}
 data modify storage switch:advancements all[{id:2}] merge value {color:"#2EFF8B", auteur:"Stoupy", name:"Fidèle", description:"Jouez un total de 100 parties sur le Switch", desc_en:"Play a total of 100 games on the Switch"}
 data modify storage switch:advancements all[{id:3}] merge value {color:"#2EFF8B", auteur:"Stoupy", name:"La moula", description:"Ayez au moins 400 Saphirs dans votre banque", desc_en:"Have at least 400 Sapphires in your bank"}
@@ -284,7 +283,6 @@ data modify storage switch:advancements all[{id:64}] merge value {color:"#2EFF8B
 data modify storage switch:advancements all[{id:65}] merge value {color:"#FF3347", auteur:"Shazin", name:"Régicide", description:"Gagner une partie de Protect The King sans perdre aucun membre de votre royaume", desc_en:"Win a game of Protect The King without losing any members of your kingdom"}
 data modify storage switch:advancements all[{id:66}] merge value {color:"#FFE60A", auteur:"OfChara", name:"Révolution", description:"Tuer un roi dans une partie de Beat The Kings", desc_en:"Kill a king in a game of Beat The Kings"}
 data modify storage switch:advancements all[{id:67}] merge value {color:"#FFE60A", auteur:"luigimario12", name:"Tonerre de Zeus", description:"Eliminer 10 joueurs dans une partie de Thunder Spear", desc_en:"Eliminate 10 players in a game of Thunder Spear"}
-data modify storage switch:advancements all[{id:68}] merge value {color:"#FF3347", auteur:"OfChara", name:"Collatéral", description:"Tuer deux joueurs en Quake avec un seul tir", desc_en:"Kill two players in Quake with a single shot"}
 data modify storage switch:advancements all[{id:69}] merge value {color:"#2EFF8B", auteur:"OfChara", name:"Porc-épic", description:"Se prendre 10 flèches en une partie de Guy Shooter", desc_en:"Take 10 arrows in a game of Guy Shooter"}
 data modify storage switch:advancements all[{id:70}] merge value {color:"#2EFF8B", auteur:"Oraclette", name:"Electro-choc", description:"Mourir du rayon d'un warden en Warden Escape", desc_en:"Die from a warden's beam in Warden Escape"}
 data modify storage switch:advancements all[{id:71}] merge value {color:"#FFE60A", auteur:"Shazin", name:"Merci Gertrude", description:"A partir de la 10ème manche en Block Party, en survivre une grâce à Gertrude", desc_en:"From the 10th round in Block Party, survive one thanks to Gertrude"}
@@ -294,13 +292,13 @@ data modify storage switch:advancements all[{id:74}] merge value {color:"#FF3347
 data modify storage switch:advancements all[{id:75}] merge value {color:"#FFE60A", auteur:"OfChara", name:"Tout ça pour ça...", description:"Survivre 42 secondes puis mourir en tombant dans l'eau en Bombardment", desc_en:"Survive 42 seconds and then die by falling into the water in Bombardment"}
 data modify storage switch:advancements all[{id:76}] merge value {color:"#FF3347", auteur:"OfChara", name:"Injustice", description:"Finir le parcours en Guy Shooter mais mourir de la main d'un Shooter", desc_en:"Finish the parkour in Guy Shooter but die from the hands of a Shooter"}
 data modify storage switch:advancements all[{id:77}] merge value {color:"#2EFF8B", auteur:"Stoupy", name:"Pour l'équipe !", description:"Tirer sur la base de bonus dans une partie de Laser Game", desc_en:"Shoot the bonus base in Laser Game"}
-data modify storage switch:advancements all[{id:78}] merge value {color:"#2EFF8B", auteur:"TreekoZ", name:"Banger sucré au sucre", description:"Préparez un gâteau en une partie de Cooking Festival", desc_en:"Bake a cake in Cooking Festival"}
 data modify storage switch:advancements all[{id:79}] merge value {color:"#2EFF8B", auteur:"Thakeax", name:"Le boulet", description:"Mourir du premier coup de canon en Bombardment", desc_en:"Die from the first cannon shot in Bombardment"}
 data modify storage switch:advancements all[{id:80}] merge value {color:"#FFE60A", auteur:"ArtiGrrr", name:"Ooopsy", description:"Se faire tuer par un autre meutrier en tant que meurtrier en Murder Mystery", desc_en:"Get killed by another murderer as a murderer in Murder Mystery"}
 data modify storage switch:advancements all[{id:81}] merge value {color:"#2EFF8B", auteur:"ArtiGrrr", name:"Reviens par ici", description:"Replacer le drapeau de son équipe en une partie de Capture/Rush The Flag", desc_en:"Return your team's flag in a game of Capture/Rush The Flag"}
 data modify storage switch:advancements all[{id:82}] merge value {color:"#FF3347", auteur:"Stoupy", name:"Bien placé", description:"Survivre 25 secondes sans bouger en Block Party", desc_en:"Survive 25 seconds without moving in Block Party"}
 data modify storage switch:advancements all[{id:83}] merge value {color:"#FFE60A", auteur:"AirDox", name:"Chercheur Acharné", description:"Trouver tous les Easter Eggs du lobby", desc_en:"Find all the Easter Eggs in the lobby"}
 
-# Advancements obtainable in each minigame, read by switch:player/trigger/succes/mode_section
+# Advancements of each minigame and of each category, read by switch:player/trigger/succes/entry
 data modify storage switch:advancements by_mode set value {beat_the_kings:[{id:66}], block_party:[{id:24},{id:31},{id:35},{id:71},{id:82}], bombardement:[{id:37},{id:75},{id:79}], build_battle:[{id:28},{id:49}], capture_the_flag:[{id:81}], castagne:[{id:29}], cigogne:[{id:23}], creeper_apocalypse:[{id:25}], de_a_coudre:[{id:21}], feed_fast:[{id:8}], gay_shooter:[{id:6},{id:22},{id:69},{id:76}], infected:[{id:16},{id:17},{id:50},{id:51},{id:52},{id:53},{id:54},{id:57},{id:74}], laser_game:[{id:77}], layers_4_teams:[{id:42}], memory_mine:[{id:36}], minigolf:[{id:48}], mlg_a_coudre:[{id:21}], moutron:[{id:27},{id:38}], murder_mystery:[{id:15},{id:34},{id:61},{id:64},{id:73},{id:80}], panic_chase:[{id:62}], pitch_creep:[{id:59}], pitchout:[{id:7},{id:13},{id:40},{id:47},{id:58}], protect_the_king:[{id:14},{id:65}], race:[{id:20}], rush_the_flag:[{id:81}], rush_the_point:[{id:43},{id:55}], sheepwars:[{id:11},{id:19},{id:45},{id:46}], shoot_da_sheep:[{id:63}], simultaneous_jump:[{id:21},{id:44}], snowball_painter:[{id:39}], spectres_game:[{id:12},{id:18}], thunder_spear:[{id:67}], traitors_game:[{id:5},{id:32},{id:41}], warden_escape:[{id:26},{id:70},{id:72}]}
+data modify storage switch:advancements categories set value {minigames:[{id:5},{id:6},{id:7},{id:8},{id:11},{id:12},{id:13},{id:14},{id:15},{id:16},{id:17},{id:18},{id:19},{id:20},{id:21},{id:22},{id:23},{id:24},{id:25},{id:26},{id:27},{id:28},{id:29},{id:31},{id:32},{id:34},{id:35},{id:36},{id:37},{id:38},{id:39},{id:40},{id:41},{id:42},{id:43},{id:44},{id:45},{id:46},{id:47},{id:48},{id:49},{id:50},{id:51},{id:52},{id:53},{id:54},{id:55},{id:57},{id:58},{id:59},{id:61},{id:62},{id:63},{id:64},{id:65},{id:66},{id:67},{id:69},{id:70},{id:71},{id:72},{id:73},{id:74},{id:75},{id:76},{id:77},{id:79},{id:80},{id:81},{id:82}], lobby:[{id:"jump_green"},{id:"jump_white"},{id:"jump_blue"},{id:"jump_yellow"},{id:"jump_red"},{id:"jump_brown"},{id:"jump_purple"},{id:"jump_dripstone"},{id:"jump_bricks"},{id:"jump_pink"},{id:"jump_obsidian"},{id:"jump_duality"},{id:"jump_graviglitch"},{id:"jump_practice"},{id:"jump_obsidian_practice"},{id:83}], general:[{id:1},{id:2},{id:3},{id:4},{id:9},{id:10},{id:30},{id:33},{id:56},{id:60}]}
 

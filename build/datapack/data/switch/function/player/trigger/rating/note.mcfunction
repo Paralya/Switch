@@ -20,6 +20,7 @@ execute unless score #test_mode switch.data matches 1 if score @s switch.rates_g
 scoreboard players set #previous switch.data 0
 $execute store result score #previous switch.data run data get storage switch:ratings all[{index:$(index)}].players[{name:"$(player)"}].value
 $execute if score #previous switch.data matches 0 run data modify storage switch:ratings all[{index:$(index)}].players append value {name:"$(player)",value:$(digits)}
+execute if score #previous switch.data matches 0 run scoreboard players add #ratings switch.community 1
 $data modify storage switch:ratings all[{index:$(index)}].players[{name:"$(player)"}].value set value $(digits)
 
 ## Update game rating

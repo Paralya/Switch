@@ -20,6 +20,7 @@ function switch:player/username_change/check
 # Update advancements just in case
 execute if entity @s[advancements={switch:tutorial=true,switch:a_switch=false}] run function switch:player/tutorial/grant_root
 function switch:advancements/update_percentages
+function switch:community/grant
 
 # Update player storage
 function switch:player/update_stats_storage/main

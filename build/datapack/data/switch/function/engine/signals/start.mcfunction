@@ -28,6 +28,8 @@ function switch:engine/signals/macro_start with storage switch:main input
 # and the cinematic drops players in the execution dimension
 execute in switch:game run function switch:maps/intro_spread
 
+function switch:community/game_started
+
 # Increment total games played
 execute if score #test_mode switch.data matches 1.. run return 1
 data modify storage switch:main input set value {id:""}

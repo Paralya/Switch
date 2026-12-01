@@ -17,5 +17,5 @@
 	"rewards": {
 		"function": "switch:advancements/easy"
 	},
-	"parent": "switch:visible/78"
+	"parent": "switch:visible/77"
 }

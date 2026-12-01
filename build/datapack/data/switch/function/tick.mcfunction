@@ -5,6 +5,7 @@
 #
 
 # Last death timer
+scoreboard players operation #deaths switch.community += @a[scores={switch.death=1..}] switch.death
 scoreboard players set @a[scores={switch.death=1..}] switch.last_death 0
 scoreboard players set @a[scores={switch.death=1..}] switch.death 0
 

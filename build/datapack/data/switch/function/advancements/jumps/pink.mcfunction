@@ -11,3 +11,5 @@ function switch:engine/add_money
 function switch:stats/util_update_player
 function switch:advancements/update_percentages
 
+function switch:community/count_jumper
+

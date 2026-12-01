@@ -1,0 +1,9 @@
+{
+	"criteria": {
+		"requirement": {"trigger": "minecraft:tick"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"parent": "switch:community/sapphires_spent_8"
+}

@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:writable_book"},
+		"title": {"text": "Ratings given: 500","color": "#55FFFF"},
+		"description": {"text": "The community rated minigames 500 times.\n+200 Sapphires to every player registered before.","color": "#00E5FF"},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": false,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/community/200"
+	},
+	"parent": "switch:community/ratings_4"
+}

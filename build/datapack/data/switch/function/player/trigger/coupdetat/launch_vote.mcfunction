@@ -18,7 +18,7 @@ scoreboard players enable @a[tag=!detached] switch.trigger.coupdetat_vote
 scoreboard players set #coupdetat switch.data 1
 
 # Remove 100 sapphires from the player
-scoreboard players remove @s switch.money 100
+function switch:engine/spend_money {amount:100}
 function switch:stats/util_update_player
 
 # Tag player to indicate they are in a coup d'état

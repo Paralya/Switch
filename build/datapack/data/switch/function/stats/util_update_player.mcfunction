@@ -23,6 +23,16 @@
 #			switch:advancements/jumps/duality
 #			switch:advancements/jumps/graviglitch
 #			switch:advancements/jumps/practice
+#			switch:advancements/jumps/obsidian_practice
+#			switch:advancements/community/50
+#			switch:advancements/community/75
+#			switch:advancements/community/100
+#			switch:advancements/community/150
+#			switch:advancements/community/200
+#			switch:advancements/community/250
+#			switch:advancements/community/350
+#			switch:advancements/community/500
+#			switch:advancements/community/750
 #			switch:shop/trigger
 #
 

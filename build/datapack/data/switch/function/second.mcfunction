@@ -13,6 +13,7 @@ scoreboard players operation @a switch.reconnect = #score switch.reconnect
 
 # Others
 execute if score #engine_state switch.data matches 3 run function switch:engine/signals/second
+function switch:community/second
 
 # Last death timer & play time
 scoreboard players add @a switch.last_death 1

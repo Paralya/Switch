@@ -1,0 +1,21 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue001": 1,
+        "\ue002": 2,
+        "\ue003": 4,
+        "\ue004": 8,
+        "\ue005": 16,
+        "\ue006": 32,
+        "\ue007": 64,
+        "\ue008": 128
+      }
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

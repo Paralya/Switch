@@ -5,6 +5,7 @@
 #
 # @within	switch:player/practice/toggle
 #			switch:player/practice/disable
+#			switch:player/jump_timer/start
 #
 
 data modify storage switch:temp practice_input set value {id:0}

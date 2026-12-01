@@ -21,7 +21,7 @@
 #
 
 # Grant the jump completion advancement, which lights its star in the lobby inventory
-$advancement grant @s only switch:visible/jump_$(jump)
+$advancement grant @s[tag=!switch.practice] only switch:visible/jump_$(jump)
 function switch:player/setup_lobby_jumps
 
 # Stop the timer (querying the exact final time) and compute the time display digits
@@ -35,8 +35,8 @@ function switch:player/jump_timer/compute_display
 setblock 0 11 0 air
 setblock 0 11 0 yellow_shulker_box
 loot insert 0 11 0 loot switch:get_username
-data modify storage switch:temp jt_input set value {jump:"",player:"",time:0,s:0,d1:0,d2:0}
-$data modify storage switch:temp jt_input.jump set value "$(jump)"
+$data modify storage switch:temp jt_input set value {jump:"$(jump)",times:"$(jump)",player:"",time:0,s:0,d1:0,d2:0}
+$execute if entity @s[tag=switch.practice] run data modify storage switch:temp jt_input.times set value "practice.$(jump)"
 data modify storage switch:temp jt_input.player set from block 0 11 0 Items[0].components."minecraft:profile".name
 setblock 0 11 0 air
 

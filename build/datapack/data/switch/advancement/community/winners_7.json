@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:totem_of_undying"},
+		"title": {"text": "Different winners: 250","color": "#C060FF"},
+		"description": {"text": "The community counts 250 different winners.\n+350 Sapphires to every player registered before.","color": "#00E5FF"},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": false,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/community/350"
+	},
+	"parent": "switch:community/winners_6"
+}

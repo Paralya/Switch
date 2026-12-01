@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:emerald"},
+		"title": {"text": "Sapphires spent: 100 000","color": "#FF5555"},
+		"description": {"text": "The community spent 100 000 Sapphires.\n+500 Sapphires to every player registered before.","color": "#00E5FF"},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": false,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/community/500"
+	},
+	"parent": "switch:community/sapphires_spent_7"
+}

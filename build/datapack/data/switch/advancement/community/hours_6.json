@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:clock"},
+		"title": {"text": "Hours played: 2 500","color": "#5577FF"},
+		"description": {"text": "The community played 2 500 hours together.\n+250 Sapphires to every player registered before.","color": "#00E5FF"},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": false,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/community/250"
+	},
+	"parent": "switch:community/hours_5"
+}

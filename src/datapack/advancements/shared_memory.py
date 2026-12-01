@@ -29,6 +29,7 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:waxed_copper_block"}	jump_red	jump_duality	Stoupy	jump	The Duality Jump	Finir le jump duo pour la première fois	Finish the duo jump for the first time
 {"id": "minecraft:suspicious_gravel"}	jump_bricks	jump_graviglitch	Stoupy	jump	The GraviGlitch Jump	Finir le jump graviglitch pour la première fois	Finish the graviglitch jump for the first time
 {"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:stardust_fragment"}}	categories/jumps	jump_practice	Stoupy	jump	Practice Mode	Terminer un practice run d'un jump du lobby	Complete one practice run of a lobby jump
+{"id": "minecraft:obsidian"}	jump_practice	jump_obsidian_practice	Stoupy	jump	The Obsidian Practice	Finir le jump obsidienne en Practice Mode	Finish the obsidian jump in Practice Mode
 {"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:life_crystal"}}	categories/easy	1	Stoupy	easy	Bénévolat	Aider à la construction d'une map ou la création d'un mini-jeu	Help to build a map or create a mini-game
 {"id": "minecraft:apple"}	1	2	Stoupy	easy	Fidèle	Jouez un total de 100 parties sur le Switch	Play a total of 100 games on the Switch
 {"id": "minecraft:gold_nugget"}	2	3	Stoupy	easy	La moula	Ayez au moins 400 Saphirs dans votre banque	Have at least 400 Sapphires in your bank
@@ -41,7 +42,7 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:paper"}	categories/medium	10	Stoupy	medium	Contre Courant	Réussissez à faire voter au moins 8 personnes un jeu non populaire (Feed Fast, Snowball Painter, etc.)	Get at least 8 people to vote for an unpopular game (Feed Fast, Snowball Painter, etc.)
 {"id": "minecraft:barrier"}	8	11	Lawtank	easy	Berger	Gagnez une partie de SheepWars sans utiliser aucun mouton	Win a game of SheepWars without using any sheep
 {"id": "minecraft:totem_of_undying"}	25	12	OfChara	hard	Sans Faute	Gagnez une partie de Spectres Game sans perdre aucun membre de votre équipe	Win a game of Spectres Game without losing a member of your team
-{"id": "minecraft:white_tulip"}	78	13	Axaltau	easy	Pacifiste	Survivez 100 secondes en Pitchout sans mettre aucun coup	Survive 100 seconds in Pitchout without taking a single hit
+{"id": "minecraft:white_tulip"}	77	13	Axaltau	easy	Pacifiste	Survivez 100 secondes en Pitchout sans mettre aucun coup	Survive 100 seconds in Pitchout without taking a single hit
 {"id": "minecraft:player_head", "components": {"minecraft:profile": {"name": "King"}}}	39	14	Lawtank	hard	The Last King	Soyez le dernier survivant en Protect The King	Be the last survivor in Protect The King
 {"id": "minecraft:golden_sword"}	6	15	Lawtank	medium	Tomahawk	Tuez un joueur en lançant votre couteau en Murder Mystery	Kill a player by throwing your knife in Murder Mystery
 {"id": "minecraft:zombie_head"}	73	16	Lawtank	hard	Héro Humanitaire	Tuez au moins 8 zombies en une partie d'Infected	Kill at least 8 zombies in one game of Infected
@@ -52,7 +53,7 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:water_bucket"}	20	21	OfChara	medium	Plongeur Expert	Complétez 3 dés à coudre dans les modes de jeu du style	Complete 3 holes in game modes such as Dé à Coudre
 {"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:ultimate_bow"}}	48	22	OfChara	hard	Homophobe	Mettre au moins 42 flèches en Guy Shooter	Put at least 42 arrows in Guy Shooter
 {"id": "minecraft:feather"}	21	23	Lawtank	medium	Pélican	Soyez celui ayant le plus de kills en Cigogne (égalité autorisée)	Be the one with the most kills in Cigogne (ties allowed)
-{"id": "minecraft:jukebox"}	68	24	Fhara	hard	Feeling The Music	Survivez 20 manches en Block Party	Survive 20 rounds in Block Party
+{"id": "minecraft:jukebox"}	62	24	Fhara	hard	Feeling The Music	Survivez 20 manches en Block Party	Survive 20 rounds in Block Party
 {"id": "minecraft:ocelot_spawn_egg"}	9	25	OfChara	hard	Ocelot	Ne pas descendre en dessous de la moitié de vie en Creeper Apocalypse	Don't drop below half life in Creeper Apocalypse
 {"id": "minecraft:sculk_sensor"}	23	26	Marcus	medium	Suicidaire	Soyez la cible de 8 wardens en Warden Escape	Be the target of 8 wardens in Warden Escape
 {"id": "minecraft:red_stained_glass"}	25	27	Megamat	hard	Sam Flynn	Éliminer 3 joueurs avec sa traînée en Moutron	Eliminate 3 players with your trail in Moutron
@@ -96,18 +97,16 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:golden_helmet"}	14	65	Shazin	hard	Régicide	Gagner une partie de Protect The King sans perdre aucun membre de votre royaume	Win a game of Protect The King without losing any members of your kingdom
 {"id": "minecraft:player_head", "components": {"minecraft:profile": {"name": "Luxio_"}}}	59	66	OfChara	medium	Révolution	Tuer un roi dans une partie de Beat The Kings	Kill a king in a game of Beat The Kings
 {"id": "minecraft:crossbow"}	66	67	luigimario12	medium	Tonerre de Zeus	Eliminer 10 joueurs dans une partie de Thunder Spear	Eliminate 10 players in a game of Thunder Spear
-{"id": "minecraft:diamond_hoe"}	62	68	OfChara	hard	Collatéral	Tuer deux joueurs en Quake avec un seul tir	Kill two players in Quake with a single shot
 {"id": "minecraft:arrow"}	63	69	OfChara	easy	Porc-épic	Se prendre 10 flèches en une partie de Guy Shooter	Take 10 arrows in a game of Guy Shooter
 {"id": "minecraft:sculk_shrieker"}	69	70	Oraclette	easy	Electro-choc	Mourir du rayon d'un warden en Warden Escape	Die from a warden's beam in Warden Escape
 {"id": "minecraft:milk_bucket"}	67	71	Shazin	medium	Merci Gertrude	A partir de la 10ème manche en Block Party, en survivre une grâce à Gertrude	From the 10th round in Block Party, survive one thanks to Gertrude
 {"id": "minecraft:snowball"}	70	72	luigimario12	easy	C'est donc ça, de se vider...	Lancer 42 boules de neige en une partie de Warden Escape	Throw 42 snowballs in one game of Warden Escape
-{"id": "minecraft:shield"}	68	73	OfChara	hard	Parade Parfaite	Réussir à parer une flèche en lançant son couteau en Murder Mystery	Parry an arrow by throwing your knife in Murder Mystery
+{"id": "minecraft:shield"}	62	73	OfChara	hard	Parade Parfaite	Réussir à parer une flèche en lançant son couteau en Murder Mystery	Parry an arrow by throwing your knife in Murder Mystery
 {"id": "minecraft:enchanted_golden_apple"}	57	74	OfChara	hard	I am Legend	Gagner une partie d'Infecté en étant le dernier humain (si il y a plus de 10 joueurs)	Win a game of Infected by being the last human (if there are more than 10 players)
 {"id": "minecraft:blue_stained_glass"}	37	75	OfChara	medium	Tout ça pour ça...	Survivre 42 secondes puis mourir en tombant dans l'eau en Bombardment	Survive 42 seconds and then die by falling into the water in Bombardment
 {"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:ultimate_sniper"}}	22	76	OfChara	hard	Injustice	Finir le parcours en Guy Shooter mais mourir de la main d'un Shooter	Finish the parkour in Guy Shooter but die from the hands of a Shooter
 {"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:stardust_sniper"}}	72	77	Stoupy	easy	Pour l'équipe !	Tirer sur la base de bonus dans une partie de Laser Game	Shoot the bonus base in Laser Game
-{"id": "minecraft:cake"}	77	78	TreekoZ	easy	Banger sucré au sucre	Préparez un gâteau en une partie de Cooking Festival	Bake a cake in Cooking Festival
-{"id": "minecraft:coal"}	78	79	Thakeax	easy	Le boulet	Mourir du premier coup de canon en Bombardment	Die from the first cannon shot in Bombardment
+{"id": "minecraft:coal"}	77	79	Thakeax	easy	Le boulet	Mourir du premier coup de canon en Bombardment	Die from the first cannon shot in Bombardment
 {"id": "minecraft:observer"}	15	80	ArtiGrrr	medium	Ooopsy	Se faire tuer par un autre meutrier en tant que meurtrier en Murder Mystery	Get killed by another murderer as a murderer in Murder Mystery
 {"id": "minecraft:white_banner"}	79	81	ArtiGrrr	easy	Reviens par ici	Replacer le drapeau de son équipe en une partie de Capture/Rush The Flag	Return your team's flag in a game of Capture/Rush The Flag
 {"id": "minecraft:turtle_egg"}	24	82	Stoupy	hard	Bien placé	Survivre 25 secondes sans bouger en Block Party	Survive 25 seconds without moving in Block Party

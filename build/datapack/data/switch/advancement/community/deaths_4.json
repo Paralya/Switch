@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:skeleton_skull"},
+		"title": {"text": "Deaths: 5 000","color": "#55FF55"},
+		"description": {"text": "The community reached 5 000 deaths.\n+150 Sapphires to every player registered before.","color": "#00E5FF"},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": false,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/community/150"
+	},
+	"parent": "switch:community/deaths_3"
+}

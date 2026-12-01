@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:rabbit_foot"},
+		"title": {"text": "5-jump players: 1","color": "#CD7F32"},
+		"description": {"text": "The community counts a first player who finished 5 jumps.\n+50 Sapphires to every player registered before.","color": "#00E5FF"},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": false,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/community/50"
+	},
+	"parent": "switch:community/root"
+}

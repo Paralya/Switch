@@ -1,0 +1,49 @@
+
+#> switch:engine/refund_money
+#
+# @executed	as @a[team=switch.tutorial] & at @s
+#
+# @within	switch:shop/pitchout {amount:40}
+#			switch:shop/pitchout {amount:80}
+#			switch:shop/pitchout {amount:120}
+#			switch:shop/pitchout {amount:160}
+#			switch:shop/pitchout {amount:200}
+#			switch:shop/pitchout {amount:64}
+#			switch:shop/pitchout {amount:128}
+#			switch:shop/infected {amount:40}
+#			switch:shop/infected {amount:80}
+#			switch:shop/infected {amount:120}
+#			switch:shop/infected {amount:160}
+#			switch:shop/infected {amount:200}
+#			switch:shop/infected {amount:240}
+#			switch:shop/infected {amount:280}
+#			switch:shop/infected {amount:320}
+#			switch:shop/infected {amount:360}
+#			switch:shop/infected {amount:400}
+#			switch:shop/spleef {amount:40}
+#			switch:shop/spleef {amount:80}
+#			switch:shop/spleef {amount:120}
+#			switch:shop/spleef {amount:160}
+#			switch:shop/spleef {amount:200}
+#			switch:shop/spleef {amount:240}
+#			switch:shop/sheepwars {amount:80}
+#			switch:shop/sheepwars {amount:120}
+#			switch:shop/sheepwars {amount:160}
+#			switch:shop/sheepwars {amount:200}
+#			switch:shop/spectres_game {amount:40}
+#			switch:shop/spectres_game {amount:80}
+#			switch:shop/spectres_game {amount:120}
+#			switch:shop/spectres_game {amount:160}
+#			switch:shop/spectres_game {amount:200}
+#			switch:shop/spectres_game {amount:240}
+#			switch:shop/spectres_game {amount:280}
+#			switch:shop/spectres_game {amount:320}
+#			switch:shop/spectres_game {amount:360}
+#
+# @args		amount (int)
+#
+
+$scoreboard players add @s switch.money $(amount)
+$scoreboard players remove #sapphires_spent switch.community $(amount)
+return 1
+
