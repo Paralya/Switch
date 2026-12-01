@@ -105,6 +105,7 @@ execute unless score #test_mode {ns}.data matches 1 if score @s {ns}.rates_given
 scoreboard players set #previous {ns}.data 0
 $execute store result score #previous {ns}.data run data get storage {ns}:ratings all[{{index:$(index)}}].players[{{name:"$(player)"}}].value
 $execute if score #previous {ns}.data matches 0 run data modify storage {ns}:ratings all[{{index:$(index)}}].players append value {{name:"$(player)",value:$(digits)}}
+execute if score #previous {ns}.data matches 0 run scoreboard players add #ratings {ns}.community 1
 $data modify storage {ns}:ratings all[{{index:$(index)}}].players[{{name:"$(player)"}}].value set value $(digits)
 
 ## Update game rating

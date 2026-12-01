@@ -40,6 +40,18 @@ playsound entity.player.levelup ambient @s ^ ^ ^ .2
 execute if score @s {ns}.money matches 400.. run advancement grant @s only {ns}:visible/3
 """)
 
+	# /spend_money and /refund_money (macro: amount), so that every Sapphire paid or given back counts for the community goal
+	write_function(f"{path}/spend_money", f"""
+$scoreboard players remove @s {ns}.money $(amount)
+$scoreboard players add #sapphires_spent {ns}.community $(amount)
+return 1
+""")
+	write_function(f"{path}/refund_money", f"""
+$scoreboard players add @s {ns}.money $(amount)
+$scoreboard players remove #sapphires_spent {ns}.community $(amount)
+return 1
+""")
+
 	# /add_time
 	write_function(f"{path}/add_time", f"""
 # Add time & playsound
@@ -57,6 +69,8 @@ execute if score #test_mode {ns}.data matches 1.. run return 1
 scoreboard players add @s {ns}.win_streak 6
 execute if score @s {ns}.win_streak matches 5.. unless score #test_mode {ns}.data matches 1 run advancement grant @s only {ns}:visible/30
 scoreboard players add @s {ns}.stats.wins 1
+scoreboard players add #wins {ns}.community 1
+execute if score @s {ns}.stats.wins matches 1 run scoreboard players add #winners {ns}.community 1
 execute unless score #test_mode {ns}.data matches 1 run advancement grant @s only {ns}:visible/4
 function {ns}:engine/add_win_macro with storage {ns}:main
 function {ns}:engine/add_money

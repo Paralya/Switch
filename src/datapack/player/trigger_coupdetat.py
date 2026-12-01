@@ -81,7 +81,7 @@ scoreboard players enable @a[tag=!detached] {ns}.trigger.coupdetat_vote
 scoreboard players set #coupdetat {ns}.data 1
 
 # Remove 100 sapphires from the player
-scoreboard players remove @s {ns}.money 100
+function {ns}:engine/spend_money {{amount:100}}
 function {ns}:stats/util_update_player
 
 # Tag player to indicate they are in a coup d'état

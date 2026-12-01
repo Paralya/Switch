@@ -82,6 +82,7 @@ scoreboard players operation @a {ns}.reconnect = #score {ns}.reconnect
 
 # Others
 execute if score #engine_state {ns}.data matches 3 run function {ns}:engine/signals/second
+function {ns}:community/second
 
 # Last death timer & play time
 scoreboard players add @a {ns}.last_death 1
@@ -228,6 +229,7 @@ execute unless data storage {ns}:main UUIDs run data modify storage {ns}:main UU
 # Scoreboard constants, shop load, advancements, and music load
 function {ns}:shop/_load
 function {ns}:advancements/_load
+function {ns}:community/load
 function {ns}:music/load
 execute unless score #can_attach {ns}.data matches 0.. run scoreboard players set #can_attach {ns}.data 1
 execute unless score #test_mode {ns}.data matches 0.. run scoreboard players set #test_mode {ns}.data 0
@@ -271,6 +273,7 @@ function {ns}:maps/resume_regeneration
 	# switch:tick (called by the tick function tag, registered in link.py)
 	write_function(f"{ns}:tick", f"""
 # Last death timer
+scoreboard players operation #deaths {ns}.community += @a[scores={{{ns}.death=1..}}] {ns}.death
 scoreboard players set @a[scores={{{ns}.death=1..}}] {ns}.last_death 0
 scoreboard players set @a[scores={{{ns}.death=1..}}] {ns}.death 0
 

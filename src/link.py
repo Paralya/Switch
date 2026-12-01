@@ -4,6 +4,7 @@ import stouputils as stp
 from stewbeet import Context, Mem, write_load_file, write_tick_file
 
 from .datapack.advancements.main import main as automatic_advancements
+from .datapack.community.main import main as community
 from .datapack.devtools.main import main as devtools
 from .datapack.engine.main import main as engine
 from .datapack.lobby.main import main as lobby
@@ -53,6 +54,7 @@ def beet_default(ctx: Context) -> None:
 	memory_mine()
 	generate_survival_maps()
 	automatic_advancements()
+	community()
 	shop()
 	special_fonts()
 

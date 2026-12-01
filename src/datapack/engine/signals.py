@@ -99,6 +99,8 @@ function {ns}:engine/signals/macro_start with storage {ns}:main input
 # and the cinematic drops players in the execution dimension
 execute in {ns}:game run function {ns}:maps/intro_spread
 
+function {ns}:community/game_started
+
 # Increment total games played
 execute if score #test_mode {ns}.data matches 1.. run return 1
 data modify storage {ns}:main input set value {{id:""}}

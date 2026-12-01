@@ -157,14 +157,14 @@ def category_advancements() -> None:
 
 
 
-# Reward functions (easy/medium/hard difficulties + the 13 parkour jumps).
+# Reward functions (easy/medium/hard difficulties + the parkour jumps).
 # All share the same 4-line body, differing only by the money reward.
 DIFFICULTY_REWARDS: dict[str, int] = {"easy": 25, "medium": 50, "hard": 100}
 JUMP_REWARDS: dict[str, int] = {
 	"blue": 151, "white": 123, "red": 350, "yellow": 151, "green": 51,
 	"brown": 450, "pink": 400, "purple": 500, "dripstone": 169,
 	"obsidian": 1234, "bricks": 500, "duality": 400, "graviglitch": 500,
-	"practice": 42,
+	"practice": 42, "obsidian_practice": 300,
 }
 
 
@@ -253,5 +253,6 @@ execute if score #success {ns}.data matches 0 run scoreboard players operation #
 $execute if score #success {ns}.data matches 0 store result storage {ns}:advancements all[{{id:$(id)}}].percent.int int 1 run scoreboard players get #local_total {ns}.data
 $execute if score #success {ns}.data matches 0 store result storage {ns}:advancements all[{{id:$(id)}}].percent.digits int 1 run scoreboard players get #digits {ns}.data
 $execute if score #success {ns}.data matches 0 run data modify storage {ns}:advancements all[{{id:$(id)}}].players append value {{name:"$(username)"}}
+execute if score #success {ns}.data matches 0 run scoreboard players add #advancements {ns}.community 1
 """)
 

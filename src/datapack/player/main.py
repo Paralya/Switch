@@ -132,6 +132,7 @@ function {ns}:player/username_change/check
 # Update advancements just in case
 execute if entity @s[advancements={{{ns}:tutorial=true,{ns}:a_switch=false}}] run function {ns}:player/tutorial/grant_root
 function {ns}:advancements/update_percentages
+function {ns}:community/grant
 
 # Update player storage
 function {ns}:player/update_stats_storage/main
@@ -177,6 +178,7 @@ execute unless score #engine_state {ns}.data matches 2..3 run function {ns}:play
 	write_function(f"{path}/set_id", f"""
 scoreboard players add #next_id {ns}.id 1
 scoreboard players operation @s {ns}.id = #next_id {ns}.id
+scoreboard players add #players {ns}.community 1
 
 # Update player stats
 function {ns}:stats/util_update_player
@@ -251,6 +253,7 @@ scoreboard players operation @s {ns}.last_total_games = total_games {ns}.last_to
 
 # 1 money per kill
 execute if score @s {ns}.kill matches 1.. run scoreboard players operation @s {ns}.money += @s {ns}.kill
+execute if score @s {ns}.kill matches 1.. run scoreboard players operation #kills {ns}.community += @s {ns}.kill
 execute if score @s {ns}.kill matches 1.. run scoreboard players reset @s {ns}.kill
 
 # Detach tick at spawn

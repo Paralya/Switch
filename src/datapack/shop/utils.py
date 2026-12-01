@@ -90,7 +90,7 @@ def write_upgrade_trade(path: str, shop_name: str, upgrade_id: str, data: JsonDi
 	# Buying a level costs its price
 	write_function(path, f"\n# {upgrade_name}")
 	for level, price in enumerate(prices):
-		write_function(path, f"execute if score @s {ns}.trigger.shop matches {counter} if score @s {score} matches {level} if score @s {ns}.money matches {price}.. store success score #success {ns}.data run scoreboard players remove @s {ns}.money {price}")
+		write_function(path, f"execute if score @s {ns}.trigger.shop matches {counter} if score @s {score} matches {level} if score @s {ns}.money matches {price}.. store success score #success {ns}.data run function {ns}:engine/spend_money {{amount:{price}}}")
 	write_function(path, f"""
 execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run scoreboard players add @s {score} 1
 execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run playsound entity.player.levelup ambient @s
@@ -102,7 +102,7 @@ execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.d
 	write_function(path, f"\n# Selling {upgrade_name}")
 	for level, price in enumerate(prices, start=1):
 		matches: str = f"{level}.." if level == len(prices) else str(level)
-		write_function(path, f"execute if score @s {ns}.trigger.shop matches {sell_counter} if score @s {score} matches {matches} store success score #success {ns}.data run scoreboard players add @s {ns}.money {int(price * REFUND_PERCENTAGE)}")
+		write_function(path, f"execute if score @s {ns}.trigger.shop matches {sell_counter} if score @s {score} matches {matches} store success score #success {ns}.data run function {ns}:engine/refund_money {{amount:{int(price * REFUND_PERCENTAGE)}}}")
 	write_function(path, f"""
 execute if score @s {ns}.trigger.shop matches {sell_counter} if score #success {ns}.data matches 1.. run scoreboard players remove @s {score} 1
 execute if score @s {ns}.trigger.shop matches {sell_counter} if score #success {ns}.data matches 1.. run playsound entity.player.levelup ambient @s
