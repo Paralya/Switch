@@ -9,9 +9,9 @@ def write_tick_detach() -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:player"
 
-	# /tick_detach Jump completions from the JUMPS data (see jump_timer.py): finishing requires an active timer for that jump, and practice mode players (tag {ns}.practice) get the practice run advancement instead
+	# /tick_detach Jump completions from the JUMPS data (see jump_timer.py): finishing requires an active timer for that jump, and practice mode players (tag {ns}.practice) also get the practice run advancement, timer or not
 	finish_lines: str = "\n".join(
-		f'execute if entity @s[x={x},y={y},z={z},distance=..{d},gamemode=!creative,gamemode=!spectator,tag=!{ns}.practice] if score @s {ns}.jump_timer_id matches {jump_id} run function {ns}:player/jump_timer/finish {{jump:"{key}"}}'
+		f'execute if entity @s[x={x},y={y},z={z},distance=..{d},gamemode=!creative,gamemode=!spectator] if score @s {ns}.jump_timer_id matches {jump_id} run function {ns}:player/jump_timer/finish {{jump:"{key}"}}'
 		for jump_id, key, _, _, _, (x, y, z, d) in JUMPS if key != "duality"
 	)
 	practice_grants: str = "\n".join(
@@ -19,6 +19,7 @@ def write_tick_detach() -> None:
 		for _, key, _, _, _, (x, y, z, d) in JUMPS if key != "duality"
 	)
 	duality_id: int = next(jump_id for jump_id, key, _, _, _, _ in JUMPS if key == "duality")
+	ox, oy, oz, od = next(end for _, key, _, _, _, end in JUMPS if key == "obsidian")
 	write_function(f"{path}/tick_detach", f"""
 # Global variable indicating number of players in the lobby
 scoreboard players add #players_in_lobby {ns}.data 1
@@ -84,10 +85,11 @@ execute unless score #inventory {ns}.data matches 13 run function {ns}:player/se
 ## Jump timers (start lines detection, timer ticking + actionbar)
 function {ns}:player/jump_timer/tick
 
-## Jumps completion: requires an active timer for that jump (practice mode players get the practice run advancement instead)
+## Jumps completion: requires an active timer for that jump (practice mode players also get the practice run advancement)
 {finish_lines}
-execute if entity @a[gamemode=adventure,x=43,y=86,z=84,dx=0,dy=0,dz=0] if entity @a[gamemode=adventure,x=45,y=86,z=84,dx=0,dy=0,dz=0] if entity @s[gamemode=adventure,x=44,y=86,z=84,distance=..2,tag=!{ns}.practice] if score @s {ns}.jump_timer_id matches {duality_id} run function {ns}:player/jump_timer/finish {{jump:"duality"}}
+execute if entity @a[gamemode=adventure,x=43,y=86,z=84,dx=0,dy=0,dz=0] if entity @a[gamemode=adventure,x=45,y=86,z=84,dx=0,dy=0,dz=0] if entity @s[gamemode=adventure,x=44,y=86,z=84,distance=..2] if score @s {ns}.jump_timer_id matches {duality_id} run function {ns}:player/jump_timer/finish {{jump:"duality"}}
 {practice_grants}
+advancement grant @s[x={ox},y={oy},z={oz},distance=..{od},gamemode=!creative,gamemode=!spectator,tag={ns}.practice] only {ns}:visible/jump_obsidian_practice
 execute if entity @a[gamemode=adventure,x=43,y=86,z=84,dx=0,dy=0,dz=0] if entity @a[gamemode=adventure,x=45,y=86,z=84,dx=0,dy=0,dz=0] run advancement grant @a[gamemode=adventure,x=44,y=86,z=84,distance=..2,tag={ns}.practice] only {ns}:visible/jump_practice
 
 # GraviGlitch jump gives

@@ -17,14 +17,23 @@ def write_display() -> None:
 	write_function(f"{path}/display/jump_times_summon", rf"""
 ## Input macro: jump = "brown", path = "jump_brown", label = "Best Times"
 
-# Get the sorted best times list
+# Get the sorted best times list, then fill the free rows with the sorted practice times
 $data modify storage {ns}:temp array set from storage {ns}:jumps $(jump)
+$data modify storage {ns}:temp practice_times set from storage {ns}:jumps practice.$(jump)
+execute unless data storage {ns}:temp array[14] if data storage {ns}:temp practice_times[0] run function {ns}:stats/display/append_practice_time with storage {ns}:temp practice_times[0]
 
 # Summon the text display
 $summon text_display ~ ~ ~ {{UUID:uuid("$(uuid)"),billboard:"vertical",default_background:true,alignment:"center",Tags:["$(path)","{ns}.stat_display"],text:[{{"text":"$(label)\n","color":"green"}},{top_rows}]}}
 
 # Advertise that the display is ready
 $scoreboard players set #display_$(path) {ns}.data 1
+""")
+
+	# /display/append_practice_time (macro: name, display; the row's display becomes a text component compound with the practice mark, as interpret decodes the tag itself, never a string)
+	write_function(f"{path}/display/append_practice_time", f"""
+$data modify storage {ns}:temp array append value {{name:"$(name)",display:{{text:"$(display)",extra:[{{text:" Practice",color:"light_purple"}}]}}}}
+data remove storage {ns}:temp practice_times[0]
+execute unless data storage {ns}:temp array[14] if data storage {ns}:temp practice_times[0] run function {ns}:stats/display/append_practice_time with storage {ns}:temp practice_times[0]
 """)
 
 	# /display/format_values

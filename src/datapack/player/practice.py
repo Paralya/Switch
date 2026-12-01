@@ -12,7 +12,7 @@ PRACTICE_SONG: str = "stay_inside_me"
 def write_practice_functions() -> None:
 	""" Write the practice mode functions at switch:player/practice/* (Geometry Dash-like checkpoints for the lobby jumps).
 
-	The toggle item (stardust fragment) sits in a corner of the lobby inventory: dropping it out toggles the practice mode.
+	The toggle item (stardust fragment) sits in a corner of the lobby inventory: clicking it or dropping it out toggles the practice mode.
 	When enabled, 3 action items are given in the hotbar (place checkpoint / respawn / remove checkpoint),
 	and the PRACTICE_SONG is played on loop (until the practice mode is disabled, or a game starts).
 	Checkpoints are stored in the "{ns}:practice" storage (never entities, so they can't be killed), 5 max per player.
@@ -50,11 +50,11 @@ execute if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.p
 
 	# /check_inventory
 	write_function(f"{path}/check_inventory", f"""
-# If the toggle item is missing from the inventory, the player dropped it out: toggle the practice mode
+# If the toggle item left the inventory, the player clicked it (it is on the cursor) or dropped it out: toggle the practice mode
 # (unless the practice items were never given, e.g. inventories saved before this feature existed: just give them)
 scoreboard players set #has_toggle {ns}.data 0
 execute store success score #has_toggle {ns}.data if items entity @s container.* *[custom_data~{{"{ns}":{{"practice_toggle":true}}}}]
-execute if items entity @s player.cursor *[custom_data~{{"{ns}":{{"practice_toggle":true}}}}] run scoreboard players set #has_toggle {ns}.data 1
+execute if items entity @s player.cursor *[custom_data~{{"{ns}":{{"practice_toggle":true}}}}] run item replace entity @s player.cursor with air
 execute if score #has_toggle {ns}.data matches 0 if entity @s[tag={ns}.practice_given] run return run function {ns}:player/practice/toggle
 execute if score #has_toggle {ns}.data matches 0 run return run function {ns}:player/practice/give_items
 
@@ -196,9 +196,8 @@ function {ns}:player/practice/get_last_checkpoint
 execute if data storage {ns}:temp practice_cp.x run function {ns}:player/practice/teleport
 """)
 
-	# /teleport (to the checkpoint in {ns}:temp practice_cp)
+	# /teleport (to the checkpoint in {ns}:temp practice_cp, the jump timer keeps running)
 	write_function(f"{path}/teleport", f"""
-execute if entity @s[tag={ns}.jump_timing] run function {ns}:player/jump_timer/cancel
 function {ns}:player/practice/teleport_macro with storage {ns}:temp practice_cp
 execute at @s run playsound {ns}:wormhole_potion ambient @s
 execute at @s run particle portal ~ ~1 ~ 0.4 0.8 0.4 0.5 200
