@@ -23,6 +23,11 @@ SHEEPWARS_CHOOSE_KIT: dict[str, str] = {
 	"fr": "Sélectionnez un kit en cliquant sur le nom !",
 	"en": "Select a kit by clicking on the name!"
 }
+SHEEPWARS_KIT_HOVER: dict[str, tuple[str, str]] = {
+	"fr": ("Cliquez pour choisir ce kit", "Kit choisi"),
+	"en": ("Click to choose this kit", "Kit chosen")
+}
+""" Hover of a kit name, per language: (while not chosen, once chosen). """
 SHEEPWARS_KIT_OFFSET: int = 50
 SHOP_ORDER: tuple[str, ...] = ("pitchout", "infected", "spleef", "sheepwars", "spectres_game")
 """ Frozen display order of the minigame shops.

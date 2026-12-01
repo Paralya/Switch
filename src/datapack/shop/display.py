@@ -7,6 +7,7 @@ from .shared_memory import (
 	LANGUAGE_SCORES,
 	REFUND_PERCENTAGE,
 	SHEEPWARS_CHOOSE_KIT,
+	SHEEPWARS_KIT_HOVER,
 	SHEEPWARS_KIT_OFFSET,
 	STAR,
 	get_money,
@@ -84,10 +85,10 @@ def write_upgrade_lines(path: str, shop_name: str, upgrades: list[tuple[str, Jso
 				continue
 
 			kit_matches: str = f"score @s {ns}.sheepwars.chosen_kit matches {counter - mini} if score @s {ns}.sheepwars.{upgrade_id} matches {level}{is_max}"
-			write_kit_tellraws(path, selector, tellraw_json, kit_matches, counter + SHEEPWARS_KIT_OFFSET)
+			write_kit_tellraws(path, selector, tellraw_json, kit_matches, counter + SHEEPWARS_KIT_OFFSET, lang_id)
 
 
-def write_kit_tellraws(path: str, selector: str, tellraw_json: list[JsonDict], kit_matches: str, choose_trigger: int) -> None:
+def write_kit_tellraws(path: str, selector: str, tellraw_json: list[JsonDict], kit_matches: str, choose_trigger: int, lang_id: str) -> None:
 	""" Write a sheepwars kit line twice: its name chooses the kit when clicked, and turns green once chosen.
 
 	Args:
@@ -95,9 +96,14 @@ def write_kit_tellraws(path: str, selector: str, tellraw_json: list[JsonDict], k
 		choose_trigger: Trigger value that chooses the kit.
 	"""
 	ns: str = Mem.ctx.project_id
-	clickable: JsonDict = {**tellraw_json[0], "click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {choose_trigger}"}}
+	choose_hover, chosen_hover = SHEEPWARS_KIT_HOVER[lang_id]
+	clickable: JsonDict = {
+		**tellraw_json[0],
+		"click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {choose_trigger}"},
+		"hover_event": {"action": "show_text", "value": {"text": choose_hover, "color": "yellow"}},
+	}
 	write_function(path, f"execute unless {kit_matches} run tellraw {selector} {stp.json_dump([clickable, *tellraw_json[1:]], max_level=0)[:-1]}")
-	chosen: JsonDict = {**tellraw_json[0], "color": "green"}
+	chosen: JsonDict = {**tellraw_json[0], "color": "green", "hover_event": {"action": "show_text", "value": {"text": chosen_hover, "color": "green"}}}
 	write_function(path, f"execute if {kit_matches} run tellraw {selector} {stp.json_dump([chosen, *tellraw_json[1:]], max_level=0)[:-1]}")
 
 
