@@ -63,6 +63,7 @@ execute if entity @s[team={ns}.temp.zombie] unless data entity @s equipment.feet
 	# /process_end (translation ref rewritten)
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
 # Victory
 function {ns}:modes/infected/translations/process_end
@@ -77,7 +78,7 @@ execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data
 execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data matches 0 as @a[tag=!detached,team={ns}.temp.human] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data matches 1 as @a[tag=!detached,team={ns}.temp.zombie,scores={{{ns}.temp.original_zombie=1}}] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 # Obligatoire
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart

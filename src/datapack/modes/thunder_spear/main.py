@@ -67,6 +67,7 @@ data modify entity @s fuse set value 0s
 	# /process_end
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.winner
 execute if score #process_end {ns}.data matches 1 run scoreboard players set #max {ns}.data 0
@@ -75,9 +76,9 @@ execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] if score 
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached,tag={ns}.winner] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 store result score #remaining_players {ns}.data if entity @a[tag=!detached,tag={ns}.winner]
 function {translations}/process_end
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:utils/classic_death
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:utils/classic_death
 execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.winner
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)

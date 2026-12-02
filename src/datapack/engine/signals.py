@@ -83,6 +83,7 @@ function {ns}:engine/signals/macro_second with storage {ns}:main input
 	write_function(f"{path}/signals/start", f"""
 # Reset the game tick counter (drives the intro grace of the per-second signal, see signals/second)
 scoreboard players set #game_ticks {ns}.data 0
+scoreboard players set #remaining_players {ns}.data 0
 
 # Log message
 function {ns}:engine/log_message/game_started with storage {ns}:main

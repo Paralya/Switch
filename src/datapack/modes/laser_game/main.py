@@ -47,17 +47,18 @@ function {ns}:translations/common/joined_reconnect
 	# /process_end (translation ref rewritten)
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data > #blue_points {ns}.data as @a[tag=!detached,scores={{{ns}.alive=11}}] at @s run function {ns}:engine/add_win
 function {ns}:modes/laser_game/translations/process_end
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data < #blue_points {ns}.data as @a[tag=!detached,scores={{{ns}.alive=10}}] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 run kill @e[tag={ns}.laser_game.base]
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run gamemode spectator @s
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run gamemode spectator @s
 execute if score #process_end {ns}.data matches 1 run effect clear @a[tag=!detached]
 execute if score #process_end {ns}.data matches 1 run clear @a[tag=!detached]
 
 execute if score #process_end {ns}.data matches 1 run scoreboard objectives setdisplay sidebar {ns}.temp.individual_points
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)

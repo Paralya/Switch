@@ -9,6 +9,7 @@
 
 # Reset the game tick counter (drives the intro grace of the per-second signal, see signals/second)
 scoreboard players set #game_ticks switch.data 0
+scoreboard players set #remaining_players switch.data 0
 
 # Log message
 function switch:engine/log_message/game_started with storage switch:main

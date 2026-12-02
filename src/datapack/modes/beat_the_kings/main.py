@@ -149,8 +149,9 @@ execute if score #beat_the_kings_seconds {ns}.data matches 900.. as @a[tag=!deta
 	# /process_end
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {path}/death/player
+function {ns}:modes/_common/process_end/grace
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {path}/death/player
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)
 

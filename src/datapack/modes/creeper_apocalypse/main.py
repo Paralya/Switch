@@ -69,14 +69,15 @@ execute if score #health {ns}.data matches ..19 run scoreboard players reset @s 
 	# /process_end
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached,scores={{{ns}.alive=1..}}] at @s run function {ns}:engine/add_win
 function {ns}:translations/common/process_end_survivors
 execute if score #process_end {ns}.data matches 1 unless score #test_mode {ns}.data matches 1 as @a[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.ocelot=1}}] run advancement grant @s only {ns}:visible/25
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run gamemode spectator @s
-execute if score #process_end {ns}.data matches 1 run function {ns}:utils/tp_far_to_map
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:utils/to_spectator
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run gamemode spectator @s
+execute if score #process_end {ns}.data = #end_at {ns}.data run function {ns}:utils/tp_far_to_map
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:utils/to_spectator
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 # Obligatoire
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart

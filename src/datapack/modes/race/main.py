@@ -842,6 +842,7 @@ execute as @a[tag=!detached] run function {ns}:modes/race/player_setup_id
 	# /process_end (translation ref rewritten)
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 as @a[team={ns}.temp.1,tag=!detached,scores={{{ns}.alive=2}}] at @s run function {ns}:engine/add_win
 function {ns}:modes/race/translations/process_end
@@ -849,7 +850,7 @@ execute if score #process_end {ns}.data matches 1 run scoreboard players reset @
 execute if score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run tag @a[tag=!detached,distance=..100] add {ns}.temp.near_map
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:modes/race/complete
 tag @a[tag={ns}.temp.near_map] remove {ns}.temp.near_map
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 # Safe kill karts and checkpoints
 function {ns}:utils/safe_kill_macro {{selector:"@e[tag={ns}.vehicle]"}}

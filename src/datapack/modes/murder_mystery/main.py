@@ -131,9 +131,10 @@ execute unless score #test_mode {ns}.data matches 1 if score #murderer_killer {n
 	write_function(f"{path}/process_end", f"""
 # Mise en spectateur
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 execute if score #process_end {ns}.data matches 1 run team leave @a[tag=!detached]
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run gamemode spectator @s
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run gamemode spectator @s
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 # Obligatoire
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart

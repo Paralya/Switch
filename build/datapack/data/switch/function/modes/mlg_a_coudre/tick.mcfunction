@@ -14,6 +14,7 @@ execute if score #mlg_a_coudre_seconds switch.data matches 1.. if score #detect_
 ## End game
 scoreboard players set #position switch.data 0
 execute store result score #position switch.data if entity @a[scores={switch.temp.lives=1..}]
+scoreboard players operation #remaining_players switch.data = #position switch.data
 execute if score #detect_end switch.data matches 0 if score #position switch.data matches ..1 run scoreboard players set #detect_end switch.data 1
 execute if score #detect_end switch.data matches 0 if score #mlg_a_coudre_seconds switch.data matches 600.. run scoreboard players set #detect_end switch.data 1
 execute if score #detect_end switch.data matches 1 run function switch:modes/mlg_a_coudre/process_end
