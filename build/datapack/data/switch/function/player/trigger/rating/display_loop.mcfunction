@@ -13,6 +13,8 @@
 data modify storage switch:temp temp set from storage switch:temp copy[0]
 $data modify storage switch:temp name_fr set from storage switch:main minigames[{id:"$(id)"}].name_fr
 $data modify storage switch:temp name_en set from storage switch:main minigames[{id:"$(id)"}].name_en
+$data modify storage switch:temp pad_fr set from storage switch:main minigames[{id:"$(id)"}].pad_fr
+$data modify storage switch:temp pad_en set from storage switch:main minigames[{id:"$(id)"}].pad_en
 execute store result score #digits switch.data run data get storage switch:temp temp.digits
 execute store result score #nb_ratings switch.data if data storage switch:temp temp.players[]
 function switch:player/translations/trigger_rating_display_loop with storage switch:temp temp
