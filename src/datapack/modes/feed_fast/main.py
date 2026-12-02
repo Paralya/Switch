@@ -19,7 +19,7 @@ def write_mode():
 
 	# /death
 	write_function(f"{path}/death", f"""
-execute unless score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end {ns}.data matches 1.. at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
 scoreboard players set @s {ns}.alive 0
 gamemode spectator @s
 effect clear @s

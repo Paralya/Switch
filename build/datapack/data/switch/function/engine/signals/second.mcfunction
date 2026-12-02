@@ -12,6 +12,9 @@
 # and never delays the maps that have no intro cinematic (kart_racer_relai, build_battle)
 execute if score #game_ticks switch.data matches ..264 if score #entities cinemalya.data matches 1.. run return 1
 
+# Once the game is over the mode's second no longer runs, see process_end/stage
+execute if score #end_staged switch.data matches 1 run return 1
+
 # Launch second signal
 data modify storage switch:main input set value {id:""}
 data modify storage switch:main input.id set from storage switch:main current_game

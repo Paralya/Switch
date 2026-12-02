@@ -1,7 +1,8 @@
 
 #> switch:modes/laser_game/translations/process_end
 #
-# @within	switch:modes/laser_game/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/laser_game/process_end
 #
 
 # French

@@ -1,7 +1,8 @@
 
 #> switch:modes/pitchout/translations/process_end
 #
-# @within	switch:modes/pitchout/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/pitchout/process_end
 #
 
 # French

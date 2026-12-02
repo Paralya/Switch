@@ -1,7 +1,8 @@
 
 #> switch:modes/one_shot/translations/process_end
 #
-# @within	switch:modes/one_shot/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/one_shot/process_end
 #
 
 # French (#max_kills is computed by process_end before this function runs)

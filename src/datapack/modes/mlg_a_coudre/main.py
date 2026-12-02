@@ -24,7 +24,7 @@ function {translations}/death
 execute if score @s {ns}.temp.lives matches 0 run scoreboard players reset @s {ns}.temp.lives
 
 gamemode spectator @s
-execute unless score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end {ns}.data matches 1.. at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
 effect clear @s
 clear @s
 """)

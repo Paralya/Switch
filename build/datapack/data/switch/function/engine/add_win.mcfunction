@@ -66,6 +66,8 @@
 #			switch:modes/warden_escape/process_end [ as @a[tag=!detached,scores={switch.alive=1..}] & at @s ]
 #
 
+tag @s add switch.end_winner
+scoreboard players add #end_winners switch.data 1
 execute if score #test_mode switch.data matches 1.. run return 1
 
 scoreboard players add @s switch.win_streak 6

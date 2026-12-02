@@ -1,7 +1,8 @@
 
 #> switch:modes/snowball_painter/process_end
 #
-# @within	switch:modes/snowball_painter/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/snowball_painter/tick
 #
 
 scoreboard players add #process_end switch.data 1

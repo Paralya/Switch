@@ -1,7 +1,8 @@
 
 #> switch:modes/infected/translations/process_end
 #
-# @within	switch:modes/infected/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/infected/process_end
 #
 
 # French

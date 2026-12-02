@@ -86,7 +86,7 @@ title @s[scores={{{ns}.temp.color=44}}] actionbar {{"translate":"block.minecraft
 	# /death
 	write_function(f"{path}/death", f"""
 gamemode spectator @s
-execute unless score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end {ns}.data matches 1.. at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
 effect clear @s
 clear @s
 """)

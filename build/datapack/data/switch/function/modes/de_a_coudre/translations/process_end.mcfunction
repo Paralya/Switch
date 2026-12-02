@@ -1,7 +1,8 @@
 
 #> switch:modes/de_a_coudre/translations/process_end
 #
-# @within	switch:modes/de_a_coudre/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/de_a_coudre/process_end
 #
 
 # French

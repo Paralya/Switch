@@ -1,7 +1,8 @@
 
 #> switch:modes/fireblast/translations/process_end
 #
-# @within	switch:modes/fireblast/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/fireblast/process_end
 #
 
 # French

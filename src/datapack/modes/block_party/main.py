@@ -126,7 +126,7 @@ execute unless score #test_mode {ns}.data matches 1 if entity @s[gamemode=!spect
 execute if entity @s[gamemode=!spectator] run tag @s add {ns}.temp.eliminated
 
 gamemode spectator @s
-execute unless score #process_end {ns}.data matches 1 run tp @s @r[tag=!detached,gamemode=!spectator]
+execute unless score #process_end {ns}.data matches 1.. run tp @s @r[tag=!detached,gamemode=!spectator]
 effect clear @s
 clear @s
 
@@ -138,8 +138,9 @@ tag @s remove {ns}.temp.eliminated
 	# /process_end
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,gamemode=!spectator] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,gamemode=!spectator] run function {path}/record_save
 function {ns}:translations/common/process_end_solo_winner

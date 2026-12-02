@@ -1,7 +1,8 @@
 
 #> switch:modes/_coupdetat/process_end
 #
-# @within	switch:modes/_coupdetat/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/_coupdetat/tick
 #
 
 # 1 = boss killed (success)

@@ -1,7 +1,8 @@
 
 #> switch:modes/warden_escape/process_end
 #
-# @within	switch:modes/warden_escape/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/warden_escape/tick
 #
 
 scoreboard players add #process_end switch.data 1

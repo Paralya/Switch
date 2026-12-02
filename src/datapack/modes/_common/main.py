@@ -64,7 +64,7 @@ def write_mode():
 	# /death_spectator
 	write_function(f"{path}/death_spectator", f"""
 execute if entity @s[gamemode=!spectator] run scoreboard players add @s {ns}.stats.deaths 1
-execute unless score #process_end {ns}.data matches 1 if entity @s[gamemode=spectator] at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end {ns}.data matches 1.. if entity @s[gamemode=spectator] at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
 
 gamemode spectator @s
 effect clear @s
@@ -77,7 +77,7 @@ clear @s
 	write_function(f"{path}/death_spectator_lives", f"""
 execute unless score @s {ns}.alive matches 1.. run scoreboard players add @s {ns}.stats.deaths 1
 execute unless score @s {ns}.alive matches 1.. run gamemode spectator @s
-execute unless score @s {ns}.alive matches 1.. unless score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score @s {ns}.alive matches 1.. unless score #process_end {ns}.data matches 1.. at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
 execute unless score @s {ns}.alive matches 1.. run effect clear @s
 execute unless score @s {ns}.alive matches 1.. run function {ns}:player/layout/deactivate
 execute unless score @s {ns}.alive matches 1.. run clear @s
@@ -385,12 +385,13 @@ execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.winner
 	# The per-mode death function is passed as the {death:"..."} macro argument.)
 	write_function(f"{path}/process_end/last_survivor", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,gamemode=adventure] at @s run function {ns}:engine/add_win
 function {ns}:translations/common/process_end_winner_adventure
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run gamemode spectator @s
-$execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function $(death)
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run gamemode spectator @s
+$execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function $(death)
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)
@@ -399,20 +400,47 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 	# detect_end: just spectate everyone, rate the game, then loop to restart.)
 	write_function(f"{path}/process_end/spectate_only", f"""
 scoreboard players add #process_end {ns}.data 1
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run gamemode spectator @s
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+function {ns}:modes/_common/process_end/grace
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run gamemode spectator @s
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)
 
 	# /process_end/winner_by_health (shared core for survival last-standing modes): reward the lone survivor and show their health, set everyone to spectator in place, then rate. The caller adds its own restart tail and any extra logic
 	write_function(f"{path}/process_end/winner_by_health", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 store result score #health {ns}.data run data get entity @r[gamemode=survival] Health
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,gamemode=survival] at @s run function {ns}:engine/add_win
 function {ns}:translations/common/process_end_winner_health
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:utils/to_spectator
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:utils/to_spectator
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+""")
+
+	# /process_end/grace (first line of every adopting process_end: on the first tick it tells the engine the game is over, so it runs process_end/stage in place of the mode's tick and second,
+	# and it sets the tick (#end_at) where everyone is made spectator: 5 seconds later when the last player won an elimination, at once for a time-up)
+	write_function(f"{path}/process_end/grace", f"""
+execute if score #process_end {ns}.data matches 1 run scoreboard players set #end_staged {ns}.data 1
+execute if score #process_end {ns}.data matches 1 run scoreboard players set #end_at {ns}.data 1
+execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 run scoreboard players set #end_at {ns}.data 100
+""")
+
+	# /process_end/stage (run by the engine every tick once the game is over, with the mode id in the macro: only the mode's process_end runs, so nothing else of the mode disturbs the winner)
+	write_function(f"{path}/process_end/stage", f"""
+$execute in {ns}:game run function {ns}:modes/$(id)/process_end
+
+execute if score #process_end {ns}.data matches 2 if score #end_winners {ns}.data matches 1 as @a[tag={ns}.end_winner] run function {ns}:modes/_common/process_end/winner_title
+execute if score #process_end {ns}.data matches 2..99 run effect give @a[tag=!detached,gamemode=!spectator] resistance 1 255 true
+""")
+
+	# /process_end/winner_title (as the only winner: the name as title and the health left as subtitle, for every player)
+	write_function(f"{path}/process_end/winner_title", f"""
+execute store result score #health {ns}.data run data get entity @s Health
+title @a[tag=!detached] times 10 60 20
+title @a[tag=!detached,scores={{{ns}.lang=0}}] subtitle ["",{{"score":{{"name":"#health","objective":"{ns}.data"}},"color":"#FFE60A"}},{{"text":" points de vie restants"}}]
+title @a[tag=!detached,scores={{{ns}.lang=1}}] subtitle ["",{{"score":{{"name":"#health","objective":"{ns}.data"}},"color":"#FFE60A"}},{{"text":" health points left"}}]
+title @a[tag=!detached] title {{"selector":"@s","color":"#FFE60A","bold":true}}
 """)
 
 	# /flag/release_holders (shared by capture_the_flag / rush_the_flag flag_drop: kill whoever holds the flag matching @s's color and strip their has_*_flag tag)

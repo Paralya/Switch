@@ -86,7 +86,7 @@ execute if score #boat_race_seconds {ns}.data matches ..-7 run function {ns}:uti
 	write_function(f"{path}/death", f"""
 scoreboard players set @s {ns}.alive 0
 gamemode spectator @s
-execute unless score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end {ns}.data matches 1.. at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
 effect clear @s
 clear @s
 """)

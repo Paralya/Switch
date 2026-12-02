@@ -10,6 +10,10 @@ execute unless score #engine_state switch.data matches 3 unless score #disable s
 scoreboard players set #engine_state switch.data 0
 scoreboard players set #cut_clean switch.data 0
 scoreboard players set #process_end switch.data 0
+scoreboard players set #end_staged switch.data 0
+scoreboard players set #end_at switch.data 1
+scoreboard players set #end_winners switch.data 0
+tag @a remove switch.end_winner
 
 scoreboard players set #set_spec switch.data 1
 function switch:utils/reset_players

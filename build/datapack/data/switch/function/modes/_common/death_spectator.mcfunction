@@ -9,7 +9,7 @@
 #
 
 execute if entity @s[gamemode=!spectator] run scoreboard players add @s switch.stats.deaths 1
-execute unless score #process_end switch.data matches 1 if entity @s[gamemode=spectator] at @n[type=marker,tag=switch.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end switch.data matches 1.. if entity @s[gamemode=spectator] at @n[type=marker,tag=switch.selected_map] run tp @s ~ ~ ~ ~ ~
 
 gamemode spectator @s
 effect clear @s

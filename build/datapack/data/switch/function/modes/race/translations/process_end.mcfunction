@@ -1,7 +1,8 @@
 
 #> switch:modes/race/translations/process_end
 #
-# @within	switch:modes/race/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/race/process_end
 #
 
 # French

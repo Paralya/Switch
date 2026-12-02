@@ -50,12 +50,13 @@ execute unless score #test_mode {ns}.data matches 1 if score #count {ns}.data >=
 	# /process_end (dangling translation ref preserved verbatim)
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
+function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 store result score #health {ns}.data run data get entity @r[gamemode=survival] Health
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,gamemode=survival] at @s run function {ns}:engine/add_win
 function {ns}:translations/modes_pvpswap_process_end
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:utils/classic_death
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:utils/classic_death
+execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)

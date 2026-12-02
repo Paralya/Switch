@@ -1,7 +1,8 @@
 
 #> switch:modes/fish_fight/translations/process_end
 #
-# @within	switch:modes/fish_fight/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/fish_fight/process_end
 #
 
 # French

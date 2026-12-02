@@ -1,7 +1,8 @@
 
 #> switch:modes/thunder_spear/process_end
 #
-# @within	switch:modes/thunder_spear/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/thunder_spear/tick
 #
 
 scoreboard players add #process_end switch.data 1

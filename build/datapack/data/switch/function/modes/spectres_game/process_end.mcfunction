@@ -1,7 +1,8 @@
 
 #> switch:modes/spectres_game/process_end
 #
-# @within	switch:modes/spectres_game/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/spectres_game/tick
 #
 
 scoreboard players add #process_end switch.data 1

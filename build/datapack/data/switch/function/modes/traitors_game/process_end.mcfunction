@@ -1,7 +1,8 @@
 
 #> switch:modes/traitors_game/process_end
 #
-# @within	switch:modes/traitors_game/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/traitors_game/tick
 #
 
 scoreboard players add #process_end switch.data 1

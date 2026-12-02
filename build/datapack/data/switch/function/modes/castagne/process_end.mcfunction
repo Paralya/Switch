@@ -1,7 +1,8 @@
 
 #> switch:modes/castagne/process_end
 #
-# @within	switch:modes/castagne/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/castagne/tick
 #
 
 function switch:modes/_common/process_end/winner_by_health

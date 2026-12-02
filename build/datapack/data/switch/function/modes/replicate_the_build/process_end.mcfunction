@@ -1,7 +1,8 @@
 
 #> switch:modes/replicate_the_build/process_end
 #
-# @within	switch:modes/replicate_the_build/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/replicate_the_build/tick
 #
 
 scoreboard players add #process_end switch.data 1

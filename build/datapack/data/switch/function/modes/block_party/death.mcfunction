@@ -18,7 +18,7 @@ execute unless score #test_mode switch.data matches 1 if entity @s[gamemode=!spe
 execute if entity @s[gamemode=!spectator] run tag @s add switch.temp.eliminated
 
 gamemode spectator @s
-execute unless score #process_end switch.data matches 1 run tp @s @r[tag=!detached,gamemode=!spectator]
+execute unless score #process_end switch.data matches 1.. run tp @s @r[tag=!detached,gamemode=!spectator]
 effect clear @s
 clear @s
 

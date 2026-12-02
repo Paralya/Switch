@@ -1,7 +1,8 @@
 
 #> switch:modes/coin_chaser/process_end
 #
-# @within	switch:modes/coin_chaser/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/coin_chaser/tick
 #
 
 scoreboard players add #process_end switch.data 1

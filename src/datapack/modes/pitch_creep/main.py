@@ -56,7 +56,7 @@ kill @e[type=item,nbt={{Item:{{id:"minecraft:gunpowder"}}}}]
 kill @e[type=experience_orb]
 
 function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
-execute unless score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run kill @a[tag=!detached,distance=50..,scores={{{ns}.alive=1..}}]
+execute unless score #process_end {ns}.data matches 1.. at @n[type=marker,tag={ns}.selected_map] run kill @a[tag=!detached,distance=50..,scores={{{ns}.alive=1..}}]
 
 execute if score #pitch_creep_seconds {ns}.data matches 1.. unless entity @a[scores={{{ns}.alive=1..}}] run function {path}/process_end
 execute if score #remaining_time {ns}.data matches 0 run function {path}/process_end

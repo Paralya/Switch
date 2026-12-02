@@ -1,7 +1,8 @@
 
 #> switch:modes/boat_race/translations/process_end
 #
-# @within	switch:modes/boat_race/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/boat_race/process_end
 #
 
 # French

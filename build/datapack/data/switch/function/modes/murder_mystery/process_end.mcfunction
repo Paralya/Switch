@@ -1,7 +1,8 @@
 
 #> switch:modes/murder_mystery/process_end
 #
-# @within	switch:modes/murder_mystery/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/murder_mystery/tick
 #
 
 # Mise en spectateur

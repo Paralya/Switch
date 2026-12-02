@@ -64,6 +64,8 @@ function {ns}:engine/translations/add_time
 
 	# /add_win
 	write_function(f"{path}/add_win", f"""
+tag @s add {ns}.end_winner
+scoreboard players add #end_winners {ns}.data 1
 execute if score #test_mode {ns}.data matches 1.. run return 1
 
 scoreboard players add @s {ns}.win_streak 6
@@ -212,6 +214,10 @@ execute unless score #engine_state {ns}.data matches 3 unless score #disable {ns
 scoreboard players set #engine_state {ns}.data 0
 scoreboard players set #cut_clean {ns}.data 0
 scoreboard players set #process_end {ns}.data 0
+scoreboard players set #end_staged {ns}.data 0
+scoreboard players set #end_at {ns}.data 1
+scoreboard players set #end_winners {ns}.data 0
+tag @a remove {ns}.end_winner
 
 scoreboard players set #set_spec {ns}.data 1
 function {ns}:utils/reset_players

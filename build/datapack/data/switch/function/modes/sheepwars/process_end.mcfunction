@@ -1,7 +1,8 @@
 
 #> switch:modes/sheepwars/process_end
 #
-# @within	switch:modes/sheepwars/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/sheepwars/tick
 #
 
 # Mise en spectateur

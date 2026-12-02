@@ -1,7 +1,8 @@
 
 #> switch:modes/minigolf/translations/process_end
 #
-# @within	switch:modes/minigolf/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/minigolf/process_end
 #
 
 # French

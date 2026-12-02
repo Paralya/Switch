@@ -1,7 +1,8 @@
 
 #> switch:modes/creeper_apocalypse/process_end
 #
-# @within	switch:modes/creeper_apocalypse/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/creeper_apocalypse/tick
 #
 
 scoreboard players add #process_end switch.data 1

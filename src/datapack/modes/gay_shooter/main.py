@@ -19,7 +19,7 @@ def write_mode():
 
 	# /death
 	write_function(f"{path}/death", f"""
-execute unless score #process_end {ns}.data matches 1 run tp @s 10057 119 -9956
+execute unless score #process_end {ns}.data matches 1.. run tp @s 10057 119 -9956
 gamemode spectator @s[team=!{ns}.temp.gays]
 effect clear @s
 clear @s

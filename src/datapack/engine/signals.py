@@ -70,6 +70,9 @@ $execute in {ns}:game run function {ns}:modes/$(id)/calls/tick
 # and never delays the maps that have no intro cinematic (kart_racer_relai, build_battle)
 execute if score #game_ticks {ns}.data matches ..{MAP_TITLE_TICKS + TRAVEL_TICKS + 19} if score #entities cinemalya.data matches 1.. run return 1
 
+# Once the game is over the mode's second no longer runs, see process_end/stage
+execute if score #end_staged {ns}.data matches 1 run return 1
+
 # Launch second signal
 data modify storage {ns}:main input set value {{id:""}}
 data modify storage {ns}:main input.id set from storage {ns}:main current_game
@@ -124,9 +127,10 @@ function {ns}:engine/signals/macro_stop with storage {ns}:main input
 # Count real game ticks since the game started (gates the per-second signal, see signals/second)
 scoreboard players add #game_ticks {ns}.data 1
 
-# Launch tick signal
+# Launch tick signal, or the end of the game once the mode started it: its tick no longer runs then
 data modify storage {ns}:main input set value {{id:""}}
 data modify storage {ns}:main input.id set from storage {ns}:main current_game
+execute if score #end_staged {ns}.data matches 1 run return run function {ns}:modes/_common/process_end/stage with storage {ns}:main input
 function {ns}:engine/signals/macro_tick with storage {ns}:main input
 """)
 

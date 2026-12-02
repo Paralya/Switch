@@ -13,7 +13,7 @@ function switch:modes/mlg_a_coudre/translations/death
 execute if score @s switch.temp.lives matches 0 run scoreboard players reset @s switch.temp.lives
 
 gamemode spectator @s
-execute unless score #process_end switch.data matches 1 at @n[type=marker,tag=switch.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end switch.data matches 1.. at @n[type=marker,tag=switch.selected_map] run tp @s ~ ~ ~ ~ ~
 effect clear @s
 clear @s
 

@@ -1,7 +1,8 @@
 
 #> switch:modes/capture_the_flag/translations/process_end
 #
-# @within	switch:modes/capture_the_flag/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/capture_the_flag/process_end
 #
 
 # French

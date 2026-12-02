@@ -1,9 +1,8 @@
 
 #> switch:modes/build_battle/process_end
 #
-# @executed	in switch:build_battle
-#
-# @within	switch:modes/build_battle/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/build_battle/tick
 #			switch:modes/build_battle/rating_time/time_up
 #
 

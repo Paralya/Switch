@@ -1,7 +1,8 @@
 
 #> switch:modes/minigolf/process_end
 #
-# @within	switch:modes/minigolf/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/minigolf/tick
 #
 
 scoreboard players add #process_end switch.data 1

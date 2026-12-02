@@ -1,9 +1,8 @@
 
 #> switch:modes/_coupdetat/translations/process_end
 #
-# @executed	as @p[tag=switch.coupdetat]
-#
-# @within	switch:modes/_coupdetat/process_end [ as @p[tag=switch.coupdetat] ]
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/_coupdetat/process_end [ as @p[tag=switch.coupdetat] ]
 #
 
 # French

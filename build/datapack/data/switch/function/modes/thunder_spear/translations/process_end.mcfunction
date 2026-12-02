@@ -1,7 +1,8 @@
 
 #> switch:modes/thunder_spear/translations/process_end
 #
-# @within	switch:modes/thunder_spear/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/thunder_spear/process_end
 #
 
 # French

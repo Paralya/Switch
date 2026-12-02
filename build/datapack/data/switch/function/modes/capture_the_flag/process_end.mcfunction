@@ -1,7 +1,8 @@
 
 #> switch:modes/capture_the_flag/process_end
 #
-# @within	switch:modes/capture_the_flag/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/capture_the_flag/tick
 #
 
 scoreboard players add #process_end switch.data 1

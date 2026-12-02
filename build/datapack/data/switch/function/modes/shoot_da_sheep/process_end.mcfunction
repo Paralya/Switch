@@ -1,7 +1,8 @@
 
 #> switch:modes/shoot_da_sheep/process_end
 #
-# @within	switch:modes/shoot_da_sheep/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/shoot_da_sheep/tick
 #
 
 scoreboard players add #process_end switch.data 1

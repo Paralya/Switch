@@ -1,7 +1,8 @@
 
 #> switch:modes/rush_the_point/translations/process_end
 #
-# @within	switch:modes/rush_the_point/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/rush_the_point/process_end
 #
 
 # French

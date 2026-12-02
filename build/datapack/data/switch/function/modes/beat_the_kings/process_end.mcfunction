@@ -1,7 +1,8 @@
 
 #> switch:modes/beat_the_kings/process_end
 #
-# @within	switch:modes/beat_the_kings/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/beat_the_kings/tick
 #
 
 scoreboard players add #process_end switch.data 1

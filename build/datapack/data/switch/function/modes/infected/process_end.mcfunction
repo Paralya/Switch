@@ -1,7 +1,8 @@
 
 #> switch:modes/infected/process_end
 #
-# @within	switch:modes/infected/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/infected/tick
 #
 
 scoreboard players add #process_end switch.data 1

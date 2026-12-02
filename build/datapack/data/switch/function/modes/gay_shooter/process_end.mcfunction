@@ -1,7 +1,8 @@
 
 #> switch:modes/gay_shooter/process_end
 #
-# @within	switch:modes/gay_shooter/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/gay_shooter/tick
 #
 
 scoreboard players add #process_end switch.data 1

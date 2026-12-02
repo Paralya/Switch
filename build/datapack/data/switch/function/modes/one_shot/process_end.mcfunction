@@ -1,7 +1,8 @@
 
 #> switch:modes/one_shot/process_end
 #
-# @within	switch:modes/one_shot/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/one_shot/tick
 #
 
 scoreboard players add #process_end switch.data 1

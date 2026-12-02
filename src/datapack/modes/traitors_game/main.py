@@ -81,7 +81,7 @@ execute unless score #sc_silencieux {ns}.data matches 1 run function {ns}:modes/
 execute if entity @a[tag=!detached,scores={{{ns}.temp.kills=-1..,{ns}.temp.role=7}}] run function {ns}:modes/traitors_game/roles/vol
 
 # Death management
-execute unless score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end {ns}.data matches 1.. at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
 execute unless score @s {ns}.temp.role matches 3 run scoreboard players set @s {ns}.alive 0
 execute if score @s {ns}.temp.role matches 3 run scoreboard players set @s {ns}.temp.role 4
 attribute @s[scores={{{ns}.alive=0}}] max_health base reset

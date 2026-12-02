@@ -1,9 +1,8 @@
 
 #> switch:modes/glassrunner/end/process_end
 #
-# @executed	positioned -3750 128 -1750
-#
-# @within	switch:modes/glassrunner/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/glassrunner/tick
 #
 
 execute if score #process_end switch.data matches 1 if score #glassrunner.points.red switch.data > #glassrunner.points.blue switch.data as @a[tag=!detached,team=switch.glassrunner.red] at @s run function switch:engine/add_win

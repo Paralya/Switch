@@ -1,7 +1,8 @@
 
 #> switch:modes/simultaneous_jump/process_end
 #
-# @within	switch:modes/simultaneous_jump/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/simultaneous_jump/tick
 #
 
 scoreboard players add #process_end switch.data 1

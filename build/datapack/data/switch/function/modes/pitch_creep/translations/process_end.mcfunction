@@ -1,7 +1,8 @@
 
 #> switch:modes/pitch_creep/translations/process_end
 #
-# @within	switch:modes/pitch_creep/process_end
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/pitch_creep/process_end
 #
 
 # French

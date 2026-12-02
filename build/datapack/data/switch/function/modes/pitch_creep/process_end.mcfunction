@@ -1,7 +1,8 @@
 
 #> switch:modes/pitch_creep/process_end
 #
-# @within	switch:modes/pitch_creep/tick
+# @within	switch:modes/_common/process_end/stage
+#			switch:modes/pitch_creep/tick
 #
 
 scoreboard players add #process_end switch.data 1
