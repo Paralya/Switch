@@ -45,7 +45,7 @@ function {ns}:player/trigger/stats/main with storage {ns}:main input
 	# /trigger/stats/get_loop
 	write_function(f"{path}/trigger/stats/get_loop", f"""
 # Prepare compound
-$data modify storage {ns}:main temp set value {{name_fr:"$(name_fr)", name_en:"$(name_en)", count:0, wins:0, winrate:0}}
+$data modify storage {ns}:main temp set value {{name_fr:"$(name_fr)", name_en:"$(name_en)", pad_fr:"$(pad_fr)", pad_en:"$(pad_en)", count:0, wins:0, winrate:0}}
 $execute store result storage {ns}:main temp.count int 1 run scoreboard players get $(player) {ns}.stats.played.$(id)
 $execute store result storage {ns}:main temp.wins int 1 run scoreboard players get $(player) {ns}.stats.wins.$(id)
 execute store result score #winrate {ns}.data run data get storage {ns}:main temp.wins 100

@@ -3,11 +3,13 @@
 Turns the declarative MODES and GROUPS tables into the "minigames" and "groups" lists that the vote, the lore and the starting pop-ups read at runtime.
 """
 # Imports
+import functools
 import json
 
 from stewbeet import Mem, TextComponent, write_function
 from stouputils.typing import JsonDict
 
+from ..player.columns import pad_to, text_width
 from .catalogue import GROUPS_BY_ID, MODES
 from .spec import GroupSpec, ModeSpec, VariantSpec
 
@@ -108,6 +110,12 @@ def storage_max_players(max_players: int | None) -> int:
 	return -1 if max_players is None else max_players
 
 
+@functools.cache
+def name_column(lang: str) -> int:
+	""" Width in pixels of the longest mode name, which /rating and /stats pad the others to. """
+	return max(text_width(mode.display_name(lang)) for mode in MODES)
+
+
 def mode_entry(mode: ModeSpec, index: int) -> JsonDict:
 	""" Storage entry of one mode, appended to the "minigames" list.
 
@@ -140,6 +148,8 @@ def mode_entry(mode: ModeSpec, index: int) -> JsonDict:
 	entry["display_name_en"] = {"text": mode.display_name("en"), "color": "yellow"}
 	if mode.group is None:
 		entry["group"] = mode.id
+	for lang in ("fr", "en"):
+		entry[f"pad_{lang}"] = pad_to(name_column(lang), mode.display_name(lang))
 	return entry
 
 

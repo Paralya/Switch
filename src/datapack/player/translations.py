@@ -2,6 +2,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from .columns import pad_to, text_width
 from .menu_translations import write_menu_translations
 
 
@@ -100,34 +101,49 @@ tellraw @s[scores={{{ns}.lang=1}}] [{{"nbt":"Paralya","storage":"{ns}:main","int
 """)
 
 	# /trigger_help_
-	write_function(f"{path}/trigger_help_", rf"""
+	help_fr: tuple[tuple[str, str], ...] = (
+		("/money [<joueur>] : ", "Affiche votre argent ou celui d'un joueur"),
+		("/shop : ", "Accède à la boutique cosmétique"),
+		("/detach ou /spawn : ", "Vous détache du moteur Switch"),
+		("/attach : ", "Vous re-attache au moteur Switch"),
+		("/stats [<joueur>] : ", "Affiche les stats d'un joueur"),
+		("/succes [<joueur>] : ", "Affiche les succès d'un joueur"),
+		("/rating : ", "Affiche les notes des mini-jeux"),
+		("/night_vision : ", "Permet de toggle l'effet Night Vision"),
+		("/music : ", "Affiche le Music Player"),
+		("/coupdetat : ", "Force le mini-jeu de votre choix"),
+	)
+	help_en: tuple[tuple[str, str], ...] = (
+		("/money [<player>]: ", "Display your money or a player's money"),
+		("/shop: ", "Access the cosmetic shop"),
+		("/detach or /spawn: ", "Detaches from Switch Engine"),
+		("/attach: ", "Reattaches you to the Switch Engine"),
+		("/stats [<player>]: ", "Display your stats or a player's stats"),
+		("/succes [<player>]: ", "Display a player's advancements"),
+		("/rating: ", "Display mini-game star ratings"),
+		("/night_vision: ", "Toggle Night Vision effect"),
+		("/music: ", "Displays the Music Player interface"),
+		("/coupdetat: ", "Force a mini-game of your choice"),
+	)
+
+	def help_lines(lang: int, header: str, rows: tuple[tuple[str, str], ...]) -> str:
+		""" The help page of a language, with the descriptions in a column after the widest command. """
+		column: int = max(text_width(command) for command, _ in rows)
+		select: str = f"@s[scores={{{ns}.lang={lang},{ns}.trigger.help=-11..}}]"
+		lines: list[str] = [f'tellraw {select} ["\\n",{{"nbt":"ParalyaHelp","storage":"{ns}:main","interpret":true}},{{"text":"{header}"}}]']
+		lines += [
+			f'tellraw {select} ["",{{"text":"➤ ","color":"gold"}},{{"text":"{command}","color":"yellow"}},'
+			f'{{"text":"{pad_to(column, command)}","font":"{ns}:community"}},{{"text":"{description}"}}]'
+			for command, description in rows
+		]
+		return "\n".join((*lines, f'tellraw @s[scores={{{ns}.lang={lang}}}] ""'))
+
+	write_function(f"{path}/trigger_help_", f"""
 # French
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["\n",{{"nbt":"ParalyaHelp","storage":"{ns}:main","interpret":true}},{{"text":" Page d'aide n°1/1 :"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/money [<joueur>] : ","color":"yellow"}},{{"text":"Affiche votre argent actuel ou celui d'un joueur"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/shop : ","color":"yellow"}},{{"text":"Accède à la boutique cosmétique"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/detach ou /spawn : ","color":"yellow"}},{{"text":"Vous détache du moteur Switch"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/attach : ","color":"yellow"}},{{"text":"Vous re-attache au moteur Switch"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/stats [<joueur>] : ","color":"yellow"}},{{"text":"Affiche vos statistiques ou celles d'un joueur"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/succes [<joueur>] : ","color":"yellow"}},{{"text":"Affiche l'intégralité des succès d'un joueur"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/rating : ","color":"yellow"}},{{"text":"Affiche les notes des mini-jeux"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/night_vision : ","color":"yellow"}},{{"text":"Permet de toggle l'effet Night Vision"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/music : ","color":"yellow"}},{{"text":"Affiche l'interface du Music Player"}}]
-tellraw @s[scores={{{ns}.lang=0,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/coupdetat : ","color":"yellow"}},{{"text":"Permet de forcer le mini-jeu de votre choix"}}]
-tellraw @s[scores={{{ns}.lang=0}}] ""
+{help_lines(0, " Page d'aide n°1/1 :", help_fr)}
 
 # English
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["\n",{{"nbt":"ParalyaHelp","storage":"{ns}:main","interpret":true}},{{"text":" Help page #1/1:"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/money [<player>]: ","color":"yellow"}},{{"text":"Display your current money or a player's money"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/shop: ","color":"yellow"}},{{"text":"Access the cosmetic shop"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/detach or /spawn: ","color":"yellow"}},{{"text":"Detaches from Switch Engine"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/attach: ","color":"yellow"}},{{"text":"Reattaches you to the Switch Engine"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/stats [<player>]: ","color":"yellow"}},{{"text":"Display your statistics or a player's statistics"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/succes [<player>]: ","color":"yellow"}},{{"text":"Display all advancements of a player"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/rating: ","color":"yellow"}},{{"text":"Display mini-game star ratings"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/night_vision: ","color":"yellow"}},{{"text":"Toggle Night Vision effect"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/music: ","color":"yellow"}},{{"text":"Displays the Music Player interface"}}]
-tellraw @s[scores={{{ns}.lang=1,{ns}.trigger.help=-11..}}] ["",{{"text":"➤ ","color":"gold"}},{{"text":"/coupdetat: ","color":"yellow"}},{{"text":"Force a mini-game of your choice"}}]
-tellraw @s[scores={{{ns}.lang=1}}] ""
+{help_lines(1, " Help page #1/1:", help_en)}
 """)
 
 	# /trigger_money_

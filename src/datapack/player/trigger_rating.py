@@ -53,6 +53,8 @@ scoreboard players set @s {ns}.trigger.rating 0
 data modify storage {ns}:temp temp set from storage {ns}:temp copy[0]
 $data modify storage {ns}:temp name_fr set from storage {ns}:main minigames[{{id:"$(id)"}}].name_fr
 $data modify storage {ns}:temp name_en set from storage {ns}:main minigames[{{id:"$(id)"}}].name_en
+$data modify storage {ns}:temp pad_fr set from storage {ns}:main minigames[{{id:"$(id)"}}].pad_fr
+$data modify storage {ns}:temp pad_en set from storage {ns}:main minigames[{{id:"$(id)"}}].pad_en
 execute store result score #digits {ns}.data run data get storage {ns}:temp temp.digits
 execute store result score #nb_ratings {ns}.data if data storage {ns}:temp temp.players[]
 function {ns}:player/translations/trigger_rating_display_loop with storage {ns}:temp temp
