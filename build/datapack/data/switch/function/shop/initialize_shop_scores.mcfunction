@@ -28,4 +28,18 @@ scoreboard players add @s switch.spectres_game.sp_arrows 0
 scoreboard players add @s switch.spectres_game.sp_tnt 0
 scoreboard players add @s switch.spectres_game.vi_arrows 0
 scoreboard players add @s switch.spectres_game.vi_tnt 0
+scoreboard players add @s switch.de_a_coudre.firework_color 0
+scoreboard players add @s switch.de_a_coudre.firework_color.red 0
+scoreboard players add @s switch.de_a_coudre.firework_color.orange 0
+scoreboard players add @s switch.de_a_coudre.firework_color.yellow 0
+scoreboard players add @s switch.de_a_coudre.firework_color.lime 0
+scoreboard players add @s switch.de_a_coudre.firework_color.cyan 0
+scoreboard players add @s switch.de_a_coudre.firework_color.light_blue 0
+scoreboard players add @s switch.de_a_coudre.firework_color.purple 0
+scoreboard players add @s switch.de_a_coudre.firework_color.magenta 0
+scoreboard players add @s switch.de_a_coudre.firework_color.pink 0
+scoreboard players add @s switch.de_a_coudre.firework_color.white 0
+scoreboard players add @s switch.de_a_coudre.firework_color.tricolour 0
+scoreboard players add @s switch.de_a_coudre.firework_color.rainbow 0
+scoreboard players add @s switch.de_a_coudre.firework_shape 0
 

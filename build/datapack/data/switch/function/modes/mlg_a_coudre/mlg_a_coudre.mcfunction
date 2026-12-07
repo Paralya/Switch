@@ -7,6 +7,7 @@
 #
 
 setblock ~ ~ ~ emerald_block
+scoreboard players set #points switch.data 5
 function switch:modes/mlg_a_coudre/translations/mlg_a_coudre
 execute if score @s switch.temp.lives matches ..1 run scoreboard players add @s switch.temp.lives 1
 scoreboard players set #success switch.data 1

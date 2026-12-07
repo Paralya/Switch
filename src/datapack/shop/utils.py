@@ -21,6 +21,7 @@ from .shared_memory import (
 	get_money,
 	get_shop_range,
 	ordered_shops,
+	shop_label,
 )
 
 
@@ -181,8 +182,12 @@ tellraw {selector} [{{"text":"[","color":"#1b1796"}},{{"text":"{label.replace('X
 		# For each shop, write the access text
 		for i, shop_name in enumerate(ordered_shops()):
 			mini: int = get_shop_range(i)[0]
-			titled: str = shop_name.replace("_", " ").title()
-			write_function(path, f"""tellraw {selector} [{{"text":"➤ ","color":"#1b1796","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.shop set {mini}"}}, "hover_event":{{"action":"show_text","value":{{"text":"{access_text.replace('X', titled)}","color":"gray"}}}}}},{{"text":"[","color":"#1b1796"}},{{"text":"{titled}","color":"blue"}},{{"text":"]","color":"#1b1796"}}]""")
+			line: list[JsonDict] = [
+				{"text": "➤ ", "color": "#1b1796", "click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {mini}"},
+					"hover_event": {"action": "show_text", "value": shop_label(access_text, shop_name, lang_id, "gray")}},
+				{"text": "[", "color": "#1b1796"}, shop_label("X", shop_name, lang_id, "blue"), {"text": "]", "color": "#1b1796"},
+			]
+			write_function(path, f"tellraw {selector} {json.dumps(line, ensure_ascii=False)}")
 
 	# Write the empty line
 	write_function(path, 'tellraw @s ""')

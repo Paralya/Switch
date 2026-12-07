@@ -3,6 +3,7 @@
 from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem
+from ..de_a_coudre.shop import FIREWORK_COLORS, FIREWORK_SHAPES
 from ..emit import badge
 from .recap import write_recap
 
@@ -188,6 +189,28 @@ execute positioned ~-1 ~ ~ unless block ~ ~ ~ water unless block ~ ~ ~ air run s
 execute positioned ~ ~ ~-1 unless block ~ ~ ~ water unless block ~ ~ ~ air run scoreboard players add #points {ns}.data 1
 execute positioned ~ ~ ~1 unless block ~ ~ ~ water unless block ~ ~ ~ air run scoreboard players add #points {ns}.data 1
 execute positioned ~1 ~ ~ unless block ~ ~ ~ water unless block ~ ~ ~ air run scoreboard players add #points {ns}.data 1
+""")
+
+	# /firework (as the player who scored, on their landing block, in the colour and shape bought in the Dé à Coudre shop; #points 5 is a perfect dé)
+	colors: str = "\n".join(
+		f"execute if score @s {ns}.de_a_coudre.firework_color matches {k} run data modify storage {ns}:temp firework.colors set value [I;{','.join(map(str, choice['colors']))}]"
+		for k, choice in enumerate(FIREWORK_COLORS)
+	)
+	shapes: str = "\n".join(
+		f"execute if score @s {ns}.de_a_coudre.firework_shape matches {level}{'..' if level == len(FIREWORK_SHAPES) - 1 else ''} "
+		f"run data modify storage {ns}:temp firework merge value {{shape:\"{shape['shape']}\",fade:[I;{','.join(map(str, shape.get('fade', [])))}]}}"
+		for level, shape in enumerate(FIREWORK_SHAPES)
+	)
+	write_function(f"{path}/firework", f"""
+data modify storage {ns}:temp firework set value {{life:15,shape:"burst",colors:[I;255],fade:[I;]}}
+{colors}
+{shapes}
+execute if score #points {ns}.data matches 5 run data modify storage {ns}:temp firework.life set value 30
+function {path}/firework_summon with storage {ns}:temp firework
+execute if score #points {ns}.data matches 5 run summon firework_rocket ~ ~1 ~ {{LifeTime:30,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:fireworks":{{explosions:[{{shape:"large_ball",has_twinkle:true,has_trail:true,colors:[I;65280]}}]}}}}}}}}
+""")
+	write_function(f"{path}/firework_summon", """
+$summon firework_rocket ~ ~1 ~ {LifeTime:$(life),FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{explosions:[{shape:"$(shape)",has_twinkle:true,has_trail:true,colors:$(colors),fade_colors:$(fade)}]}}}}
 """)
 
 	# /set_wool_color

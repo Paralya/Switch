@@ -40,6 +40,11 @@
 #			switch:shop/spectres_game {amount:350}
 #			switch:shop/spectres_game {amount:400}
 #			switch:shop/spectres_game {amount:450}
+#			switch:shop/de_a_coudre {amount:100}
+#			switch:shop/de_a_coudre {amount:300}
+#			switch:shop/de_a_coudre {amount:500}
+#			switch:shop/de_a_coudre {amount:200}
+#			switch:shop/de_a_coudre {amount:400}
 #
 # @args		amount (int)
 #

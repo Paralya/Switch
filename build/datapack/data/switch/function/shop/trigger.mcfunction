@@ -22,6 +22,10 @@ execute if score @s switch.trigger.shop matches 4000..4999 run function switch:s
 execute if score @s switch.trigger.shop matches 104000..104999 run function switch:shop/sheepwars
 execute if score @s switch.trigger.shop matches 5000..5999 run function switch:shop/spectres_game
 execute if score @s switch.trigger.shop matches 105000..105999 run function switch:shop/spectres_game
+execute if score @s switch.trigger.shop matches 6000..6999 run function switch:shop/de_a_coudre
+execute if score @s switch.trigger.shop matches 106000..106999 run function switch:shop/de_a_coudre
+execute if score @s switch.trigger.shop matches 206000..206999 run function switch:shop/de_a_coudre
+execute if score @s switch.trigger.shop matches 306000..306999 run function switch:shop/de_a_coudre
 
 # Tutorial thing
 execute if score @s switch.tutorial matches 4 if score @s switch.money matches ..99 run scoreboard players set @s switch.tutorial 5

@@ -41,8 +41,10 @@ scoreboard players operation @s {ns}.temp.order = #position {ns}.data
 scoreboard players operation #block {ns}.data = @s {ns}.temp.order
 function {ns}:modes/_common/set_wool_color
 
+scoreboard players set #points {ns}.data 1
 scoreboard players set #success {ns}.data 0
 execute unless block ~1 ~ ~ water unless block ~-1 ~ ~ water unless block ~ ~ ~1 water unless block ~ ~ ~-1 water unless block ~1 ~ ~ air unless block ~-1 ~ ~ air unless block ~ ~ ~1 air unless block ~ ~ ~-1 air run function {path}/mlg_a_coudre
+function {ns}:modes/_common/firework
 function {translations}/done
 
 schedule function {path}/remove_water 1s
@@ -68,6 +70,7 @@ function {path}/death
 	# /mlg_a_coudre
 	write_function(f"{path}/mlg_a_coudre", f"""
 setblock ~ ~ ~ emerald_block
+scoreboard players set #points {ns}.data 5
 function {translations}/mlg_a_coudre
 execute if score @s {ns}.temp.lives matches ..1 run scoreboard players add @s {ns}.temp.lives 1
 scoreboard players set #success {ns}.data 1

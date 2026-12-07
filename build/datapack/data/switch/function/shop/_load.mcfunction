@@ -25,4 +25,18 @@ scoreboard objectives add switch.spectres_game.sp_arrows dummy
 scoreboard objectives add switch.spectres_game.sp_tnt dummy
 scoreboard objectives add switch.spectres_game.vi_arrows dummy
 scoreboard objectives add switch.spectres_game.vi_tnt dummy
+scoreboard objectives add switch.de_a_coudre.firework_color dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.red dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.orange dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.yellow dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.lime dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.cyan dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.light_blue dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.purple dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.magenta dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.pink dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.white dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.tricolour dummy
+scoreboard objectives add switch.de_a_coudre.firework_color.rainbow dummy
+scoreboard objectives add switch.de_a_coudre.firework_shape dummy
 

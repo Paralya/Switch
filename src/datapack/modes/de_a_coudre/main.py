@@ -38,8 +38,7 @@ scoreboard players operation @s {ns}.temp.order = #position {ns}.data
 function {ns}:modes/_common/place_wool_count_sides
 
 execute if score #points {ns}.data matches 5 run setblock ~ ~ ~ emerald_block
-execute if score #points {ns}.data matches 5 run summon firework_rocket ~ ~1 ~ {{LifeTime:30,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:fireworks":{{explosions:[{{shape:"burst",has_twinkle:true,has_trail:true,colors:[I;65280]}}]}}}}}}}}
-execute if score #points {ns}.data matches 1..4 run summon firework_rocket ~ ~1 ~ {{LifeTime:15,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:fireworks":{{explosions:[{{shape:"burst",has_twinkle:true,has_trail:true,colors:[I;255]}}]}}}}}}}}
+function {ns}:modes/_common/firework
 
 execute if score #points {ns}.data matches 5 run scoreboard players set #points {ns}.data 6
 execute if score #points {ns}.data matches 6 run scoreboard players add @s {ns}.temp.nb_de_a_coudre 1

@@ -17,6 +17,7 @@ from .shared_memory import (
 	first_counters,
 	get_money,
 	get_shop_range,
+	shop_label,
 )
 
 
@@ -46,14 +47,14 @@ def write_translations(index: int, shop_name: str, shop_dict: JsonDict) -> None:
 	"""
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:shop/translations/{shop_name}"
-	titled: str = shop_name.replace("_", " ").title()
 	mini: int = get_shop_range(index)[0]
 
-	write_choice_views(shop_name, shop_dict, mini, titled)
+	write_choice_views(shop_name, shop_dict, mini)
 	first_views: dict[str, int] = {upgrade_id: view for view, (upgrade_id, _, _, page) in enumerate(views(shop_dict, mini)) if page == 0}
 	for lang_id, (lang_score, lang_name, label, buy_text, _) in LANGUAGE_SCORES.items():
 		selector: str = f"@s[scores={{{ns}.lang={lang_score}}}]"
-		write_function(path, f"""# {lang_name}\ntellraw {selector} [{{"text":"[{label.replace('X', titled)}]","color":"yellow"}}]""")
+		header: JsonDict = {"text": "[", "color": "yellow", "extra": [shop_label(label, shop_name, lang_id, "yellow"), "]"]}
+		write_function(path, f"# {lang_name}\ntellraw {selector} {stp.json_dump(header, max_level=0)[:-1]}")
 		if shop_name == "sheepwars":
 			write_function(path, f"""tellraw {selector} [{{"text":"{SHEEPWARS_CHOOSE_KIT[lang_id]}","color":"red"}}]""")
 

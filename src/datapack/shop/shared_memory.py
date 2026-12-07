@@ -21,6 +21,13 @@ LANGUAGE_SCORES: dict[str, tuple[int, str, str, str, str]] = {
 	"fr": (0, "French", "Boutique cosmétique X", "Acheter pour X", "Accéder à la boutique cosmétique X"),
 	"en": (1, "English", "X Cosmetic Shop", "Buy for X", "Access the X cosmetic shop")
 }
+
+def shop_label(label: str, shop_name: str, lang_id: str, color: str) -> JsonDict:
+	""" A label of LANGUAGE_SCORES with the mode's own name in place of X, read in this language from the minigames storage. """
+	ns: str = Mem.ctx.project_id
+	before, after = label.split("X")
+	name: JsonDict = {"nbt": f'minigames[{{id:"{shop_name}"}}].name_{lang_id}', "storage": f"{ns}:main", "interpret": True}
+	return {"text": before, "color": color, "extra": [name, after]}
 SHEEPWARS_CHOOSE_KIT: dict[str, str] = {
 	"fr": "Sélectionnez un kit en cliquant sur le nom !",
 	"en": "Select a kit by clicking on the name!"

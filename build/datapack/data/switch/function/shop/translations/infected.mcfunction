@@ -7,7 +7,7 @@
 #
 
 # French
-tellraw @s[scores={switch.lang=0}] [{"text":"[Boutique cosmétique Infected]","color":"#FFE60A"}]
+tellraw @s[scores={switch.lang=0}] {"text": "[","color": "#FFE60A","extra": [{"text": "Boutique cosmétique ","color": "#FFE60A","extra": [{"nbt": "minigames[{id:\"infected\"}].name_fr","storage": "switch:main","interpret": true},""]},"]"]}
 execute if score @s switch.trigger.shop matches 2001 if score #success switch.data matches 1.. run tellraw @s[scores={switch.lang=0}] [{"text":"Votre achat pour améliorer votre épée a été effectué !","color":"#2EFF8B"}]
 execute if score @s switch.trigger.shop matches 2001 if score #success switch.data matches 0 run tellraw @s[scores={switch.lang=0}] [{"text":"Vous n'avez pas assez d'argent pour améliorer votre épée !","color":"#FF3347"}]
 execute if score @s switch.trigger.shop matches 102001 if score #success switch.data matches 1.. run tellraw @s[scores={switch.lang=0}] [{"text":"Vous avez vendu un niveau de votre épée !","color":"#2EFF8B"}]
@@ -68,7 +68,7 @@ execute if score @s switch.trigger.shop matches 102005 if score #success switch.
 execute if score @s switch.infected.zombie_jump matches 0 run tellraw @s[scores={switch.lang=0}] [{"text": "Hauteur de saut en zombie","color": "#00E5FF"},{"text": " | ","bold": true,"color": "#6B788F"},{"text": "","color": "#FFE60A"},{"text": "✮","color": "#AEBBD0"},{"text": " [+]","color": "#2EFF8B","click_event": {"action": "run_command","command": "/trigger switch.trigger.shop set 2005"},"hover_event": {"action": "show_text","value": [{"text": "Jump boost 1 -> Jump boost 2\n","color": "#2EFF8B"},{"text": "Acheter pour 200","color": "#FFE60A"},{"nbt": "SapphireFR","storage": "switch:main","interpret": true}]}}]
 execute if score @s switch.infected.zombie_jump matches 1.. run tellraw @s[scores={switch.lang=0}] [{"text": "Hauteur de saut en zombie","color": "#00E5FF"},{"text": " | ","bold": true,"color": "#6B788F"},{"text": "✮","color": "#FFE60A"},{"text": " [-]","color": "#FF3347","click_event": {"action": "run_command","command": "/trigger switch.trigger.shop set 102005"},"hover_event": {"action": "show_text","value": [{"text": "Jump boost 1 <- Jump boost 2\n","color": "#FF3347"},{"text": "Vendre pour 160","color": "#FFE60A"},{"nbt": "SapphireFR","storage": "switch:main","interpret": true}]}},{"text": " [+]","color": "#AEBBD0"}]
 # English
-tellraw @s[scores={switch.lang=1}] [{"text":"[Infected Cosmetic Shop]","color":"#FFE60A"}]
+tellraw @s[scores={switch.lang=1}] {"text": "[","color": "#FFE60A","extra": [{"text": "","color": "#FFE60A","extra": [{"nbt": "minigames[{id:\"infected\"}].name_en","storage": "switch:main","interpret": true}," Cosmetic Shop"]},"]"]}
 execute if score @s switch.trigger.shop matches 2001 if score #success switch.data matches 1.. run tellraw @s[scores={switch.lang=1}] [{"text":"Your purchase for upgrading your sword has been completed!","color":"#2EFF8B"}]
 execute if score @s switch.trigger.shop matches 2001 if score #success switch.data matches 0 run tellraw @s[scores={switch.lang=1}] [{"text":"You don't have enough money to upgrade your sword!","color":"#FF3347"}]
 execute if score @s switch.trigger.shop matches 102001 if score #success switch.data matches 1.. run tellraw @s[scores={switch.lang=1}] [{"text":"You have sold a level of your sword!","color":"#2EFF8B"}]

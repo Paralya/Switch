@@ -17,15 +17,16 @@ from .shared_memory import (
 	WEAR_OFFSET,
 	first_counters,
 	get_money,
+	shop_label,
 )
 
 # Constants
 PAGE_SIZE: int = 9
 """ Choices listed on one page of the chat. """
 TEXTS: dict[str, dict[str, str]] = {
-	"fr": {"bought": "acheté et équipé !", "poor": "Vous n'avez pas assez d'argent pour", "sold": "vendu !", "worn": "équipé !",
+	"fr": {"bought": "acheté et équipé !", "poor": "Vous n'avez pas assez d'argent pour X !","sold": "vendu !", "worn": "équipé !",
 		"wear": "Cliquez pour équiper", "wearing": "Équipé", "see": "Voir", "back": "Retour"},
-	"en": {"bought": "bought and worn!", "poor": "You don't have enough money for", "sold": "sold!", "worn": "worn!",
+	"en": {"bought": "bought and worn!", "poor": "You don't have enough money for X!","sold": "sold!", "worn": "worn!",
 		"wear": "Click to wear", "wearing": "Worn", "see": "See", "back": "Back"},
 }
 """ Words of the choice pages, per language. """
@@ -80,12 +81,8 @@ execute {trigger} {first_counter + SELL_OFFSET}..{last_counter + SELL_OFFSET} if
 """)
 
 
-def write_choice_views(shop_name: str, shop_dict: JsonDict, mini: int, title: str) -> None:
-	""" Send every action on a choice, and every page click, to the page that lists the choice, before the shop's own menu would show.
-
-	Args:
-		title: Shop name shown in the page header.
-	"""
+def write_choice_views(shop_name: str, shop_dict: JsonDict, mini: int) -> None:
+	""" Send every action on a choice, and every page click, to the page that lists the choice, before the shop's own menu would show. """
 	ns: str = Mem.ctx.project_id
 	trigger: str = f"if score @s {ns}.trigger.shop matches"
 	menu: str = f"{ns}:shop/translations/{shop_name}"
@@ -100,18 +97,22 @@ execute {trigger} {first + SELL_OFFSET}..{last + SELL_OFFSET} run return run fun
 execute {trigger} {first + WEAR_OFFSET}..{last + WEAR_OFFSET} run return run function {function}""")
 		pages: int = -(-len(data["choices"]) // PAGE_SIZE)
 		for lang_id in LANGUAGE_SCORES:
-			write_page(function, shop_name, upgrade_id, data, first_counter, page, pages, mini, view, title, lang_id)
+			write_page(function, shop_name, upgrade_id, data, first_counter, page, pages, mini, view, lang_id)
 		write_function(function, "playsound block.note_block.bell ambient @s")
 
 
-def write_page(path: str, shop_name: str, upgrade_id: str, data: JsonDict, first_counter: int, page: int, pages: int, mini: int, view: int, title: str, lang_id: str) -> None:
+def write_page(path: str, shop_name: str, upgrade_id: str, data: JsonDict, first_counter: int, page: int, pages: int, mini: int, view: int, lang_id: str) -> None:
 	""" Write one page of choices in one language: its header, its choices, then the buttons to the pages around and to the menu. """
 	ns: str = Mem.ctx.project_id
 	lang_score, lang_name, label, buy_text, _ = LANGUAGE_SCORES[lang_id]
 	selector: str = f"@s[scores={{{ns}.lang={lang_score}}}]"
 	name: str = data["upgrade_name"].get(lang_id, data["upgrade_name"]["en"])
-	write_function(path, f"""# {lang_name}\ntellraw {selector} [{{"text":"[{label.replace('X', title)}] ","color":"yellow"}},{{"text":"{name} {page + 1}/{pages}","color":"aqua"}}]""")
-	for k in range(page * PAGE_SIZE, min(len(data["choices"]), (page + 1) * PAGE_SIZE)):
+	header: JsonDict = {"text": "[", "color": "yellow", "extra": [shop_label(label, shop_name, lang_id, "yellow"), "] ", {"text": f"{name} {page + 1}/{pages}", "color": "aqua"}]}
+	write_function(path, f"# {lang_name}\ntellraw {selector} {stp.json_dump(header, max_level=0)[:-1]}")
+	shown: range = range(page * PAGE_SIZE, min(len(data["choices"]), (page + 1) * PAGE_SIZE))
+	for k in shown:
+		write_choice_messages(path, data["choices"][k], first_counter + k, lang_id, selector)
+	for k in shown:
 		write_choice_line(path, shop_name, upgrade_id, data, k, first_counter + k, lang_id, selector, buy_text)
 
 	previous: list[JsonDict] = [clickable("[<] ", "gold", mini + VIEW_OFFSET + view - 1)] if page else []
@@ -120,20 +121,27 @@ def write_page(path: str, shop_name: str, upgrade_id: str, data: JsonDict, first
 	write_function(path, f"tellraw {selector} {stp.json_dump(navigation, max_level=0)[:-1]}")
 
 
-def write_choice_line(path: str, shop_name: str, upgrade_id: str, data: JsonDict, k: int, counter: int, lang_id: str, selector: str, buy_text: str) -> None:
-	""" Write the messages of choice k after an action, then its line: worn, wearable on a click, or to buy. """
+def write_choice_messages(path: str, choice: JsonDict, counter: int, lang_id: str, selector: str) -> None:
+	""" Write what a player reads after buying, selling or wearing this choice. """
 	ns: str = Mem.ctx.project_id
 	trigger: str = f"if score @s {ns}.trigger.shop matches"
+	name: str = choice["name"].get(lang_id, choice["name"]["en"])
+	texts: dict[str, str] = TEXTS[lang_id]
+	write_function(path, f"""
+execute {trigger} {counter} if score #success {ns}.data matches 1.. run tellraw {selector} {{"text":"{name} {texts['bought']}","color":"green"}}
+execute {trigger} {counter} if score #success {ns}.data matches 0 run tellraw {selector} {{"text":"{texts['poor'].replace('X', name)}","color":"red"}}
+execute {trigger} {counter + SELL_OFFSET} if score #success {ns}.data matches 1.. run tellraw {selector} {{"text":"{name} {texts['sold']}","color":"green"}}
+execute {trigger} {counter + WEAR_OFFSET} if score #success {ns}.data matches 1.. run tellraw {selector} {{"text":"{name} {texts['worn']}","color":"green"}}""")
+
+
+def write_choice_line(path: str, shop_name: str, upgrade_id: str, data: JsonDict, k: int, counter: int, lang_id: str, selector: str, buy_text: str) -> None:
+	""" Write the line of choice k: worn, wearable on a click, or to buy. """
+	ns: str = Mem.ctx.project_id
 	worn: str = f"{ns}.{shop_name}.{upgrade_id}"
 	choice: JsonDict = data["choices"][k]
 	name: str = choice["name"].get(lang_id, choice["name"]["en"])
 	price: int = choice["price"]
 	texts: dict[str, str] = TEXTS[lang_id]
-	write_function(path, f"""
-execute {trigger} {counter} if score #success {ns}.data matches 1.. run tellraw {selector} {{"text":"{name} {texts['bought']}","color":"green"}}
-execute {trigger} {counter} if score #success {ns}.data matches 0 run tellraw {selector} {{"text":"{texts['poor']} {name} !","color":"red"}}
-execute {trigger} {counter + SELL_OFFSET} if score #success {ns}.data matches 1.. run tellraw {selector} {{"text":"{name} {texts['sold']}","color":"green"}}
-execute {trigger} {counter + WEAR_OFFSET} if score #success {ns}.data matches 1.. run tellraw {selector} {{"text":"{name} {texts['worn']}","color":"green"}}""")
 
 	sell: list[JsonDict] = [{
 		"text": " [-]", "color": "red",
