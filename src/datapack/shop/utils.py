@@ -4,15 +4,20 @@ import json
 
 from stewbeet import JsonDict, Mem, write_function
 
+from .choices import choice_objectives, write_choice_trades
 from .display import write_translations
 from .shared_memory import (
 	INITIALIZE_SHOP_SCORES_PATH,
 	LANGUAGE_SCORES,
 	LOAD_PATH,
 	REFUND_PERCENTAGE,
+	SELL_OFFSET,
 	SHEEPWARS_KIT_OFFSET,
 	TRIGGER_PATH,
 	USERNAME_CHANGE_PATH,
+	VIEW_OFFSET,
+	WEAR_OFFSET,
+	first_counters,
 	get_money,
 	get_shop_range,
 	ordered_shops,
@@ -28,7 +33,10 @@ def load_username_change(shop_name: str, shop_dict: JsonDict) -> None:
 		shop_dict: The dictionary of the shop, e.g. {"boots": {...}, "ender_pearl": {...}}
 	"""
 	ns: str = Mem.ctx.project_id
-	objectives: list[str] = [f"{ns}.{shop_name}.{upgrade_id}" for upgrade_id in shop_dict]
+	objectives: list[str] = [
+		objective for upgrade_id, data in shop_dict.items()
+		for objective in (choice_objectives(shop_name, upgrade_id, data) if "choices" in data else [f"{ns}.{shop_name}.{upgrade_id}"])
+	]
 	write_function(f"{ns}:{LOAD_PATH}", "\n".join(f"scoreboard objectives add {objective} dummy" for objective in objectives))
 	write_function(f"{ns}:{USERNAME_CHANGE_PATH}", "\n".join(
 		f"$scoreboard players operation $(username) {objective} = $(old_username) {objective}" for objective in objectives))
@@ -59,8 +67,11 @@ scoreboard players add @s {ns}.sheepwars.chosen_kit 0
 		for kit in range(1, len(upgrades) + 1):
 			write_function(path, f"execute if score @s {ns}.trigger.shop matches {mini + kit + SHEEPWARS_KIT_OFFSET} run scoreboard players set @s {ns}.sheepwars.chosen_kit {kit}")
 
-	for counter, (upgrade_id, data) in enumerate(upgrades, start=mini + 1):
-		write_upgrade_trade(path, shop_name, upgrade_id, data, counter)
+	for upgrade_id, data, counter in first_counters(shop_dict, mini):
+		if "choices" in data:
+			write_choice_trades(path, shop_name, upgrade_id, data, counter)
+		else:
+			write_upgrade_trade(path, shop_name, upgrade_id, data, counter)
 
 	# Call messages
 	write_function(path, f"""
@@ -75,11 +86,11 @@ def write_upgrade_trade(path: str, shop_name: str, upgrade_id: str, data: JsonDi
 
 	Args:
 		data:    The upgrade, e.g. {"upgrade_name": {...}, "upgrades": [{"price": 10, ...}, ...]}
-		counter: Trigger value that buys a level; counter + 10000 sells one back.
+		counter: Trigger value that buys a level; counter + SELL_OFFSET sells one back.
 	"""
 	ns: str = Mem.ctx.project_id
 	upgrade_name: str = data["upgrade_name"]["en"]
-	sell_counter: int = counter + 10000
+	sell_counter: int = counter + SELL_OFFSET
 	prices: list[int] = [upgrade["price"] for upgrade in data["upgrades"]]
 	score: str = f"{ns}.{shop_name}.{upgrade_id}"
 
@@ -134,12 +145,15 @@ execute if score @s {ns}.trigger.shop matches 1..99 run function {ns}:shop/globa
 
 # Minigames shops
 """)
-	for i, (shop_name, _) in enumerate(ordered_shops().items()):
+	for i, (shop_name, shop_dict) in enumerate(ordered_shops().items()):
 		mini, maxi = get_shop_range(i)
 		write_function(f"{ns}:{TRIGGER_PATH}", f"execute if score @s {ns}.trigger.shop matches {mini}..{maxi} run function {ns}:shop/{shop_name}")
 
-		# Add trigger handling for sell commands (using counter+10000)
-		write_function(f"{ns}:{TRIGGER_PATH}", f"execute if score @s {ns}.trigger.shop matches {mini+10000}..{maxi+10000} run function {ns}:shop/{shop_name}")
+		# Add trigger handling for sell commands (using counter+SELL_OFFSET), and for wearing a choice and turning its pages
+		write_function(f"{ns}:{TRIGGER_PATH}", f"execute if score @s {ns}.trigger.shop matches {mini+SELL_OFFSET}..{maxi+SELL_OFFSET} run function {ns}:shop/{shop_name}")
+		if any("choices" in data for data in shop_dict.values()):
+			write_function(f"{ns}:{TRIGGER_PATH}", f"execute if score @s {ns}.trigger.shop matches {mini+WEAR_OFFSET}..{maxi+WEAR_OFFSET} run function {ns}:shop/{shop_name}")
+			write_function(f"{ns}:{TRIGGER_PATH}", f"execute if score @s {ns}.trigger.shop matches {mini+VIEW_OFFSET}..{maxi+VIEW_OFFSET} run function {ns}:shop/{shop_name}")
 
 	write_function(f"{ns}:{TRIGGER_PATH}", f"""
 # Tutorial thing

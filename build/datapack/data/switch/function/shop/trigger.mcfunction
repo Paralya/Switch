@@ -12,16 +12,16 @@ execute if score @s switch.trigger.shop matches 1..99 run function switch:shop/g
 
 # Minigames shops
 
-execute if score @s switch.trigger.shop matches 100..199 run function switch:shop/pitchout
-execute if score @s switch.trigger.shop matches 10100..10199 run function switch:shop/pitchout
-execute if score @s switch.trigger.shop matches 200..299 run function switch:shop/infected
-execute if score @s switch.trigger.shop matches 10200..10299 run function switch:shop/infected
-execute if score @s switch.trigger.shop matches 300..399 run function switch:shop/spleef
-execute if score @s switch.trigger.shop matches 10300..10399 run function switch:shop/spleef
-execute if score @s switch.trigger.shop matches 400..499 run function switch:shop/sheepwars
-execute if score @s switch.trigger.shop matches 10400..10499 run function switch:shop/sheepwars
-execute if score @s switch.trigger.shop matches 500..599 run function switch:shop/spectres_game
-execute if score @s switch.trigger.shop matches 10500..10599 run function switch:shop/spectres_game
+execute if score @s switch.trigger.shop matches 1000..1999 run function switch:shop/pitchout
+execute if score @s switch.trigger.shop matches 101000..101999 run function switch:shop/pitchout
+execute if score @s switch.trigger.shop matches 2000..2999 run function switch:shop/infected
+execute if score @s switch.trigger.shop matches 102000..102999 run function switch:shop/infected
+execute if score @s switch.trigger.shop matches 3000..3999 run function switch:shop/spleef
+execute if score @s switch.trigger.shop matches 103000..103999 run function switch:shop/spleef
+execute if score @s switch.trigger.shop matches 4000..4999 run function switch:shop/sheepwars
+execute if score @s switch.trigger.shop matches 104000..104999 run function switch:shop/sheepwars
+execute if score @s switch.trigger.shop matches 5000..5999 run function switch:shop/spectres_game
+execute if score @s switch.trigger.shop matches 105000..105999 run function switch:shop/spectres_game
 
 # Tutorial thing
 execute if score @s switch.tutorial matches 4 if score @s switch.money matches ..99 run scoreboard players set @s switch.tutorial 5

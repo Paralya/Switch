@@ -15,6 +15,8 @@ def get_money() -> dict[str, JsonDict]:
 	}
 REFUND_PERCENTAGE: float = 0.8
 """ Players get 80% of the upgrade cost back when selling. """
+SELL_TEXT: dict[str, str] = {"fr": "Vendre pour", "en": "Sell for"}
+""" Label of the refund line in the sell button hover, per language. """
 LANGUAGE_SCORES: dict[str, tuple[int, str, str, str, str]] = {
 	"fr": (0, "French", "Boutique cosmétique X", "Acheter pour X", "Accéder à la boutique cosmétique X"),
 	"en": (1, "English", "X Cosmetic Shop", "Buy for X", "Access the X cosmetic shop")
@@ -51,8 +53,35 @@ TRIGGER_PATH: str = "shop/trigger"
 USERNAME_CHANGE_PATH: str = "player/username_change/update_shops"
 INITIALIZE_SHOP_SCORES_PATH: str = "shop/initialize_shop_scores"
 
-SHOP_MAX_SIZE: int = 100
+SHOP_MAX_SIZE: int = 1000
+""" Trigger values of one shop: its menu, then one per upgrade and one per choice. """
+SELL_OFFSET: int = 100000
+""" Added to the trigger value that buys an upgrade or a choice to sell it back. """
+WEAR_OFFSET: int = 200000
+""" Added to a choice's trigger value to wear it. """
+VIEW_OFFSET: int = 300000
+""" Added to the shop's first trigger value and a view number to show that page of choices. """
+
+def first_counters(shop_dict: JsonDict, mini: int) -> list[tuple[str, JsonDict, int]]:
+	""" Each upgrade of a shop with the trigger value that buys it, or that buys its first choice, the next choices following.
+
+	>>> first_counters({"boots": {"upgrades": []}, "kart": {"choices": [{}, {}, {}]}, "empty": {}, "pearl": {"upgrades": []}}, 100)
+	[('boots', {'upgrades': []}, 101), ('kart', {'choices': [{}, {}, {}]}, 102), ('pearl', {'upgrades': []}, 105)]
+	"""
+	counters: list[tuple[str, JsonDict, int]] = []
+	counter: int = mini + 1
+	for upgrade_id, data in shop_dict.items():
+		if data:
+			counters.append((upgrade_id, data, counter))
+			counter += len(data["choices"]) if "choices" in data else 1
+	return counters
+
 def get_shop_range(index: int) -> tuple[int, int]:
-	index += 1 # Because the first shop is 1
-	return (SHOP_MAX_SIZE*index, SHOP_MAX_SIZE*(index + 1) - 1)
+	""" First and last trigger values of the shop at this rank of ordered_shops(), the first one opening its menu.
+
+	>>> get_shop_range(0)
+	(1000, 1999)
+	"""
+	mini: int = SHOP_MAX_SIZE * (index + 1)
+	return (mini, mini + SHOP_MAX_SIZE - 1)
 

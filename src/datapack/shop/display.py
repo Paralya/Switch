@@ -3,20 +3,21 @@
 import stouputils as stp
 from stewbeet import JsonDict, Mem, write_function
 
+from .choices import views, write_choice_summary, write_choice_views
 from .shared_memory import (
 	LANGUAGE_SCORES,
 	REFUND_PERCENTAGE,
+	SELL_OFFSET,
+	SELL_TEXT,
 	SHEEPWARS_CHOOSE_KIT,
 	SHEEPWARS_KIT_HOVER,
 	SHEEPWARS_KIT_OFFSET,
 	STAR,
+	VIEW_OFFSET,
+	first_counters,
 	get_money,
 	get_shop_range,
 )
-
-# Constants
-SELL_TEXT: dict[str, str] = {"fr": "Vendre pour", "en": "Sell for"}
-""" Label of the refund line in the sell button hover, per language. """
 
 
 # Functions
@@ -48,44 +49,48 @@ def write_translations(index: int, shop_name: str, shop_dict: JsonDict) -> None:
 	titled: str = shop_name.replace("_", " ").title()
 	mini: int = get_shop_range(index)[0]
 
-	upgrades: list[tuple[str, JsonDict]] = [(upgrade_id, data) for upgrade_id, data in shop_dict.items() if data]
+	write_choice_views(shop_name, shop_dict, mini, titled)
+	first_views: dict[str, int] = {upgrade_id: view for view, (upgrade_id, _, _, page) in enumerate(views(shop_dict, mini)) if page == 0}
 	for lang_id, (lang_score, lang_name, label, buy_text, _) in LANGUAGE_SCORES.items():
 		selector: str = f"@s[scores={{{ns}.lang={lang_score}}}]"
 		write_function(path, f"""# {lang_name}\ntellraw {selector} [{{"text":"[{label.replace('X', titled)}]","color":"yellow"}}]""")
 		if shop_name == "sheepwars":
 			write_function(path, f"""tellraw {selector} [{{"text":"{SHEEPWARS_CHOOSE_KIT[lang_id]}","color":"red"}}]""")
 
-		write_upgrade_lines(path, shop_name, upgrades, mini, lang_id, buy_text, selector)
+		for upgrade_id, data, counter in first_counters(shop_dict, mini):
+			if "choices" in data:
+				write_choice_summary(path, shop_name, upgrade_id, data, mini + VIEW_OFFSET + first_views[upgrade_id], lang_id, selector)
+			else:
+				write_upgrade_lines(path, shop_name, upgrade_id, data, counter, mini, lang_id, buy_text, selector)
 
 
-def write_upgrade_lines(path: str, shop_name: str, upgrades: list[tuple[str, JsonDict]], mini: int, lang_id: str, buy_text: str, selector: str) -> None:
-	""" Write the trade messages and the shop line of every upgrade, in one language.
+def write_upgrade_lines(path: str, shop_name: str, upgrade_id: str, data: JsonDict, counter: int, mini: int, lang_id: str, buy_text: str, selector: str) -> None:
+	""" Write the trade messages and the shop line of an upgrade, in one language.
 
 	Args:
-		upgrades: The (upgrade id, upgrade) of the shop, in trigger order from mini + 1.
+		counter:  Trigger value that buys a level.
 		buy_text: Hover text of the buy button, where X is replaced by the price.
 		selector: Selector of the players reading this language.
 	"""
 	ns: str = Mem.ctx.project_id
-	for counter, (upgrade_id, data) in enumerate(upgrades, start=mini + 1):
-		upgrade_name: str = data["upgrade_name"].get(lang_id, data["upgrade_name"]["en"])
-		ok_message: str = data["ok_messages"].get(lang_id, data["ok_messages"]["en"])
-		error_message: str = data["error_messages"].get(lang_id, data["error_messages"]["en"])
+	upgrade_name: str = data["upgrade_name"].get(lang_id, data["upgrade_name"]["en"])
+	ok_message: str = data["ok_messages"].get(lang_id, data["ok_messages"]["en"])
+	error_message: str = data["error_messages"].get(lang_id, data["error_messages"]["en"])
 
-		# Selling has no error message, since the [-] button only shows when there is a level to sell
-		write_function(path, f"""execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run tellraw {selector} [{{"text":"{ok_message}","color":"green"}}]""")
-		write_function(path, f"""execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 0 run tellraw {selector} [{{"text":"{error_message}","color":"red"}}]""")
-		write_function(path, f"""execute if score @s {ns}.trigger.shop matches {counter + 10000} if score #success {ns}.data matches 1.. run tellraw {selector} [{{"text":"{sell_message(data, upgrade_name, lang_id)}","color":"green"}}]""")
+	# Selling has no error message, since the [-] button only shows when there is a level to sell
+	write_function(path, f"""execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run tellraw {selector} [{{"text":"{ok_message}","color":"green"}}]""")
+	write_function(path, f"""execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 0 run tellraw {selector} [{{"text":"{error_message}","color":"red"}}]""")
+	write_function(path, f"""execute if score @s {ns}.trigger.shop matches {counter + SELL_OFFSET} if score #success {ns}.data matches 1.. run tellraw {selector} [{{"text":"{sell_message(data, upgrade_name, lang_id)}","color":"green"}}]""")
 
-		for level in range(len(data["upgrades"]) + 1):
-			tellraw_json: list[JsonDict] = level_tellraw(data, level, upgrade_name, lang_id, buy_text, counter)
-			is_max: str = ".." if level == len(data["upgrades"]) else ""
-			if shop_name != "sheepwars":
-				write_function(path, f"execute if score @s {ns}.{shop_name}.{upgrade_id} matches {level}{is_max} run tellraw {selector} {stp.json_dump(tellraw_json, max_level=0)[:-1]}")
-				continue
+	for level in range(len(data["upgrades"]) + 1):
+		tellraw_json: list[JsonDict] = level_tellraw(data, level, upgrade_name, lang_id, buy_text, counter)
+		is_max: str = ".." if level == len(data["upgrades"]) else ""
+		if shop_name != "sheepwars":
+			write_function(path, f"execute if score @s {ns}.{shop_name}.{upgrade_id} matches {level}{is_max} run tellraw {selector} {stp.json_dump(tellraw_json, max_level=0)[:-1]}")
+			continue
 
-			kit_matches: str = f"score @s {ns}.sheepwars.chosen_kit matches {counter - mini} if score @s {ns}.sheepwars.{upgrade_id} matches {level}{is_max}"
-			write_kit_tellraws(path, selector, tellraw_json, kit_matches, counter + SHEEPWARS_KIT_OFFSET, lang_id)
+		kit_matches: str = f"score @s {ns}.sheepwars.chosen_kit matches {counter - mini} if score @s {ns}.sheepwars.{upgrade_id} matches {level}{is_max}"
+		write_kit_tellraws(path, selector, tellraw_json, kit_matches, counter + SHEEPWARS_KIT_OFFSET, lang_id)
 
 
 def write_kit_tellraws(path: str, selector: str, tellraw_json: list[JsonDict], kit_matches: str, choose_trigger: int, lang_id: str) -> None:
@@ -124,7 +129,7 @@ def level_tellraw(data: JsonDict, level: int, upgrade_name: str, lang_id: str, b
 	Args:
 		level:    Levels the player owns, from 0 to len(data["upgrades"]) for the maxed out line.
 		buy_text: Hover text of the buy button, where X is replaced by the price.
-		counter:  Trigger value that buys a level; counter + 10000 sells one back.
+		counter:  Trigger value that buys a level; counter + SELL_OFFSET sells one back.
 	"""
 	ns: str = Mem.ctx.project_id
 	upgrades: list[JsonDict] = data["upgrades"]
@@ -138,7 +143,7 @@ def level_tellraw(data: JsonDict, level: int, upgrade_name: str, lang_id: str, b
 	if level > 0:
 		previous: JsonDict = upgrades[level - 1]
 		downgrade_hover_text: str = previous["hover_text"].get(lang_id, previous["hover_text"].get("en", "")).replace("->", "<-")
-		append_sell_button(tellraw_json, downgrade_hover_text, SELL_TEXT[lang_id], int(previous["price"] * REFUND_PERCENTAGE), counter + 10000, lang_id)
+		append_sell_button(tellraw_json, downgrade_hover_text, SELL_TEXT[lang_id], int(previous["price"] * REFUND_PERCENTAGE), counter + SELL_OFFSET, lang_id)
 
 	if price <= 0:
 		tellraw_json.append({"text":" [+]","color":"gray"})
