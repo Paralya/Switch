@@ -1,11 +1,13 @@
 
 # Imports
 import glob
+import itertools
+import json
 import os
 
 import stouputils as stp
 from beet import Sound, Structure
-from stewbeet import Mem, write_advancement, write_function
+from stewbeet import JsonDict, Mem, write_advancement, write_function
 
 ROOT: str = stp.get_root_path(__file__)
 
@@ -117,6 +119,34 @@ tag @s add {ns}.checked
 data modify entity @s Owner set from entity @s Thrower
 data modify entity @s PickupDelay set value 0s
 """)
+
+
+def look_upgrades(looks: list[JsonDict], price_step: int) -> list[JsonDict]:
+	""" Shop ladder levels climbing through `looks` (each with "fr" and "en" names), level k costing k times `price_step`.
+
+	>>> look_upgrades([{"fr": "Bois", "en": "Wood"}, {"fr": "Fer", "en": "Iron"}], price_step=50)
+	[{'price': 50, 'hover_text': {'fr': 'Bois -> Fer', 'en': 'Wood -> Iron'}}]
+	"""
+	return [
+		{"price": price_step * level, "hover_text": {lang: f"{before[lang]} -> {after[lang]}" for lang in ("fr", "en")}}
+		for level, (before, after) in enumerate(itertools.pairwise(looks), start=1)
+	]
+
+
+def write_cosmetic(path: str, objective: str, item: str, styles: list[JsonDict]) -> None:
+	""" Restyle every `item` in the player's inventory or offhand with the components of the shop level or choice their score points at.
+
+	Args:
+		objective: Shop score, as `{ns}.<shop>.<upgrade>`.
+		styles:    Components per score value, the first one also for an unset score. Empty components leave the item as the mode gives it.
+	"""
+	slots: str = f'{{type:"filtered",slot_source:{{type:"group",terms:[{{type:"slot_range",slots:"container.*"}},{{type:"slot_range",slots:"weapon.offhand"}}]}},item_filter:{{items:"{item}"}}}}'
+	for value, components in enumerate(styles):
+		if not components:
+			continue
+		condition: str = f"unless score @s {objective} matches 1.." if value == 0 else f"if score @s {objective} matches {value}"
+		modifier: str = json.dumps({"type": "set_components", "components": components}, ensure_ascii=False)
+		write_function(path, f"execute {condition} run item modify entity @s {slots} {modifier}")
 
 
 def write_time_xp_bar(path: str, seconds: int, points_score: str = "#remaining_time", levels_score: str = "#remaining_time") -> None:

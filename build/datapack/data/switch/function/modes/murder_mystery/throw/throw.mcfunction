@@ -15,5 +15,6 @@ execute anchored eyes positioned ^ ^ ^ run function #bs.raycast:run {with:{block
 data modify storage switch:main Rotation set from entity @s Rotation
 execute rotated ~ 0 run summon armor_stand ^ ^1.5 ^1.5 {Tags:["switch.thrown"],Marker:true,Invisible:true,Passengers:[{id:"item_display",item:{id:"golden_sword",count:1},item_display:"firstperson_righthand",Tags:["switch.thrown"]}]}
 execute as @e[tag=switch.thrown,sort=nearest,limit=2] run data modify entity @s Rotation set from storage switch:main Rotation
+data modify entity @e[type=item_display,tag=switch.thrown,sort=nearest,limit=1] item.components."minecraft:item_model" set from entity @s SelectedItem.components."minecraft:item_model"
 execute as @e[type=item_display,tag=switch.thrown,sort=nearest,limit=1] run data modify entity @s item.components."minecraft:custom_data".destination set from storage switch:temp destination
 

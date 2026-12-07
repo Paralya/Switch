@@ -2,7 +2,8 @@
 # Imports
 from stewbeet import Mem, write_function
 
-from ..emit import write_modes_calls, write_no_drop
+from ..emit import write_cosmetic, write_modes_calls, write_no_drop
+from .shop import BOWS, KNIVES
 from .translations import write_translations
 
 
@@ -155,6 +156,7 @@ execute if score #murder_mystery_seconds {ns}.data matches 0 as @a[scores={{{ns}
 execute if score #murder_mystery_seconds {ns}.data matches 0 as @a[scores={{{ns}.temp.role=2}}] run item replace entity @s hotbar.8 with arrow
 execute if score #murder_mystery_seconds {ns}.data matches 0 as @a[scores={{{ns}.temp.role=3}}] if data entity @s {{SelectedItemSlot:0}} run item replace entity @s hotbar.1 with golden_sword[custom_data={{{ns}:{{murder_knife:true}}}},unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable","minecraft:attribute_modifiers"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.weapon",amount:11111111,operation:"add_value"}}],consumable={{consume_seconds:1024}}]
 execute if score #murder_mystery_seconds {ns}.data matches 0 as @a[scores={{{ns}.temp.role=3}}] unless data entity @s {{SelectedItemSlot:0}} run item replace entity @s hotbar.0 with golden_sword[custom_data={{{ns}:{{murder_knife:true}}}},unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable","minecraft:attribute_modifiers"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.weapon",amount:11111111,operation:"add_value"}}],consumable={{consume_seconds:1024}}]
+execute if score #murder_mystery_seconds {ns}.data matches 0 as @a[scores={{{ns}.temp.role=2..3}}] run function {path}/looks
 execute if score #murder_mystery_seconds {ns}.data matches 0 run scoreboard players set @a[scores={{{ns}.temp.role=3}}] {ns}.temp.throw_reload 0
 
 # Summon gold ingots if low amount (~3 gold per player)
@@ -306,12 +308,17 @@ execute store result entity @s Rotation[0] float 1 run scoreboard players get #r
 execute as @p[gamemode=!spectator,scores={{{ns}.temp.role=1..2}},distance=..1] if data entity @s Inventory[{{id:"minecraft:bow"}}] run clear @s bow
 execute as @p[gamemode=!spectator,scores={{{ns}.temp.role=1..2}},distance=..1] run give @s bow[unbreakable={{}},item_name={{"text":"Arc du Détective","color":"green"}},lore=[{{"text":"5 secondes pour recharger","color":"gray","italic":false}}],custom_data={{{ns}:{{detective_bow:true}}}}]
 execute as @p[gamemode=!spectator,scores={{{ns}.temp.role=1..2}},distance=..1] unless data entity @s Inventory[{{id:"minecraft:arrow"}}] run give @s arrow 1
+execute as @p[gamemode=!spectator,scores={{{ns}.temp.role=1..2}},distance=..1] run function {path}/looks
 function {ns}:modes/murder_mystery/translations/tick_bow
 execute as @p[gamemode=!spectator,scores={{{ns}.temp.role=1..2}},distance=..1] as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
 execute if entity @p[gamemode=!spectator,scores={{{ns}.temp.role=1..2}},distance=..1] run kill @s
 """)
 
 	# /tick_ingot
+	# /looks
+	write_cosmetic(f"{path}/looks", f"{ns}.murder_mystery.knife", "minecraft:golden_sword", [{} if index == 0 else {"minecraft:item_model": knife["model"] if ":" in knife["model"] else f"{ns}:{knife['model']}"} for index, knife in enumerate(KNIVES)])
+	write_cosmetic(f"{path}/looks", f"{ns}.murder_mystery.bow", "minecraft:bow", [{"minecraft:item_model": f"{ns}:{bow['model']}"} if bow["model"] else {} for bow in BOWS])
+
 	write_function(f"{path}/tick_ingot", f"""
 scoreboard players set #count {ns}.data 0
 execute store result score #count {ns}.data run clear @s gold_ingot 0
@@ -319,6 +326,7 @@ execute store result score #count {ns}.data run clear @s gold_ingot 0
 # If count >= 10, give bow and arrow
 execute if score #count {ns}.data matches 10.. run clear @s gold_ingot 10
 execute if score #count {ns}.data matches 10.. unless data entity @s Inventory[{{id:"minecraft:bow"}}] run give @s bow[unbreakable={{}}]
+execute if score #count {ns}.data matches 10.. run function {path}/looks
 execute if score #count {ns}.data matches 10.. run give @s arrow
 execute if score #count {ns}.data matches 10.. run scoreboard players add @s {ns}.temp.nb_arrows_get 1
 execute unless score #test_mode {ns}.data matches 1 if score #count {ns}.data matches 10.. if score @s {ns}.temp.nb_arrows_get matches 2.. run advancement grant @s only {ns}:visible/34
@@ -568,6 +576,7 @@ execute anchored eyes positioned ^ ^ ^ run function #bs.raycast:run {{with:{{blo
 data modify storage {ns}:main Rotation set from entity @s Rotation
 execute rotated ~ 0 run summon armor_stand ^ ^1.5 ^1.5 {{Tags:["{ns}.thrown"],Marker:true,Invisible:true,Passengers:[{{id:"item_display",item:{{id:"golden_sword",count:1}},item_display:"firstperson_righthand",Tags:["{ns}.thrown"]}}]}}
 execute as @e[tag={ns}.thrown,sort=nearest,limit=2] run data modify entity @s Rotation set from storage {ns}:main Rotation
+data modify entity @e[type=item_display,tag={ns}.thrown,sort=nearest,limit=1] item.components."minecraft:item_model" set from entity @s SelectedItem.components."minecraft:item_model"
 execute as @e[type=item_display,tag={ns}.thrown,sort=nearest,limit=1] run data modify entity @s item.components."minecraft:custom_data".destination set from storage {ns}:temp destination
 """)
 

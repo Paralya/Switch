@@ -13,6 +13,7 @@ scoreboard objectives add switch.infected.zombie_strength dummy
 scoreboard objectives add switch.infected.zombie_jump dummy
 scoreboard objectives add switch.spleef.snow_block dummy
 scoreboard objectives add switch.spleef.powder_snow dummy
+scoreboard objectives add switch.spleef.shovel dummy
 scoreboard objectives add switch.sheepwars.chosen_kit dummy
 scoreboard objectives add switch.sheepwars.kit_health dummy
 scoreboard objectives add switch.sheepwars.kit_bow dummy
@@ -39,4 +40,10 @@ scoreboard objectives add switch.de_a_coudre.firework_color.white dummy
 scoreboard objectives add switch.de_a_coudre.firework_color.tricolour dummy
 scoreboard objectives add switch.de_a_coudre.firework_color.rainbow dummy
 scoreboard objectives add switch.de_a_coudre.firework_shape dummy
+scoreboard objectives add switch.fish_fight.fish dummy
+scoreboard objectives add switch.murder_mystery.knife dummy
+scoreboard objectives add switch.murder_mystery.bow dummy
+scoreboard objectives add switch.murder_mystery.bow.stardust dummy
+scoreboard objectives add switch.murder_mystery.bow.awakened_stardust dummy
+scoreboard objectives add switch.murder_mystery.bow.ultimate dummy
 

@@ -16,6 +16,7 @@ scoreboard players add @s switch.infected.zombie_strength 0
 scoreboard players add @s switch.infected.zombie_jump 0
 scoreboard players add @s switch.spleef.snow_block 0
 scoreboard players add @s switch.spleef.powder_snow 0
+scoreboard players add @s switch.spleef.shovel 0
 scoreboard players add @s switch.sheepwars.chosen_kit 0
 scoreboard players add @s switch.sheepwars.kit_health 0
 scoreboard players add @s switch.sheepwars.kit_bow 0
@@ -42,4 +43,10 @@ scoreboard players add @s switch.de_a_coudre.firework_color.white 0
 scoreboard players add @s switch.de_a_coudre.firework_color.tricolour 0
 scoreboard players add @s switch.de_a_coudre.firework_color.rainbow 0
 scoreboard players add @s switch.de_a_coudre.firework_shape 0
+scoreboard players add @s switch.fish_fight.fish 0
+scoreboard players add @s switch.murder_mystery.knife 0
+scoreboard players add @s switch.murder_mystery.bow 0
+scoreboard players add @s switch.murder_mystery.bow.stardust 0
+scoreboard players add @s switch.murder_mystery.bow.awakened_stardust 0
+scoreboard players add @s switch.murder_mystery.bow.ultimate 0
 

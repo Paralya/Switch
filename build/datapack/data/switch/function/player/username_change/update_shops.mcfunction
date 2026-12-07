@@ -18,6 +18,7 @@ $scoreboard players operation $(username) switch.infected.zombie_strength = $(ol
 $scoreboard players operation $(username) switch.infected.zombie_jump = $(old_username) switch.infected.zombie_jump
 $scoreboard players operation $(username) switch.spleef.snow_block = $(old_username) switch.spleef.snow_block
 $scoreboard players operation $(username) switch.spleef.powder_snow = $(old_username) switch.spleef.powder_snow
+$scoreboard players operation $(username) switch.spleef.shovel = $(old_username) switch.spleef.shovel
 $scoreboard players operation $(username) switch.sheepwars.chosen_kit = $(old_username) switch.sheepwars.chosen_kit
 $scoreboard players operation $(username) switch.sheepwars.kit_health = $(old_username) switch.sheepwars.kit_health
 $scoreboard players operation $(username) switch.sheepwars.kit_bow = $(old_username) switch.sheepwars.kit_bow
@@ -44,4 +45,10 @@ $scoreboard players operation $(username) switch.de_a_coudre.firework_color.whit
 $scoreboard players operation $(username) switch.de_a_coudre.firework_color.tricolour = $(old_username) switch.de_a_coudre.firework_color.tricolour
 $scoreboard players operation $(username) switch.de_a_coudre.firework_color.rainbow = $(old_username) switch.de_a_coudre.firework_color.rainbow
 $scoreboard players operation $(username) switch.de_a_coudre.firework_shape = $(old_username) switch.de_a_coudre.firework_shape
+$scoreboard players operation $(username) switch.fish_fight.fish = $(old_username) switch.fish_fight.fish
+$scoreboard players operation $(username) switch.murder_mystery.knife = $(old_username) switch.murder_mystery.knife
+$scoreboard players operation $(username) switch.murder_mystery.bow = $(old_username) switch.murder_mystery.bow
+$scoreboard players operation $(username) switch.murder_mystery.bow.stardust = $(old_username) switch.murder_mystery.bow.stardust
+$scoreboard players operation $(username) switch.murder_mystery.bow.awakened_stardust = $(old_username) switch.murder_mystery.bow.awakened_stardust
+$scoreboard players operation $(username) switch.murder_mystery.bow.ultimate = $(old_username) switch.murder_mystery.bow.ultimate
 

@@ -27,6 +27,10 @@
 #			switch:shop/spleef {amount:200}
 #			switch:shop/spleef {amount:250}
 #			switch:shop/spleef {amount:300}
+#			switch:shop/spleef {amount:350}
+#			switch:shop/spleef {amount:400}
+#			switch:shop/spleef {amount:450}
+#			switch:shop/spleef {amount:500}
 #			switch:shop/sheepwars {amount:100}
 #			switch:shop/sheepwars {amount:150}
 #			switch:shop/sheepwars {amount:200}
@@ -45,6 +49,21 @@
 #			switch:shop/de_a_coudre {amount:500}
 #			switch:shop/de_a_coudre {amount:200}
 #			switch:shop/de_a_coudre {amount:400}
+#			switch:shop/fish_fight {amount:100}
+#			switch:shop/fish_fight {amount:200}
+#			switch:shop/fish_fight {amount:300}
+#			switch:shop/fish_fight {amount:400}
+#			switch:shop/fish_fight {amount:500}
+#			switch:shop/murder_mystery {amount:50}
+#			switch:shop/murder_mystery {amount:100}
+#			switch:shop/murder_mystery {amount:150}
+#			switch:shop/murder_mystery {amount:200}
+#			switch:shop/murder_mystery {amount:250}
+#			switch:shop/murder_mystery {amount:300}
+#			switch:shop/murder_mystery {amount:350}
+#			switch:shop/murder_mystery {amount:400}
+#			switch:shop/murder_mystery {amount:450}
+#			switch:shop/murder_mystery {amount:500}
 #
 # @args		amount (int)
 #

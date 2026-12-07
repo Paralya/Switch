@@ -4,7 +4,8 @@
 from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem
-from ..emit import write_modes_calls, write_no_drop
+from ..emit import write_cosmetic, write_modes_calls, write_no_drop
+from .shop import FISHES
 from .translations import write_translations
 
 
@@ -175,6 +176,7 @@ effect give @s instant_health 4 5 true
 
 # replace tropical fish knockback 1 rename "Fishy Fish"
 execute unless items entity @s container.* tropical_fish run give @s tropical_fish[enchantments={{"minecraft:knockback":2,"minecraft:sharpness":2}},item_name={{"text":"Fishy Fish","color":"aqua"}}] 42
+function {path}/fish_look
 execute if score #TEAM_FISH {ns}.data matches 0 run give @s white_concrete 6
 execute if score #TEAM_FISH {ns}.data matches 1 run give @s[team={ns}.temp.blue] blue_concrete 6 
 execute if score #TEAM_FISH {ns}.data matches 1 run give @s[team={ns}.temp.red] red_concrete 6 
@@ -199,6 +201,7 @@ execute if score #pearls_count {ns}.data matches 3 run give @s ender_pearl 3
 execute if score #pearls_count {ns}.data matches 4 run give @s ender_pearl 2
 execute if score #pearls_count {ns}.data matches 5 run give @s ender_pearl 1
 """).write(f"{path}/give_items")
+	write_cosmetic(f"{path}/fish_look", f"{ns}.fish_fight.fish", "minecraft:tropical_fish", [{"minecraft:item_model": fish["model"]} for fish in FISHES])
 
 	# /give_tnt
 	write_function(f"{path}/give_tnt", """

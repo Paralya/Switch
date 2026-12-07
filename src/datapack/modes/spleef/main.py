@@ -3,7 +3,8 @@
 from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem, ScoreCount
-from ..emit import write_modes_calls
+from ..emit import write_cosmetic, write_modes_calls
+from .shop import SHOVELS
 from .translations import write_translations
 
 
@@ -129,7 +130,11 @@ execute if score @s {ns}.spleef.powder_snow matches 4.. run data modify block 0 
 		KitItem(item="snow_block", slot="hotbar.8",
 			count=ScoreCount(objective=f"{ns}.spleef.snow_block", base=4, step=1, levels=7)),
 		KitItem(slot="hotbar.7", from_block="0 10 0 container.1", match="white_shulker_box"),
-	), post="\nsetblock 0 10 0 air").write(f"{path}/give_items")
+	), post=f"\nsetblock 0 10 0 air\nfunction {path}/shovel_look").write(f"{path}/give_items")
+	write_cosmetic(f"{path}/shovel_look", f"{ns}.spleef.shovel", "minecraft:diamond_shovel", [
+		{"minecraft:item_model": look["model"] if ":" in look["model"] else f"{ns}:{look['model']}", "minecraft:item_name": look["en"]}
+		for look in SHOVELS
+	])
 
 	# /joined
 	write_function(f"{path}/joined", f"""

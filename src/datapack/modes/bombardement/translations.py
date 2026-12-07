@@ -33,3 +33,4 @@ execute if entity @s[gamemode=!spectator] run tellraw @a[scores={{{ns}.lang=1}},
 			lines.append(f'{base} unless data storage {ns}:records bombardement.runners_up[0] run {tellraw} {head}{tail}')
 			lines.append(f'{base} if data storage {ns}:records bombardement.runners_up[0] run {tellraw} {head},{{"text":"{thanks}","color":"gray"}},{helpers}{tail}')
 	write_function(f"{path}/record_tellraw", "\n" + "\n".join(lines) + "\n")
+
