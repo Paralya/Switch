@@ -5,6 +5,7 @@ from stewbeet import Mem, write_function
 
 from .._common.main import RANKING_TEAMS
 from ..emit import write_modes_calls, write_time_xp_bar
+from .shop import BOATS, KARTS
 from .translations import write_translations
 
 # Constants
@@ -386,10 +387,24 @@ kill @e[type=marker,tag={ns}.selected_map]
 function {ns}:maps/load_gamemode
 
 # Summon vehicles or give items depending on the map type
-execute if score #map_type {ns}.data matches 0 as @a[tag=!detached] at @s run function shopping_kart:kart/summon
+scoreboard players set #lock_model shopping_kart.data 1
+execute if score #map_type {ns}.data matches 0 as @a[tag=!detached] at @s run function {path}/summon_kart
 execute if score #map_type {ns}.data matches 0 run tag @e[tag=shopping_kart.kart] add {ns}.vehicle
-execute if score #map_type {ns}.data matches 1 as @a[tag=!detached] at @s run summon minecraft:bamboo_chest_raft ~ ~ ~ {{Tags:["{ns}.vehicle"]}}
+execute if score #map_type {ns}.data matches 1 as @a[tag=!detached] at @s run function {path}/summon_boat
 execute if score #map_type {ns}.data matches 1 as @a[tag=!detached] at @s run tp @n[tag={ns}.vehicle] ~ ~ ~ ~ ~
+""")
+
+	# /summon_kart and /summon_boat, in the look the player wears from the shop (ShoppingKart's own model trigger is locked above)
+	write_function(f"{path}/summon_kart", "\n".join(
+		f"execute if score @s {ns}.race.kart matches {'..0' if index == 0 else index} run scoreboard players set @s shopping_kart.current_model {kart['model']}"
+		for index, kart in enumerate(KARTS)
+	) + "\nfunction shopping_kart:kart/switch_model/summon_new_kart")
+	write_function(f"{path}/summon_boat", "\n".join(
+		f"execute if score @s {ns}.race.boat matches {'..0' if index == 0 else index} run summon {boat['entity']} ~ ~ ~ {{Tags:[\"{ns}.vehicle\"]}}"
+		for index, boat in enumerate(BOATS)
+	))
+
+	write_function(f"{path}/give_items", f"""
 
 # Set up hotbar inventory
 execute as @a[tag=!detached] at @s run function {ns}:modes/race/advancements/inventory_changed_confirm

@@ -32,6 +32,10 @@ execute if score @s switch.trigger.shop matches 8000..8999 run function switch:s
 execute if score @s switch.trigger.shop matches 108000..108999 run function switch:shop/murder_mystery
 execute if score @s switch.trigger.shop matches 208000..208999 run function switch:shop/murder_mystery
 execute if score @s switch.trigger.shop matches 308000..308999 run function switch:shop/murder_mystery
+execute if score @s switch.trigger.shop matches 9000..9999 run function switch:shop/race
+execute if score @s switch.trigger.shop matches 109000..109999 run function switch:shop/race
+execute if score @s switch.trigger.shop matches 209000..209999 run function switch:shop/race
+execute if score @s switch.trigger.shop matches 309000..309999 run function switch:shop/race
 
 # Tutorial thing
 execute if score @s switch.tutorial matches 4 if score @s switch.money matches ..99 run scoreboard players set @s switch.tutorial 5

@@ -64,6 +64,9 @@
 #			switch:shop/murder_mystery {amount:400}
 #			switch:shop/murder_mystery {amount:450}
 #			switch:shop/murder_mystery {amount:500}
+#			switch:shop/race {amount:100}
+#			switch:shop/race {amount:250}
+#			switch:shop/race {amount:500}
 #
 # @args		amount (int)
 #
