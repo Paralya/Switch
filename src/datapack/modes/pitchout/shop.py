@@ -17,6 +17,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a durability level of your leather boots!"
 		},
 		"upgrade_name": {"fr": "Bottes en cuir", "en": "Leather boots"},
+		"icons": ["minecraft:leather_boots"],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "5 -> 20 de durabilité", "en": "5 -> 20 durability"}},
 			{"price": 100, "hover_text": {"fr": "20 -> 30 de durabilité", "en": "20 -> 30 durability"}},
@@ -39,6 +40,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a durability level of your ender pearls!"
 		},
 		"upgrade_name": {"fr": "Perles de l'end", "en": "Ender pearls"},
+		"icons": ["minecraft:ender_pearl"],
 		"upgrades": [
 			{"price": 80, "hover_text": {"fr": "3 -> 4 ender pearls", "en": "3 -> 4 ender pearls"}},
 			{"price": 160, "hover_text": {"fr": "4 -> 5 ender pearls", "en": "4 -> 5 ender pearls"}},

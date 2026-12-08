@@ -67,6 +67,12 @@
 #			switch:shop/race {amount:100}
 #			switch:shop/race {amount:250}
 #			switch:shop/race {amount:500}
+#			switch:shop/cosmetics {amount:250}
+#			switch:shop/cosmetics {amount:500}
+#			switch:shop/cosmetics {amount:100}
+#			switch:shop/cosmetics {amount:300}
+#			switch:shop/cosmetics {amount:200}
+#			switch:shop/cosmetics {amount:400}
 #
 # @args		amount (int)
 #

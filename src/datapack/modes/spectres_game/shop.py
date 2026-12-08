@@ -24,6 +24,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of arrows for your Spectre class!"
 		},
 		"upgrade_name": {"fr": "Nombre de fleches (spectre)", "en": "Number of arrows (spectre)"},
+		"icons": ["minecraft:arrow"],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "24 -> 26 fleches", "en": "24 -> 26 arrows"}},
 			{"price": 100, "hover_text": {"fr": "26 -> 28 fleches", "en": "26 -> 28 arrows"}},
@@ -50,6 +51,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of TNT for your Spectre class!"
 		},
 		"upgrade_name": {"fr": "Nombre de TNT (spectre)", "en": "Number of TNT (spectre)"},
+		"icons": ["minecraft:tnt"],
 		"upgrades": TNT_UPGRADES,
 	},
 	"vi_arrows": {
@@ -66,6 +68,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of arrows for your Visible class!"
 		},
 		"upgrade_name": {"fr": "Nombre de fleches (visible)", "en": "Number of arrows (visible)"},
+		"icons": ["minecraft:arrow"],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "16 -> 18 fleches", "en": "16 -> 18 arrows"}},
 			{"price": 100, "hover_text": {"fr": "18 -> 20 fleches", "en": "18 -> 20 arrows"}},
@@ -91,6 +94,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of TNT for your Visible class!"
 		},
 		"upgrade_name": {"fr": "Nombre de TNT (visible)", "en": "Number of TNT (visible)"},
+		"icons": ["minecraft:tnt"],
 		"upgrades": TNT_UPGRADES,
 	},
 }

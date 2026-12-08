@@ -21,6 +21,7 @@ SHOP: JsonDict = {
 		"error_messages": {"fr": "Vous n'avez pas assez d'argent pour améliorer votre poisson !", "en": "You don't have enough money to upgrade your fish!"},
 		"downgrade_message": {"fr": "Vous avez vendu un niveau de votre poisson !", "en": "You have sold a level of your fish!"},
 		"upgrade_name": {"fr": "Poisson", "en": "Fish"},
+		"icons": [fish["model"] for fish in FISHES],
 		"upgrades": look_upgrades(FISHES, price_step=100),
 	},
 }

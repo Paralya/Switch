@@ -5,6 +5,7 @@
 #
 # @within	switch:player/joined
 #			switch:player/tutorial/second
+#			switch:shop/trigger
 #
 
 scoreboard players add @s switch.pitchout.boots 0
@@ -105,4 +106,28 @@ scoreboard players add @s switch.race.boat.dark_oak 0
 scoreboard players add @s switch.race.boat.mangrove 0
 scoreboard players add @s switch.race.boat.cherry 0
 scoreboard players add @s switch.race.boat.pale_oak 0
+scoreboard players add @s switch.cosmetics.hat 0
+scoreboard players add @s switch.cosmetics.hat.horns 0
+scoreboard players add @s switch.cosmetics.hat.small_horns 0
+scoreboard players add @s switch.cosmetics.hat.sombrero 0
+scoreboard players add @s switch.cosmetics.hat.toque 0
+scoreboard players add @s switch.cosmetics.hat.visiere 0
+scoreboard players add @s switch.cosmetics.hat.mask_re2 0
+scoreboard players add @s switch.cosmetics.hat.abyssion_crown 0
+scoreboard players add @s switch.cosmetics.hat.rat 0
+scoreboard players add @s switch.cosmetics.hat.rat_chef 0
+scoreboard players add @s switch.cosmetics.victory_color 0
+scoreboard players add @s switch.cosmetics.victory_color.red 0
+scoreboard players add @s switch.cosmetics.victory_color.orange 0
+scoreboard players add @s switch.cosmetics.victory_color.yellow 0
+scoreboard players add @s switch.cosmetics.victory_color.lime 0
+scoreboard players add @s switch.cosmetics.victory_color.cyan 0
+scoreboard players add @s switch.cosmetics.victory_color.light_blue 0
+scoreboard players add @s switch.cosmetics.victory_color.purple 0
+scoreboard players add @s switch.cosmetics.victory_color.magenta 0
+scoreboard players add @s switch.cosmetics.victory_color.pink 0
+scoreboard players add @s switch.cosmetics.victory_color.white 0
+scoreboard players add @s switch.cosmetics.victory_color.tricolour 0
+scoreboard players add @s switch.cosmetics.victory_color.rainbow 0
+scoreboard players add @s switch.cosmetics.victory_shape 0
 

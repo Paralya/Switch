@@ -105,8 +105,8 @@ data modify storage switch:main ParalyaPvPNewEN set value {"text":"[PvP 1.9+ : N
 
 # Sapphire icon
 # Example: tellraw @s {"nbt":"SapphireFR","storage":"switch:main","interpret":true}
-data modify storage switch:main SapphireFR set value {"text":"S","color":"#E4ECF7","font":"switch:main","hover_event":{"action":"show_text","value":{"text":"Saphirs","color":"#2E9BFF"}}}
-data modify storage switch:main SapphireEN set value {"text":"S","color":"#E4ECF7","font":"switch:main","hover_event":{"action":"show_text","value":{"text":"Sapphires","color":"#2E9BFF"}}}
+data modify storage switch:main SapphireFR set value {"text": "耣","font": "switch:renders","color":"#FFFFFF","hover_event":{"action":"show_text","value":{"text":"Saphirs","color":"#2E9BFF"}}}
+data modify storage switch:main SapphireEN set value {"text": "耣","font": "switch:renders","color":"#FFFFFF","hover_event":{"action":"show_text","value":{"text":"Sapphires","color":"#2E9BFF"}}}
 
 # Setup stats storage if needed
 execute unless data storage switch:stats all run data modify storage switch:stats all set value {player:{total_played:[],total_wins:[],total_kills:[],total_deaths:[],total_money:[],played_win_ratio:[],advancement_count:[]},modes:{}}

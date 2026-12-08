@@ -1,0 +1,71 @@
+""" Hats of the cosmetics shop: items worn on the head, put back every second on a free head, and kept off where a helmet or invisibility matters. """
+# Imports
+import stouputils as stp
+from stewbeet import Item, JsonDict, Mem, write_function
+
+# Constants
+HATS: list[JsonDict] = [
+	{"id": "none", "name": {"fr": "Aucun", "en": "None"}, "price": 0, "icon": "minecraft:barrier"},
+	{"id": "horns", "name": {"fr": "Cornes", "en": "Horns"}, "price": 250, "icon": "horns"},
+	{"id": "small_horns", "name": {"fr": "Petites cornes", "en": "Small Horns"}, "price": 250, "icon": "small_horns"},
+	{"id": "sombrero", "name": {"fr": "Sombrero", "en": "Sombrero"}, "price": 250, "credit": "Fhara", "icon": "sombrero"},
+	{"id": "toque", "name": {"fr": "Toque", "en": "Chef's Hat"}, "price": 250, "credit": "Tata_Mymy", "icon": "toque"},
+	{"id": "visiere", "name": {"fr": "Visière", "en": "Visor"}, "price": 250, "credit": "Fhara", "icon": "visiere"},
+	{"id": "mask_re2", "name": {"fr": "Masque RE2", "en": "RE2 Mask"}, "price": 250, "credit": "Akwaden", "icon": "mask_re2"},
+	{"id": "abyssion_crown", "name": {"fr": "Couronne d'Abyssion", "en": "Abyssion Crown"}, "price": 500, "icon": "abyssion_crown"},
+	{"id": "rat", "name": {"fr": "Rat gris", "en": "Grey Rat"}, "price": 250, "icon": "rat"},
+	{"id": "rat_chef", "name": {"fr": "Rat cuisinier", "en": "Chef Rat"}, "price": 500, "icon": "rat_chef"},
+]
+""" Hat choices, the first one free and wearing nothing. Models and textures come from Survisland, in assets/models/hats and assets/textures/hats. """
+
+HATLESS_MODES: tuple[str, ...] = (
+	"beat_the_kings", "capture_the_flag", "laser_game", "protect_the_king", "rush_the_flag", "rush_the_point", "traitors_game",
+	"cigogne", "one_shot", "spectres_game",
+)
+""" Modes that give a helmet, then the ones that make players invisible: a hat there would hide a team or give a player away. """
+
+
+# Functions
+def setup_hat_items() -> None:
+	""" Add every hat to the definitions, cursed so it can be neither taken off nor dropped. """
+	ns: str = Mem.ctx.project_id
+	models: str = f"{Mem.ctx.directory}/assets/models/hats"
+	for hat in HATS[1:]:
+		if hat["id"] == "small_horns":
+			model: JsonDict = {"parent": f"{ns}:item/horns", "textures": dict.fromkeys(("0", "particle"), f"{ns}:item/horns"), "display": {"head": {"translation": [0, 10, -4], "scale": [0.75, 0.75, 0.75]}}}
+		else:
+			model = stp.json_load(f"{models}/{hat['id']}.json")
+			model["textures"] = dict.fromkeys(model["textures"], f"{ns}:item/{hat['id']}")
+		components: JsonDict = {
+			"item_name": hat["name"]["en"],
+			"max_stack_size": 1,
+			"equippable": {"slot": "head"},
+			"enchantments": {"binding_curse": 1, "vanishing_curse": 1},
+			"enchantment_glint_override": False,
+			"custom_data": {ns: {"hat": True}},
+		}
+		if "credit" in hat:
+			components["lore"] = [{"text": f"Made by {hat['credit']}", "color": "gold", "italic": False}]
+		Item(id=hat["id"], components=components, override_model=model)
+
+
+def write_hats() -> None:
+	""" Write the per-second hat loop and the wearing of the hat chosen in the shop. """
+	ns: str = Mem.ctx.project_id
+	worn: str = f"{ns}.cosmetics.hat"
+	hat: str = f"*[custom_data~{{{ns}:{{hat:true}}}}]"
+	hidden: str = "\n".join(f'execute if data storage {ns}:main {{current_game:"{mode}"}} run return 1' for mode in HATLESS_MODES)
+	write_function(f"{ns}:cosmetics/hats/hidden", f"{hidden}\nreturn fail")
+	write_function(f"{ns}:cosmetics/hats/take_off", f"execute as @a if items entity @s armor.head {hat} run item replace entity @s armor.head with air")
+	write_function(f"{ns}:cosmetics/hats/second", f"""
+execute if score #engine_state {ns}.data matches 3 if function {ns}:cosmetics/hats/hidden run return run function {ns}:cosmetics/hats/take_off
+
+# A head holding anything but a hat, such as a mode's helmet, keeps it
+execute as @a[gamemode=!spectator] unless items entity @s armor.head *[!custom_data~{{{ns}:{{hat:true}}}}] run function {ns}:cosmetics/hats/wear
+""")
+	wear: str = "\n".join(f"execute if score @s {worn} matches {k} run loot replace entity @s armor.head loot {ns}:i/{choice['id']}" for k, choice in enumerate(HATS) if k)
+	write_function(f"{ns}:cosmetics/hats/wear", f"""
+execute unless score @s {worn} matches 1.. if items entity @s armor.head * run return run item replace entity @s armor.head with air
+{wear}
+""")
+

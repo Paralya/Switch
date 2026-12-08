@@ -13,6 +13,7 @@ from .shared_memory import (
 	REFUND_PERCENTAGE,
 	SELL_OFFSET,
 	SHEEPWARS_KIT_OFFSET,
+	STAR,
 	TRIGGER_PATH,
 	USERNAME_CHANGE_PATH,
 	VIEW_OFFSET,
@@ -140,6 +141,9 @@ def generate_trigger() -> None:
 	""" Generate the trigger function """
 	ns: str = Mem.ctx.project_id
 	write_function(f"{ns}:{TRIGGER_PATH}", f"""
+# A shop added since the player joined has no scores yet, and its lines test them
+function {ns}:{INITIALIZE_SHOP_SCORES_PATH}
+
 # Global shop trigger
 scoreboard players set #success {ns}.data 0
 execute if score @s {ns}.trigger.shop matches 1..99 run function {ns}:shop/global
@@ -179,13 +183,16 @@ def general_translations() -> None:
 # {lang_name}
 tellraw {selector} [{{"text":"[","color":"#1b1796"}},{{"text":"{label.replace('X', 'Switch')}","color":"blue"}},{{"text":"]","color":"#1b1796"}},{{"text":" - ","color":"blue"}},{{"score":{{"name":"@s","objective":"{ns}.money"}},"color":"blue","underlined":true}},{json.dumps(get_money()[lang_id])},{{"text":"\\n"}}]
 """)
-		# For each shop, write the access text
-		for i, shop_name in enumerate(ordered_shops()):
+		# For each shop, write the access text, the cosmetics shop of the whole server first
+		for i, shop_name in sorted(enumerate(ordered_shops()), key=lambda shop: shop[1] != "cosmetics"):
 			mini: int = get_shop_range(i)[0]
+			is_switch: bool = shop_name == "cosmetics"
+			dark, light = ("#B8860B", "gold") if is_switch else ("#1b1796", "blue")
+			name: JsonDict = shop_label("X", shop_name, lang_id, light)
 			line: list[JsonDict] = [
-				{"text": "➤ ", "color": "#1b1796", "click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {mini}"},
+				{"text": "➤ ", "color": dark, "click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {mini}"},
 					"hover_event": {"action": "show_text", "value": shop_label(access_text, shop_name, lang_id, "gray")}},
-				{"text": "[", "color": "#1b1796"}, shop_label("X", shop_name, lang_id, "blue"), {"text": "]", "color": "#1b1796"},
+				{"text": "[", "color": dark}, {"text": f"{STAR} ", "color": "yellow", "extra": [name, f" {STAR}"]} if is_switch else name, {"text": "]", "color": dark},
 			]
 			write_function(path, f"tellraw {selector} {json.dumps(line, ensure_ascii=False)}")
 

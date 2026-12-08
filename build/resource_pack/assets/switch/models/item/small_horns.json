@@ -1,0 +1,10 @@
+{
+	"parent": "switch:item/horns",
+	"textures": {
+		"0": "switch:item/horns",
+		"particle": "switch:item/horns"
+	},
+	"display": {
+		"head": {"translation": [0,10,-4],"scale": [0.75,0.75,0.75]}
+	}
+}

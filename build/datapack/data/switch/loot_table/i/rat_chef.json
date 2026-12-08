@@ -1,0 +1,49 @@
+{
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:recovery_compass",
+					"modifier": [
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:item_name": "Chef Rat",
+								"minecraft:max_stack_size": 1,
+								"minecraft:equippable": {
+									"slot": "head"
+								},
+								"minecraft:enchantments": {
+									"binding_curse": 1,
+									"vanishing_curse": 1
+								},
+								"minecraft:enchantment_glint_override": false,
+								"minecraft:custom_data": {
+									"switch": {
+										"hat": true,
+										"rat_chef": true
+									},
+									"smithed": {
+										"id": "switch:rat_chef",
+										"origin": "switch",
+										"ignore": {"functionality": true,"crafting": true}
+									}
+								},
+								"minecraft:item_model": "switch:rat_chef",
+								"minecraft:lore": [
+									[
+										"",
+										{"text": "ꀁ","color": "#E4ECF7","italic": false,"font": "switch:tooltip"},
+										{"text": "뀁Switch","italic": false,"color": "#E4ECF7","font": "switch:tooltip"}
+									]
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

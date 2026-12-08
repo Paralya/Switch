@@ -17,6 +17,7 @@ from .shared_memory import (
 	first_counters,
 	get_money,
 	get_shop_range,
+	icon,
 	shop_label,
 )
 
@@ -125,7 +126,7 @@ def sell_message(data: JsonDict, upgrade_name: str, lang_id: str) -> str:
 
 
 def level_tellraw(data: JsonDict, level: int, upgrade_name: str, lang_id: str, buy_text: str, counter: int) -> list[JsonDict]:
-	""" The shop line of an upgrade for a player at `level`: name, stars, then the sell [-] and buy [+] buttons.
+	""" The shop line of an upgrade for a player at `level`: the picture of that level from data["icons"] (the last one past its end), name, stars, then the sell [-] and buy [+] buttons.
 
 	Args:
 		level:    Levels the player owns, from 0 to len(data["upgrades"]) for the maxed out line.
@@ -135,7 +136,9 @@ def level_tellraw(data: JsonDict, level: int, upgrade_name: str, lang_id: str, b
 	ns: str = Mem.ctx.project_id
 	upgrades: list[JsonDict] = data["upgrades"]
 	price: int = upgrades[level]["price"] if level < len(upgrades) else -1
-	tellraw_json: list[JsonDict] = [{"text": upgrade_name, "color": "aqua"}, {"text": " | ", "bold": True, "color": "dark_gray"}]
+	icons: list[str] = data["icons"]
+	name: JsonDict = {"text": "", "color": "aqua", "extra": [icon(icons[min(level, len(icons) - 1)]), f" {upgrade_name}"]}
+	tellraw_json: list[JsonDict] = [name, {"text": " | ", "bold": True, "color": "dark_gray"}]
 	if price > 0:
 		tellraw_json += [{"text": STAR * level, "color": "yellow"}, {"text": STAR * (len(upgrades) - level), "color": "gray"}]
 	else:

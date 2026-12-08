@@ -261,7 +261,16 @@
 				"switch:i/zombie_head",
 				"switch:i/zombie_chest",
 				"switch:i/zombie_legs",
-				"switch:i/zombie_feet"
+				"switch:i/zombie_feet",
+				"switch:i/horns",
+				"switch:i/small_horns",
+				"switch:i/sombrero",
+				"switch:i/toque",
+				"switch:i/visiere",
+				"switch:i/mask_re2",
+				"switch:i/abyssion_crown",
+				"switch:i/rat",
+				"switch:i/rat_chef"
 			]
 		}
 	]

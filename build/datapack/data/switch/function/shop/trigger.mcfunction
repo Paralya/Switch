@@ -6,6 +6,9 @@
 # @within	switch:player/trigger/main
 #
 
+# A shop added since the player joined has no scores yet, and its lines test them
+function switch:shop/initialize_shop_scores
+
 # Global shop trigger
 scoreboard players set #success switch.data 0
 execute if score @s switch.trigger.shop matches 1..99 run function switch:shop/global
@@ -36,6 +39,10 @@ execute if score @s switch.trigger.shop matches 9000..9999 run function switch:s
 execute if score @s switch.trigger.shop matches 109000..109999 run function switch:shop/race
 execute if score @s switch.trigger.shop matches 209000..209999 run function switch:shop/race
 execute if score @s switch.trigger.shop matches 309000..309999 run function switch:shop/race
+execute if score @s switch.trigger.shop matches 10000..10999 run function switch:shop/cosmetics
+execute if score @s switch.trigger.shop matches 110000..110999 run function switch:shop/cosmetics
+execute if score @s switch.trigger.shop matches 210000..210999 run function switch:shop/cosmetics
+execute if score @s switch.trigger.shop matches 310000..310999 run function switch:shop/cosmetics
 
 # Tutorial thing
 execute if score @s switch.tutorial matches 4 if score @s switch.money matches ..99 run scoreboard players set @s switch.tutorial 5

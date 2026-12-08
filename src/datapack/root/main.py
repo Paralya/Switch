@@ -83,6 +83,7 @@ scoreboard players operation @a {ns}.reconnect = #score {ns}.reconnect
 # Others
 execute if score #engine_state {ns}.data matches 3 run function {ns}:engine/signals/second
 function {ns}:community/second
+function {ns}:cosmetics/hats/second
 
 # Last death timer & play time
 scoreboard players add @a {ns}.last_death 1
@@ -215,8 +216,8 @@ data modify storage {ns}:main ParalyaPvPNewEN set value {{"text":"[PvP 1.9+ : Ne
 
 # Sapphire icon
 # Example: tellraw @s {{"nbt":"SapphireFR","storage":"{ns}:main","interpret":true}}
-data modify storage {ns}:main SapphireFR set value {{"text":"S","color":"white","font":"{ns}:main","hover_event":{{"action":"show_text","value":{{"text":"Saphirs","color":"blue"}}}}}}
-data modify storage {ns}:main SapphireEN set value {{"text":"S","color":"white","font":"{ns}:main","hover_event":{{"action":"show_text","value":{{"text":"Sapphires","color":"blue"}}}}}}
+data modify storage {ns}:main SapphireFR set value {{"render":"sapphire","height":8,"color":"#FFFFFF","hover_event":{{"action":"show_text","value":{{"text":"Saphirs","color":"blue"}}}}}}
+data modify storage {ns}:main SapphireEN set value {{"render":"sapphire","height":8,"color":"#FFFFFF","hover_event":{{"action":"show_text","value":{{"text":"Sapphires","color":"blue"}}}}}}
 
 # Setup stats storage if needed
 execute unless data storage {ns}:stats all run data modify storage {ns}:stats all set value {{player:{{total_played:[],total_wins:[],total_kills:[],total_deaths:[],total_money:[],played_win_ratio:[],advancement_count:[]}},modes:{{}}}}

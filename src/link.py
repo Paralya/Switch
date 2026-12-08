@@ -5,6 +5,7 @@ from stewbeet import Context, Mem, write_load_file, write_tick_file
 
 from .datapack.advancements.main import main as automatic_advancements
 from .datapack.community.main import main as community
+from .datapack.cosmetics.main import main as cosmetics
 from .datapack.devtools.main import main as devtools
 from .datapack.engine.main import main as engine
 from .datapack.lobby.main import main as lobby
@@ -19,7 +20,6 @@ from .datapack.shop.main import main as shop
 from .datapack.stats.main import main as stats
 from .datapack.translations.main import main as shared_translations
 from .datapack.utils.main import main as utils
-from .resource_pack.special_fonts.main import main as special_fonts
 from .validation import Validation
 
 
@@ -55,8 +55,8 @@ def beet_default(ctx: Context) -> None:
 	generate_survival_maps()
 	automatic_advancements()
 	community()
+	cosmetics()
 	shop()
-	special_fonts()
 
 	# Fail the build on a mode, group or map declaration that would only break in game
 	Validation.run()

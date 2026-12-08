@@ -18,6 +18,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your 'More health' kit!"
 		},
 		"upgrade_name": {"fr": "Kit 'Plus de vie'", "en": "Kit 'More health'"},
+		"icons": ["minecraft:golden_apple"],
 		"upgrades": [
 			{"price": 100, "hover_text": {"fr": "10.5 -> 11.0 coeurs", "en": "10.5 -> 11.0 hearts"}},
 			{"price": 150, "hover_text": {"fr": "11.0 -> 11.5 coeurs", "en": "11.0 -> 11.5 hearts"}},
@@ -39,6 +40,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your 'Bow' kit!"
 		},
 		"upgrade_name": {"fr": "Kit 'Arc amélioré'", "en": "Kit 'Better Bow'"},
+		"icons": ["minecraft:bow"],
 		"upgrades": [
 			{"price": 100, "hover_text": {"fr": "1.1 -> 1.2 dégâts par flèche", "en": "1.1 -> 1.2 damage per arrow"}},
 			{"price": 150, "hover_text": {"fr": "1.2 -> 1.3 dégâts par flèche", "en": "1.2 -> 1.3 damage per arrow"}},
@@ -60,6 +62,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your 'Better Sword' kit!"
 		},
 		"upgrade_name": {"fr": "Kit 'Épée améliorée'", "en": "Kit 'Better Sword'"},
+		"icons": ["minecraft:iron_sword"],
 		"upgrades": [
 			{"price": 100, "hover_text": {"fr": "4.2 -> 4.4 dégâts par coup", "en": "4.2 -> 4.4 damage per hit"}},
 			{"price": 150, "hover_text": {"fr": "4.4 -> 4.6 dégâts par coup", "en": "4.4 -> 4.6 damage per hit"}},
@@ -81,6 +84,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your 'More sheep' kit!"
 		},
 		"upgrade_name": {"fr": "Kit 'Plus de moutons'", "en": "Kit 'More sheep'"},
+		"icons": ["minecraft:white_wool"],
 		"upgrades": [
 			{"price": 100, "hover_text": {"fr": "+20% -> +40% de moutons", "en": "+20% -> +40% of sheeps"}},
 			{"price": 150, "hover_text": {"fr": "+40% -> +60% de moutons", "en": "+40% -> +60% of sheeps"}},
@@ -102,6 +106,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your 'Builder' kit!"
 		},
 		"upgrade_name": {"fr": "Kit 'Builder'", "en": "Kit 'Builder'"},
+		"icons": ["minecraft:bricks"],
 		"upgrades": [
 			{"price": 100, "hover_text": {"fr": "5 -> 6 briques, 2 TNT", "en": "5 -> 6 bricks, 2 TNT"}},
 			{"price": 150, "hover_text": {"fr": "6 -> 7 briques, 2 -> 3 TNT", "en": "6 -> 7 bricks, 2 -> 3 TNT"}},
@@ -123,6 +128,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your 'Mobility' kit!"
 		},
 		"upgrade_name": {"fr": "Kit 'Mobilité'", "en": "Kit 'Mobility'"},
+		"icons": ["minecraft:feather"],
 		"upgrades": [
 			{"price": 100, "hover_text": {"fr": "10% -> 20% de vitesse, feather falling I", "en": "10% -> 20% speed, feather falling I"}},
 			{"price": 150, "hover_text": {"fr": "20% -> 30% de vitesse, feather falling I -> II", "en": "20% -> 30% speed, feather falling I -> II"}},
@@ -144,6 +150,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your 'Armored sheep' kit!"
 		},
 		"upgrade_name": {"fr": "Kit 'Mouton blindé'", "en": "Kit 'Armored sheep'"},
+		"icons": ["minecraft:iron_chestplate"],
 		"upgrades": [
 			{"price": 100, "hover_text": {"fr": "20% -> 40% de vie supplémentaire pour les moutons", "en": "20% -> 40% additional health for sheeps"}},
 			{"price": 150, "hover_text": {"fr": "40% -> 60% de vie supplémentaire pour les moutons", "en": "40% -> 60% additional health for sheeps"}},

@@ -2,6 +2,9 @@
 # Infected shop
 from stouputils import JsonDict
 
+CUSTOM_TIERS: tuple[str, ...] = ("emerald", "obsidian", "topaz", "ruby", "sapphire", "adamantium")
+""" Materials of the project past diamond, in the order the sword and armor levels climb. """
+
 SHOP: JsonDict = {
 	"sword": {
 		"ok_messages": {
@@ -17,6 +20,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your sword!"
 		},
 		"upgrade_name": {"fr": "Épée", "en": "Sword"},
+		"icons": [*(f"minecraft:{tier}_sword" for tier in ("wooden", "stone", "golden", "iron", "diamond")), *(f"{tier}_sword" for tier in CUSTOM_TIERS)],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "Épée en bois (4.00) -> Épée en pierre (4.05)", "en": "Wooden sword (4.00) -> Stone sword (4.05)"}},
 			{"price": 100, "hover_text": {"fr": "Épée en pierre (4.05) -> Épée en or (4.10)", "en": "Stone sword (4.05) -> Golden sword (4.10)"}},
@@ -44,6 +48,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your armor!"
 		},
 		"upgrade_name": {"fr": "Armure", "en": "Armor"},
+		"icons": [*(f"minecraft:{tier}_chestplate" for tier in ("leather", "chainmail", "golden", "iron", "diamond")), *(f"{tier}_chestplate" for tier in CUSTOM_TIERS)],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "Armure en cuir (4.00) -> Armure en maille (4.05)", "en": "Leather armor (4.00) -> Chainmail armor (4.05)"}},
 			{"price": 100, "hover_text": {"fr": "Armure en maille (4.05) -> Armure en or (4.10)", "en": "Chainmail armor (4.05) -> Golden armor (4.10)"}},
@@ -71,6 +76,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your zombie speed!"
 		},
 		"upgrade_name": {"fr": "Vitesse en zombie", "en": "Zombie speed"},
+		"icons": ["minecraft:sugar"],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "15% de vitesse -> 16% de vitesse", "en": "15% speed -> 16% speed"}},
 			{"price": 100, "hover_text": {"fr": "16% de vitesse -> 17% de vitesse", "en": "16% speed -> 17% speed"}},
@@ -98,6 +104,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your zombie strength!"
 		},
 		"upgrade_name": {"fr": "Force en zombie", "en": "Zombie strength"},
+		"icons": ["minecraft:rotten_flesh"],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "2.80 -> 2.85 dégâts par coup", "en": "2.80 -> 2.85 damage per hit"}},
 			{"price": 100, "hover_text": {"fr": "2.85 -> 2.90 dégâts par coup", "en": "2.85 -> 2.90 damage per hit"}},
@@ -123,6 +130,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your zombie jump height!"
 		},
 		"upgrade_name": {"fr": "Hauteur de saut en zombie", "en": "Zombie jump height"},
+		"icons": ["minecraft:rabbit_foot"],
 		"upgrades": [
 			{"price": 200, "hover_text": {"en": "Jump boost 1 -> Jump boost 2"}},
 		]

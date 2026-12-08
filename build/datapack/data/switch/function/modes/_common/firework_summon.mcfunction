@@ -4,6 +4,7 @@
 # @executed	at @s
 #
 # @within	switch:modes/_common/firework with storage switch:temp firework
+#			switch:cosmetics/victory with storage switch:temp firework
 #
 # @args		life (int)
 #			shape (string)

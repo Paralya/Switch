@@ -50,8 +50,8 @@ team add switch.temp.red_king {"text":"[Red King]","color":"#8F172B"}
 team add switch.temp.blue_king {"text":"[Blue King]","color":"#2A35C9"}
 team modify switch.temp.red_king color dark_red
 team modify switch.temp.blue_king color dark_blue
-team modify switch.temp.red_king prefix ["",{"text": "聉","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
-team modify switch.temp.blue_king prefix ["",{"text": "聊","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+team modify switch.temp.red_king prefix ["",{"text": "聊","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+team modify switch.temp.blue_king prefix ["",{"text": "聋","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 function switch:modes/_common/setup_teams_red_blue {team:"temp"}
 team modify switch.temp.red collisionRule never
 team modify switch.temp.blue collisionRule never

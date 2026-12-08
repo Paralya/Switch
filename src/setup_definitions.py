@@ -16,6 +16,7 @@ from stewbeet.core import (
 
 from .database.blocks_behaviors import setup_blocks_behaviors
 from .database.misc_items import setup_misc_items
+from .datapack.cosmetics.hats import setup_hat_items
 from .datapack.main import load_datapack_json
 from .datapack.modes.infected.items import setup_infected_items
 from .resource_pack.main import load_resource_pack_json
@@ -62,6 +63,7 @@ def beet_default(ctx: Context):
 	setup_misc_items()
 	setup_blocks_behaviors()
 	setup_infected_items()
+	setup_hat_items()
 
 	# Final adjustments, you definitively should keep them!
 	add_item_model_component(black_list = [])

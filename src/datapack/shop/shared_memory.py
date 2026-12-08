@@ -2,6 +2,7 @@
 # Imports
 from stewbeet import JsonDict, Mem
 
+from ..cosmetics.main import SHOP as COSMETICS_SHOP
 from ..modes import MODE_SHOPS
 
 # Constants
@@ -13,6 +14,9 @@ def get_money() -> dict[str, JsonDict]:
 		"fr": {"nbt":"SapphireFR","storage":f"{ns}:main","interpret":True},
 		"en": {"nbt":"SapphireEN","storage":f"{ns}:main","interpret":True}
 	}
+def icon(item: str, height: int = 8) -> JsonDict:
+	""" A picture of the item, made a font glyph by StewBeet's auto.text_renders, in pure white so the line's colour does not tint it. """
+	return {"render": item, "height": height, "color": "#FFFFFF", "shadow_color": 0}
 REFUND_PERCENTAGE: float = 0.8
 """ Players get 80% of the upgrade cost back when selling. """
 SELL_TEXT: dict[str, str] = {"fr": "Vendre pour", "en": "Sell for"}
@@ -23,10 +27,10 @@ LANGUAGE_SCORES: dict[str, tuple[int, str, str, str, str]] = {
 }
 
 def shop_label(label: str, shop_name: str, lang_id: str, color: str) -> JsonDict:
-	""" A label of LANGUAGE_SCORES with the mode's own name in place of X, read in this language from the minigames storage. """
+	""" A label of LANGUAGE_SCORES with the mode's own name in place of X, read in this language from the minigames storage, or Switch for the cosmetics shop. """
 	ns: str = Mem.ctx.project_id
 	before, after = label.split("X")
-	name: JsonDict = {"nbt": f'minigames[{{id:"{shop_name}"}}].name_{lang_id}', "storage": f"{ns}:main", "interpret": True}
+	name: JsonDict = {"text": "Switch"} if shop_name == "cosmetics" else {"nbt": f'minigames[{{id:"{shop_name}"}}].name_{lang_id}', "storage": f"{ns}:main", "interpret": True}
 	return {"text": before, "color": color, "extra": [name, after]}
 SHEEPWARS_CHOOSE_KIT: dict[str, str] = {
 	"fr": "Sélectionnez un kit en cliquant sur le nom !",
@@ -46,13 +50,13 @@ A shop missing here is appended last.
 """
 
 def ordered_shops() -> dict[str, dict[str, JsonDict]]:
-	""" Every mode shop, in display order.
+	""" Every mode shop in display order, then the cosmetics shop of the whole server.
 
 	Returns:
-		dict[str, dict[str, JsonDict]]: Mode id -> its upgrades
+		dict[str, dict[str, JsonDict]]: Mode id, or "cosmetics", -> its upgrades
 	"""
 	listed: list[str] = [name for name in SHOP_ORDER if name in MODE_SHOPS]
-	return {name: MODE_SHOPS[name] for name in listed + [name for name in MODE_SHOPS if name not in SHOP_ORDER]}
+	return {**{name: MODE_SHOPS[name] for name in listed + [name for name in MODE_SHOPS if name not in SHOP_ORDER]}, "cosmetics": COSMETICS_SHOP}
 
 # Function paths, relative to the project namespace (e.g. f"{ns}:{LOAD_PATH}")
 LOAD_PATH: str = "shop/_load"

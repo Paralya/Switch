@@ -8965,6 +8965,42 @@
 				{
 					"type": "minecraft:loot_table",
 					"value": "switch:i/zombie_feet"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/horns"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/small_horns"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/sombrero"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/toque"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/visiere"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/mask_re2"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/abyssion_crown"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/rat"
+				},
+				{
+					"type": "minecraft:loot_table",
+					"value": "switch:i/rat_chef"
 				}
 			]
 		}

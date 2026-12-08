@@ -34,6 +34,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your snow blocks!"
 		},
 		"upgrade_name": {"fr": "Blocs de neige", "en": "Snow blocks"},
+		"icons": ["minecraft:snow_block"],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "4 -> 5 blocs de neige", "en": "4 -> 5 snow blocks"}},
 			{"price": 100, "hover_text": {"fr": "5 -> 6 blocs de neige", "en": "5 -> 6 snow blocks"}},
@@ -57,6 +58,7 @@ SHOP: JsonDict = {
 			"en": "You have sold a level of your powder snow!"
 		},
 		"upgrade_name": {"fr": "Poudreuse", "en": "Powder snow"},
+		"icons": ["minecraft:powder_snow_bucket"],
 		"upgrades": [
 			{"price": 50, "hover_text": {"fr": "4 -> 5 poudreuse", "en": "4 -> 5 powder snow"}},
 			{"price": 100, "hover_text": {"fr": "5 -> 6 poudreuse", "en": "5 -> 6 powder snow"}},
@@ -69,6 +71,7 @@ SHOP: JsonDict = {
 		"error_messages": {"fr": "Vous n'avez pas assez d'argent pour améliorer votre pelle !", "en": "You don't have enough money to upgrade your shovel!"},
 		"downgrade_message": {"fr": "Vous avez vendu un niveau de votre pelle !", "en": "You have sold a level of your shovel!"},
 		"upgrade_name": {"fr": "Pelle", "en": "Shovel"},
+		"icons": [shovel["model"] for shovel in SHOVELS],
 		"upgrades": look_upgrades(SHOVELS, price_step=50),
 	},
 }

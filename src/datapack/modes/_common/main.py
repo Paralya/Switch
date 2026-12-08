@@ -3,8 +3,7 @@
 from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem
-from ..de_a_coudre.shop import FIREWORK_COLORS, FIREWORK_SHAPES
-from ..emit import badge
+from ..emit import badge, firework_style
 from .recap import write_recap
 
 
@@ -192,19 +191,9 @@ execute positioned ~1 ~ ~ unless block ~ ~ ~ water unless block ~ ~ ~ air run sc
 """)
 
 	# /firework (as the player who scored, on their landing block, in the colour and shape bought in the Dé à Coudre shop; #points 5 is a perfect dé)
-	colors: str = "\n".join(
-		f"execute if score @s {ns}.de_a_coudre.firework_color matches {k} run data modify storage {ns}:temp firework.colors set value [I;{','.join(map(str, choice['colors']))}]"
-		for k, choice in enumerate(FIREWORK_COLORS)
-	)
-	shapes: str = "\n".join(
-		f"execute if score @s {ns}.de_a_coudre.firework_shape matches {level}{'..' if level == len(FIREWORK_SHAPES) - 1 else ''} "
-		f"run data modify storage {ns}:temp firework merge value {{shape:\"{shape['shape']}\",fade:[I;{','.join(map(str, shape.get('fade', [])))}]}}"
-		for level, shape in enumerate(FIREWORK_SHAPES)
-	)
 	write_function(f"{path}/firework", f"""
 data modify storage {ns}:temp firework set value {{life:15,shape:"burst",colors:[I;255],fade:[I;]}}
-{colors}
-{shapes}
+{firework_style(f"{ns}.de_a_coudre.firework")}
 execute if score #points {ns}.data matches 5 run data modify storage {ns}:temp firework.life set value 30
 function {path}/firework_summon with storage {ns}:temp firework
 execute if score #points {ns}.data matches 5 run summon firework_rocket ~ ~1 ~ {{LifeTime:30,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:fireworks":{{explosions:[{{shape:"large_ball",has_twinkle:true,has_trail:true,colors:[I;65280]}}]}}}}}}}}
@@ -454,6 +443,7 @@ execute if score #process_end {ns}.data matches 1 if score #remaining_players {n
 $execute in {ns}:game run function {ns}:modes/$(id)/process_end
 
 execute if score #process_end {ns}.data matches 2 if score #end_winners {ns}.data matches 1 as @a[tag={ns}.end_winner] run function {ns}:modes/_common/process_end/winner_title
+execute if score #process_end {ns}.data matches 2 as @a[tag={ns}.end_winner] at @s run function {ns}:cosmetics/victory
 execute if score #process_end {ns}.data matches 2..99 run effect give @a[tag=!detached,gamemode=!spectator] resistance 1 255 true
 """)
 

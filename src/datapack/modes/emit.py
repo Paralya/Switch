@@ -9,6 +9,8 @@ import stouputils as stp
 from beet import Sound, Structure
 from stewbeet import JsonDict, Mem, write_advancement, write_function
 
+from .de_a_coudre.shop import FIREWORK_COLORS, FIREWORK_SHAPES
+
 ROOT: str = stp.get_root_path(__file__)
 
 
@@ -147,6 +149,21 @@ def write_cosmetic(path: str, objective: str, item: str, styles: list[JsonDict])
 		condition: str = f"unless score @s {objective} matches 1.." if value == 0 else f"if score @s {objective} matches {value}"
 		modifier: str = json.dumps({"type": "set_components", "components": components}, ensure_ascii=False)
 		write_function(path, f"execute {condition} run item modify entity @s {slots} {modifier}")
+
+
+def firework_style(objective: str) -> str:
+	""" Commands that put in {ns}:temp firework the colour worn in `<objective>_color` and the shape reached in `<objective>_shape`, both bought in a shop. """
+	ns: str = Mem.ctx.project_id
+	colors: list[str] = [
+		f"execute if score @s {objective}_color matches {k} run data modify storage {ns}:temp firework.colors set value [I;{','.join(map(str, choice['colors']))}]"
+		for k, choice in enumerate(FIREWORK_COLORS)
+	]
+	shapes: list[str] = [
+		f"execute if score @s {objective}_shape matches {level}{'..' if level == len(FIREWORK_SHAPES) - 1 else ''} "
+		f"run data modify storage {ns}:temp firework merge value {{shape:\"{shape['shape']}\",fade:[I;{','.join(map(str, shape.get('fade', [])))}]}}"
+		for level, shape in enumerate(FIREWORK_SHAPES)
+	]
+	return "\n".join(colors + shapes)
 
 
 def write_time_xp_bar(path: str, seconds: int, points_score: str = "#remaining_time", levels_score: str = "#remaining_time") -> None:

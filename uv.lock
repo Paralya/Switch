@@ -1248,7 +1248,7 @@ wheels = [
 
 [[package]]
 name = "stewbeet"
-version = "3.19.0"
+version = "3.19.1"
 source = { directory = "../StewBeet/python_package" }
 dependencies = [
     { name = "beet" },
