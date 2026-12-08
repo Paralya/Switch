@@ -31,14 +31,19 @@
 										"ignore": {"functionality": true,"crafting": true}
 									}
 								},
-								"minecraft:item_model": "switch:abyssion_crown",
 								"minecraft:lore": [
+									{
+										"text": "Made by Kokodricau",
+										"color": "#FFA600",
+										"italic": false
+									},
 									[
 										"",
 										{"text": "ꀁ","color": "#E4ECF7","italic": false,"font": "switch:tooltip"},
 										{"text": "뀁Switch","italic": false,"color": "#E4ECF7","font": "switch:tooltip"}
 									]
-								]
+								],
+								"minecraft:item_model": "switch:abyssion_crown"
 							}
 						}
 					]

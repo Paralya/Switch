@@ -5,16 +5,16 @@ from stewbeet import Item, JsonDict, Mem, write_function
 
 # Constants
 HATS: list[JsonDict] = [
-	{"id": "none", "name": {"fr": "Aucun", "en": "None"}, "price": 0, "icon": "minecraft:barrier"},
-	{"id": "horns", "name": {"fr": "Cornes", "en": "Horns"}, "price": 250, "icon": "horns"},
-	{"id": "small_horns", "name": {"fr": "Petites cornes", "en": "Small Horns"}, "price": 250, "icon": "small_horns"},
-	{"id": "sombrero", "name": {"fr": "Sombrero", "en": "Sombrero"}, "price": 250, "credit": "Fhara", "icon": "sombrero"},
-	{"id": "toque", "name": {"fr": "Toque", "en": "Chef's Hat"}, "price": 250, "credit": "Tata_Mymy", "icon": "toque"},
-	{"id": "visiere", "name": {"fr": "Visière", "en": "Visor"}, "price": 250, "credit": "Fhara", "icon": "visiere"},
-	{"id": "mask_re2", "name": {"fr": "Masque RE2", "en": "RE2 Mask"}, "price": 250, "credit": "Akwaden", "icon": "mask_re2"},
-	{"id": "abyssion_crown", "name": {"fr": "Couronne d'Abyssion", "en": "Abyssion Crown"}, "price": 500, "icon": "abyssion_crown"},
-	{"id": "rat", "name": {"fr": "Rat gris", "en": "Grey Rat"}, "price": 250, "icon": "rat"},
-	{"id": "rat_chef", "name": {"fr": "Rat cuisinier", "en": "Chef Rat"}, "price": 500, "icon": "rat_chef"},
+	{"id": "none",           "name": {"fr": "Aucun",                "en": "None"},           "price":   0, "icon": "minecraft:barrier"},
+	{"id": "horns",          "name": {"fr": "Cornes",               "en": "Horns"},          "price": 250, "credit": "Stoupy",     "icon": "horns"},
+	{"id": "small_horns",    "name": {"fr": "Petites cornes",       "en": "Small Horns"},    "price": 250, "credit": "Stoupy",     "icon": "small_horns"},
+	{"id": "sombrero",       "name": {"fr": "Sombrero",             "en": "Sombrero"},       "price": 250, "credit": "Fhara",      "icon": "sombrero"},
+	{"id": "toque",          "name": {"fr": "Toque",                "en": "Chef's Hat"},     "price": 250, "credit": "Tata_Mymy",  "icon": "toque"},
+	{"id": "visiere",        "name": {"fr": "Visière",              "en": "Visor"},          "price": 250, "credit": "Fhara",      "icon": "visiere"},
+	{"id": "mask_re2",       "name": {"fr": "Masque RE2",           "en": "RE2 Mask"},       "price": 250, "credit": "Akwaden",    "icon": "mask_re2"},
+	{"id": "abyssion_crown", "name": {"fr": "Couronne d'Abyssion",  "en": "Abyssion Crown"}, "price": 500, "credit": "Kokodricau", "icon": "abyssion_crown"},
+	{"id": "rat",            "name": {"fr": "Rat gris",             "en": "Grey Rat"},       "price": 250, "credit": "Stoupy",     "icon": "rat"},
+	{"id": "rat_chef",       "name": {"fr": "Rat cuisinier",        "en": "Chef Rat"},       "price": 500, "credit": "Stoupy",     "icon": "rat_chef"},
 ]
 """ Hat choices, the first one free and wearing nothing. Models and textures come from Survisland, in assets/models/hats and assets/textures/hats. """
 
