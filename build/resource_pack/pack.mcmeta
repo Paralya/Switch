@@ -1,13 +1,13 @@
 {
 	"pack": {
-		"pack_format": 97,
+		"pack_format": 104,
 		"description": "Switch [2.0.0] by Stoupy51",
 		"min_format": [
-			97,
-			1
+			104,
+			0
 		],
 		"max_format": [
-			1000,
+			9999,
 			0
 		]
 	},

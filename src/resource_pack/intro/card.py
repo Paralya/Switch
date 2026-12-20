@@ -6,7 +6,7 @@ The whole sequence is timed by the shader, from the tick the effect is applied.
 """
 # Imports
 from beet import FragmentShader, Texture
-from stewbeet import SCREENQUAD_VERTEX_SHADER, JsonDict, Mem, post_uniform, timed_post_effect
+from stewbeet import JsonDict, Mem, post_uniform, screen_vertex_shader, timed_post_effect
 
 from ...datapack.modes.catalogue import DISABLED_MODES, MODES
 from ...datapack.modes.definitions import LANG_PRETEXT
@@ -69,7 +69,7 @@ def hex_floats(color: str) -> list[float]:
 def blur_passes(shrink_shader: str) -> list[JsonDict]:
 	""" Passes filling the `blur` target: the frame shrunk to BLUR_SIZE through `shrink_shader`, then two rounds of the vanilla box blur. """
 	passes: list[JsonDict] = [{
-		"vertex_shader": SCREENQUAD_VERTEX_SHADER,
+		"vertex_shader": screen_vertex_shader(),
 		"fragment_shader": shrink_shader,
 		"inputs": [{"sampler_name": "In", "target": "minecraft:main", "bilinear": True}],
 		"output": "blur",
@@ -77,7 +77,7 @@ def blur_passes(shrink_shader: str) -> list[JsonDict]:
 
 	for source, output, direction in (("blur", "blur_swap", [1.0, 0.0]), ("blur_swap", "blur", [0.0, 1.0])) * 2:
 		passes.append({
-			"vertex_shader": SCREENQUAD_VERTEX_SHADER,
+			"vertex_shader": screen_vertex_shader(),
 			"fragment_shader": "minecraft:post/box_blur",
 			"inputs": [{"sampler_name": "In", "target": source, "bilinear": True}],
 			"output": output,

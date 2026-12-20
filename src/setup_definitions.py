@@ -56,6 +56,9 @@ def beet_default(ctx: Context):
 	load_resource_pack_json()
 
 	# Generate ores in database & custom disc records
+	for k, v in ORES_CONFIGS.items():
+		if k != "minecraft:emerald" and v is not None:
+			v.ignore_recipes = True
 	generate_everything_about_these_materials(ORES_CONFIGS)
 	generate_custom_records("auto")
 

@@ -14,7 +14,7 @@
 	},
 	"passes": [
 		{
-			"vertex_shader": "minecraft:core/screenquad",
+			"vertex_shader": "minecraft:core/screentriangle",
 			"fragment_shader": "switch:post/clock",
 			"inputs": [
 				{"sampler_name": "Clock","target": "clock"}
@@ -22,7 +22,7 @@
 			"output": "clock_next"
 		},
 		{
-			"vertex_shader": "minecraft:core/screenquad",
+			"vertex_shader": "minecraft:core/screentriangle",
 			"fragment_shader": "switch:post/copy",
 			"inputs": [
 				{"sampler_name": "In","target": "clock_next"}
@@ -30,7 +30,7 @@
 			"output": "clock"
 		},
 		{
-			"vertex_shader": "minecraft:core/screenquad",
+			"vertex_shader": "minecraft:core/screentriangle",
 			"fragment_shader": "switch:post/grade",
 			"inputs": [
 				{"sampler_name": "Clock","target": "clock_next"},
@@ -42,7 +42,7 @@
 			}
 		},
 		{
-			"vertex_shader": "minecraft:core/screenquad",
+			"vertex_shader": "minecraft:core/screentriangle",
 			"fragment_shader": "switch:post/copy",
 			"inputs": [
 				{"sampler_name": "In","target": "swap"}

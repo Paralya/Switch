@@ -4,7 +4,7 @@ from beet import FragmentShader, VertexShader
 from stewbeet.core import Mem
 
 # GLSL shaders inlined as Python strings (only .png/.ogg/.nbt binaries stay as files).
-# core/item is the vanilla 26.3 shader plus the black-hole item effect (effect id 254): rebase it on the new vanilla file at each update.
+# core/item is the vanilla 26.4 shader plus the black-hole item effect (effect id 254): rebase it on the new vanilla file at each update.
 
 ITEM_FSH = """#version 330
 #extension GL_ARB_separate_shader_objects : require
@@ -168,14 +168,13 @@ vec4 calculateFinalColor(vec4 color) {
     color.rgb += glintColor.rgb * glintColor.rgb;
     #endif
 
+    color = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
+
     #ifdef OIT_ACCUMULATE
     color = sampleColorForAccumulation(color);
-    vec4 fogColor = vec4(FogColor.rgb * color.a, FogColor.a);
-    #else
-    vec4 fogColor = FogColor;
     #endif
 
-    return apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, fogColor);
+    return color;
 }
 #endif
 

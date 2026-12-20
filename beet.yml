@@ -4,7 +4,7 @@ id: "switch"
 name: "Switch"
 author: "Stoupy51"
 version: "2.0.0"
-minecraft: "26.3"
+minecraft: "26.4"
 
 # More directories
 directory: "."
@@ -53,6 +53,7 @@ pipeline:
 
 # Generic dict which holds extra information usable by plugins
 meta:
+    mc_supports: ["26.4", "infinite"]
     stewbeet:
         # More directories
         textures_folder: "assets/textures"
@@ -78,6 +79,6 @@ meta:
             "sheepwars":     {"name":"SheepWars",      "url":"https://github.com/Stoupy51/SheepWars",     "source":"modrinth", "modrinth_slug":"sheepwars"},
             "golf_ball":     {"name":"GolfBall",       "url":"https://github.com/Stoupy51/GolfBall",      "source":"modrinth", "modrinth_slug":"golf_ball"},
             "shopping_kart": {"name":"ShoppingKart",   "url":"https://github.com/Stoupy51/ShoppingKart",  "source":"modrinth", "modrinth_slug":"shopping_kart",  "has_resource_pack": True},
-            "mgs":           {"name":"MC Guns System", "url":"https://github.com/Stoupy51/MC_Guns_System","source":"smithed",  "smithed_id":"mc_guns_system",    "has_resource_pack": True},
+            "mgs":           {"name":"MC Guns System", "url":"https://github.com/Stoupy51/MC_Guns_System","source":"modrinth", "modrinth_slug":"mc_guns_system", "has_resource_pack": True},
         }
 
