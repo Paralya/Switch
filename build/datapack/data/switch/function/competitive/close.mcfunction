@@ -11,6 +11,8 @@ scoreboard players set #state switch.competitive 0
 dialog clear @a
 function switch:competitive/board/clear
 execute in switch:competitive run forceload remove -16 -48 15 15
+execute in switch:competitive run forceload remove 16 -16 63 15
+function switch:competitive/stalls/clear
 tag @a remove switch.competitive.waiting
 tag @a remove switch.competitive.host
 execute as @a[tag=switch.competitive.spectator,tag=detached,gamemode=spectator] run function switch:player/trigger/detach/basic_stuff

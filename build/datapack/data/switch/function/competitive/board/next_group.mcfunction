@@ -1,9 +1,7 @@
 
 #> switch:competitive/board/next_group
 #
-# @executed	as @a[sort=random] & at @s
-#
-# @within	switch:competitive/board/build
+# @within	switch:competitive/board/rank
 #			switch:competitive/board/next_group
 #
 

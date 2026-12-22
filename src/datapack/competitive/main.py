@@ -15,12 +15,17 @@ from .limits import write_limits
 from .points import write_points
 from .profiles import write_profiles
 from .requests import write_requests
+from .reveal.main import write_reveal
 from .session import write_session
+from .shop.main import write_shop
+from .shop.prices import START_PRICES
+from .stalls import write_stalls
 from .texts import dumps, write_dialog_show
+from .topaz import write_topaz
 from .vote import write_vote
 
 # Constants
-OBJECTIVES: tuple[str, ...] = ("group", "ask", "ask_ticks", "clicked", "game", "kills", "out", "key", "rank", "earned", "points", "place")
+OBJECTIVES: tuple[str, ...] = ("group", "ask", "ask_ticks", "clicked", "game", "kills", "out", "key", "rank", "earned", "points", "place", "topaz", "bought", "gift", "extra", "cursed", "tally", "orb_age", "orb_slot", "orb_lane", "orb_tip", "orb_votes", *(f"seen_{good}" for good in START_PRICES))
 """ Scores {ns}.competitive.<name>, on top of the globals of {ns}.competitive. """
 
 
@@ -38,8 +43,12 @@ def main() -> None:
 	write_requests()
 	write_session()
 	write_vote()
+	write_reveal()
 	write_map_choice()
 	write_points()
+	write_topaz()
+	write_shop()
+	write_stalls()
 	write_board()
 	write_ceremony()
 
@@ -72,6 +81,12 @@ function {path}/dialog/home/main
 
 	player_actions: dict[str, str] = {
 		f"{Trigger.ACCEPT}..{Trigger.ACCEPT + 99999}": "request/accept", f"{Trigger.REFUSE}..{Trigger.REFUSE + 99999}": "request/refuse",
+		f"{Trigger.SHOP}": "shop/main", f"{Trigger.BUY_POINT}": "shop/buy_point", f"{Trigger.BUY_DOUBLE}": "shop/buy_double", f"{Trigger.BUY_TRIPLE}": "shop/buy_triple",
+		f"{Trigger.CHOOSE_VICTIM}": "shop/choose_victim", f"{Trigger.CHOOSE_BOOSTED}": "shop/choose_boosted", f"{Trigger.CHOOSE_HALVED}": "shop/choose_halved",
+		f"{Trigger.CHOOSE_RECEIVER}": "shop/choose_receiver", f"{Trigger.SHOW_VOTES}": "vote/show",
+		f"{Trigger.BOOST + 1}..{Trigger.BOOST + 9}": "shop/boost", f"{Trigger.HALVE + 1}..{Trigger.HALVE + 9}": "shop/halve",
+		f"{Trigger.GIVE_TO}..{Trigger.GIVE_TO + 99999}": "shop/choose_amount", f"{Trigger.CURSE}..{Trigger.CURSE + 99999}": "shop/curse",
+		f"{Trigger.GIVE}..{Trigger.GIVE + 99999}": "shop/give",
 	}
 	host_actions: dict[str, str] = {
 		f"{Trigger.BARE}": "dialog/home/main", f"{Trigger.HOME}": "dialog/home/main", f"{Trigger.SETTINGS}": "dialog/settings/main", f"{Trigger.GAMES}": "dialog/games/main",
@@ -98,6 +113,7 @@ scoreboard players set @s {ns}.trigger.competitive 0
 execute if {value} {Trigger.CLOSE_DIALOG} run return run dialog clear @s
 {dispatch(player_actions)}
 
+execute if {value} {Trigger.BARE} unless entity @s[tag={ns}.competitive.host] run return run function {path}/shop/main
 execute unless entity @s[tag={ns}.competitive.host] run return fail
 {dispatch(host_actions)}
 """)

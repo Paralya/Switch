@@ -11,6 +11,7 @@
 #			switch:player/tutorial/second
 #			switch:competitive/arrive
 #			switch:competitive/vote/start [ as @a[tag=!detached] ]
+#			switch:competitive/vote/show
 #
 
 data modify storage switch:main msg_votes set value [" vote", " vote", " vote", " vote", " vote", " vote", " vote", " vote"]

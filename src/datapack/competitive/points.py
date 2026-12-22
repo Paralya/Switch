@@ -6,7 +6,8 @@ A game is worth points from the tick its end begins, so one that is cancelled or
 from stewbeet import JsonDict, Mem, write_function
 
 from .scoring import LOSING_POINTS, point_rules
-from .texts import tell
+from .texts import tell, value
+from .topaz import TOPAZ
 
 # Constants
 MAX_KILL_POINTS: int = 5
@@ -78,6 +79,8 @@ scoreboard players set {players} {earned} {LOSING_POINTS}
 function {path}/find_rule with storage {ns}:main
 function {path}/run_rule with {store} temp
 execute as {players} run function {path}/award
+function {ns}:competitive/topaz/gain
+function {ns}:competitive/shop/prices/fall
 """)
 	write_function(f"{path}/find_rule", f'$data modify {store} temp.rule set from {store} entries[{{id:"$(current_game)"}}].rule')
 	write_function(f"{path}/run_rule", f"$function {path}/rule/$(rule)")
@@ -186,5 +189,12 @@ data modify {store} parts_en set value []
 {detail(f"if score @s {ns}.competitive.kills matches 1..", f'[", dont ",{kills}," pour les kills"]', f'[", ",{kills}," of them for kills"]')}
 {detail(f'unless data {store} {{played_factor:"1"}}', f'[", points x",{factor}]', f'[", points x",{factor}]')}
 {tell("@s", [{"text": "+"}, mine("earned"), " points", parts("fr"), "."], [{"text": "+"}, mine("earned"), " points", parts("en"), "."])}
+
+function {ns}:competitive/topaz/read
+{tell(
+	"@s",
+	["Votre groupe gagne ", mine("topaz"), TOPAZ, " et en a maintenant ", value("#topaz"), TOPAZ, "."],
+	["Your group earns ", mine("topaz"), TOPAZ, " and now has ", value("#topaz"), TOPAZ, "."],
+)}
 """)
 

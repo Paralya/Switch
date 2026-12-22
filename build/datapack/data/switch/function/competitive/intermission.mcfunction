@@ -7,6 +7,7 @@
 #			switch:competitive/engine_start
 #
 
+gamerule minecraft:send_command_feedback false
 scoreboard players set #engine_state switch.data 2
 scoreboard players set #voting_timer switch.data -1
 execute as @a[tag=switch.competitive.waiting] run function switch:competitive/end_wait

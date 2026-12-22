@@ -9,6 +9,9 @@ from .definitions import MAX_GROUPS, Trigger
 from .texts import HEAD, LANGS, button, dialog, tell, trigger_command, write_dialog
 
 # Constants
+GROUP_SCORES: tuple[str, ...] = ("points", "topaz", "bought", "gift")
+""" Scores {ns}.competitive.<name> of #group_<number>, `bought` being how many points came from Topaz and `gift` the Topaz it can still give. """
+
 LIMITS: dict[str, str] = {
 	"fr": f"{MAX_GROUPS} groupes au maximum. Un joueur déconnecté garde ses points, un groupe vidé perd les siens.",
 	"en": f"{MAX_GROUPS} groups at most. A disconnected player keeps their points, an emptied group loses its own.",
@@ -49,8 +52,10 @@ function {path}/add_member with {store} temp
 """)
 	write_function(f"{path}/add_member", f"""
 $data modify {store} members append value {{name:"$(name)",id:$(id),group:$(group)}}
-$execute unless score #group_$(group) {ns}.competitive.points matches 0.. run scoreboard players set #group_$(group) {ns}.competitive.points 0
+$execute unless score #group_$(group) {ns}.competitive.points matches 0.. run function {path}/begin {{group:$(group)}}
 """)
+
+	write_function(f"{path}/begin", "\n".join(f"$scoreboard players set #group_$(group) {ns}.competitive.{name} 0" for name in GROUP_SCORES))
 
 	# /group/move (as a player: leaves their group and their request for the group #group)
 	write_function(f"{path}/move", f"""
@@ -80,9 +85,10 @@ function {path}/forget with {store} temp
 """)
 	write_function(f"{path}/forget", f"""
 $scoreboard players reset $(name) {ns}.competitive.group
-$execute unless data {store} members[{{group:$(group)}}] run scoreboard players reset #group_$(group) {ns}.competitive.points
+$execute unless data {store} members[{{group:$(group)}}] run function {path}/end {{group:$(group)}}
 $execute unless data {store} members[{{group:$(group)}}] run data remove {store} refusals[{{group:$(group)}}]
 """)
+	write_function(f"{path}/end", "\n".join(f"$scoreboard players reset #group_$(group) {ns}.competitive.{name}" for name in GROUP_SCORES))
 
 	# /group/count (#members of the group #group)
 	write_function(f"{path}/count", f"""
@@ -165,21 +171,40 @@ def write_players_dialog() -> None:
 		fr=dialog("Joueurs et groupes", ["En rouge : retirer ce joueur de la session. En vert : l'ajouter, dans un groupe incomplet s'il y en a un.", LIMITS["fr"]], [refresh["fr"]], 2, back["fr"]),
 		en=dialog("Players and groups", ["Red: remove this player from the session. Green: add them, to an incomplete group if there is one.", LIMITS["en"]], [refresh["en"]], 2, back["en"]),
 		fill=f"""
-data modify {store} temp.members set from {store} members
-execute if data {store} temp.members[0] run function {path}/add_member with {store} temp.members[0]
+scoreboard players set #excluded {ns}.competitive 0
+function {path}/list {{color:"red",base:{Trigger.REMOVE}}}
 execute if score #state {ns}.competitive matches 2 as @a[scores={{{ns}.lang=0..}},team=!{ns}.tutorial] unless score @s {ns}.competitive.group matches 1.. run function {path}/add_newcomer""",
 	)
 	label: str = f'[{HEAD},{{text:" $(name) ",color:"$(color)"}},{{text:"$(detail)",color:"gray"}}]'
 	write_function(f"{path}/add_button", f'$data modify {store} dialog.actions append value {{label:{label},action:{{type:"run_command",command:"{trigger_command("$(trigger)")}"}}}}')
+	write_function(f"{path}/list_others", f"""
+# For @s: a button per member of the other groups
+scoreboard players operation #excluded {ns}.competitive = @s {ns}.competitive.group
+$function {path}/list {{color:"$(color)",base:$(base)}}
+""")
+	write_function(f"{path}/count_others", f"""
+execute store result score #others {ns}.competitive if data {store} members[]
+function {ns}:competitive/group/count_mine
+scoreboard players operation #others {ns}.competitive -= #members {ns}.competitive
+""")
+	write_function(f"{path}/list", f"""
+$scoreboard players set #base {ns}.competitive $(base)
+$data modify {store} temp.color set value "$(color)"
+data modify {store} temp.members set from {store} members
+execute if data {store} temp.members[0] run function {path}/next_member with {store} temp.members[0]
+""")
+	write_function(f"{path}/next_member", f"""
+$execute unless score #excluded {ns}.competitive matches $(group) run function {path}/add_member with {store} temp.members[0]
+data remove {store} temp.members[0]
+execute if data {store} temp.members[0] run function {path}/next_member with {store} temp.members[0]
+""")
 	write_function(f"{path}/add_member", f"""
-$data modify {store} temp.button set value {{name:"$(name)",color:"red"}}
+$data modify {store} temp.button set value {{name:"$(name)"}}
+data modify {store} temp.button.color set from {store} temp.color
 {chr(10).join(f"$execute if score @s {ns}.lang matches {score} run data modify {store} temp.button.detail set from {store} groups.$(group).{lang}" for score, lang in enumerate(LANGS))}
 $scoreboard players set #trigger {ns}.competitive $(id)
-execute store result {store} temp.button.trigger int 1 run scoreboard players add #trigger {ns}.competitive {Trigger.REMOVE}
+execute store result {store} temp.button.trigger int 1 run scoreboard players operation #trigger {ns}.competitive += #base {ns}.competitive
 function {path}/add_button with {store} temp.button
-
-data remove {store} temp.members[0]
-execute if data {store} temp.members[0] run function {path}/add_member with {store} temp.members[0]
 """)
 	write_function(f"{path}/add_newcomer", f"""
 function {ns}:competitive/name

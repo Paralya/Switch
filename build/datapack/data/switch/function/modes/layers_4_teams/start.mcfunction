@@ -34,8 +34,8 @@ team add switch.temp.green {"text":"[Green]","color":"#2EFF8B"}
 team add switch.temp.yellow {"text":"[Yellow]","color":"#FFE60A"}
 team modify switch.temp.green color green
 team modify switch.temp.yellow color yellow
-team modify switch.temp.green prefix ["",{"text": "聅","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
-team modify switch.temp.yellow prefix ["",{"text": "聆","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+team modify switch.temp.green prefix ["",{"text": "聆","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+team modify switch.temp.yellow prefix ["",{"text": "聇","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 team modify switch.temp.red nametagVisibility hideForOtherTeams
 team modify switch.temp.blue nametagVisibility hideForOtherTeams
 team modify switch.temp.green nametagVisibility hideForOtherTeams

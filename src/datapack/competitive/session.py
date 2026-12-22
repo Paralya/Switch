@@ -6,6 +6,7 @@ Between two games every member stands on the map in adventure, where the vote ta
 from stewbeet import Mem, write_function
 
 from .definitions import ARRIVAL, PODIUM, PODIUM_SPOTS, PODIUM_Z, Trigger
+from .groups import GROUP_SCORES
 from .texts import ATTACHED, chat_button, dumps, tell
 
 # Constants
@@ -46,6 +47,7 @@ execute if score #state {ns}.competitive matches 1.. run return fail
 
 # A dimension that does not exist yet makes the command fail, which counts as a missing map
 execute in {ns}:competitive run forceload add -16 -48 15 15
+execute in {ns}:competitive run forceload add 16 -16 63 15
 scoreboard players set #pasted {ns}.competitive 0
 execute store success score #pasted {ns}.competitive in {ns}:competitive unless block 0 100 11 air
 execute if score #pasted {ns}.competitive matches 0 run dialog clear @s
@@ -58,7 +60,7 @@ scoreboard players set #engine_state {ns}.data 1
 
 data modify storage {ns}:competitive members set value []
 scoreboard players reset * {ns}.competitive.group
-scoreboard players reset * {ns}.competitive.points
+{chr(10).join(f"scoreboard players reset * {ns}.competitive.{name}" for name in GROUP_SCORES)}
 scoreboard players reset * {ns}.competitive.game
 scoreboard players reset * {ns}.competitive.ask
 scoreboard players reset * {ns}.competitive.ask_ticks
@@ -72,6 +74,8 @@ execute in {ns}:competitive run gamerule minecraft:spawn_mobs false
 execute in {ns}:competitive run gamerule minecraft:send_command_feedback false
 execute in {ns}:competitive run gamerule minecraft:random_tick_speed 0
 function {path}/board/build
+function {path}/shop/prices/reset
+execute in {ns}:competitive run function {path}/stalls/build
 function {path}/banners/update
 
 execute as {ATTACHED} run function {path}/arrive
@@ -148,6 +152,7 @@ execute in {ns}:competitive as @a[tag=!detached,gamemode=adventure,x=-300,y=-64,
 execute if score #state {ns}.competitive matches 1 run function {path}/banners/tick
 execute if score #state {ns}.competitive matches 1 as @a[tag=!detached,scores={{{ns}.competitive.ask_ticks=1..}}] run function {path}/request/wait
 execute if score #state {ns}.competitive matches 2 if score #engine_state {ns}.data matches 2 run function {path}/vote/tick
+execute if score #state {ns}.competitive matches 1.. run function {path}/stalls/tick
 """)
 
 	# Engine hook: run in place of engine/start, with the engine stopped
@@ -163,6 +168,7 @@ def write_intermission() -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive"
 	write_function(f"{path}/intermission", f"""
+gamerule minecraft:send_command_feedback false
 scoreboard players set #engine_state {ns}.data 2
 scoreboard players set #voting_timer {ns}.data -1
 execute as @a[tag={ns}.competitive.waiting] run function {path}/end_wait
@@ -223,7 +229,7 @@ def write_ending() -> None:
 scoreboard players set #state {ns}.competitive 3
 scoreboard players set #engine_state {ns}.data 1
 scoreboard players set #hidden {ns}.competitive 1
-schedule clear {ns}:engine/voting_time/schedule_message
+function {path}/topaz/convert_all
 function {path}/board/build
 function {path}/ceremony/start
 """)
@@ -273,6 +279,8 @@ scoreboard players set #state {ns}.competitive 0
 dialog clear @a
 function {path}/board/clear
 execute in {ns}:competitive run forceload remove -16 -48 15 15
+execute in {ns}:competitive run forceload remove 16 -16 63 15
+function {path}/stalls/clear
 tag @a remove {ns}.competitive.waiting
 tag @a remove {ns}.competitive.host
 execute as @a[tag={ns}.competitive.spectator,tag=detached,gamemode=spectator] run function {ns}:player/trigger/detach/basic_stuff

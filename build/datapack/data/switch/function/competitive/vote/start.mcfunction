@@ -30,6 +30,7 @@ scoreboard players operation #anonymous switch.competitive = #game switch.compet
 scoreboard players operation #anonymous switch.competitive %= #2 switch.data
 
 scoreboard players set #vote_round switch.data 3
+scoreboard players set #reveal switch.competitive 0
 scoreboard players set #vote_game_1 switch.data 0
 scoreboard players set #vote_game_2 switch.data 0
 scoreboard players set #vote_game_3 switch.data 0
@@ -38,6 +39,24 @@ scoreboard players set #vote_game_5 switch.data 0
 scoreboard players set #vote_game_6 switch.data 0
 scoreboard players set #vote_game_7 switch.data 0
 scoreboard players set #vote_game_8 switch.data 0
+scoreboard players reset * switch.competitive.extra
+scoreboard players reset * switch.competitive.cursed
+scoreboard players set #boost_1 switch.competitive 0
+scoreboard players set #boost_2 switch.competitive 0
+scoreboard players set #boost_3 switch.competitive 0
+scoreboard players set #boost_4 switch.competitive 0
+scoreboard players set #boost_5 switch.competitive 0
+scoreboard players set #boost_6 switch.competitive 0
+scoreboard players set #boost_7 switch.competitive 0
+scoreboard players set #boost_8 switch.competitive 0
+scoreboard players set #halve_1 switch.competitive 0
+scoreboard players set #halve_2 switch.competitive 0
+scoreboard players set #halve_3 switch.competitive 0
+scoreboard players set #halve_4 switch.competitive 0
+scoreboard players set #halve_5 switch.competitive 0
+scoreboard players set #halve_6 switch.competitive 0
+scoreboard players set #halve_7 switch.competitive 0
+scoreboard players set #halve_8 switch.competitive 0
 scoreboard players set @a switch.trigger.game_vote 0
 scoreboard players operation #voting_timer switch.data = #vote switch.competitive
 scoreboard players operation #voting_timer switch.data *= #20 switch.data

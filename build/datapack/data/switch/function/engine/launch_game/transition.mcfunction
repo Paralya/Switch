@@ -3,6 +3,7 @@
 #
 # @within	switch:engine/launch_game/main
 #			switch:engine/launch_game/resolve_group
+#			switch:competitive/reveal/winner/step_16
 #
 
 function switch:engine/launch_game/intro/start with storage switch:main

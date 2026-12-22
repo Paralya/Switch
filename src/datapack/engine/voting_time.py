@@ -266,8 +266,8 @@ scoreboard players operation @a[tag={ns}.temp] {ns}.trigger.game_vote *= #-1 {ns
 
 scoreboard players set #success {ns}.data 1
 
-# Update the message for the player who just voted
-execute as @a[tag={ns}.temp] run function {ns}:engine/voting_time/message
+# Update the message for the player who just voted, whose vote a competitive session shows above the hotbar
+execute unless score #vote_round {ns}.data matches 3 as @a[tag={ns}.temp] run function {ns}:engine/voting_time/message
 tag @a[tag={ns}.temp] remove {ns}.temp
 """)
 

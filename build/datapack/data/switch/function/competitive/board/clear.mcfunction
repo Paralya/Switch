@@ -4,6 +4,7 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:competitive/close
+#			switch:competitive/reveal/start
 #			switch:competitive/board/build
 #
 

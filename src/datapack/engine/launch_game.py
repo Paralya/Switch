@@ -86,6 +86,7 @@ execute if data storage {ns}:temp copy[0] run function {ns}:engine/launch_game/i
 	)
 	write_function(f"{path}/launch_game/main", f"""
 function {ns}:engine/voting_time/update_votes
+execute if score #vote_round {ns}.data matches 3 run function {ns}:competitive/vote/weigh
 
 # max_game is used by an advancement on launch (we exclude random)
 scoreboard players set #max {ns}.data 0
@@ -117,10 +118,13 @@ execute if score #modulo_rand {ns}.data matches 1 run data modify storage {ns}:m
 execute if score #modulo_rand {ns}.data matches 1 run data modify storage {ns}:main current_variant set from storage {ns}:main voted_games[0].variant
 execute if score #modulo_rand {ns}.data matches 1 store result score #game_1 {ns}.data run data get storage {ns}:main voted_games[0].index
 execute if score #modulo_rand {ns}.data matches 2.. run function {ns}:engine/launch_game/get_random_max
+
+# The vote of a competitive session reveals the winner itself
+execute if score #vote_round {ns}.data matches 3 run return 0
 function {ns}:engine/translations/launch_game_
 
-# Round 2, or the vote of a competitive session: the winner is a game, launch it
-execute if score #vote_round {ns}.data matches 2.. run return run function {ns}:engine/launch_game/transition
+# Round 2: the winner is a game, launch it
+execute if score #vote_round {ns}.data matches 2 run return run function {ns}:engine/launch_game/transition
 
 # Round 1: the winner is a group, resolve it (launch directly or start a second vote between its games)
 function {ns}:engine/launch_game/resolve_group
@@ -243,7 +247,8 @@ $execute store result score #current_game_index {ns}.data run data get storage {
 # Do nothing if the engine left the voting state during the transition (e.g. disabled or force started)
 execute unless score #engine_state {ns}.data matches 2 run return 1
 
-gamerule minecraft:send_command_feedback true
+# The feedback shows every trigger to the operators, and those of a competitive session are secret
+execute unless score #state {ns}.competitive matches 1.. run gamerule minecraft:send_command_feedback true
 
 scoreboard players set #engine_state {ns}.data 3
 scoreboard players add total_games {ns}.last_total_games 1

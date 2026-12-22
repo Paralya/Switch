@@ -9,6 +9,7 @@ from stewbeet import JsonDict, Mem, write_function
 from .definitions import OFF_BY_DEFAULT, SETTINGS, Trigger
 from .limits import SETTINGS_NOTES, entry_limits, show_notes
 from .texts import LANGS, button, dialog, dumps, message, per_lang, trigger_command, write_dialog
+from .topaz import topaz_text
 
 # Constants
 SETUP: str = "0..1"
@@ -20,6 +21,7 @@ HOME_BUTTONS: tuple[tuple[str, Trigger, str, dict[str, str], dict[str, str]], ..
 	("0..", Trigger.GAMES, "aqua", {"fr": "Jeux", "en": "Games"}, {"fr": "Activer ou retirer des jeux du vote", "en": "Add games to the vote or remove them"}),
 	("0..", Trigger.MAPS, "aqua", {"fr": "Maps", "en": "Maps"}, {"fr": "Choisir les maps de chaque jeu", "en": "Choose the maps of each game"}),
 	(SETUP, Trigger.PROFILES, "aqua", {"fr": "Profils", "en": "Profiles"}, {"fr": "Garder ces réglages ou en reprendre d'autres", "en": "Keep these settings or load others"}),
+	(RUNNING, Trigger.SHOP, "gold", {"fr": "Boutique Topaz", "en": "Topaz shop"}, {"fr": "La boutique de votre groupe", "en": "The shop of your group"}),
 	(ANY_SESSION, Trigger.PLAYERS, "yellow", {"fr": "Joueurs et groupes", "en": "Players and groups"}, {"fr": "Ajouter un retardataire ou retirer un joueur", "en": "Add a latecomer or remove a player"}),
 	("0", Trigger.OPEN, "green", {"fr": "Ouvrir la session", "en": "Open the session"}, {"fr": "Arrête la partie en cours et emmène les joueurs sur la map", "en": "Stops the current game and takes the players to the map"}),
 	("1", Trigger.LAUNCH, "green", {"fr": "Lancer la session", "en": "Launch the session"}, {"fr": "Complète les groupes au hasard et démarre le chrono. Ensuite, un retardataire s'ajoute à la main", "en": "Fills the groups at random and starts the clock. A latecomer is then added by hand"}),
@@ -55,7 +57,7 @@ def write_home() -> None:
 	}
 	fill: str = "\n".join(
 		f"execute if score @s {ns}.lang matches {score} if score #state {ns}.competitive matches {states} run data modify storage {ns}:competitive dialog.actions append value "
-		+ dumps(button({"text": label[lang], "color": color}, trigger, tooltip[lang]))
+		+ dumps(button({**topaz_text(label[lang]), "color": color}, trigger, tooltip[lang]))
 		for score, lang in enumerate(LANGS) for states, trigger, color, label, tooltip in HOME_BUTTONS
 	)
 	write_dialog("home", **home, fill=f"{fill}\n{show_notes('players', 'games')}", source="config.settings")
@@ -79,7 +81,7 @@ def write_settings() -> None:
 			"type": "minecraft:single_option", "key": setting.key, "label": setting.label[lang], "width": 220,
 			"options": [{"id": str(rank), "display": f"{number}{setting.unit[lang]}"} for rank, number in enumerate(setting.values)],
 		} for setting in SETTINGS]
-		return dialog({"fr": "Réglages", "en": "Settings"}[lang], [{"text": text, "color": "gray"} for text in SETTINGS_NOTES[lang]], [save], 1, back_button(Trigger.HOME, lang)) | {"inputs": inputs}
+		return dialog({"fr": "Réglages", "en": "Settings"}[lang], [{**topaz_text(text), "color": "gray"} for text in SETTINGS_NOTES[lang]], [save], 1, back_button(Trigger.HOME, lang)) | {"inputs": inputs}
 
 	current: str = "\n".join(
 		f"execute if data {config}{{{setting.key}:{number}}} run data modify storage {ns}:competitive dialog.inputs[{i}].options[{rank}].initial set value true"

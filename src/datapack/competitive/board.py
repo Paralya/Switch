@@ -84,7 +84,7 @@ def write_board() -> None:
 
 
 def write_build() -> None:
-	""" Write board/build, which ranks the groups into {ns}.competitive.place then draws them unless #hidden. """
+	""" Write board/build, which draws the groups unless #hidden, and board/rank, which puts them in order and fills {ns}.competitive.place. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive/board"
 	store: str = f"storage {ns}:competitive"
@@ -95,7 +95,12 @@ function {path}/clear
 execute in {ns}:competitive run function {path}/header
 scoreboard players set @a {ns}.competitive.place 0
 execute if score #state {ns}.competitive matches 1 run return 0
+function {path}/rank
+execute if score #hidden {ns}.competitive matches 1 run return 0
 
+{chr(10).join(f"execute if score #row {ns}.competitive matches ..{layout.groups} in {ns}:competitive run return run function {path}/draw_{layout.groups}" for layout in LAYOUTS)}
+""")
+	write_function(f"{path}/rank", f"""
 # Rows of storage temp.rows, from the best group down
 data modify {store} temp.rows set value []
 {chr(10).join(f"scoreboard players operation #left_{group} {ns}.competitive = #group_{group} {ns}.competitive.points" for group in groups)}
@@ -103,9 +108,6 @@ data modify {store} temp.rows set value []
 scoreboard players set #row {ns}.competitive 0
 scoreboard players set #previous {ns}.competitive -1
 function {path}/next_group
-execute if score #hidden {ns}.competitive matches 1 run return 0
-
-{chr(10).join(f"execute if score #row {ns}.competitive matches ..{layout.groups} in {ns}:competitive run return run function {path}/draw_{layout.groups}" for layout in LAYOUTS)}
 """)
 	write_function(f"{path}/next_group", f"""
 scoreboard players set #best {ns}.competitive -1

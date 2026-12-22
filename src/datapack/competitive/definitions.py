@@ -49,9 +49,28 @@ class Trigger(IntEnum):
 	""" From here to 199999, plus the {ns}.id of the player asking to join. """
 	REFUSE = 400000
 	""" From here to 499999, likewise. """
+	SHOP = 30
+	BUY_POINT = 31
+	BUY_DOUBLE = 32
+	BUY_TRIPLE = 33
+	CHOOSE_VICTIM = 34
+	CHOOSE_BOOSTED = 35
+	CHOOSE_HALVED = 36
+	CHOOSE_RECEIVER = 37
+	SHOW_VOTES = 38
+	BOOST = 40
+	""" From here to 49, plus the number of the game in the vote. """
+	HALVE = 50
+	""" From here to 59, likewise. """
+	GIVE_TO = 500000
+	""" From here to 599999, plus the {ns}.id of a player of the group that receives. """
+	CURSE = 600000
+	""" From here to 699999, plus the {ns}.id of the victim. """
+	GIVE = 700000
+	""" From here to 799999, plus 10 times the number of the group and the rank of the amount. """
 
 	BARE = 1
-	""" What /trigger sets without a value. """
+	""" What /trigger sets without a value: the menu for a host, the shop for the others. """
 	HOME = 10
 	SETTINGS = 11
 	GAMES = 12
@@ -141,8 +160,8 @@ SETTINGS: tuple[Setting, ...] = (
 	),
 )
 
-OFF_BY_DEFAULT: tuple[str, ...] = ("traitors_game", "glassrunner", "infected", "panic_chase", "capture_the_flag", "build_battle")
-""" Games whose rules or length suit a session badly, which the host can still switch on. """
+OFF_BY_DEFAULT: tuple[str, ...] = ("traitors_game", "glassrunner", "infected", "panic_chase", "capture_the_flag", "build_battle", "fish_fight")
+""" Games whose rules, length or maps suit a session badly, which the host can still switch on. """
 
 ARRIVAL: str = "0.5 101 11.5"
 """ Where a player reaches the map, looking north at the board. """

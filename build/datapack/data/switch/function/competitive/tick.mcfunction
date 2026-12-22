@@ -9,4 +9,5 @@ execute in switch:competitive as @a[tag=!detached,gamemode=adventure,x=-300,y=-6
 execute if score #state switch.competitive matches 1 run function switch:competitive/banners/tick
 execute if score #state switch.competitive matches 1 as @a[tag=!detached,scores={switch.competitive.ask_ticks=1..}] run function switch:competitive/request/wait
 execute if score #state switch.competitive matches 2 if score #engine_state switch.data matches 2 run function switch:competitive/vote/tick
+execute if score #state switch.competitive matches 1.. run function switch:competitive/stalls/tick
 

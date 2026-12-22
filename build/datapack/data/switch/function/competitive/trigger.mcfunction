@@ -11,7 +11,22 @@ scoreboard players set @s switch.trigger.competitive 0
 execute if score #value switch.competitive matches 5 run return run dialog clear @s
 execute if score #value switch.competitive matches 100000..199999 run return run function switch:competitive/request/accept
 execute if score #value switch.competitive matches 400000..499999 run return run function switch:competitive/request/refuse
+execute if score #value switch.competitive matches 30 run return run function switch:competitive/shop/main
+execute if score #value switch.competitive matches 31 run return run function switch:competitive/shop/buy_point
+execute if score #value switch.competitive matches 32 run return run function switch:competitive/shop/buy_double
+execute if score #value switch.competitive matches 33 run return run function switch:competitive/shop/buy_triple
+execute if score #value switch.competitive matches 34 run return run function switch:competitive/shop/choose_victim
+execute if score #value switch.competitive matches 35 run return run function switch:competitive/shop/choose_boosted
+execute if score #value switch.competitive matches 36 run return run function switch:competitive/shop/choose_halved
+execute if score #value switch.competitive matches 37 run return run function switch:competitive/shop/choose_receiver
+execute if score #value switch.competitive matches 38 run return run function switch:competitive/vote/show
+execute if score #value switch.competitive matches 41..49 run return run function switch:competitive/shop/boost
+execute if score #value switch.competitive matches 51..59 run return run function switch:competitive/shop/halve
+execute if score #value switch.competitive matches 500000..599999 run return run function switch:competitive/shop/choose_amount
+execute if score #value switch.competitive matches 600000..699999 run return run function switch:competitive/shop/curse
+execute if score #value switch.competitive matches 700000..799999 run return run function switch:competitive/shop/give
 
+execute if score #value switch.competitive matches 1 unless entity @s[tag=switch.competitive.host] run return run function switch:competitive/shop/main
 execute unless entity @s[tag=switch.competitive.host] run return fail
 execute if score #value switch.competitive matches 1 run return run function switch:competitive/dialog/home/main
 execute if score #value switch.competitive matches 10 run return run function switch:competitive/dialog/home/main

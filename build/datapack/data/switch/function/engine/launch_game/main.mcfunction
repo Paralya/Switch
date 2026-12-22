@@ -6,6 +6,7 @@
 #
 
 function switch:engine/voting_time/update_votes
+execute if score #vote_round switch.data matches 3 run function switch:competitive/vote/weigh
 
 # max_game is used by an advancement on launch (we exclude random)
 scoreboard players set #max switch.data 0
@@ -44,10 +45,13 @@ execute if score #modulo_rand switch.data matches 1 run data modify storage swit
 execute if score #modulo_rand switch.data matches 1 run data modify storage switch:main current_variant set from storage switch:main voted_games[0].variant
 execute if score #modulo_rand switch.data matches 1 store result score #game_1 switch.data run data get storage switch:main voted_games[0].index
 execute if score #modulo_rand switch.data matches 2.. run function switch:engine/launch_game/get_random_max
+
+# The vote of a competitive session reveals the winner itself
+execute if score #vote_round switch.data matches 3 run return 0
 function switch:engine/translations/launch_game_
 
-# Round 2, or the vote of a competitive session: the winner is a game, launch it
-execute if score #vote_round switch.data matches 2.. run return run function switch:engine/launch_game/transition
+# Round 2: the winner is a game, launch it
+execute if score #vote_round switch.data matches 2 run return run function switch:engine/launch_game/transition
 
 # Round 1: the winner is a group, resolve it (launch directly or start a second vote between its games)
 function switch:engine/launch_game/resolve_group

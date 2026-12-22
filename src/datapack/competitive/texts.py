@@ -72,7 +72,7 @@ def trigger_command(number: int | str) -> str:
 	return f"/trigger {Mem.ctx.project_id}.trigger.competitive set {number}"
 
 
-def button(label: TextComponent, trigger: int | str, tooltip: str = "", width: int = 150) -> JsonDict:
+def button(label: TextComponent, trigger: int | str, tooltip: TextComponent = "", width: int = 150) -> JsonDict:
 	""" A dialog button. """
 	return {
 		"label": label, "width": width, "action": {"type": "run_command", "command": trigger_command(trigger)},
@@ -80,7 +80,7 @@ def button(label: TextComponent, trigger: int | str, tooltip: str = "", width: i
 	}
 
 
-def dialog(title: str, body: list[TextComponent], actions: list[JsonDict], columns: int = 2, back: JsonDict | None = None) -> JsonDict:
+def dialog(title: TextComponent, body: list[TextComponent], actions: list[JsonDict], columns: int = 2, back: JsonDict | None = None) -> JsonDict:
 	""" A dialog that stays open after a click, so that the next one replaces it with the pointer still in place.
 
 	Args:
@@ -88,7 +88,7 @@ def dialog(title: str, body: list[TextComponent], actions: list[JsonDict], colum
 		back: The button at its foot, which closes the dialog by default.
 	"""
 	return {
-		"type": "minecraft:multi_action", "title": {"text": title, "color": "gold", "bold": True},
+		"type": "minecraft:multi_action", "title": {"text": "", "color": "gold", "bold": True, "extra": [title]},
 		"body": [message(paragraph) for paragraph in body],
 		"actions": actions, "columns": columns, "pause": False, "after_action": "none",
 		"exit_action": back if back is not None else button({"translate": "gui.done"}, Trigger.CLOSE_DIALOG),

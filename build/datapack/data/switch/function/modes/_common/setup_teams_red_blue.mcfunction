@@ -20,6 +20,6 @@ $team add switch.$(team).red {"text":"[Red]","color":"#FF3347"}
 $team add switch.$(team).blue {"text":"[Blue]","color":"#2E9BFF"}
 $team modify switch.$(team).red color red
 $team modify switch.$(team).blue color blue
-$team modify switch.$(team).red prefix ["",{"text": "耽","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
-$team modify switch.$(team).blue prefix ["",{"text": "耾","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+$team modify switch.$(team).red prefix ["",{"text": "耾","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+$team modify switch.$(team).blue prefix ["",{"text": "耿","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 

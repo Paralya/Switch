@@ -33,7 +33,7 @@ execute store result score #vote_game_8 switch.data if entity @a[tag=!detached,s
 
 scoreboard players set #success switch.data 1
 
-# Update the message for the player who just voted
-execute as @a[tag=switch.temp] run function switch:engine/voting_time/message
+# Update the message for the player who just voted, whose vote a competitive session shows above the hotbar
+execute unless score #vote_round switch.data matches 3 as @a[tag=switch.temp] run function switch:engine/voting_time/message
 tag @a[tag=switch.temp] remove switch.temp
 

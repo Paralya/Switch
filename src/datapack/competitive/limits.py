@@ -5,6 +5,7 @@ from stewbeet import JsonDict, Mem, write_function
 from .definitions import MAX_GROUPS, NO_LIMIT, SETTINGS
 from .session import QUARTER_MULTIPLIERS
 from .texts import message, per_lang
+from .topaz import GAME_GAIN, GIFT_PART, SUPPORT_GAIN
 
 # Constants
 COUNTS: tuple[str, ...] = ("present", "places", "enabled", "playable", "needed")
@@ -17,12 +18,14 @@ SETTINGS_NOTES: dict[str, tuple[str, ...]] = {
 		"Durée : un jeu lancé avant la fin se termine normalement. Le classement est caché la dernière heure, ou le dernier tiers d'une session de moins de 3 h.",
 		f"Points : {', '.join(f'x{percent / 100:g}'.replace('.', ',') for percent in QUARTER_MULTIPLIERS)}, un palier par quart de la durée.",
 		"Vote : il ferme 5 s après le dernier votant, sans reproposer le dernier jeu.",
+		f"Topaz : {GAME_GAIN} par partie et par groupe, {GAME_GAIN + SUPPORT_GAIN} pour le dernier tiers du classement. Un groupe en donne au plus {100 // GIFT_PART} % entre deux parties, et plus du tout quand le classement est caché.",
 		f"{MAX_GROUPS} groupes au maximum : {MAX_GROUPS} joueurs en solo, {2 * MAX_GROUPS} en duo, {LARGEST_GROUP * MAX_GROUPS} par {LARGEST_GROUP}.",
 	),
 	"en": (
 		"Duration: a game launched before the end is played to its end. The ranking is hidden for the last hour, or the last third of a session under 3 h.",
 		f"Points: {', '.join(f'x{percent / 100:g}' for percent in QUARTER_MULTIPLIERS)}, one step per quarter of the duration.",
 		"Vote: it closes 5 s after the last voter, without the last game played.",
+		f"Topaz: {GAME_GAIN} per game and per group, {GAME_GAIN + SUPPORT_GAIN} for the last third of the ranking. A group gives at most {100 // GIFT_PART}% of them between two games, and none once the ranking is hidden.",
 		f"{MAX_GROUPS} groups at most: {MAX_GROUPS} players alone, {2 * MAX_GROUPS} in pairs, {LARGEST_GROUP * MAX_GROUPS} by {LARGEST_GROUP}.",
 	),
 }

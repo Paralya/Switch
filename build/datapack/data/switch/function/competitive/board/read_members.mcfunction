@@ -1,8 +1,6 @@
 
 #> switch:competitive/board/read_members
 #
-# @executed	as @a[sort=random] & at @s
-#
 # @within	switch:competitive/board/next_group with storage switch:competitive temp.row
 #
 # @args		group (unknown)

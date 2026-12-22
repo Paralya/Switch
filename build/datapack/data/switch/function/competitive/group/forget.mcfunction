@@ -10,6 +10,6 @@
 #
 
 $scoreboard players reset $(name) switch.competitive.group
-$execute unless data storage switch:competitive members[{group:$(group)}] run scoreboard players reset #group_$(group) switch.competitive.points
+$execute unless data storage switch:competitive members[{group:$(group)}] run function switch:competitive/group/end {group:$(group)}
 $execute unless data storage switch:competitive members[{group:$(group)}] run data remove storage switch:competitive refusals[{group:$(group)}]
 

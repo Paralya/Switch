@@ -1,0 +1,49 @@
+
+#> switch:competitive/stalls/build
+#
+# @executed	in switch:competitive
+#
+# @within	switch:competitive/open [ in switch:competitive ]
+#
+
+function switch:competitive/stalls/clear
+summon item_display 21.5 103.05 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.item"],item:{id:"minecraft:nether_star"},brightness:{sky:15,block:15},teleport_duration:10,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.9f,0.9f,0.9f],right_rotation:[0f,0f,0f,1f]}}
+summon text_display 21.5 103.85 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall."],billboard:"vertical",brightness:{sky:15,block:15},background:0,shadow:true,text:["", {"text": "+1 point", "color": "#FFD24A", "bold": true}]}
+summon interaction 21.5 101.5 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.new"],width:1.6f,height:2.4f,response:1b}
+execute as @e[type=interaction,tag=switch.competitive.stall.new] run function #bs.interaction:on_right_click {run:"function switch:competitive/shop/main",executor:"source"}
+tag @e[tag=switch.competitive.stall.new] remove switch.competitive.stall.new
+summon item_display 29.5 103.05 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.item"],item:{id:"minecraft:book"},brightness:{sky:15,block:15},teleport_duration:10,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.9f,0.9f,0.9f],right_rotation:[0f,0f,0f,1f]}}
+summon text_display 29.5 103.85 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.double"],billboard:"vertical",brightness:{sky:15,block:15},background:0,shadow:true,text:["", {"text": "Double vote", "color": "#8CF03C", "bold": true}, "\n", {"score": {"name": "#price_double", "objective": "switch.competitive"}, "color": "#FFE60A"}, {"text": " ", "extra": [{"text": "耡","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0, "bold": false, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "#FFA600"}}}]}]}
+summon interaction 29.5 101.5 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.new"],width:1.6f,height:2.4f,response:1b}
+execute as @e[type=interaction,tag=switch.competitive.stall.new] run function #bs.interaction:on_right_click {run:"function switch:competitive/shop/main",executor:"source"}
+tag @e[tag=switch.competitive.stall.new] remove switch.competitive.stall.new
+summon item_display 37.5 103.05 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.item"],item:{id:"minecraft:enchanted_book"},brightness:{sky:15,block:15},teleport_duration:10,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.9f,0.9f,0.9f],right_rotation:[0f,0f,0f,1f]}}
+summon text_display 37.5 103.85 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.triple"],billboard:"vertical",brightness:{sky:15,block:15},background:0,shadow:true,text:["", {"text": "Triple vote", "color": "#8CF03C", "bold": true}, "\n", {"score": {"name": "#price_triple", "objective": "switch.competitive"}, "color": "#FFE60A"}, {"text": " ", "extra": [{"text": "耡","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0, "bold": false, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "#FFA600"}}}]}]}
+summon interaction 37.5 101.5 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.new"],width:1.6f,height:2.4f,response:1b}
+execute as @e[type=interaction,tag=switch.competitive.stall.new] run function #bs.interaction:on_right_click {run:"function switch:competitive/shop/main",executor:"source"}
+tag @e[tag=switch.competitive.stall.new] remove switch.competitive.stall.new
+summon item_display 45.5 103.05 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.item"],item:{id:"minecraft:chest_minecart"},brightness:{sky:15,block:15},teleport_duration:10,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.9f,0.9f,0.9f],right_rotation:[0f,0f,0f,1f]}}
+summon text_display 45.5 103.85 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall."],billboard:"vertical",brightness:{sky:15,block:15},background:0,shadow:true,text:["", {"text": "Dons de ", "extra": ["Topaz", {"text": " ", "extra": [{"text": "耡","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0, "bold": false, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "#FFA600"}}}]}], "color": "#7FD4FF", "bold": true}]}
+summon interaction 45.5 101.5 -6.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.new"],width:1.6f,height:2.4f,response:1b}
+execute as @e[type=interaction,tag=switch.competitive.stall.new] run function #bs.interaction:on_right_click {run:"function switch:competitive/shop/choose_receiver",executor:"source"}
+tag @e[tag=switch.competitive.stall.new] remove switch.competitive.stall.new
+summon item_display 21.5 103.05 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.item"],item:{id:"minecraft:poisonous_potato"},brightness:{sky:15,block:15},teleport_duration:10,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.9f,0.9f,0.9f],right_rotation:[0f,0f,0f,1f]}}
+summon text_display 21.5 103.85 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.curse"],billboard:"vertical",brightness:{sky:15,block:15},background:0,shadow:true,text:["", {"text": "Vote négatif", "color": "#FF4D5E", "bold": true}, "\n", {"score": {"name": "#price_curse", "objective": "switch.competitive"}, "color": "#FFE60A"}, {"text": " ", "extra": [{"text": "耡","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0, "bold": false, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "#FFA600"}}}]}]}
+summon interaction 21.5 101.5 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.new"],width:1.6f,height:2.4f,response:1b}
+execute as @e[type=interaction,tag=switch.competitive.stall.new] run function #bs.interaction:on_right_click {run:"function switch:competitive/shop/choose_victim",executor:"source"}
+tag @e[tag=switch.competitive.stall.new] remove switch.competitive.stall.new
+summon item_display 29.5 103.05 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.item"],item:{id:"minecraft:firework_rocket"},brightness:{sky:15,block:15},teleport_duration:10,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.9f,0.9f,0.9f],right_rotation:[0f,0f,0f,1f]}}
+summon text_display 29.5 103.85 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.boost"],billboard:"vertical",brightness:{sky:15,block:15},background:0,shadow:true,text:["", {"text": "Votes d'un jeu x2", "color": "#FF9A3C", "bold": true}, "\n", {"score": {"name": "#price_boost", "objective": "switch.competitive"}, "color": "#FFE60A"}, {"text": " ", "extra": [{"text": "耡","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0, "bold": false, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "#FFA600"}}}]}]}
+summon interaction 29.5 101.5 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.new"],width:1.6f,height:2.4f,response:1b}
+execute as @e[type=interaction,tag=switch.competitive.stall.new] run function #bs.interaction:on_right_click {run:"function switch:competitive/shop/choose_boosted",executor:"source"}
+tag @e[tag=switch.competitive.stall.new] remove switch.competitive.stall.new
+summon item_display 37.5 103.05 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.item"],item:{id:"minecraft:shears"},brightness:{sky:15,block:15},teleport_duration:10,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.9f,0.9f,0.9f],right_rotation:[0f,0f,0f,1f]}}
+summon text_display 37.5 103.85 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.halve"],billboard:"vertical",brightness:{sky:15,block:15},background:0,shadow:true,text:["", {"text": "Votes d'un jeu / 2", "color": "#B56BFF", "bold": true}, "\n", {"score": {"name": "#price_halve", "objective": "switch.competitive"}, "color": "#FFE60A"}, {"text": " ", "extra": [{"text": "耡","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0, "bold": false, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "#FFA600"}}}]}]}
+summon interaction 37.5 101.5 7.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.new"],width:1.6f,height:2.4f,response:1b}
+execute as @e[type=interaction,tag=switch.competitive.stall.new] run function #bs.interaction:on_right_click {run:"function switch:competitive/shop/choose_halved",executor:"source"}
+tag @e[tag=switch.competitive.stall.new] remove switch.competitive.stall.new
+summon wandering_trader 46.5 101 0.5 {Tags:["switch.competitive.stall","global.ignore.kill"],NoAI:1b,Silent:1b,Invulnerable:1b,Rotation:[90f,0f],CustomName:{"text": "Boutique ", "extra": ["Topaz", {"text": " ", "extra": [{"text": "耡","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0, "bold": false, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "#FFA600"}}}]}], "color": "#FFA600"},CustomNameVisible:1b}
+summon interaction 46.5 101 0.5 {Tags:["switch.competitive.stall","global.ignore.kill","switch.competitive.stall.new"],width:1.2f,height:2.2f,response:1b}
+execute as @e[type=interaction,tag=switch.competitive.stall.new] run function #bs.interaction:on_right_click {run:"function switch:competitive/shop/main",executor:"source"}
+tag @e[tag=switch.competitive.stall.new] remove switch.competitive.stall.new
+

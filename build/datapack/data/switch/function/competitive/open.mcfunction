@@ -10,6 +10,7 @@ execute if score #state switch.competitive matches 1.. run return fail
 
 # A dimension that does not exist yet makes the command fail, which counts as a missing map
 execute in switch:competitive run forceload add -16 -48 15 15
+execute in switch:competitive run forceload add 16 -16 63 15
 scoreboard players set #pasted switch.competitive 0
 execute store success score #pasted switch.competitive in switch:competitive unless block 0 100 11 air
 execute if score #pasted switch.competitive matches 0 run dialog clear @s
@@ -23,6 +24,9 @@ scoreboard players set #engine_state switch.data 1
 data modify storage switch:competitive members set value []
 scoreboard players reset * switch.competitive.group
 scoreboard players reset * switch.competitive.points
+scoreboard players reset * switch.competitive.topaz
+scoreboard players reset * switch.competitive.bought
+scoreboard players reset * switch.competitive.gift
 scoreboard players reset * switch.competitive.game
 scoreboard players reset * switch.competitive.ask
 scoreboard players reset * switch.competitive.ask_ticks
@@ -36,6 +40,8 @@ execute in switch:competitive run gamerule minecraft:spawn_mobs false
 execute in switch:competitive run gamerule minecraft:send_command_feedback false
 execute in switch:competitive run gamerule minecraft:random_tick_speed 0
 function switch:competitive/board/build
+function switch:competitive/shop/prices/reset
+execute in switch:competitive run function switch:competitive/stalls/build
 function switch:competitive/banners/update
 
 execute as @a[tag=!detached] run function switch:competitive/arrive
