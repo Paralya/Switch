@@ -7,11 +7,16 @@ and `data remove storage switch:community ready`, then a reload.
 # Imports
 from stewbeet import Mem, write_function
 
+from ...resource_pack.intro.text import Glyph, vanilla_glyphs
 from ..advancements.shared_memory import ALL_ADVANCEMENTS
 from ..modes.catalogue import MODES
-from .objectives import ANNOUNCE_DELAY_TICKS, OBJECTIVES, TIERS, format_number
-from .panel import write_panel
+from .objectives import ANNOUNCE_DELAY_TICKS, OBJECTIVES, TIERS, Tier, format_number
+from .panel import mark, space, write_panel
 from .tiers import tier_table, write_tiers
+
+# Constants
+COLUMN_GAP: int = 8
+""" Pixels between the longest name of the Community category and the column after it. """
 
 
 # Functions
@@ -119,21 +124,48 @@ def write_menu() -> None:
 	Each objective lists its tiers reached then its next one, with the player's own state: received, reserved to earlier players, or not announced yet.
 	"""
 	ns: str = Mem.ctx.project_id
+	glyphs: dict[str, Glyph] = vanilla_glyphs()
+	def width(text: str) -> int:
+		return sum(glyphs[char].advance for char in text)
+
+	def names(tier: Tier) -> tuple[str, str]:
+		return f"{tier.objective.label_fr} {format_number(tier.value)}", f"{tier.objective.label_en} {format_number(tier.value)}"
+	columns: list[int] = [max(map(width, texts)) + COLUMN_GAP for texts in zip(*map(names, TIERS), strict=True)]
+
+	def entry(tier: Tier, sign: str, name_color: str, details: tuple[str, str]) -> str:
+		""" Append a line whose details, in French then in English, start in the same column as those of the other lines. """
+		fr, en = (
+			f'["",{sign},{{"text":" {name}","color":"{name_color}"}},{{"text":"{space(column - width(name))}","font":"{ns}:community"}},{detail}]'
+			for name, column, detail in zip(names(tier), columns, details, strict=True)
+		)
+		return f"data modify storage {ns}:temp succes.entries append value {{fr:{fr},en:{en}}}"
+
 	lines: list[str] = [f"function {ns}:community/format_all"]
 	for tier in TIERS:
 		o: str = tier.objective.id
-		name_fr: str = f"{tier.objective.label_fr} {format_number(tier.value)}"
-		name_en: str = f"{tier.objective.label_en} {format_number(tier.value)}"
-		frozen: str = f'{{"score":{{"name":"#frozen_{tier.id}","objective":"{ns}.community"}}}}'
-		value: str = f'{{"nbt":"values.{o}","storage":"{ns}:community","interpret":true,"color":"yellow"}}'
-		owned: str = f"@s[advancements={{{ns}:community/{tier.id}=true}}]"
-		append: str = f"data modify storage {ns}:temp succes.entries append value"
+		owned: str = f"entity @s[advancements={{{ns}:community/{tier.id}=true}}]"
+		frozen: str = f"if score #frozen_{tier.id} {ns}.community matches 0.."
+		registered: str = f'{{"score":{{"name":"#frozen_{tier.id}","objective":"{ns}.community"}},"color":"dark_gray"}}'
+		progress: str = (
+			f'{{"nbt":"values.{o}","storage":"{ns}:community","interpret":true,"color":"yellow"}},'
+			f'{{"text":" / {format_number(tier.value)}","color":"gray"}}'
+		)
+		received: str = entry(tier, mark("✔", "green"), "yellow", (
+			f'{{"text":"+{tier.reward} Saphirs","color":"aqua"}}', f'{{"text":"+{tier.reward} Sapphires","color":"aqua"}}',
+		))
+		reserved: str = entry(tier, mark("✔", "dark_gray"), "gray", (
+			f'{{"text":"réservé aux ","color":"dark_gray"}},{registered},{{"text":" premiers inscrits","color":"dark_gray"}}',
+			f'{{"text":"for the first ","color":"dark_gray"}},{registered},{{"text":" registered players","color":"dark_gray"}}',
+		))
+		awaited: str = entry(tier, mark("✔", "gold"), "yellow", (
+			'{"text":"annoncé dans un instant","color":"gold"}', '{"text":"announced in a moment","color":"gold"}',
+		))
 		lines.extend((
 			"",
-			f"""execute if entity {owned} run {append} {{fr:[{{"text":"✔ ","color":"green"}},{{"text":"{name_fr}","color":"yellow"}},{{"text":"  +{tier.reward} Saphirs","color":"aqua"}}],en:[{{"text":"✔ ","color":"green"}},{{"text":"{name_en}","color":"yellow"}},{{"text":"  +{tier.reward} Sapphires","color":"aqua"}}]}}""",
-			f"""execute unless entity {owned} if score #frozen_{tier.id} {ns}.community matches 0.. run {append} {{fr:[{{"text":"✔ ","color":"dark_gray"}},{{"text":"{name_fr}","color":"gray"}},{{"text":"  réservé aux ","color":"dark_gray"}},{frozen},{{"text":" premiers inscrits","color":"dark_gray"}}],en:[{{"text":"✔ ","color":"dark_gray"}},{{"text":"{name_en}","color":"gray"}},{{"text":"  for the first ","color":"dark_gray"}},{frozen},{{"text":" registered players","color":"dark_gray"}}]}}""",
-			f"""execute if score #tier_{o} {ns}.community matches {tier.rank}.. unless score #frozen_{tier.id} {ns}.community matches 0.. run {append} {{fr:[{{"text":"✔ ","color":"gold"}},{{"text":"{name_fr}","color":"yellow"}},{{"text":"  annoncé dans un instant","color":"gold"}}],en:[{{"text":"✔ ","color":"gold"}},{{"text":"{name_en}","color":"yellow"}},{{"text":"  announced in a moment","color":"gold"}}]}}""",
-			f"""execute if score #tier_{o} {ns}.community matches {tier.rank - 1} run {append} {{fr:[{{"text":"✘ ","color":"red"}},{{"text":"{name_fr}","color":"white"}},{{"text":"  "}},{value},{{"text":" / {format_number(tier.value)}","color":"gray"}}],en:[{{"text":"✘ ","color":"red"}},{{"text":"{name_en}","color":"white"}},{{"text":"  "}},{value},{{"text":" / {format_number(tier.value)}","color":"gray"}}]}}""",
+			f"execute if {owned} run {received}",
+			f"execute unless {owned} {frozen} run {reserved}",
+			f"execute if score #tier_{o} {ns}.community matches {tier.rank}.. {frozen.replace('if', 'unless', 1)} run {awaited}",
+			f"execute if score #tier_{o} {ns}.community matches {tier.rank - 1} run {entry(tier, mark('✘', 'red'), 'white', (progress, progress))}",
 		))
 	write_function(f"{ns}:community/menu", "\n".join(lines))
 

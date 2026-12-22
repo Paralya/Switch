@@ -97,7 +97,7 @@ def write_objective_tiers(objective: Objective) -> None:
 			f"{reached} {star % TIER_COLORS[tier.rank - 1]}",
 			f"{reached} scoreboard players set #next_{o} {ns}.community {tier.value}",
 			f"{reached} scoreboard players set #warn_{o} {ns}.community {tier.warning}",
-			f'{reached} data modify storage {ns}:community goal.{o} set value {{text:" / {format_number(tier.value)}"}}',
+			f'{reached} data modify storage {ns}:community goal.{o} set value {{text:" / {format_number(tier.value)}",color:"gray"}}',
 			f"{reached} bossbar set {ns}:community/{o}/fr max {tier.value}",
 			f"{reached} bossbar set {ns}:community/{o}/en max {tier.value}",
 		))
@@ -107,7 +107,7 @@ def write_objective_tiers(objective: Objective) -> None:
 		f"{finished} {star % TIER_COLORS[len(objective.tiers)]}",
 		f"{finished} scoreboard players set #next_{o} {ns}.community {NEVER}",
 		f"{finished} scoreboard players set #warn_{o} {ns}.community {NEVER}",
-		f'{finished} data modify storage {ns}:community goal.{o} set value {{text:" ✔",color:"green"}}',
+		f'{finished} data modify storage {ns}:community goal.{o} set value {{text:" ✔",color:"green",bold:true,font:"minecraft:uniform"}}',
 	))
 	write_function(f"{ns}:community/{o}/tiers", "\n".join(lines))
 
@@ -116,7 +116,7 @@ def write_bossbar(objective: Objective) -> None:
 	""" Write community/<objective>/bossbar, run each second while its next tier is at 95 % or more. """
 	ns: str = Mem.ctx.project_id
 	o: str = objective.id
-	value: str = f'{{"nbt":"number","storage":"{ns}:community","interpret":true,"color":"yellow"}},{{"nbt":"goal.{o}","storage":"{ns}:community","interpret":true,"color":"gray"}}'
+	value: str = f'{{"nbt":"number","storage":"{ns}:community","interpret":true,"color":"yellow"}},{{"nbt":"goal.{o}","storage":"{ns}:community","interpret":true}}'
 	write_function(f"{ns}:community/{o}/bossbar", f"""
 scoreboard players operation #value {ns}.community = #{o} {ns}.community
 function {ns}:community/format

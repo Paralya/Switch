@@ -25,6 +25,9 @@ SPACES: dict[int, str] = {2 ** bit: chr(0xE001 + bit) for bit in range(8)}
 MAX_DIGITS: int = 7
 """ Digits of the largest counter the value column fits, 1 000 000 and up being drawn wider. """
 
+SIGNS: dict[str, int] = {"✔": 8, "✘": 7}
+""" Pixels the done and missing signs advance by in the Unifont. """
+
 
 # Functions
 def write_panel() -> None:
@@ -54,7 +57,7 @@ def write_panel() -> None:
 			f',{{"text":"{space(GAP)}{o.label_en}{space(label_column - width(o.label_en))}"}}'
 			f',{{"nbt":"pads.{o.id}","storage":"{ns}:community","interpret":true}}'
 			f',{{"nbt":"values.{o.id}","storage":"{ns}:community","interpret":true,"color":"yellow"}}'
-			f',{{"nbt":"goal.{o.id}","storage":"{ns}:community","interpret":true,"color":"gray"}}'
+			f',{{"nbt":"goal.{o.id}","storage":"{ns}:community","interpret":true}}'
 			for o in OBJECTIVES
 		),
 	]
@@ -99,6 +102,18 @@ data modify storage {ns}:community pads.{o.id} set from storage {ns}:community p
 data merge entity {UUID} {{text:[{{"text":"","font":"{ns}:community"}},{",".join(rows)}]}}
 """)
 	write_function(f"{ns}:lobby/second", f"\n# Community goals panel\nfunction {ns}:community/panel/second")
+
+
+def mark(sign: str, color: str) -> str:
+	""" A bold sign of SIGNS, padded to the width of the widest one so the names after it line up.
+
+	It uses the Unifont, since the packs the server sends put the Twemoji emoji in the default font, whose check mark is dark whatever its color.
+	"""
+	ns: str = Mem.ctx.project_id
+	return (
+		f'{{"text":"{sign}","color":"{color}","bold":true,"font":"minecraft:uniform"}},'
+		f'{{"text":"{space(max(SIGNS.values()) - SIGNS[sign])}","font":"{ns}:community"}}'
+	)
 
 
 def space(pixels: int) -> str:
