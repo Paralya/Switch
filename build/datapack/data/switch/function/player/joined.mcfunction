@@ -4,7 +4,11 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:player/tick
+#			switch:prestige/ceremony/viewer/rejoin [ at @s ]
 #
+
+# A player who left during a prestige ceremony comes back in the middle of its stage: the rest runs from where they were before it
+execute if entity @s[tag=switch.prestige.viewer] run return run function switch:prestige/ceremony/viewer/rejoin
 
 # A post effect is saved with the player, so leaving during a card or a game would bring it back
 function switch:engine/launch_game/intro/remove

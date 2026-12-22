@@ -138,7 +138,6 @@ execute if score #remaining_time {ns}.data matches -6 run kill @a[tag=!detached,
 	write_function(f"{path}/start", f"""
 clear @a[tag=!detached]
 effect clear @a[tag=!detached]
-team leave @a[tag=!detached]
 
 kill @e[type=item]
 

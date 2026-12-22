@@ -4,13 +4,16 @@ import json
 
 from stewbeet import JsonDict, Mem, write_function
 
+from ..prestige.definitions import PRESTIGE_COST
 from .choices import choice_objectives, write_choice_trades
 from .display import write_translations
 from .shared_memory import (
 	INITIALIZE_SHOP_SCORES_PATH,
 	LANGUAGE_SCORES,
 	LOAD_PATH,
+	PRESTIGE_TRIGGER,
 	REFUND_PERCENTAGE,
+	RESET_SHOP_SCORES_PATH,
 	SELL_OFFSET,
 	SHEEPWARS_KIT_OFFSET,
 	STAR,
@@ -44,6 +47,8 @@ def load_username_change(shop_name: str, shop_dict: JsonDict) -> None:
 		f"$scoreboard players operation $(username) {objective} = $(old_username) {objective}" for objective in objectives))
 	write_function(f"{ns}:{INITIALIZE_SHOP_SCORES_PATH}", "\n".join(
 		f"scoreboard players add @s {objective} 0" for objective in objectives))
+	write_function(f"{ns}:{RESET_SHOP_SCORES_PATH}", "\n".join(
+		f"scoreboard players set @s {objective} 0" for objective in objectives))
 
 
 def write_technicals(index: int, shop_name: str, shop_dict: JsonDict) -> None:
@@ -146,7 +151,9 @@ function {ns}:{INITIALIZE_SHOP_SCORES_PATH}
 
 # Global shop trigger
 scoreboard players set #success {ns}.data 0
+scoreboard players operation #money_before {ns}.data = @s {ns}.money
 execute if score @s {ns}.trigger.shop matches 1..99 run function {ns}:shop/global
+execute if score @s {ns}.trigger.shop matches {PRESTIGE_TRIGGER}..{PRESTIGE_TRIGGER + 2} run function {ns}:prestige/menu
 
 # Minigames shops
 """)
@@ -161,6 +168,11 @@ execute if score @s {ns}.trigger.shop matches 1..99 run function {ns}:shop/globa
 			write_function(f"{ns}:{TRIGGER_PATH}", f"execute if score @s {ns}.trigger.shop matches {mini+VIEW_OFFSET}..{maxi+VIEW_OFFSET} run function {ns}:shop/{shop_name}")
 
 	write_function(f"{ns}:{TRIGGER_PATH}", f"""
+# What was bought counts toward the next prestige, and what was sold back is taken off
+scoreboard players operation @s {ns}.prestige.spent += #money_before {ns}.data
+scoreboard players operation @s {ns}.prestige.spent -= @s {ns}.money
+execute if entity @s[tag={ns}.prestige.pending] unless score @s {ns}.prestige.spent matches {PRESTIGE_COST}.. run function {ns}:prestige/cancel
+
 # Tutorial thing
 execute if score @s {ns}.tutorial matches 4 if score @s {ns}.money matches ..99 run scoreboard players set @s {ns}.tutorial 5
 
@@ -207,6 +219,7 @@ def write_raw_functions() -> None:
 	write_function(f"{ns}:shop/global", f"""
 playsound block.note_block.bell ambient @s
 function {ns}:shop/translations/global
+function {ns}:prestige/shop_line
 """)
 	write_function(f"{ns}:shop/description", f"""
 $function {ns}:shop/translations/description {{id:"$(id)"}}

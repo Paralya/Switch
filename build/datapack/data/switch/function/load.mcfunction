@@ -12,6 +12,7 @@ scoreboard objectives add switch.tutorial dummy
 scoreboard objectives add switch.health health
 scoreboard objectives add switch.money dummy
 scoreboard objectives add switch.money_bonus dummy
+scoreboard objectives add switch.money_rest dummy
 scoreboard objectives add switch.last_total_games dummy
 scoreboard objectives add switch.right_click minecraft.used:minecraft.warped_fungus_on_a_stick
 scoreboard objectives add switch.second_right_click minecraft.used:minecraft.warped_fungus_on_a_stick
@@ -71,12 +72,8 @@ stopwatch create switch:game_clock
 stopwatch restart switch:game_clock
 scoreboard players set #clock_secs switch.data 0
 
-team add switch.detached {"text":"[Detached]","color":"#6B788F"}
 team add switch.tutorial {"text":"[Tutorial]","color":"#FFE60A"}
-team modify switch.detached friendlyFire false
-team modify switch.detached color gray
-team modify switch.detached prefix ["",{"text": "耡","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
-team modify switch.tutorial prefix ["",{"text": "耢","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+team modify switch.tutorial prefix ["",{"text": "耡","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 team modify switch.tutorial color gold
 
 gamerule minecraft:max_command_sequence_length 2147483647
@@ -105,8 +102,8 @@ data modify storage switch:main ParalyaPvPNewEN set value {"text":"[PvP 1.9+ : N
 
 # Sapphire icon
 # Example: tellraw @s {"nbt":"SapphireFR","storage":"switch:main","interpret":true}
-data modify storage switch:main SapphireFR set value {"text": "耣","font": "switch:renders","color":"#FFFFFF","hover_event":{"action":"show_text","value":{"text":"Saphirs","color":"#2E9BFF"}}}
-data modify storage switch:main SapphireEN set value {"text": "耣","font": "switch:renders","color":"#FFFFFF","hover_event":{"action":"show_text","value":{"text":"Sapphires","color":"#2E9BFF"}}}
+data modify storage switch:main SapphireFR set value {"text": "耢","font": "switch:renders","color":"#FFFFFF","hover_event":{"action":"show_text","value":{"text":"Saphirs","color":"#2E9BFF"}}}
+data modify storage switch:main SapphireEN set value {"text": "耢","font": "switch:renders","color":"#FFFFFF","hover_event":{"action":"show_text","value":{"text":"Sapphires","color":"#2E9BFF"}}}
 
 # Setup stats storage if needed
 execute unless data storage switch:stats all run data modify storage switch:stats all set value {player:{total_played:[],total_wins:[],total_kills:[],total_deaths:[],total_money:[],played_win_ratio:[],advancement_count:[]},modes:{}}
@@ -118,6 +115,7 @@ execute unless data storage switch:main UUIDs run data modify storage switch:mai
 
 # Scoreboard constants, shop load, advancements, and music load
 function switch:shop/_load
+function switch:prestige/load
 function switch:advancements/_load
 function switch:community/load
 function switch:music/load

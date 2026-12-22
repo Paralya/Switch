@@ -18,6 +18,7 @@ execute if score @s {ns}.lang matches 0.. run function {ns}:player/translations/
 	write_function(f"{path}/trigger/attach/real_attach", f"""
 execute unless entity @s[team={ns}.tutorial] run tag @s remove detached
 execute unless entity @s[team={ns}.tutorial] run team leave @s
+execute unless entity @s[team={ns}.tutorial] run function {ns}:prestige/team/game
 execute unless entity @s[team={ns}.tutorial] run function {ns}:player/practice/disable
 
 # Selon l'état du jeu, on exécute les fonctions correspondantes

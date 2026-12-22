@@ -7,6 +7,7 @@ from .intro.role import write_role_effects
 from .intro.text import Glyph, vanilla_glyphs
 from .jump_icons import write_jump_icons
 from .lobby_gui import write_lobby_gui
+from .prestige.effects import write_badge_items, write_effects, write_subtitle_font
 from .shaders import write_shaders
 from .sky import write_sky_shader
 from .sounds import write_sounds
@@ -28,4 +29,7 @@ def load_resource_pack_json() -> None:
 	write_textures()
 	write_lobby_gui()
 	write_jump_icons()
+	write_effects(glyphs)
+	write_badge_items()
+	write_subtitle_font()
 

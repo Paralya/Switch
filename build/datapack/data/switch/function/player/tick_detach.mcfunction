@@ -10,7 +10,7 @@
 scoreboard players add #players_in_lobby switch.data 1
 
 gamemode adventure @s[gamemode=creative,tag=!can_creative]
-team join switch.detached @s[team=!switch.tutorial]
+execute unless entity @s[team=switch.tutorial] run function switch:prestige/team/lobby
 tp @s[team=switch.tutorial] -500 69.69 -500 0 0
 
 effect give @s[gamemode=survival] mining_fatigue 1 127 true

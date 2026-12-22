@@ -25,9 +25,13 @@ execute unless score @s switch.reconnect = #score switch.reconnect run function 
 scoreboard players operation @s switch.last_total_games = total_games switch.last_total_games
 
 # 1 money per kill
-execute if score @s switch.kill matches 1.. run scoreboard players operation @s switch.money += @s switch.kill
+execute if score @s switch.kill matches 1.. run scoreboard players operation #add switch.money = @s switch.kill
+execute if score @s switch.kill matches 1.. run function switch:engine/gain_money
 execute if score @s switch.kill matches 1.. run scoreboard players operation #kills switch.community += @s switch.kill
 execute if score @s switch.kill matches 1.. run scoreboard players reset @s switch.kill
+
+# The audience of a prestige ceremony floats above the lobby, whose displays wake up when it is counted there
+execute if entity @s[tag=switch.prestige.seated] run return run scoreboard players add #players_in_lobby switch.data 1
 
 # Detach tick at spawn
 execute if dimension minecraft:overworld if entity @s[tag=detached,x=0,y=69,z=0,distance=..200] run function switch:player/tick_detach

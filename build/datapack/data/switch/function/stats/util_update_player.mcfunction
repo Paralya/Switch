@@ -34,6 +34,7 @@
 #			switch:advancements/community/500
 #			switch:advancements/community/750
 #			switch:shop/trigger
+#			switch:prestige/apply
 #
 
 function switch:player/update_stats_storage/main

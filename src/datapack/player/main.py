@@ -34,6 +34,7 @@ def main() -> None:
 # Get the number of players in-game and stop if no players are found
 execute store result score #players_in_game {ns}.data if entity @a[tag=!detached]
 execute if score #players_in_game {ns}.data matches 0 run return fail
+execute if score #ceremony_active {ns}.data matches 1 run return fail
 
 # Title action bar
 function {ns}:player/translations/detached_action_bar
@@ -118,6 +119,9 @@ give @s oak_sign[item_name={{"text":"Friends Cube - far away"}},block_entity_dat
 
 	# /joined
 	write_function(f"{path}/joined", f"""
+# A player who left during a prestige ceremony comes back in the middle of its stage: the rest runs from where they were before it
+execute if entity @s[tag={ns}.prestige.viewer] run return run function {ns}:prestige/ceremony/viewer/rejoin
+
 # A post effect is saved with the player, so leaving during a card or a game would bring it back
 function {ns}:engine/launch_game/intro/remove
 function {ns}:engine/role_card/remove
@@ -171,7 +175,7 @@ kill @s
 scoreboard players add @s {ns}.alive 0
 execute if score #engine_state {ns}.data matches 2 run function {ns}:engine/voting_time/player_join
 execute if score #engine_state {ns}.data matches 3 run function {ns}:engine/signals/joined
-execute unless score #engine_state {ns}.data matches 2..3 run function {ns}:player/trigger/detach/basic_stuff
+execute unless score #engine_state {ns}.data matches 2..3 unless score #ceremony_active {ns}.data matches 1 run function {ns}:player/trigger/detach/basic_stuff
 """)
 
 	# /set_id
@@ -252,9 +256,13 @@ execute unless score @s {ns}.reconnect = #score {ns}.reconnect run function {ns}
 scoreboard players operation @s {ns}.last_total_games = total_games {ns}.last_total_games
 
 # 1 money per kill
-execute if score @s {ns}.kill matches 1.. run scoreboard players operation @s {ns}.money += @s {ns}.kill
+execute if score @s {ns}.kill matches 1.. run scoreboard players operation #add {ns}.money = @s {ns}.kill
+execute if score @s {ns}.kill matches 1.. run function {ns}:engine/gain_money
 execute if score @s {ns}.kill matches 1.. run scoreboard players operation #kills {ns}.community += @s {ns}.kill
 execute if score @s {ns}.kill matches 1.. run scoreboard players reset @s {ns}.kill
+
+# The audience of a prestige ceremony floats above the lobby, whose displays wake up when it is counted there
+execute if entity @s[tag={ns}.prestige.seated] run return run scoreboard players add #players_in_lobby {ns}.data 1
 
 # Detach tick at spawn
 execute if dimension minecraft:overworld if entity @s[tag=detached,x=0,y=69,z=0,distance=..200] run function {ns}:player/tick_detach

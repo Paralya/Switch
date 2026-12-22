@@ -122,6 +122,7 @@ scoreboard objectives add {ns}.tutorial dummy
 scoreboard objectives add {ns}.health health
 scoreboard objectives add {ns}.money dummy
 scoreboard objectives add {ns}.money_bonus dummy
+scoreboard objectives add {ns}.money_rest dummy
 scoreboard objectives add {ns}.last_total_games dummy
 scoreboard objectives add {ns}.right_click minecraft.used:minecraft.warped_fungus_on_a_stick
 scoreboard objectives add {ns}.second_right_click minecraft.used:minecraft.warped_fungus_on_a_stick
@@ -181,11 +182,7 @@ stopwatch create {ns}:game_clock
 stopwatch restart {ns}:game_clock
 scoreboard players set #clock_secs {ns}.data 0
 
-team add {ns}.detached {{"text":"[Detached]","color":"dark_gray"}}
 team add {ns}.tutorial {{"text":"[Tutorial]","color":"yellow"}}
-team modify {ns}.detached friendlyFire false
-team modify {ns}.detached color gray
-team modify {ns}.detached prefix ["",{badge("lobby")}," "]
 team modify {ns}.tutorial prefix ["",{badge("tutorial")}," "]
 team modify {ns}.tutorial color gold
 
@@ -229,6 +226,7 @@ execute unless data storage {ns}:main UUIDs run data modify storage {ns}:main UU
 
 # Scoreboard constants, shop load, advancements, and music load
 function {ns}:shop/_load
+function {ns}:prestige/load
 function {ns}:advancements/_load
 function {ns}:community/load
 function {ns}:music/load
@@ -296,7 +294,9 @@ execute if score #tick {ns}.data matches 20.. run function {ns}:second
 # Engine : games ticks, start, stop
 execute if score #intro_active {ns}.data matches 1 run function {ns}:engine/launch_game/intro/tick
 execute if score #engine_state {ns}.data matches 3 run function {ns}:engine/signals/tick
-execute if score #engine_state {ns}.data matches 0 if entity @a[tag=!detached] run function {ns}:engine/start
+execute if score #ceremony_active {ns}.data matches 1 run function {ns}:prestige/ceremony/main
+execute if score #engine_state {ns}.data matches 0 unless score #ceremony_active {ns}.data matches 1 if entity @a[tag={ns}.prestige.pending] run function {ns}:prestige/ceremony/start
+execute if score #engine_state {ns}.data matches 0 unless score #ceremony_active {ns}.data matches 1 if entity @a[tag=!detached] run function {ns}:engine/start
 execute unless score #engine_state {ns}.data matches 0 unless entity @a[tag=!detached] run function {ns}:engine/stop
 
 # Cut Clean support

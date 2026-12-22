@@ -7,6 +7,8 @@
 #			switch:player/trigger/rating/print_current_game
 #
 
+# Nobody walks out of a prestige ceremony, so what is asked during one is answered right after it
+execute if entity @s[tag=switch.prestige.viewer] run return fail
 function switch:player/trigger/enable
 
 execute unless score @s switch.trigger.lang matches 0 run function switch:player/trigger/lang/main

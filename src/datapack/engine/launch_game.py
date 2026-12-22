@@ -7,6 +7,7 @@ from ...resource_pack.intro.card import intro_effect_path
 from ...resource_pack.intro.shader import INTRO_TICKS, LAUNCH_TICK, REVEAL_TICK, RULE_TICKS, TITLE_TICK
 from ..modes.catalogue import DISABLED_MODES, MODES
 from ..modes.definitions import LANG_PRETEXT
+from ..utils.timeline import timeline_start, write_timeline
 
 
 def write_launch_game() -> None:
@@ -75,7 +76,6 @@ execute if data storage {ns}:temp copy[0] run function {ns}:engine/launch_game/i
 		for i in range(1, 9)
 	)
 	# Modes that grant the "you voted for the winning game" advancement (switch:visible/10).
-	# Add a mode id here to include it; no need to copy a full command line anymore.
 	vote_win_advancement_modes: tuple[str, ...] = (
 		"feed_fast", "mlg_a_coudre", "de_a_coudre", "thunder_spear",
 		"snowball_painter", "coin_chaser", "shoot_da_sheep", "layers_2_teams",
@@ -150,19 +150,17 @@ execute as @a[tag=!detached] at @s run playsound minecraft:entity.ender_dragon.f
 scoreboard players set #intro_rules {ns}.data 0
 {rule_counts}
 scoreboard players set #intro_launch {ns}.data 0
-scoreboard players set #intro_step {ns}.data 0
-scoreboard players set #intro_ticks {ns}.data 0
-scoreboard players set #intro_active {ns}.data 1
+{timeline_start("intro")}
 stopwatch create {ns}:intro
 stopwatch restart {ns}:intro
 """)
 
-	# /launch_game/intro/tick (the stopwatch is the clock; the tick count only keeps the intro going if the command is missing)
+	# /launch_game/intro/tick
 	rule_events: list[tuple[int, str]] = [
 		(tick, f"execute if score #intro_rules {ns}.data matches {index + 1}.. as @a[tag=!detached] at @s run playsound minecraft:ui.button.click ambient @s ~ ~ ~ 0.5 1.4")
 		for index, tick in enumerate(RULE_TICKS)
 	]
-	events: list[tuple[int, str]] = sorted([
+	write_timeline("intro", f"{path}/launch_game/intro", sorted([
 		(LAUNCH_TICK, f"execute if score #intro_launch {ns}.data matches 1 run function {ns}:engine/launch_game/launch"),
 		(TITLE_TICK, "execute as @a[tag=!detached] at @s run playsound minecraft:item.mace.smash_ground_heavy ambient @s ~ ~ ~ 0.8 1"),
 		*rule_events,
@@ -175,21 +173,7 @@ stopwatch restart {ns}:intro
 				for mode in MODES if mode.ambiance
 			),
 		))),
-	])
-	steps: str = "\n".join(
-		f"execute if score #intro_step {ns}.data matches {step} if score #intro_cs {ns}.data matches {tick * 5}.. run function {ns}:engine/launch_game/intro/step_{step}"
-		for step, (tick, _) in enumerate(events)
-	)
-	write_function(f"{path}/launch_game/intro/tick", f"""
-scoreboard players add #intro_ticks {ns}.data 1
-scoreboard players operation #intro_cs {ns}.data = #intro_ticks {ns}.data
-scoreboard players operation #intro_cs {ns}.data *= #5 {ns}.data
-execute store result score #intro_sw {ns}.data run stopwatch query {ns}:intro 100
-scoreboard players operation #intro_cs {ns}.data > #intro_sw {ns}.data
-{steps}
-""")
-	for step, (_, command) in enumerate(events):
-		write_function(f"{path}/launch_game/intro/step_{step}", f"{command}\nscoreboard players add #intro_step {ns}.data 1")
+	]), stopwatch=True)
 
 	# /launch_game/intro/remove (as a player: `posteffect clear` would also take off the effects of other packs)
 	write_function(f"{path}/launch_game/intro/remove", "\n".join(

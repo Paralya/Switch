@@ -25,7 +25,7 @@ def write_tick_detach() -> None:
 scoreboard players add #players_in_lobby {ns}.data 1
 
 gamemode adventure @s[gamemode=creative,tag=!can_creative]
-team join {ns}.detached @s[team=!{ns}.tutorial]
+execute unless entity @s[team={ns}.tutorial] run function {ns}:prestige/team/lobby
 tp @s[team={ns}.tutorial] -500 69.69 -500 0 0
 
 effect give @s[gamemode=survival] mining_fatigue 1 127 true

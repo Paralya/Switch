@@ -9,7 +9,7 @@
 # French
 tellraw @s[scores={switch.lang=0,switch.trigger.help=-11..}] ["\n",{"nbt":"ParalyaHelp","storage":"switch:main","interpret":true},{"text":" Page d'aide n°1/1 :"}]
 tellraw @s[scores={switch.lang=0,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/money [<joueur>] : ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Affiche votre argent ou celui d'un joueur"}]
-tellraw @s[scores={switch.lang=0,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/shop : ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Accède à la boutique cosmétique"}]
+tellraw @s[scores={switch.lang=0,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/shop : ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Accède aux boutiques et au prestige"}]
 tellraw @s[scores={switch.lang=0,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/detach ou /spawn : ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Vous détache du moteur Switch"}]
 tellraw @s[scores={switch.lang=0,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/attach : ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Vous re-attache au moteur Switch"}]
 tellraw @s[scores={switch.lang=0,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/stats [<joueur>] : ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Affiche les stats d'un joueur"}]
@@ -23,7 +23,7 @@ tellraw @s[scores={switch.lang=0}] ""
 # English
 tellraw @s[scores={switch.lang=1,switch.trigger.help=-11..}] ["\n",{"nbt":"ParalyaHelp","storage":"switch:main","interpret":true},{"text":" Help page #1/1:"}]
 tellraw @s[scores={switch.lang=1,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/money [<player>]: ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Display your money or a player's money"}]
-tellraw @s[scores={switch.lang=1,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/shop: ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Access the cosmetic shop"}]
+tellraw @s[scores={switch.lang=1,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/shop: ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Access the shops and the prestige"}]
 tellraw @s[scores={switch.lang=1,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/detach or /spawn: ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Detaches from Switch Engine"}]
 tellraw @s[scores={switch.lang=1,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/attach: ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Reattaches you to the Switch Engine"}]
 tellraw @s[scores={switch.lang=1,switch.trigger.help=-11..}] ["",{"text":"➤ ","color":"#FFA600"},{"text":"/stats [<player>]: ","color":"#FFE60A"},{"text":"","font":"switch:community"},{"text":"Display your stats or a player's stats"}]

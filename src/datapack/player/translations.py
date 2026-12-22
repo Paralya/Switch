@@ -103,7 +103,7 @@ tellraw @s[scores={{{ns}.lang=1}}] [{{"nbt":"Paralya","storage":"{ns}:main","int
 	# /trigger_help_
 	help_fr: tuple[tuple[str, str], ...] = (
 		("/money [<joueur>] : ", "Affiche votre argent ou celui d'un joueur"),
-		("/shop : ", "Accède à la boutique cosmétique"),
+		("/shop : ", "Accède aux boutiques et au prestige"),
 		("/detach ou /spawn : ", "Vous détache du moteur Switch"),
 		("/attach : ", "Vous re-attache au moteur Switch"),
 		("/stats [<joueur>] : ", "Affiche les stats d'un joueur"),
@@ -115,7 +115,7 @@ tellraw @s[scores={{{ns}.lang=1}}] [{{"nbt":"Paralya","storage":"{ns}:main","int
 	)
 	help_en: tuple[tuple[str, str], ...] = (
 		("/money [<player>]: ", "Display your money or a player's money"),
-		("/shop: ", "Access the cosmetic shop"),
+		("/shop: ", "Access the shops and the prestige"),
 		("/detach or /spawn: ", "Detaches from Switch Engine"),
 		("/attach: ", "Reattaches you to the Switch Engine"),
 		("/stats [<player>]: ", "Display your stats or a player's stats"),

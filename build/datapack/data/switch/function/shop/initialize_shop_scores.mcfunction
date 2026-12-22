@@ -130,4 +130,5 @@ scoreboard players add @s switch.cosmetics.victory_color.white 0
 scoreboard players add @s switch.cosmetics.victory_color.tricolour 0
 scoreboard players add @s switch.cosmetics.victory_color.rainbow 0
 scoreboard players add @s switch.cosmetics.victory_shape 0
+execute unless score @s switch.prestige.spent matches -2147483648.. run function switch:prestige/credit
 

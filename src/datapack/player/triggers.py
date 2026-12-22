@@ -122,6 +122,8 @@ execute if score #tick {ns}.data matches 5 run function {ns}:player/trigger/lang
 
 	# /trigger/main
 	write_function(f"{path}/trigger/main", f"""
+# Nobody walks out of a prestige ceremony, so what is asked during one is answered right after it
+execute if entity @s[tag={ns}.prestige.viewer] run return fail
 function {ns}:player/trigger/enable
 
 execute unless score @s {ns}.trigger.lang matches 0 run function {ns}:player/trigger/lang/main

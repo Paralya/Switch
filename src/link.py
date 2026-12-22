@@ -15,6 +15,7 @@ from .datapack.modes import generate_all_modes
 from .datapack.modes.memory_mine.zone_particles import write_zone_particles as memory_mine
 from .datapack.music.main import main as music
 from .datapack.player.main import main as player
+from .datapack.prestige.main import main as prestige
 from .datapack.root.main import main as root
 from .datapack.shop.main import main as shop
 from .datapack.stats.main import main as stats
@@ -57,6 +58,7 @@ def beet_default(ctx: Context) -> None:
 	community()
 	cosmetics()
 	shop()
+	prestige()
 
 	# Fail the build on a mode, group or map declaration that would only break in game
 	Validation.run()

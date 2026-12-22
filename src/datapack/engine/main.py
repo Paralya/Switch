@@ -2,6 +2,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from ..prestige.definitions import BONUS_PERCENT
 from .launch_game import write_launch_game
 from .log_message import write_log_message
 from .role_card import write_role_cards
@@ -22,14 +23,7 @@ scoreboard players set #add {ns}.money 10
 execute if score #add_override {ns}.money matches 1.. run scoreboard players operation #add {ns}.money = #add_override {ns}.money
 execute if score #add_override {ns}.money matches 1.. run scoreboard players reset #add_override {ns}.money
 
-# Money bonus multiplier
-scoreboard players operation #bonus {ns}.money = #add {ns}.money
-scoreboard players operation #bonus {ns}.money *= @s {ns}.money_bonus
-scoreboard players operation #bonus {ns}.money /= #100 {ns}.data
-scoreboard players operation #add {ns}.money += #bonus {ns}.money
-
-# Apply money
-scoreboard players operation @s {ns}.money += #add {ns}.money
+function {ns}:engine/gain_money
 
 # Messages
 execute store result score #random {ns}.data run random value 0..5
@@ -38,6 +32,21 @@ function {ns}:engine/translations/add_money
 playsound entity.player.levelup ambient @s ^ ^ ^ .2
 
 execute if score @s {ns}.money matches 400.. run advancement grant @s only {ns}:visible/3
+""")
+
+	# /gain_money (as a player: gives #add, raised by the bonus percents, whose hundredths left over wait in money_rest)
+	write_function(f"{path}/gain_money", f"""
+scoreboard players operation #bonus {ns}.money = @s {ns}.prestige
+scoreboard players operation #bonus {ns}.money *= #{BONUS_PERCENT} {ns}.data
+scoreboard players operation #bonus {ns}.money += @s {ns}.money_bonus
+scoreboard players operation #bonus {ns}.money *= #add {ns}.money
+scoreboard players operation #bonus {ns}.money += @s {ns}.money_rest
+scoreboard players operation @s {ns}.money_rest = #bonus {ns}.money
+scoreboard players operation @s {ns}.money_rest %= #100 {ns}.data
+scoreboard players operation #bonus {ns}.money /= #100 {ns}.data
+
+scoreboard players operation #add {ns}.money += #bonus {ns}.money
+scoreboard players operation @s {ns}.money += #add {ns}.money
 """)
 
 	# /spend_money and /refund_money (macro: amount), so that every Sapphire paid or given back counts for the community goal
@@ -192,6 +201,9 @@ execute in {ns}:game run function {ns}:engine/start
 
 	# /start
 	write_function(f"{path}/start", f"""
+# A prestige asked during the game takes place before the next vote, which starts once the ceremony is over
+execute if entity @a[tag={ns}.prestige.pending] run return run function {ns}:prestige/ceremony/start
+
 # Get the number of players currently attached to the switch engine
 execute store result score #nb_attached {ns}.data if entity @a[tag=!detached]
 
@@ -210,6 +222,7 @@ execute unless score #nb_attached {ns}.data >= #min_required {ns}.data in minecr
 
 	# /stop
 	write_function(f"{path}/stop", f"""
+execute if score #ceremony_active {ns}.data matches 1 run function {ns}:prestige/ceremony/clean
 execute unless score #engine_state {ns}.data matches 3 unless score #disable {ns}.data matches 1 in minecraft:overworld run tp @a[tag=!detached] 0 69 0
 scoreboard players set #engine_state {ns}.data 0
 scoreboard players set #cut_clean {ns}.data 0

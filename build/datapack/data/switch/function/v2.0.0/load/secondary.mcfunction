@@ -11,6 +11,7 @@ scoreboard objectives add switch.data dummy
 scoreboard players set #-1000000 switch.data -1000000
 scoreboard players set #-10 switch.data -10
 scoreboard players set #-1 switch.data -1
+scoreboard players set #0 switch.data 0
 scoreboard players set #2 switch.data 2
 scoreboard players set #3 switch.data 3
 scoreboard players set #4 switch.data 4
@@ -37,6 +38,7 @@ scoreboard players set #200 switch.data 200
 scoreboard players set #360 switch.data 360
 scoreboard players set #1000 switch.data 1000
 scoreboard players set #3600 switch.data 3600
+scoreboard players set #5000 switch.data 5000
 scoreboard players set #100000 switch.data 100000
 scoreboard players set #1000000 switch.data 1000000
 tag Stoupy51 add convention.debug

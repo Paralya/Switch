@@ -63,6 +63,10 @@ LOAD_PATH: str = "shop/_load"
 TRIGGER_PATH: str = "shop/trigger"
 USERNAME_CHANGE_PATH: str = "player/username_change/update_shops"
 INITIALIZE_SHOP_SCORES_PATH: str = "shop/initialize_shop_scores"
+RESET_SHOP_SCORES_PATH: str = "shop/reset_shop_scores"
+
+PRESTIGE_TRIGGER: int = 500
+""" Trigger value of the prestige page, the next one asking for the ceremony and the one after giving it up. """
 
 SHOP_MAX_SIZE: int = 1000
 """ Trigger values of one shop: its menu, then one per upgrade and one per choice. """

@@ -170,7 +170,7 @@ execute in {ns}:game run spawnpoint @a 0 70 0
 xp set @a[tag=!detached] 0 levels
 xp set @a[tag=!detached] 0 points
 effect clear @a[tag=!detached]
-team leave @a[tag=!detached]
+function {ns}:prestige/team/leave_mode
 execute as @a run function {ns}:engine/ambiance/remove
 """)
 

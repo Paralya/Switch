@@ -8,4 +8,5 @@
 
 playsound block.note_block.bell ambient @s
 function switch:shop/translations/global
+function switch:prestige/shop_line
 

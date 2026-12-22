@@ -8,7 +8,6 @@
 
 clear @a[tag=!detached]
 effect clear @a[tag=!detached]
-team leave @a[tag=!detached]
 
 kill @e[type=item]
 

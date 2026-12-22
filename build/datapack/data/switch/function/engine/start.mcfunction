@@ -5,6 +5,9 @@
 #			switch:engine/restart [ in switch:game ]
 #
 
+# A prestige asked during the game takes place before the next vote, which starts once the ceremony is over
+execute if entity @a[tag=switch.prestige.pending] run return run function switch:prestige/ceremony/start
+
 # Get the number of players currently attached to the switch engine
 execute store result score #nb_attached switch.data if entity @a[tag=!detached]
 

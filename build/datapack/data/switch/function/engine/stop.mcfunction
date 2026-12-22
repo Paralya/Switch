@@ -6,6 +6,7 @@
 #			switch:engine/restart [ in switch:game ]
 #
 
+execute if score #ceremony_active switch.data matches 1 run function switch:prestige/ceremony/clean
 execute unless score #engine_state switch.data matches 3 unless score #disable switch.data matches 1 in minecraft:overworld run tp @a[tag=!detached] 0 69 0
 scoreboard players set #engine_state switch.data 0
 scoreboard players set #cut_clean switch.data 0

@@ -11,7 +11,9 @@ function switch:shop/initialize_shop_scores
 
 # Global shop trigger
 scoreboard players set #success switch.data 0
+scoreboard players operation #money_before switch.data = @s switch.money
 execute if score @s switch.trigger.shop matches 1..99 run function switch:shop/global
+execute if score @s switch.trigger.shop matches 500..502 run function switch:prestige/menu
 
 # Minigames shops
 
@@ -43,6 +45,11 @@ execute if score @s switch.trigger.shop matches 10000..10999 run function switch
 execute if score @s switch.trigger.shop matches 110000..110999 run function switch:shop/cosmetics
 execute if score @s switch.trigger.shop matches 210000..210999 run function switch:shop/cosmetics
 execute if score @s switch.trigger.shop matches 310000..310999 run function switch:shop/cosmetics
+
+# What was bought counts toward the next prestige, and what was sold back is taken off
+scoreboard players operation @s switch.prestige.spent += #money_before switch.data
+scoreboard players operation @s switch.prestige.spent -= @s switch.money
+execute if entity @s[tag=switch.prestige.pending] unless score @s switch.prestige.spent matches 5000.. run function switch:prestige/cancel
 
 # Tutorial thing
 execute if score @s switch.tutorial matches 4 if score @s switch.money matches ..99 run scoreboard players set @s switch.tutorial 5
