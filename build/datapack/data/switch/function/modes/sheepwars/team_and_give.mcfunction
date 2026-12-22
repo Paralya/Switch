@@ -95,7 +95,7 @@ execute if score @s switch.sheepwars.chosen_kit matches 7 run item replace entit
 attribute @s attack_speed base set 1024
 
 # Layout learned for this kit
-scoreboard players set @s switch.layout.kit 23
+scoreboard players set @s switch.layout.kit 22
 execute if score @s switch.layout.913bdfe1 matches 0.. run function switch:modes/sheepwars/team_and_give/layout/apply
 tag @s add switch.layout.active
 

@@ -4,7 +4,6 @@
 # @executed	as @n[tag=switch.coupdetat] & in switch:game
 #
 # @within	switch:modes/castagne/start
-#			switch:modes/pvpswap/start
 #
 
 effect give @a[tag=!detached] saturation 10 255 true

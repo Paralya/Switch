@@ -39,7 +39,7 @@ execute if predicate switch:chance/0.5 run function switch:modes/traitors_game/r
 execute if predicate switch:chance/0.5 run function switch:modes/traitors_game/random_items
 
 # Layout learned for this kit
-scoreboard players set @s switch.layout.kit 27
+scoreboard players set @s switch.layout.kit 26
 execute if score @s switch.layout.06d28cdc matches 0.. run function switch:modes/traitors_game/give_items/layout/apply
 tag @s add switch.layout.active
 

@@ -19,7 +19,6 @@
 #			switch:modes/pitch_creep/give_items/layout/apply
 #			switch:modes/pitchout/give_items/layout/apply
 #			switch:modes/protect_the_king/give_items/layout/apply
-#			switch:modes/pvpswap/give_items/layout/apply
 #			switch:modes/rush_the_point/classes/archer/layout/apply
 #			switch:modes/rush_the_point/classes/builder/layout/apply
 #			switch:modes/rush_the_point/classes/destroyer/layout/apply

@@ -21,7 +21,7 @@ item replace entity @s hotbar.7 with potion[potion_contents="minecraft:strong_he
 item replace entity @s hotbar.8 with bread 42
 
 # Layout learned for this kit
-scoreboard players set @s switch.layout.kit 19
+scoreboard players set @s switch.layout.kit 18
 execute if score @s switch.layout.fd05a136 matches 0.. run function switch:modes/rush_the_point/classes/builder/layout/apply
 tag @s add switch.layout.active
 

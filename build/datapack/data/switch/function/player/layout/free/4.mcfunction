@@ -10,7 +10,6 @@
 #			switch:modes/castagne/give_items/layout/learn
 #			switch:modes/cigogne/give_items/layout/learn
 #			switch:modes/protect_the_king/give_items/layout/learn
-#			switch:modes/pvpswap/give_items/layout/learn
 #			switch:modes/rush_the_point/classes/archer/layout/learn
 #			switch:modes/spectres_game/give_items/spectre/layout/learn
 #			switch:modes/spectres_game/give_items/visible/layout/learn

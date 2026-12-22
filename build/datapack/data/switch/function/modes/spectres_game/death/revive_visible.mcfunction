@@ -27,7 +27,7 @@ function switch:maps/spread_one_player
 gamemode survival @s
 
 # Layout learned for this kit
-scoreboard players set @s switch.layout.kit 25
+scoreboard players set @s switch.layout.kit 24
 execute if score @s switch.layout.164667ad matches 0.. run function switch:modes/spectres_game/give_items/visible/layout/apply
 tag @s add switch.layout.active
 

@@ -31,7 +31,7 @@ effect give @s resistance 30 1 true
 effect give @s speed infinite 0 true
 
 # Layout learned for this kit
-scoreboard players set @s switch.layout.kit 24
+scoreboard players set @s switch.layout.kit 23
 execute if score @s switch.layout.e6323cc4 matches 0.. run function switch:modes/spectres_game/give_items/spectre/layout/apply
 tag @s add switch.layout.active
 

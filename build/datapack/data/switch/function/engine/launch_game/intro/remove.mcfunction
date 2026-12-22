@@ -95,6 +95,4 @@ posteffect remove @s switch:intro/fireblast_fr
 posteffect remove @s switch:intro/fireblast_en
 posteffect remove @s switch:intro/boat_race_fr
 posteffect remove @s switch:intro/boat_race_en
-posteffect remove @s switch:intro/pvpswap_fr
-posteffect remove @s switch:intro/pvpswap_en
 

@@ -34,7 +34,6 @@
 #			switch:modes/pitch_creep/start {id:"pitch_creep", maps:["pitch_creep_1","octogone_nether_ice"]}
 #			switch:modes/pitchout/start {id:"pitchout", maps:["pitchout_1","pitchout_halloween"]}
 #			switch:modes/protect_the_king/start {id:"protect_the_king", maps:["traitor_original","mushroom_plains","baby_park","snow_travel","cathedrale_liege","jayl_dark_forest","operation_pigclaw","dark_forest_hills","paralya_lobby_noel","zonweeb_highschool","hider_mansion","nuketown_no_barrier","lightium_spawn","paralya_lobby","stardust_spawn","stardust_boss_zone","stardust_boss_zone_nether","stardust_pvp_zone","jn_biomes_relief"]}
-#			switch:modes/pvpswap/start {id:"pvpswap", maps:["kart_racer_relai","nuketown_no_barrier","sky_island_tower","floating_island","paralya_lobby","jn_nature_box"]}
 #			switch:modes/race/start {id:"race_kart", maps:["bowser_castle","snow_travel","mario_circuit","plains_routine","sakura_land","hills_land","airship_fortress","dk_mountain","clock_circuit"]}
 #			switch:modes/race/start {id:"race_boat", maps:["boat_race_1","boat_race_2"]}
 #			switch:modes/rush_the_point/start_common {id:"rush_the_point", maps:["rush_the_point_1"]}

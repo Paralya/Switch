@@ -28,8 +28,6 @@
 #			switch:modes/pitch_creep/death
 #			switch:modes/protect_the_king/joined
 #			string in switch:modes/protect_the_king/tick
-#			switch:modes/pvpswap/calls/joined
-#			switch:modes/pvpswap/process_end [ as @a[tag=!detached] ]
 #			switch:modes/replicate_the_build/death
 #			switch:modes/sheepwars/joined
 #			string in switch:modes/sheepwars/tick

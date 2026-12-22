@@ -23,15 +23,14 @@ execute if score @s switch.layout.kit matches 13 run return run function switch:
 execute if score @s switch.layout.kit matches 14 run return run function switch:modes/pitch_creep/give_items/layout/learn
 execute if score @s switch.layout.kit matches 15 run return run function switch:modes/pitchout/give_items/layout/learn
 execute if score @s switch.layout.kit matches 16 run return run function switch:modes/protect_the_king/give_items/layout/learn
-execute if score @s switch.layout.kit matches 17 run return run function switch:modes/pvpswap/give_items/layout/learn
-execute if score @s switch.layout.kit matches 18 run return run function switch:modes/rush_the_point/classes/archer/layout/learn
-execute if score @s switch.layout.kit matches 19 run return run function switch:modes/rush_the_point/classes/builder/layout/learn
-execute if score @s switch.layout.kit matches 20 run return run function switch:modes/rush_the_point/classes/destroyer/layout/learn
-execute if score @s switch.layout.kit matches 21 run return run function switch:modes/rush_the_point/classes/aviateur/layout/learn
-execute if score @s switch.layout.kit matches 22 run return run function switch:modes/rush_the_point/classes/guerrier/layout/learn
-execute if score @s switch.layout.kit matches 23 run return run function switch:modes/sheepwars/team_and_give/layout/learn
-execute if score @s switch.layout.kit matches 24 run return run function switch:modes/spectres_game/give_items/spectre/layout/learn
-execute if score @s switch.layout.kit matches 25 run return run function switch:modes/spectres_game/give_items/visible/layout/learn
-execute if score @s switch.layout.kit matches 26 run return run function switch:modes/spleef/give_items/layout/learn
-execute if score @s switch.layout.kit matches 27 run return run function switch:modes/traitors_game/give_items/layout/learn
+execute if score @s switch.layout.kit matches 17 run return run function switch:modes/rush_the_point/classes/archer/layout/learn
+execute if score @s switch.layout.kit matches 18 run return run function switch:modes/rush_the_point/classes/builder/layout/learn
+execute if score @s switch.layout.kit matches 19 run return run function switch:modes/rush_the_point/classes/destroyer/layout/learn
+execute if score @s switch.layout.kit matches 20 run return run function switch:modes/rush_the_point/classes/aviateur/layout/learn
+execute if score @s switch.layout.kit matches 21 run return run function switch:modes/rush_the_point/classes/guerrier/layout/learn
+execute if score @s switch.layout.kit matches 22 run return run function switch:modes/sheepwars/team_and_give/layout/learn
+execute if score @s switch.layout.kit matches 23 run return run function switch:modes/spectres_game/give_items/spectre/layout/learn
+execute if score @s switch.layout.kit matches 24 run return run function switch:modes/spectres_game/give_items/visible/layout/learn
+execute if score @s switch.layout.kit matches 25 run return run function switch:modes/spleef/give_items/layout/learn
+execute if score @s switch.layout.kit matches 26 run return run function switch:modes/traitors_game/give_items/layout/learn
 

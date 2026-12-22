@@ -17,7 +17,6 @@
 #			string in switch:modes/pitch_creep/give_items/layout/learn
 #			string in switch:modes/pitchout/give_items/layout/learn
 #			string in switch:modes/protect_the_king/give_items/layout/learn
-#			string in switch:modes/pvpswap/give_items/layout/learn
 #			string in switch:modes/rush_the_point/classes/archer/layout/learn
 #			string in switch:modes/rush_the_point/classes/builder/layout/learn
 #			string in switch:modes/rush_the_point/classes/destroyer/layout/learn

@@ -24,7 +24,6 @@
 #			switch:modes/pitch_creep/give_items
 #			switch:modes/pitchout/give_items
 #			switch:modes/protect_the_king/give_items
-#			switch:modes/pvpswap/give_items
 #			switch:modes/rush_the_point/classes/archer
 #			switch:modes/rush_the_point/classes/builder
 #			switch:modes/rush_the_point/classes/destroyer

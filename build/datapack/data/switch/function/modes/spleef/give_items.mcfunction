@@ -32,7 +32,7 @@ setblock 0 10 0 air
 function switch:modes/spleef/shovel_look
 
 # Layout learned for this kit
-scoreboard players set @s switch.layout.kit 26
+scoreboard players set @s switch.layout.kit 25
 execute if score @s switch.layout.ab8b96f5 matches 0.. run function switch:modes/spleef/give_items/layout/apply
 tag @s add switch.layout.active
 

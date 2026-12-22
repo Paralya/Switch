@@ -2,7 +2,6 @@
 #> switch:modes/_common/pvp_arena/combat_tick
 #
 # @within	switch:modes/castagne/tick
-#			switch:modes/pvpswap/tick
 #
 
 ## Death system

@@ -30,7 +30,7 @@ execute if score #TASKS_GAME switch.data matches 1 run loot replace entity @s ho
 execute if score #TASKS_GAME switch.data matches 1 run item modify entity @s hotbar.4 {"type":"minecraft:set_components","components":{"minecraft:max_damage":10}}
 
 # Layout learned for this kit
-scoreboard players set @s switch.layout.kit 25
+scoreboard players set @s switch.layout.kit 24
 execute if score @s switch.layout.164667ad matches 0.. run function switch:modes/spectres_game/give_items/visible/layout/apply
 tag @s add switch.layout.active
 

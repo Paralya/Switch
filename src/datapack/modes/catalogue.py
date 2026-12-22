@@ -723,20 +723,6 @@ DISABLED_MODES: tuple[ModeSpec, ...] = (
 			en=("Place your boat and get in", "Finish the race first"),
 		),
 	),
-	ModeSpec(
-		id="pvpswap", name_fr="PvPSwap",
-		min_players=2, max_players=32,
-		estimated_time="1-2 mins", inspiration="Épicube", suggested_by="Arobaze", developed_by="Arobaze",
-		description=Localized(
-			fr=("Éliminez les autres joueurs au travers", "des changements inopinés de positions !"),
-			en=("Eliminate other players through", "sudden changes in positions!"),
-		),
-		accent="#d94f70",
-		rules=Localized(
-			fr=("Les positions s'échangent sans prévenir", "Éliminez les autres joueurs"),
-			en=("Positions swap without warning", "Eliminate the other players"),
-		),
-	),
 )
 """ Minigames kept out of the vote: move an entry into MODES to enable it. """
 

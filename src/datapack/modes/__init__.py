@@ -11,6 +11,9 @@ from .definitions import write_modes_load_file
 MODE_SHOPS: dict[str, dict[str, JsonDict]] = {}
 """ Shop of every mode declaring one, keyed by mode id and filled by generate_all_modes(). """
 
+NOT_GENERATED_MODES: frozenset[str] = frozenset({"pvpswap"})
+""" Disabled mode folders whose sources write no file. """
+
 
 # Main function
 def generate_all_modes():
@@ -20,7 +23,7 @@ def generate_all_modes():
 	# (does not depend on MODES: a mode generates even if commented out in the minigames list)
 	package_dir: Path = Path(__file__).parent
 	for entry in sorted(package_dir.iterdir()):
-		if not entry.is_dir() or entry.name == "__pycache__":
+		if not entry.is_dir() or entry.name == "__pycache__" or entry.name in NOT_GENERATED_MODES:
 			continue
 		if not (entry / "main.py").is_file():
 			continue

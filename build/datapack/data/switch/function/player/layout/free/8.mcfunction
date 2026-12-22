@@ -16,7 +16,6 @@
 #			switch:modes/fish_fight/give_items/layout/learn
 #			switch:modes/pitchout/give_items/layout/learn
 #			switch:modes/protect_the_king/give_items/layout/learn
-#			switch:modes/pvpswap/give_items/layout/learn
 #			switch:modes/rush_the_point/classes/archer/layout/learn
 #			switch:modes/rush_the_point/classes/builder/layout/learn
 #			switch:modes/rush_the_point/classes/destroyer/layout/learn

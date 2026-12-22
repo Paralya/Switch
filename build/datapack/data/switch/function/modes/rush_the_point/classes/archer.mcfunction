@@ -22,7 +22,7 @@ item replace entity @s hotbar.8 with bread 42
 item replace entity @s inventory.0 with arrow 64
 
 # Layout learned for this kit
-scoreboard players set @s switch.layout.kit 18
+scoreboard players set @s switch.layout.kit 17
 execute if score @s switch.layout.4788417b matches 0.. run function switch:modes/rush_the_point/classes/archer/layout/apply
 tag @s add switch.layout.active
 

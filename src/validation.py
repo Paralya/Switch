@@ -14,6 +14,7 @@ import stouputils as stp
 from stewbeet import Mem
 
 from .datapack.maps.generation.shared_memory import generated_maps
+from .datapack.modes import NOT_GENERATED_MODES
 from .datapack.modes.catalogue import GROUPS, GROUPS_BY_ID, MODES
 from .datapack.modes.definitions import grouped_modes
 
@@ -100,7 +101,7 @@ class Validation:
 			set[str]: Folder names, ex: {"tnt_run", "spleef"}
 		"""
 		return {entry.name for entry in MODES_FOLDER.iterdir()
-			if entry.is_dir() and entry.name not in RESERVED_FOLDERS and (entry / "main.py").is_file()}
+			if entry.is_dir() and entry.name not in RESERVED_FOLDERS | NOT_GENERATED_MODES and (entry / "main.py").is_file()}
 
 	@staticmethod
 	def check_modes() -> list[Problem]:
