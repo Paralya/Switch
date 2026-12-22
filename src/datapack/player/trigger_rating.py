@@ -1,6 +1,8 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from ..modes.catalogue import MODES
+
 
 def write_trigger_rating() -> None:
 	""" Write the rating trigger, where players rate the games they played. """
@@ -14,6 +16,9 @@ scoreboard players operation #digits {ns}.data = @s {ns}.trigger.rating
 scoreboard players operation #digits {ns}.data %= #100 {ns}.data
 scoreboard players operation #int {ns}.data = @s {ns}.trigger.rating
 scoreboard players operation #int {ns}.data /= #100 {ns}.data
+
+# A vote on an index without a game would add an entry without id, which stops every macro loop over the ratings
+execute unless score #int {ns}.data matches 1..{len(MODES)} run return fail
 
 # Get game index
 data modify storage {ns}:temp input set value {{index:0,index_hundred:0,digits:0}}
@@ -175,8 +180,8 @@ execute store result score #max_digits {ns}.data run data get storage {ns}:main 
 data remove storage {ns}:main copy[0]
 execute if data storage {ns}:main copy[0] run function {ns}:player/trigger/rating/get_max_loop
 
-# Remove the highest value from the stats list and add it to the sorted list
-data modify storage {ns}:temp sorted append from storage {ns}:main max
+# Remove the highest value from the stats list and add it to the sorted list, unless it rates no game
+execute if data storage {ns}:main max.id run data modify storage {ns}:temp sorted append from storage {ns}:main max
 function {ns}:player/trigger/rating/remove_max with storage {ns}:main max
 
 # Continue loop

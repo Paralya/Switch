@@ -136,6 +136,9 @@ function switch:auto_index
 data modify storage switch:main minigames set from storage switch:main indexed_minigames
 data remove storage switch:main temp
 
+# Sorting also drops the ratings of no game
+function switch:player/trigger/rating/sort
+
 # Map each voting group id to the list of its minigames (used to resolve a group once voted)
 data modify storage switch:main groups_games set value {}
 data modify storage switch:temp copy set from storage switch:main minigames

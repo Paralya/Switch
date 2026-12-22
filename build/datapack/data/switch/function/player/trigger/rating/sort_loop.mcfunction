@@ -1,8 +1,6 @@
 
 #> switch:player/trigger/rating/sort_loop
 #
-# @executed	as @a[sort=random] & at @s
-#
 # @within	switch:player/trigger/rating/sort
 #			switch:player/trigger/rating/sort_loop
 #
@@ -17,8 +15,8 @@ execute store result score #max_digits switch.data run data get storage switch:m
 data remove storage switch:main copy[0]
 execute if data storage switch:main copy[0] run function switch:player/trigger/rating/get_max_loop
 
-# Remove the highest value from the stats list and add it to the sorted list
-data modify storage switch:temp sorted append from storage switch:main max
+# Remove the highest value from the stats list and add it to the sorted list, unless it rates no game
+execute if data storage switch:main max.id run data modify storage switch:temp sorted append from storage switch:main max
 function switch:player/trigger/rating/remove_max with storage switch:main max
 
 # Continue loop

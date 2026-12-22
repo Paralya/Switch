@@ -1,0 +1,8 @@
+{
+	"category": "stewbeet:mining",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["switch:i/steel_ore"]}},
+		"context": {"source": {"type": "unjank:item","item": {"id": "minecraft:diamond_pickaxe","components": {"minecraft:lore": [{"text": "Without Silk Touch","color": "#AEBBD0","italic": false},{"text": "Base drops","color": "#AEBBD0","italic": false,"extra": [{"text": ": ","color": "#00E5FF","extra": ["1"]}]}]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["switch:i/raw_steel"]},"count": 1}
+	}
+}

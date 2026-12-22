@@ -249,6 +249,9 @@ function {ns}:auto_index
 data modify storage {ns}:main minigames set from storage {ns}:main indexed_minigames
 data remove storage {ns}:main temp
 
+# Sorting also drops the ratings of no game
+function {ns}:player/trigger/rating/sort
+
 # Map each voting group id to the list of its minigames (used to resolve a group once voted)
 data modify storage {ns}:main groups_games set value {{}}
 data modify storage {ns}:temp copy set from storage {ns}:main minigames

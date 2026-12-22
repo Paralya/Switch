@@ -12,6 +12,9 @@ scoreboard players operation #digits switch.data %= #100 switch.data
 scoreboard players operation #int switch.data = @s switch.trigger.rating
 scoreboard players operation #int switch.data /= #100 switch.data
 
+# A vote on an index without a game would add an entry without id, which stops every macro loop over the ratings
+execute unless score #int switch.data matches 1..43 run return fail
+
 # Get game index
 data modify storage switch:temp input set value {index:0,index_hundred:0,digits:0}
 execute store result storage switch:temp input.index int 1 run scoreboard players get #int switch.data
