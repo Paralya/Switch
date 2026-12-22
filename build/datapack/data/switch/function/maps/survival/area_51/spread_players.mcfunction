@@ -6,7 +6,10 @@
 # @within	switch:maps/survival/area_51/teleport_players
 #
 
-execute in switch:game run spreadplayers 54 2063 0 54 under 183 false @a[tag=!detached]
+execute store success score #spread_found switch.data in switch:game run spreadplayers 54 2063 0 54 under 183 false @a[tag=!detached]
+
+# A search that finds nothing takes a long time, and the next ones would find nothing either
+execute if score #spread_found switch.data matches 0 run return fail
 
 ## Assurance commands
 

@@ -113,10 +113,11 @@ effect give @a[tag=!detached] blindness 5 2 true
 effect give @a[tag=!detached] slowness 5 2 true
 effect give @a[tag=!detached] resistance infinite 0 true
 
-# Summon 64 markers for respawn system
+# Summon 64 markers for respawn system, unless the map has no place for the first one
 scoreboard players set #respawn_marker_count {ns}.data 0
+scoreboard players set #spread_found {ns}.data 1
 execute summon marker run function {path}/respawn/spawn_marker
-execute as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] summon marker run function {path}/respawn/spawn_marker
+execute if score #spread_found {ns}.data matches 1 as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] summon marker run function {path}/respawn/spawn_marker
 
 # Make players spawn
 execute as @a[tag=!detached] run function {path}/respawn/main
@@ -143,7 +144,7 @@ function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
 kill @e[type=arrow,nbt={{inGround:1b}}]
 
 ## Dynamic spawn marker for respawn system (Always spawn new marker and kill the worst one)
-execute if score #respawn_marker_count {ns}.data matches ..8 summon marker run function {path}/respawn/spawn_marker
+execute if score #spread_found {ns}.data matches 1 if score #respawn_marker_count {ns}.data matches ..8 summon marker run function {path}/respawn/spawn_marker
 execute if score #respawn_marker_count {ns}.data matches 9.. run function {path}/respawn/kill_worst_marker
 
 

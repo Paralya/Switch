@@ -6,7 +6,10 @@
 # @within	switch:maps/survival/sheepwars_ilots/teleport_players
 #
 
-execute in switch:game run spreadplayers -11954 -1939 0 46 under 183 false @a[tag=!detached]
+execute store success score #spread_found switch.data in switch:game run spreadplayers -11954 -1939 0 46 under 183 false @a[tag=!detached]
+
+# A search that finds nothing takes a long time, and the next ones would find nothing either
+execute if score #spread_found switch.data matches 0 run return fail
 
 ## Assurance commands
 

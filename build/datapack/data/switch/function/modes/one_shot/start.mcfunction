@@ -35,10 +35,11 @@ effect give @a[tag=!detached] blindness 5 2 true
 effect give @a[tag=!detached] slowness 5 2 true
 effect give @a[tag=!detached] resistance infinite 0 true
 
-# Summon 64 markers for respawn system
+# Summon 64 markers for respawn system, unless the map has no place for the first one
 scoreboard players set #respawn_marker_count switch.data 0
+scoreboard players set #spread_found switch.data 1
 execute summon marker run function switch:modes/one_shot/respawn/spawn_marker
-execute as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] summon marker run function switch:modes/one_shot/respawn/spawn_marker
+execute if score #spread_found switch.data matches 1 as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] as @e[limit=2] summon marker run function switch:modes/one_shot/respawn/spawn_marker
 
 # Make players spawn
 execute as @a[tag=!detached] run function switch:modes/one_shot/respawn/main

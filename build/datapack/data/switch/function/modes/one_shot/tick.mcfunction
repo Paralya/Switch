@@ -17,7 +17,7 @@ function switch:utils/on_death_run_function {function:"switch:modes/one_shot/dea
 kill @e[type=arrow,nbt={inGround:1b}]
 
 ## Dynamic spawn marker for respawn system (Always spawn new marker and kill the worst one)
-execute if score #respawn_marker_count switch.data matches ..8 summon marker run function switch:modes/one_shot/respawn/spawn_marker
+execute if score #spread_found switch.data matches 1 if score #respawn_marker_count switch.data matches ..8 summon marker run function switch:modes/one_shot/respawn/spawn_marker
 execute if score #respawn_marker_count switch.data matches 9.. run function switch:modes/one_shot/respawn/kill_worst_marker
 
 ## Détection de fin de partie

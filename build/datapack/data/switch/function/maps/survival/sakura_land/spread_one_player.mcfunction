@@ -6,7 +6,8 @@
 # @within	switch:maps/spread_one_player
 #
 
-execute in switch:game run spreadplayers 6507 -5272 0 124 under 122 false @s
+execute store success score #spread_found switch.data in switch:game run spreadplayers 6507 -5272 0 124 under 122 false @s
+execute if score #spread_found switch.data matches 0 run return fail
 
 ## Assurance commands
 

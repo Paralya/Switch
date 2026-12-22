@@ -105,7 +105,10 @@ def create_spread_players_file(name: str, start_pos: tuple[int, ...], end_pos: t
 
 	# Write the spreadplayers command and the assurance commands
 	write_function(path, f"""
-execute in {ns}:game run spreadplayers {x} {z} 0 {maxRange} under {max_height} false @a[tag=!detached]
+execute store success score #spread_found {ns}.data in {ns}:game run spreadplayers {x} {z} 0 {maxRange} under {max_height} false @a[tag=!detached]
+
+# A search that finds nothing takes a long time, and the next ones would find nothing either
+execute if score #spread_found {ns}.data matches 0 run return fail
 
 ## Assurance commands
 """)
@@ -119,7 +122,8 @@ execute as @a[tag=!detached] at @s if block ~ ~-1 ~ #{ns}:not_spreadplayers in {
 	## Spread one player file
 	path: str = f"{ns}:maps/survival/{name}/spread_one_player"
 	write_function(path, f"""
-execute in {ns}:game run spreadplayers {x} {z} 0 {maxRange} under {max_height} false @s
+execute store success score #spread_found {ns}.data in {ns}:game run spreadplayers {x} {z} 0 {maxRange} under {max_height} false @s
+execute if score #spread_found {ns}.data matches 0 run return fail
 
 ## Assurance commands
 """)

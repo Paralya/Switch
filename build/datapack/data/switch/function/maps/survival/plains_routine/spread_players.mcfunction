@@ -4,7 +4,10 @@
 # @within	(public)
 #
 
-execute in switch:game run spreadplayers 6773 -5557 0 84 under 125 false @a[tag=!detached]
+execute store success score #spread_found switch.data in switch:game run spreadplayers 6773 -5557 0 84 under 125 false @a[tag=!detached]
+
+# A search that finds nothing takes a long time, and the next ones would find nothing either
+execute if score #spread_found switch.data matches 0 run return fail
 
 ## Assurance commands
 
