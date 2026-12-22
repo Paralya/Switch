@@ -6,6 +6,7 @@
 # @within	switch:engine/start_state [ as @a[tag=!...] ]
 #			switch:player/trigger/attach/real_attach
 #			switch:player/trigger/detach/basic_stuff
+#			switch:competitive/spectate
 #
 
 execute unless entity @s[tag=switch.practice] run return fail

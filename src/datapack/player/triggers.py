@@ -16,6 +16,7 @@ function {ns}:player/practice/disable
 function {ns}:player/layout/deactivate
 effect clear @s
 function {ns}:engine/ambiance/remove
+execute if entity @s[tag={ns}.competitive.viewer] run function {ns}:competitive/ceremony/leave
 function {ns}:utils/reset_attributes
 effect give @s saturation infinite 0 true
 effect give @s regeneration 10 255 true
@@ -70,6 +71,7 @@ scoreboard players enable @s {ns}.trigger.rating
 scoreboard players enable @s {ns}.trigger.night_vision
 scoreboard players enable @s {ns}.trigger.music
 scoreboard players enable @s {ns}.trigger.coupdetat
+scoreboard players enable @s {ns}.trigger.competitive
 scoreboard players enable @s {ns}.trigger.coupdetat_vote
 """)
 
@@ -140,6 +142,7 @@ execute unless score @s {ns}.trigger.rating matches 0 run function {ns}:player/t
 execute unless score @s {ns}.trigger.night_vision matches 0 run function {ns}:player/trigger/night_vision/main
 execute unless score @s {ns}.trigger.music matches 0 run function {ns}:player/trigger/music/main
 execute unless score @s {ns}.trigger.coupdetat matches 0 run function {ns}:player/trigger/coupdetat/main
+execute unless score @s {ns}.trigger.competitive matches 0 run function {ns}:competitive/trigger
 execute if score @s {ns}.trigger.coupdetat_vote matches 1 run function {ns}:player/trigger/coupdetat/player_vote
 
 function {ns}:player/trigger/enable

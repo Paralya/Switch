@@ -2,6 +2,7 @@
 #> switch:engine/group_index
 #
 # @within	switch:engine/force_start_macro with storage switch:main
+#			switch:competitive/vote/close with storage switch:main
 #
 # @args		current_group (unknown)
 #

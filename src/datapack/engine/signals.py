@@ -21,6 +21,9 @@ advancement revoke @s only {ns}:inventory_changed
 tag @s[tag={ns}.layout.active,tag=!detached] add {ns}.layout.dirty
 execute if entity @s[tag={ns}.layout.dirty] unless score @s {ns}.layout.cd matches 1.. run scoreboard players set @s {ns}.layout.cd 20
 
+# A click on a banner of the forming competitive session
+execute if score #state {ns}.competitive matches 1 unless score #drawing {ns}.competitive matches 1 run tag @s[tag=!detached] add {ns}.competitive.moved
+
 # Put back a lobby overlay piece taken by the mouse
 execute if entity @s[tag=detached,tag=!{ns}.lobby_setup] run function {ns}:player/restore_lobby_gui
 
@@ -81,6 +84,8 @@ function {ns}:engine/signals/macro_second with storage {ns}:main input
 
 	# /signals/start
 	write_function(f"{path}/signals/start", f"""
+execute if score #state {ns}.competitive matches 2 run function {ns}:competitive/points/begin
+
 # Reset the game tick counter (drives the intro grace of the per-second signal, see signals/second)
 scoreboard players set #game_ticks {ns}.data 0
 scoreboard players set #remaining_players {ns}.data 0
@@ -127,6 +132,7 @@ function {ns}:engine/signals/macro_stop with storage {ns}:main input
 	write_function(f"{path}/signals/tick", f"""
 # Count real game ticks since the game started (gates the per-second signal, see signals/second)
 scoreboard players add #game_ticks {ns}.data 1
+execute if score #state {ns}.competitive matches 2 run function {ns}:competitive/points/tick
 
 # Launch tick signal, or the end of the game once the mode started it: its tick no longer runs then
 data modify storage {ns}:main input set value {{id:""}}

@@ -135,6 +135,8 @@ execute if score #vote_game_6 {ns}.data matches 2.. run data modify storage {ns}
 execute if score #vote_game_7 {ns}.data matches 2.. run data modify storage {ns}:main msg_votes[6] set value " votes"
 execute if score #vote_game_8 {ns}.data matches 2.. run data modify storage {ns}:main msg_votes[7] set value " votes"
 
+execute if score #vote_round {ns}.data matches 3 unless score #for_tutorial {ns}.data matches 1 run return run function {ns}:competitive/vote/message
+
 # Edit the last vote to make it hidden (round 1 only, round 2 builds its own random slot)
 execute if score #vote_round {ns}.data matches 1 run data modify storage {ns}:main selections[7].lore_fr set value ["",{{"text":"[Aléatoire]\n","color":"yellow"}},{{"text":"Jeu totalement aléatoire qui n'est pas\n"}},{{"text":"présent parmi les 7 au dessus"}}]
 execute if score #vote_round {ns}.data matches 1 run data modify storage {ns}:main selections[7].name_fr set value "Aléatoire"

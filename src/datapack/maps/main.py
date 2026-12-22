@@ -129,6 +129,8 @@ execute if data storage {ns}:main copy[0] run function {ns}:maps/storage_map_lis
 
 	# /choose_map_for
 	write_function(f"{ns}:maps/choose_map_for", f"""
+$execute if score #state {ns}.competitive matches 2 run return run function {ns}:competitive/map/choose {{id:"$(id)",maps:$(maps)}}
+
 ## Vérification de la liste des maps
 # Si la liste des maps à charger est vide, absente ou corrompue, la ré-initialiser
 # (le "[0]" garantit une liste avec au moins un élément, sinon maps/load garderait la map du jeu précédent)

@@ -13,6 +13,9 @@ advancement revoke @s only switch:inventory_changed
 tag @s[tag=switch.layout.active,tag=!detached] add switch.layout.dirty
 execute if entity @s[tag=switch.layout.dirty] unless score @s switch.layout.cd matches 1.. run scoreboard players set @s switch.layout.cd 20
 
+# A click on a banner of the forming competitive session
+execute if score #state switch.competitive matches 1 unless score #drawing switch.competitive matches 1 run tag @s[tag=!detached] add switch.competitive.moved
+
 # Put back a lobby overlay piece taken by the mouse
 execute if entity @s[tag=detached,tag=!switch.lobby_setup] run function switch:player/restore_lobby_gui
 

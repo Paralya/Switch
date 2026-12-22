@@ -6,8 +6,8 @@
 #			switch:modes/glassrunner/end/blue
 #			switch:modes/glassrunner/end/null
 #			switch:modes/glassrunner/end/red
-#			switch:modes/layers_2_teams/tick
-#			switch:modes/layers_4_teams/tick
+#			switch:modes/layers_2_teams/process_end
+#			switch:modes/layers_4_teams/process_end
 #			switch:modes/pillars_of_fortune/process_end
 #			switch:modes/protect_the_king/detect_end
 #			switch:modes/rush_the_flag/process_end

@@ -119,8 +119,8 @@ execute if score #modulo_rand {ns}.data matches 1 store result score #game_1 {ns
 execute if score #modulo_rand {ns}.data matches 2.. run function {ns}:engine/launch_game/get_random_max
 function {ns}:engine/translations/launch_game_
 
-# Round 2: the winner is a game of the winning group, launch it
-execute if score #vote_round {ns}.data matches 2 run return run function {ns}:engine/launch_game/transition
+# Round 2, or the vote of a competitive session: the winner is a game, launch it
+execute if score #vote_round {ns}.data matches 2.. run return run function {ns}:engine/launch_game/transition
 
 # Round 1: the winner is a group, resolve it (launch directly or start a second vote between its games)
 function {ns}:engine/launch_game/resolve_group

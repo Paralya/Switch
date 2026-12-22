@@ -1,6 +1,7 @@
 """ The functions shared by every survival map. """
 # Imports
 import json
+import re
 
 import stouputils as stp
 from beet import Function
@@ -9,6 +10,10 @@ from stewbeet.core import Mem, write_function
 from ....resource_pack.intro.bars import CLOSE_EFFECT, HOLD_EFFECT, OPEN_EFFECT
 from ...modes.catalogue import MODES
 from .shared_memory import generated_maps, survival_maps
+
+# Constants
+CHOOSE_MAP_CALL: re.Pattern[str] = re.compile(r'maps/choose_map_for \{id:"([a-z0-9_]+)", ?maps:(\[[^\]]*\])')
+""" Pool id and maps of a call such as `function switch:maps/choose_map_for {id:"race_kart", maps:["a","b"]}`. """
 
 
 # Functions
@@ -108,31 +113,24 @@ execute if score #had_bars {ns}.data matches 1 run posteffect add @s {ns}:{OPEN_
 	)
 
 
+def map_pools() -> dict[str, dict[str, list[str]]]:
+	""" Mode id -> pool id -> its maps, read from the calls to maps/choose_map_for of each mode, race having a pool per variant. """
+	functions = Mem.ctx.data.functions
+	pools: dict[str, dict[str, list[str]]] = {}
+	for mode in MODES:
+		start_files: tuple[str, ...] = tuple(f"{Mem.ctx.project_id}:modes/{mode.id}/{name}" for name in ("start_common", "choose_map_for", "start"))
+		content: str = next(functions[file].text for file in start_files if functions.get(file, Function()).text.strip())
+		pools[mode.id] = {pool: json.loads(maps) for pool, maps in CHOOSE_MAP_CALL.findall(content)}
+	return pools
+
+
 def generate_map_usage_file() -> None:
 	""" Generate the map_usage file for the survival maps, it shows for each map which modes use it
 	Args:
 		config: The configuration of the project
 	"""
-	ns: str = Mem.ctx.project_id
 	path: str = f"{Mem.ctx.directory}/map_usage.json"
-	CHOOSE_MAP_FOR: str = f"function {ns}:maps/choose_map_for"
-
-	# Get for each modes the maps they use
-	modes_usage: dict[str, list[str]] = {}
-	for mode in MODES:
-		start_file: str = f"{ns}:modes/{mode.id}/"
-		modes_usage[mode.id] = []
-
-		# Get the start function of the mode and search for "function switch:maps/choose_map_for {id:"block_party", maps:["pitch_creep_1","octogone_nether_ice"]}"
-		function_content: str = Mem.ctx.data.functions.get(start_file + "start_common", Function()).text.strip()
-		if not function_content:
-			function_content = Mem.ctx.data.functions.get(start_file + "choose_map_for", Function()).text.strip()
-			if not function_content:
-				function_content = Mem.ctx.data.functions[start_file + "start"].text.strip()
-
-		for call in function_content.split(CHOOSE_MAP_FOR)[1:]:
-			maps_str: str = call.split("\n")[0].split("maps:")[1].split("}")[0]
-			modes_usage[mode.id] += json.loads(maps_str)
+	modes_usage: dict[str, list[str]] = {mode_id: [name for maps in pools.values() for name in maps] for mode_id, pools in map_pools().items()}
 
 	# Now, generate the maps_usage dictionary
 	maps_usage: dict[str, list[str]] = {}

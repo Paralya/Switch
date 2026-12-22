@@ -7,6 +7,8 @@
 #			switch:engine/launch_game/launch [ in switch:game ]
 #
 
+execute if score #state switch.competitive matches 2 run function switch:competitive/points/begin
+
 # Reset the game tick counter (drives the intro grace of the per-second signal, see signals/second)
 scoreboard players set #game_ticks switch.data 0
 scoreboard players set #remaining_players switch.data 0

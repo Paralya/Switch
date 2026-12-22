@@ -5,6 +5,7 @@
 #
 # @within	switch:player/make_join
 #			switch:player/trigger/detach/main
+#			switch:competitive/close [ as @a[tag=...,gamemode=spectator] ]
 #
 
 execute in minecraft:overworld run spawnpoint @s 0 70 0
@@ -14,6 +15,7 @@ function switch:player/practice/disable
 function switch:player/layout/deactivate
 effect clear @s
 function switch:engine/ambiance/remove
+execute if entity @s[tag=switch.competitive.viewer] run function switch:competitive/ceremony/leave
 function switch:utils/reset_attributes
 effect give @s saturation infinite 0 true
 effect give @s regeneration 10 255 true

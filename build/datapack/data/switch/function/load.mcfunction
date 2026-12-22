@@ -116,6 +116,7 @@ execute unless data storage switch:main UUIDs run data modify storage switch:mai
 # Scoreboard constants, shop load, advancements, and music load
 function switch:shop/_load
 function switch:prestige/load
+function switch:competitive/load
 function switch:advancements/_load
 function switch:community/load
 function switch:music/load

@@ -16,10 +16,12 @@ execute if score @s {ns}.lang matches 0.. run function {ns}:player/translations/
 
 	# /trigger/attach/real_attach
 	write_function(f"{path}/trigger/attach/real_attach", f"""
+execute if score #state {ns}.competitive matches 2.. unless entity @s[team={ns}.tutorial] unless score @s {ns}.competitive.group matches 1.. run return run function {ns}:competitive/spectate
 execute unless entity @s[team={ns}.tutorial] run tag @s remove detached
 execute unless entity @s[team={ns}.tutorial] run team leave @s
 execute unless entity @s[team={ns}.tutorial] run function {ns}:prestige/team/game
 execute unless entity @s[team={ns}.tutorial] run function {ns}:player/practice/disable
+execute if score #state {ns}.competitive matches 1.. unless entity @s[team={ns}.tutorial] unless score #engine_state {ns}.data matches 3 run return run function {ns}:competitive/arrive
 
 # Selon l'état du jeu, on exécute les fonctions correspondantes
 scoreboard players add @s {ns}.alive 0

@@ -68,5 +68,6 @@ def write_predicates() -> None:
 	predicates["has_same_id"] = set_json_encoder(Predicate(same_score(f"{ns}.id", "#player_id", f"{ns}.id")))
 	predicates["has_same_temp_id"] = set_json_encoder(Predicate(same_score(f"{ns}.temp.id", "#player_id", f"{ns}.temp.id")))
 	predicates["has_same_checkpoint"] = set_json_encoder(Predicate(same_score(f"{ns}.checkpoint", "#checkpoint", f"{ns}.data")))
+	predicates["competitive/same_group"] = set_json_encoder(Predicate(same_score(f"{ns}.competitive.group", "#group", f"{ns}.competitive")))
 	predicates["has_same_temp_checkpoint"] = set_json_encoder(Predicate(same_score(f"{ns}.temp.checkpoint", "#checkpoint", f"{ns}.data")))
 

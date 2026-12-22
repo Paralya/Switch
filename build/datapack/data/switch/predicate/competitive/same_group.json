@@ -1,0 +1,7 @@
+{
+	"type": "minecraft:entity_scores",
+	"entity": "this",
+	"scores": {
+		"switch.competitive.group": {"min": {"type": "minecraft:score","target": {"type": "minecraft:fixed","name": "#group"},"score": "switch.competitive"},"max": {"type": "minecraft:score","target": {"type": "minecraft:fixed","name": "#group"},"score": "switch.competitive"}}
+	}
+}

@@ -4,6 +4,7 @@
 # @executed	as @n[tag=switch.coupdetat] & in switch:game
 #
 # @within	switch:maps/choose_map_for
+#			switch:competitive/map/choose
 #
 
 ## Choix d'une map random de la liste maps_to_choose

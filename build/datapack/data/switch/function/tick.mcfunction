@@ -25,9 +25,10 @@ execute if score #tick switch.data matches 20.. run function switch:second
 execute if score #intro_active switch.data matches 1 run function switch:engine/launch_game/intro/tick
 execute if score #engine_state switch.data matches 3 run function switch:engine/signals/tick
 execute if score #ceremony_active switch.data matches 1 run function switch:prestige/ceremony/main
-execute if score #engine_state switch.data matches 0 unless score #ceremony_active switch.data matches 1 if entity @a[tag=switch.prestige.pending] run function switch:prestige/ceremony/start
+execute if score #engine_state switch.data matches 0 unless score #state switch.competitive matches 1.. unless score #ceremony_active switch.data matches 1 if entity @a[tag=switch.prestige.pending] run function switch:prestige/ceremony/start
 execute if score #engine_state switch.data matches 0 unless score #ceremony_active switch.data matches 1 if entity @a[tag=!detached] run function switch:engine/start
 execute unless score #engine_state switch.data matches 0 unless entity @a[tag=!detached] run function switch:engine/stop
+execute if score #state switch.competitive matches 1.. run function switch:competitive/tick
 
 # Cut Clean support
 execute if score #cut_clean switch.data matches 1 as @e[type=item,tag=!switch.cut_clean,nbt={Age:2s}] run function switch:cut_clean

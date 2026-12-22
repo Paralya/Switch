@@ -3,6 +3,7 @@
 #
 # @within	switch:engine/launch_game/main
 #			switch:engine/voting_time/tick
+#			switch:competitive/vote/tick
 #
 
 scoreboard players set #vote_game_1 switch.data 0

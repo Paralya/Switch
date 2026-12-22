@@ -9,6 +9,8 @@
 #			switch:engine/voting_time/schedule_message [ as @a[tag=!detached] ]
 #			switch:engine/voting_time/update_votes [ as @a[tag=switch.temp] ]
 #			switch:player/tutorial/second
+#			switch:competitive/arrive
+#			switch:competitive/vote/start [ as @a[tag=!detached] ]
 #
 
 data modify storage switch:main msg_votes set value [" vote", " vote", " vote", " vote", " vote", " vote", " vote", " vote"]
@@ -20,6 +22,8 @@ execute if score #vote_game_5 switch.data matches 2.. run data modify storage sw
 execute if score #vote_game_6 switch.data matches 2.. run data modify storage switch:main msg_votes[5] set value " votes"
 execute if score #vote_game_7 switch.data matches 2.. run data modify storage switch:main msg_votes[6] set value " votes"
 execute if score #vote_game_8 switch.data matches 2.. run data modify storage switch:main msg_votes[7] set value " votes"
+
+execute if score #vote_round switch.data matches 3 unless score #for_tutorial switch.data matches 1 run return run function switch:competitive/vote/message
 
 # Edit the last vote to make it hidden (round 1 only, round 2 builds its own random slot)
 execute if score #vote_round switch.data matches 1 run data modify storage switch:main selections[7].lore_fr set value ["",{"text":"[Aléatoire]\n","color":"#FFE60A"},{"text":"Jeu totalement aléatoire qui n'est pas\n"},{"text":"présent parmi les 7 au dessus"}]

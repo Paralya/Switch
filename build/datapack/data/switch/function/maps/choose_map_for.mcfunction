@@ -52,6 +52,8 @@
 #			maps (list)
 #
 
+$execute if score #state switch.competitive matches 2 run return run function switch:competitive/map/choose {id:"$(id)",maps:$(maps)}
+
 ## Vérification de la liste des maps
 # Si la liste des maps à charger est vide, absente ou corrompue, la ré-initialiser
 # (le "[0]" garantit une liste avec au moins un élément, sinon maps/load garderait la map du jeu précédent)

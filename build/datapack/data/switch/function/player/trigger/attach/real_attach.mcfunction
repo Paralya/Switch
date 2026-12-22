@@ -4,12 +4,17 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:player/trigger/attach/main
+#			switch:competitive/group/add_latecomer
+#			switch:competitive/open
+#			switch:competitive/end_wait
 #
 
+execute if score #state switch.competitive matches 2.. unless entity @s[team=switch.tutorial] unless score @s switch.competitive.group matches 1.. run return run function switch:competitive/spectate
 execute unless entity @s[team=switch.tutorial] run tag @s remove detached
 execute unless entity @s[team=switch.tutorial] run team leave @s
 execute unless entity @s[team=switch.tutorial] run function switch:prestige/team/game
 execute unless entity @s[team=switch.tutorial] run function switch:player/practice/disable
+execute if score #state switch.competitive matches 1.. unless entity @s[team=switch.tutorial] unless score #engine_state switch.data matches 3 run return run function switch:competitive/arrive
 
 # Selon l'état du jeu, on exécute les fonctions correspondantes
 scoreboard players add @s switch.alive 0

@@ -10,6 +10,7 @@
 #			switch:engine/launch_game/get_random_max
 #			switch:engine/voting_time/group_vote
 #			string in switch:devtools/profiling/content
+#			switch:competitive/vote/draw
 #
 
 data modify storage switch:main temp set value {max:0}

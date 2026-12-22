@@ -5,6 +5,8 @@
 #			switch:engine/restart [ in switch:game ]
 #
 
+execute if score #state switch.competitive matches 1.. run return run function switch:competitive/engine_start
+
 # A prestige asked during the game takes place before the next vote, which starts once the ceremony is over
 execute if entity @a[tag=switch.prestige.pending] run return run function switch:prestige/ceremony/start
 

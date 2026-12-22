@@ -5,6 +5,7 @@ from stewbeet import Context, Mem, write_load_file, write_tick_file
 
 from .datapack.advancements.main import main as automatic_advancements
 from .datapack.community.main import main as community
+from .datapack.competitive.main import main as competitive
 from .datapack.cosmetics.main import main as cosmetics
 from .datapack.devtools.main import main as devtools
 from .datapack.engine.main import main as engine
@@ -59,6 +60,7 @@ def beet_default(ctx: Context) -> None:
 	cosmetics()
 	shop()
 	prestige()
+	competitive()
 
 	# Fail the build on a mode, group or map declaration that would only break in game
 	Validation.run()

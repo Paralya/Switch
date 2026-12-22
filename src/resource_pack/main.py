@@ -1,6 +1,8 @@
 
 # Imports
 from .ambiance import write_ambiances
+from .banners import write_banner_looks
+from .competitive import write_thaw_effects
 from .intro.bars import write_cinema_bars
 from .intro.card import write_intro_effects
 from .intro.role import write_role_effects
@@ -32,4 +34,6 @@ def load_resource_pack_json() -> None:
 	write_effects(glyphs)
 	write_badge_items()
 	write_subtitle_font()
+	write_thaw_effects()
+	write_banner_looks()
 

@@ -9,7 +9,8 @@ def write_trigger_coupdetat() -> None:
 
 	# /trigger/coupdetat/action
 	write_function(f"{path}/trigger/coupdetat/action", f"""
-# Error if a game is not running or someone is already in a coup d'état
+# Error if a game is not running, someone is already in a coup d'état or a competitive session is open
+execute if score #state {ns}.competitive matches 1.. run return run function {ns}:player/trigger/coupdetat/error
 execute unless score #engine_state {ns}.data matches 3 run return run function {ns}:player/trigger/coupdetat/error
 execute if score #coupdetat {ns}.data matches 1 run return run function {ns}:player/trigger/coupdetat/error
 

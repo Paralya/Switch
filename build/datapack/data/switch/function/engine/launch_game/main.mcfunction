@@ -2,6 +2,7 @@
 #> switch:engine/launch_game/main
 #
 # @within	switch:engine/voting_time/tick
+#			switch:competitive/vote/close
 #
 
 function switch:engine/voting_time/update_votes
@@ -45,8 +46,8 @@ execute if score #modulo_rand switch.data matches 1 store result score #game_1 s
 execute if score #modulo_rand switch.data matches 2.. run function switch:engine/launch_game/get_random_max
 function switch:engine/translations/launch_game_
 
-# Round 2: the winner is a game of the winning group, launch it
-execute if score #vote_round switch.data matches 2 run return run function switch:engine/launch_game/transition
+# Round 2, or the vote of a competitive session: the winner is a game, launch it
+execute if score #vote_round switch.data matches 2.. run return run function switch:engine/launch_game/transition
 
 # Round 1: the winner is a group, resolve it (launch directly or start a second vote between its games)
 function switch:engine/launch_game/resolve_group

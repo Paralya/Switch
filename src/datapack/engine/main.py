@@ -191,7 +191,7 @@ execute in {ns}:game run function {ns}:engine/stop
 
 # Check if enough players
 execute store result score #nb_attached {ns}.data if entity @a[tag=!detached]
-function {ns}:engine/translations/restart
+execute unless score #state {ns}.competitive matches 1.. run function {ns}:engine/translations/restart
 
 # Start the engine and launch start signal
 execute in {ns}:game run function {ns}:engine/start
@@ -201,6 +201,8 @@ execute in {ns}:game run function {ns}:engine/start
 
 	# /start
 	write_function(f"{path}/start", f"""
+execute if score #state {ns}.competitive matches 1.. run return run function {ns}:competitive/engine_start
+
 # A prestige asked during the game takes place before the next vote, which starts once the ceremony is over
 execute if entity @a[tag={ns}.prestige.pending] run return run function {ns}:prestige/ceremony/start
 
@@ -223,6 +225,7 @@ execute unless score #nb_attached {ns}.data >= #min_required {ns}.data in minecr
 	# /stop
 	write_function(f"{path}/stop", f"""
 execute if score #ceremony_active {ns}.data matches 1 run function {ns}:prestige/ceremony/clean
+execute if score #finale_active {ns}.data matches 1 run function {ns}:competitive/ceremony/clean
 execute unless score #engine_state {ns}.data matches 3 unless score #disable {ns}.data matches 1 in minecraft:overworld run tp @a[tag=!detached] 0 69 0
 scoreboard players set #engine_state {ns}.data 0
 scoreboard players set #cut_clean {ns}.data 0

@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:composite",
+		"models": [{"type": "minecraft:special","base": "minecraft:item/template_banner","model": {"type": "minecraft:banner","color": "magenta"},"transformation": {"left_rotation": [0,0,0,1],"right_rotation": [0,0,0,1],"scale": [0.6666666666666666,-0.6666666666666666,-0.6666666666666666],"translation": [0.5,0,0.5]}},{"type": "minecraft:select","property": "minecraft:custom_model_data","cases": [{"when": "mine","model": {"type": "minecraft:model","model": "switch:item/competitive/badge_mine"}},{"when": "asked","model": {"type": "minecraft:model","model": "switch:item/competitive/badge_asked"}},{"when": "full","model": {"type": "minecraft:model","model": "switch:item/competitive/badge_full"}}],"fallback": {"type": "minecraft:empty"}}]
+	}
+}

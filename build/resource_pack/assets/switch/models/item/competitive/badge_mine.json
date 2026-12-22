@@ -1,0 +1,9 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "switch:item/competitive/badge_mine"
+	},
+	"display": {
+		"gui": {"translation": [0,0,20]}
+	}
+}

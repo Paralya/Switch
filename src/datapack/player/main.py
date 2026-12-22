@@ -126,6 +126,7 @@ execute if entity @s[tag={ns}.prestige.viewer] run return run function {ns}:pres
 function {ns}:engine/launch_game/intro/remove
 function {ns}:engine/role_card/remove
 function {ns}:engine/ambiance/remove
+execute if entity @s[tag={ns}.competitive.viewer] run function {ns}:competitive/ceremony/leave
 
 # Add 0 to every shop score
 function {ns}:shop/initialize_shop_scores
@@ -151,6 +152,7 @@ execute if score #reconnect {ns}.data matches 0 run function {ns}:utils/reset_at
 
 # Si le joueur n'a pas joué depuis plus de 600 secondes, on le détache
 scoreboard players operation @s {ns}.reconnect -= #score {ns}.reconnect
+execute if score #state {ns}.competitive matches 1.. if score @s {ns}.competitive.group matches 1.. run scoreboard players set @s {ns}.reconnect 0
 execute if score @s[tag=!detached] {ns}.reconnect matches -600.. run function {ns}:player/make_join
 function {ns}:player/translations/joined
 execute unless score @s {ns}.reconnect matches -600.. run function {ns}:player/trigger/detach/main
@@ -171,6 +173,9 @@ kill @s
 
 	# /make_join
 	write_function(f"{path}/make_join", f"""
+execute if score #state {ns}.competitive matches 2.. unless score @s {ns}.competitive.group matches 1.. run return run function {ns}:competitive/spectate
+execute if score #state {ns}.competitive matches 1.. unless score #engine_state {ns}.data matches 3 run return run function {ns}:competitive/arrive
+
 # Selon l'état du jeu, on exécute les fonctions correspondantes
 scoreboard players add @s {ns}.alive 0
 execute if score #engine_state {ns}.data matches 2 run function {ns}:engine/voting_time/player_join

@@ -227,6 +227,7 @@ execute unless data storage {ns}:main UUIDs run data modify storage {ns}:main UU
 # Scoreboard constants, shop load, advancements, and music load
 function {ns}:shop/_load
 function {ns}:prestige/load
+function {ns}:competitive/load
 function {ns}:advancements/_load
 function {ns}:community/load
 function {ns}:music/load
@@ -295,9 +296,10 @@ execute if score #tick {ns}.data matches 20.. run function {ns}:second
 execute if score #intro_active {ns}.data matches 1 run function {ns}:engine/launch_game/intro/tick
 execute if score #engine_state {ns}.data matches 3 run function {ns}:engine/signals/tick
 execute if score #ceremony_active {ns}.data matches 1 run function {ns}:prestige/ceremony/main
-execute if score #engine_state {ns}.data matches 0 unless score #ceremony_active {ns}.data matches 1 if entity @a[tag={ns}.prestige.pending] run function {ns}:prestige/ceremony/start
+execute if score #engine_state {ns}.data matches 0 unless score #state {ns}.competitive matches 1.. unless score #ceremony_active {ns}.data matches 1 if entity @a[tag={ns}.prestige.pending] run function {ns}:prestige/ceremony/start
 execute if score #engine_state {ns}.data matches 0 unless score #ceremony_active {ns}.data matches 1 if entity @a[tag=!detached] run function {ns}:engine/start
 execute unless score #engine_state {ns}.data matches 0 unless entity @a[tag=!detached] run function {ns}:engine/stop
+execute if score #state {ns}.competitive matches 1.. run function {ns}:competitive/tick
 
 # Cut Clean support
 execute if score #cut_clean {ns}.data matches 1 as @e[type=item,tag=!{ns}.cut_clean,nbt={{Age:2s}}] run function {ns}:cut_clean

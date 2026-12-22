@@ -6,6 +6,7 @@
 # @within	switch:player/joined
 #			switch:player/trigger/lang/tick_undefined
 #			switch:player/trigger/main
+#			switch:competitive/group/remove_by_host [ as @a[tag=!detached] ]
 #
 
 # Finish tutorial

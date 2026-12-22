@@ -1,47 +1,13 @@
 """ Soundtrack of the ceremony: a note block score in D and the game's own sound effects, played tick by tick by the server. """
 # Imports
-from dataclasses import dataclass
-from itertools import groupby
-
 from stewbeet import Mem
 
+from ..utils.score import Cue, Part, note_pitch, play, score_events
 from .definitions import BEAT_TICKS, CONVERGE_TICK, IMPACT_TICK, IMPLODE_TICK, LANDING_TICK, ORBIT_TICK, REVEAL_TICK
 
 # Constants
-INSTRUMENTS: dict[str, int] = {"didgeridoo": 42, "bass": 42, "harp": 66, "trumpet": 66, "bell": 90, "basedrum": 66, "snare": 66}
-""" Key that each note block sound plays at pitch 1, counted in semitones with C4 at 60. A sound reaches one octave on each side of it. """
-
-KEYS: dict[str, int] = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
-
 SILENCE_TICK: int = IMPLODE_TICK + 8
 """ Every sound is cut here, until the impact. """
-
-
-# Classes
-@dataclass(frozen=True)
-class Cue:
-	tick: int
-	sound: str
-	volume: float = 1
-	pitch: float = 1
-
-
-@dataclass(frozen=True)
-class Part:
-	""" Notes of one instrument, `step` ticks apart. `+` stacks a chord and `.` is a rest. """
-	instrument: str
-	volume: float
-	start: int
-	step: int
-	notes: str
-
-	def cues(self) -> list[Cue]:
-		return [
-			Cue(tick=self.start + self.step * index, sound=f"block.note_block.{self.instrument}", volume=self.volume, pitch=note_pitch(self.instrument, note))
-			for index, chord in enumerate(self.notes.split()) if chord != "."
-			for note in chord.split("+")
-		]
-
 
 BEAM_NOTES: tuple[str, ...] = ("D6", "E6", "F#6", "G6", "A6", "B6", "C#7", "D7", "E7", "F#7")
 """ One step of the scale of D major per level, played as its beams appear. """
@@ -100,33 +66,17 @@ EFFECTS: tuple[Cue, ...] = (
 # Functions
 def soundtrack_events() -> list[tuple[int, str]]:
 	""" Commands of each tick of the ceremony that plays a sound. """
-	cues: list[Cue] = sorted([*EFFECTS, *(cue for part in SCORE for cue in part.cues())], key=lambda cue: cue.tick)
 	return [
-		*(
-			(tick, "\n".join(play(cue.sound, cue.volume, cue.pitch) for cue in together))
-			for tick, together in groupby(cues, key=lambda cue: cue.tick)
-		),
-		(SILENCE_TICK, f"stopsound @a[tag={Mem.ctx.project_id}.prestige.seated]"),
+		*score_events(listeners(), [*EFFECTS, *(cue for part in SCORE for cue in part.cues())]),
+		(SILENCE_TICK, f"stopsound {listeners()}"),
 	]
 
 
 def beam_sound(index: int) -> str:
 	""" Command playing the note of a level, counted from 0. """
-	return play("block.note_block.bell", 0.9, note_pitch("bell", BEAM_NOTES[index]))
+	return play(listeners(), "block.note_block.bell", 0.9, note_pitch("bell", BEAM_NOTES[index]))
 
 
-def play(sound: str, volume: float, pitch: float) -> str:
-	return f"execute as @a[tag={Mem.ctx.project_id}.prestige.seated] at @s run playsound {sound} ambient @s ~ ~ ~ {volume} {pitch}"
-
-
-def note_pitch(instrument: str, note: str) -> float:
-	""" Pitch of `/playsound` for a note such as "Bb3" or "F#5".
-
-	>>> note_pitch("harp", "F#4"), note_pitch("bass", "F#1")
-	(1.0, 0.5)
-	"""
-	key: int = 12 * (int(note[-1]) + 1) + KEYS[note[0]] + note.count("#") - note.count("b")
-	pitch: float = 2 ** ((key - INSTRUMENTS[instrument]) / 12)
-	assert 0.5 <= pitch <= 2, f"{instrument} cannot play {note}"
-	return round(pitch, 4)
+def listeners() -> str:
+	return f"@a[tag={Mem.ctx.project_id}.prestige.seated]"
 

@@ -14,6 +14,7 @@ execute if entity @s[tag=switch.prestige.viewer] run return run function switch:
 function switch:engine/launch_game/intro/remove
 function switch:engine/role_card/remove
 function switch:engine/ambiance/remove
+execute if entity @s[tag=switch.competitive.viewer] run function switch:competitive/ceremony/leave
 
 # Add 0 to every shop score
 function switch:shop/initialize_shop_scores
@@ -39,6 +40,7 @@ execute if score #reconnect switch.data matches 0 run function switch:utils/rese
 
 # Si le joueur n'a pas joué depuis plus de 600 secondes, on le détache
 scoreboard players operation @s switch.reconnect -= #score switch.reconnect
+execute if score #state switch.competitive matches 1.. if score @s switch.competitive.group matches 1.. run scoreboard players set @s switch.reconnect 0
 execute if score @s[tag=!detached] switch.reconnect matches -600.. run function switch:player/make_join
 function switch:player/translations/joined
 execute unless score @s switch.reconnect matches -600.. run function switch:player/trigger/detach/main

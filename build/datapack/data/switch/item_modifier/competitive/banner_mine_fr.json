@@ -1,0 +1,7 @@
+{
+	"type": "minecraft:sequence",
+	"functions": [
+		{"type": "minecraft:set_components","components": {"minecraft:custom_model_data": {"strings": ["mine"]}}},
+		{"type": "minecraft:set_lore","lore": [{"text": "Votre groupe, cliquez pour le quitter","color": "#00E5FF","italic": false}],"mode": "replace_section","offset": 0,"size": 1}
+	]
+}
