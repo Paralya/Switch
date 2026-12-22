@@ -7,4 +7,5 @@
 #
 
 execute in switch:game positioned 2153.65 117.15 6120.62 rotated 38.5 18.05 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Bancalvivor S3",subtitle:"Lykos",particle:"minecraft:glow"}}
+posteffect add @a[tag=!detached] switch:intro/bars
 

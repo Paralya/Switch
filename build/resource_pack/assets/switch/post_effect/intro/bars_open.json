@@ -1,0 +1,53 @@
+{
+	"targets": {
+		"clock": {
+			"width": 1,
+			"height": 1,
+			"persistent": true,
+			"clear_color": 0
+		},
+		"clock_next": {
+			"width": 1,
+			"height": 1
+		},
+		"swap": {}
+	},
+	"passes": [
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/clock",
+			"inputs": [
+				{"sampler_name": "Clock","target": "clock"}
+			],
+			"output": "clock_next"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/copy",
+			"inputs": [
+				{"sampler_name": "In","target": "clock_next"}
+			],
+			"output": "clock"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/bars",
+			"inputs": [
+				{"sampler_name": "Clock","target": "clock_next"},
+				{"sampler_name": "In","target": "minecraft:main"}
+			],
+			"output": "swap",
+			"uniforms": {
+				"BarsConfig": [{"name": "From","type": "float","value": 0.1111111111111111},{"name": "To","type": "float","value": 0.0},{"name": "Start","type": "float","value": 22.0},{"name": "End","type": "float","value": 42.0}]
+			}
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/copy",
+			"inputs": [
+				{"sampler_name": "In","target": "swap"}
+			],
+			"output": "minecraft:main"
+		}
+	]
+}

@@ -7,4 +7,5 @@
 #
 
 execute in switch:game positioned -1956.89 134.5 -3883.29 rotated 195.9 27.19 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Mushroom Plains",subtitle:"LTHCTheMaster",particle:"minecraft:glow"}}
+posteffect add @a[tag=!detached] switch:intro/bars
 

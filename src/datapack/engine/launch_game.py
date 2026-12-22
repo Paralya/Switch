@@ -2,6 +2,7 @@
 from stewbeet import Mem, write_function
 
 from ...resource_pack.ambiance import AMBIANCES, ambiance_effect_path
+from ...resource_pack.intro.bars import CLOSE_EFFECT
 from ...resource_pack.intro.card import intro_effect_path
 from ...resource_pack.intro.shader import INTRO_TICKS, LAUNCH_TICK, REVEAL_TICK, RULE_TICKS, TITLE_TICK
 from ..modes.catalogue import DISABLED_MODES, MODES
@@ -142,6 +143,8 @@ scoreboard players set #intro_launch {ns}.data 1
 	)
 	write_function(f"{path}/launch_game/intro/start", f"""
 {card_adds}
+# Build Battle has no camera flight, which is what opens the bars
+execute unless data storage {ns}:main {{current_game:"build_battle"}} run posteffect add @a[tag=!detached] {ns}:{CLOSE_EFFECT}
 execute as @a[tag=!detached] at @s run playsound minecraft:entity.ender_dragon.flap ambient @s ~ ~ ~ 1 0.6
 
 scoreboard players set #intro_rules {ns}.data 0
@@ -193,8 +196,11 @@ scoreboard players operation #intro_cs {ns}.data > #intro_sw {ns}.data
 		f"posteffect remove @s {ns}:{intro_effect_path(mode.id, lang)}" for mode in (*MODES, *DISABLED_MODES) for lang in LANG_PRETEXT
 	))
 
-	# /ambiance/remove (as a player)
-	write_function(f"{ns}:engine/ambiance/remove", "\n".join(f"posteffect remove @s {ns}:{ambiance_effect_path(ambiance)}" for ambiance in AMBIANCES))
+	# /ambiance/remove (as a player who leaves the game or starts one, which can cut a map intro short)
+	write_function(f"{ns}:engine/ambiance/remove", "\n".join((
+		*(f"posteffect remove @s {ns}:{ambiance_effect_path(ambiance)}" for ambiance in AMBIANCES),
+		f"function {ns}:maps/remove_bars",
+	)))
 
 	# /launch_game/resolve_group
 	write_function(f"{path}/launch_game/resolve_group", f"""

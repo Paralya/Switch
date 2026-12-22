@@ -1,6 +1,7 @@
 
 # Imports
 from .ambiance import write_ambiances
+from .intro.bars import write_cinema_bars
 from .intro.card import write_intro_effects
 from .intro.role import write_role_effects
 from .intro.text import Glyph, vanilla_glyphs
@@ -21,6 +22,7 @@ def load_resource_pack_json() -> None:
 	write_sky_shader()
 	glyphs: dict[str, Glyph] = vanilla_glyphs()
 	write_intro_effects(glyphs)
+	write_cinema_bars()
 	write_role_effects(glyphs)
 	write_ambiances()
 	write_textures()

@@ -3,6 +3,7 @@
 import stouputils as stp
 from stewbeet.core import Mem, write_function
 
+from ....resource_pack.intro.bars import HOLD_EFFECT
 from .coordinates import (
 	calculate_divider,
 	create_splitted_coordinates,
@@ -39,6 +40,7 @@ def write_map_intro_spread(namespace: str, view: tuple[float, float, float, floa
 	ns: str = Mem.ctx.project_id
 	write_function(f"{ns}:maps/survival/{namespace}/intro_spread", f"""
 execute in {ns}:game positioned {view[0]} {view[1]} {view[2]} rotated {view[3]} {view[4]} run function #cinemalya:v1/intro {{with:{{selector:"@a[tag=!detached]",display_time:{MAP_TITLE_TICKS},duration:{TRAVEL_TICKS},arc_height:20.0,title:"{name}",subtitle:"{credits}",particle:"minecraft:glow"}}}}
+posteffect add @a[tag=!detached] {ns}:{HOLD_EFFECT}
 """)
 
 

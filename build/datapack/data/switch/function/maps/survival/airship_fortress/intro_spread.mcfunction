@@ -7,4 +7,5 @@
 #
 
 execute in switch:game positioned 7211.54 136.59 -5007.78 rotated 234.26 21.17 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Airship Fortress",subtitle:"Flamingosaurus & co",particle:"minecraft:glow"}}
+posteffect add @a[tag=!detached] switch:intro/bars
 

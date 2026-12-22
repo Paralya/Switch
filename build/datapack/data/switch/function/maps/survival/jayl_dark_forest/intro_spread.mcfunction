@@ -7,4 +7,5 @@
 #
 
 execute in switch:game positioned 6158.12 160.42 4106.9 rotated 115.8 14.32 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Jayl Dark Forest",subtitle:"JxyL, Stoupy",particle:"minecraft:glow"}}
+posteffect add @a[tag=!detached] switch:intro/bars
 

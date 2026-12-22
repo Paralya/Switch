@@ -7,4 +7,5 @@
 #
 
 execute in switch:game positioned 10051.89 113.29 8040.26 rotated -153.55 30.4 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Snow Cloud",subtitle:"Remelta, Fhara",particle:"minecraft:glow"}}
+posteffect add @a[tag=!detached] switch:intro/bars
 

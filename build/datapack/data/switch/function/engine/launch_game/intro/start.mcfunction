@@ -9,6 +9,8 @@
 
 $posteffect add @a[tag=!detached,scores={switch.lang=0}] switch:intro/$(current_game)_fr
 $posteffect add @a[tag=!detached,scores={switch.lang=1}] switch:intro/$(current_game)_en
+# Build Battle has no camera flight, which is what opens the bars
+execute unless data storage switch:main {current_game:"build_battle"} run posteffect add @a[tag=!detached] switch:intro/bars_close
 execute as @a[tag=!detached] at @s run playsound minecraft:entity.ender_dragon.flap ambient @s ~ ~ ~ 1 0.6
 
 scoreboard players set #intro_rules switch.data 0

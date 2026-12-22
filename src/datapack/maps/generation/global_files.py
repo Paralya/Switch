@@ -6,6 +6,7 @@ import stouputils as stp
 from beet import Function
 from stewbeet.core import Mem, write_function
 
+from ....resource_pack.intro.bars import CLOSE_EFFECT, HOLD_EFFECT, OPEN_EFFECT
 from ...modes.catalogue import MODES
 from .shared_memory import generated_maps, survival_maps
 
@@ -92,6 +93,19 @@ def generate_intro_spread_file() -> None:
 	write_function(path, "# Launch the intro spread for the survival maps")
 	for name in generated_maps:
 		write_function(path, f'execute if data storage {ns}:main {{map:"{name}"}} run function {ns}:maps/survival/{name}/intro_spread')
+
+	# /open_bars (Cinemalya fires it as the player when any flight takes off and lands, the lobby ones included)
+	write_function(f"{ns}:maps/open_bars", f"""
+execute store success score #had_bars {ns}.data run posteffect remove @s {ns}:{HOLD_EFFECT}
+execute if score #had_bars {ns}.data matches 1 run posteffect add @s {ns}:{OPEN_EFFECT}
+""", tags=["cinemalya:v1/signals/on_waypoint"])
+
+	# /remove_bars (Cinemalya fires it as the player on the tick their gamemode is restored)
+	write_function(
+		f"{ns}:maps/remove_bars",
+		"\n".join(f"posteffect remove @s {ns}:{effect}" for effect in (CLOSE_EFFECT, HOLD_EFFECT, OPEN_EFFECT)),
+		tags=["cinemalya:v1/signals/on_finish"],
+	)
 
 
 def generate_map_usage_file() -> None:

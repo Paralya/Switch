@@ -7,4 +7,5 @@
 #
 
 execute in switch:game positioned -3847.02 132.38 103.62 rotated 90.4 1.11 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Baby Park",subtitle:"Flamingosaurus & co",particle:"minecraft:glow"}}
+posteffect add @a[tag=!detached] switch:intro/bars
 
