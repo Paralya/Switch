@@ -397,16 +397,18 @@ def sky_tracks() -> dict[str, dict[str, Any]]:
 	def keyframes(value_of: Callable[[SkyMoment, int], str]) -> list[dict[str, Any]]:
 		return [{"ticks": moment.tick + variant, "value": value_of(moment, variant)} for moment in (DAWN, NOON, DUSK, NIGHT, PLAIN_NIGHT) for variant in range(len(moment.fog))]
 
-	def sky_color(moment: SkyMoment, variant: int) -> str:
-		code: int = moment.code - variant
-		red, green = (int(channel * code / 255 + 0.5) for channel in SKY_SIGNATURE_RG)
-		return f"#{red:02x}{green:02x}{code:02x}"
-
 	return {
 		"minecraft:visual/cloud_color": {"keyframes": keyframes(lambda moment, _: moment.clouds), "modifier": "multiply"},
 		"minecraft:visual/fog_color": {"keyframes": keyframes(lambda moment, variant: moment.fog[variant]), "modifier": "alpha_blend"},
 		"minecraft:visual/sky_color": {"keyframes": keyframes(sky_color)},
 	}
+
+
+def sky_color(moment: SkyMoment, variant: int = 0) -> str:
+	""" The `sky_color` that makes `core/sky` draw this moment. """
+	code: int = moment.code - variant
+	red, green = (int(channel * code / 255 + 0.5) for channel in SKY_SIGNATURE_RG)
+	return f"#{red:02x}{green:02x}{code:02x}"
 
 
 def write_sky_shader() -> None:

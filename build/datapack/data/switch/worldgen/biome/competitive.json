@@ -1,0 +1,15 @@
+{
+	"attributes": {
+		"minecraft:visual/ambient_particles": [{"particle": {"type": "minecraft:snowflake"},"probability": 0.0015},{"particle": {"type": "minecraft:white_ash"},"probability": 0.004}]
+	},
+	"carvers": [],
+	"downfall": 0.5,
+	"effects": {
+		"water_color": "#3f76e4",
+		"grass_color": "#8fa8a0",
+		"foliage_color": "#8fa8a0"
+	},
+	"features": [],
+	"has_precipitation": false,
+	"temperature": 0.0
+}

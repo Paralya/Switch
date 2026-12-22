@@ -1,0 +1,28 @@
+{
+	"ambient_light": 0.0,
+	"attributes": {
+		"minecraft:gameplay/eyeblossom_open": true,
+		"minecraft:gameplay/sky_light_level": 0.26666668,
+		"minecraft:visual/ambient_light_color": "#0f1018",
+		"minecraft:visual/cloud_color": "#00ffffff",
+		"minecraft:visual/fog_color": "#0c0f16",
+		"minecraft:visual/fog_start_distance": 60.0,
+		"minecraft:visual/fog_end_distance": 700.0,
+		"minecraft:visual/moon_angle": 40.0,
+		"minecraft:visual/sky_color": "#0c111c",
+		"minecraft:visual/sky_light_color": "#8a9cff",
+		"minecraft:visual/sky_light_factor": 0.34,
+		"minecraft:visual/star_brightness": 0.5,
+		"minecraft:visual/sun_angle": 180.0
+	},
+	"coordinate_scale": 1.0,
+	"has_ceiling": false,
+	"has_ender_dragon_fight": false,
+	"has_skylight": true,
+	"height": 384,
+	"infiniburn": "#minecraft:infiniburn_overworld",
+	"logical_height": 384,
+	"min_y": -64,
+	"monster_spawn_block_light_limit": 0,
+	"monster_spawn_light_level": 0
+}
