@@ -55,21 +55,19 @@ class PrestigeLevel:
 	numeral: str
 	accent: str
 	""" Colour of its light beams, of the title and of the fireworks. """
-	block: str
-	""" What the hero stands on once they reach it. """
 
 
 LEVELS: tuple[PrestigeLevel, ...] = (
-	PrestigeLevel(numeral="I", accent="#ff9a4a", block="waxed_copper_block"),
-	PrestigeLevel(numeral="II", accent="#c4d6ee", block="iron_block"),
-	PrestigeLevel(numeral="III", accent="#ffc928", block="gold_block"),
-	PrestigeLevel(numeral="IV", accent="#35e08a", block="emerald_block"),
-	PrestigeLevel(numeral="V", accent="#4fe6f2", block="diamond_block"),
-	PrestigeLevel(numeral="VI", accent="#4a7bff", block="lapis_block"),
-	PrestigeLevel(numeral="VII", accent="#b45cff", block="amethyst_block"),
-	PrestigeLevel(numeral="VIII", accent="#ff3f5e", block="redstone_block"),
-	PrestigeLevel(numeral="IX", accent="#8d5bd6", block="crying_obsidian"),
-	PrestigeLevel(numeral="X", accent="#ffe9b0", block="beacon"),
+	PrestigeLevel(numeral="I", accent="#ff9a4a"),
+	PrestigeLevel(numeral="II", accent="#c4d6ee"),
+	PrestigeLevel(numeral="III", accent="#ffc928"),
+	PrestigeLevel(numeral="IV", accent="#35e08a"),
+	PrestigeLevel(numeral="V", accent="#4fe6f2"),
+	PrestigeLevel(numeral="VI", accent="#4a7bff"),
+	PrestigeLevel(numeral="VII", accent="#b45cff"),
+	PrestigeLevel(numeral="VIII", accent="#ff3f5e"),
+	PrestigeLevel(numeral="IX", accent="#8d5bd6"),
+	PrestigeLevel(numeral="X", accent="#ffe9b0"),
 )
 """ Rank 1 first. The last one is the highest prestige a player can reach. """
 

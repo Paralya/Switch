@@ -7,6 +7,5 @@
 #
 
 $data modify storage switch:prestige ceremony.accent set from storage switch:prestige accents[$(rank)]
-$data modify storage switch:prestige ceremony.block set from storage switch:prestige blocks[$(rank)]
 $data modify storage switch:prestige ceremony.badge set from storage switch:prestige badges[$(rank)]
 

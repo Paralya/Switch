@@ -5,7 +5,6 @@
 #
 
 data modify storage switch:prestige accents set value [0,16751178,12900078,16763176,3530890,5236466,4881407,11820287,16727902,9264086,16771504]
-data modify storage switch:prestige blocks set value ["","waxed_copper_block","iron_block","gold_block","emerald_block","diamond_block","lapis_block","amethyst_block","redstone_block","crying_obsidian","beacon"]
 
 scoreboard objectives add switch.prestige dummy
 scoreboard objectives add switch.prestige.spent dummy

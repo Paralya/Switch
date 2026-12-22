@@ -141,7 +141,7 @@ particle reverse_portal ~ ~1 ~ 0.3 0.6 0.3 0.4 120 force {viewers()}
 
 
 def write_rebirth(path: str) -> None:
-	""" Write the second half: the impact, the block and the badge of the new level, and the fireworks. """
+	""" Write the second half: the impact, the badge of the new level, and the fireworks. """
 	ns: str = Mem.ctx.project_id
 	body, badge, gems = (stage_entity(tag) for tag in ("body", "badge", "gem"))
 
@@ -154,7 +154,6 @@ def write_rebirth(path: str) -> None:
 	write_function(f"{path}/impact", f"""
 tp {body} ~ ~ ~ 180 -30
 attribute {body} scale base set 1.3
-$summon block_display ~ ~ ~ {{Tags:["{ns}.prestige.stage"],view_range:8f,brightness:{{sky:15,block:15}},block_state:{{Name:"$(block)"}},transformation:{transformation((1.5, 1.5, 1.5), translation=(-0.75, -1.5, -0.75))}}}
 
 $summon item_display {BADGE_PLACE} {display_nbt("badge", f"{ns}:prestige/badge_$(rank)", scale=(0.1, 0.1, 0.1), rotation=f"{first_yaw}f,{BADGE_TILT}f")}
 {gem_lines}
@@ -214,8 +213,8 @@ def display_nbt(tag: str, model: str, scale: tuple[float, float, float], rotatio
 	)
 
 
-def transformation(scale: tuple[float, float, float], translation: tuple[float, float, float] = (0, 0, 0)) -> str:
-	return f"{{translation:{floats(translation)},scale:{floats(scale)},left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}"
+def transformation(scale: tuple[float, float, float]) -> str:
+	return f"{{translation:[0f,0f,0f],scale:{floats(scale)},left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}"
 
 
 def ease(duration: int, scale: tuple[float, float, float], translation: tuple[float, float, float] = (0, 0, 0)) -> str:

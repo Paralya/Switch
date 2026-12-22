@@ -46,10 +46,8 @@ def write_ceremony() -> None:
 	write_subtitles()
 
 	accents: str = ",".join(str(int(level.accent[1:], 16)) for level in LEVELS)
-	blocks: str = ",".join(f'"{level.block}"' for level in LEVELS)
 	write_function(f"{ns}:prestige/load", f"""
 data modify storage {ns}:prestige accents set value [0,{accents}]
-data modify storage {ns}:prestige blocks set value ["",{blocks}]
 """)
 
 	# /start (with a pending player online, while no game nor vote runs)
@@ -75,7 +73,6 @@ execute as @a[tag={ns}.prestige.viewer] at @s run playsound entity.warden.sonic_
 """)
 	write_function(f"{path}/colors", f"""
 $data modify storage {ns}:prestige ceremony.accent set from storage {ns}:prestige accents[$(rank)]
-$data modify storage {ns}:prestige ceremony.block set from storage {ns}:prestige blocks[$(rank)]
 $data modify storage {ns}:prestige ceremony.badge set from storage {ns}:prestige badges[$(rank)]
 """)
 
