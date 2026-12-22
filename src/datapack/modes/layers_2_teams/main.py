@@ -128,7 +128,12 @@ execute as @a[tag=!detached] run item modify entity @s weapon.mainhand {ns}:hand
 
 ## Détection de fin de partie
 execute if score #layers_2_teams_seconds {ns}.data matches 1.. if score #remaining_time {ns}.data matches 1.. run function {path}/detect_end
-execute if score #remaining_time {ns}.data matches ..0 if score #process_end {ns}.data matches 0 run function {ns}:modes/_common/recap/show
-execute if score #remaining_time {ns}.data matches ..0 run function {ns}:modes/_common/process_end/spectate_only
+execute if score #remaining_time {ns}.data matches ..0 run function {path}/process_end
+""")
+
+	# /process_end
+	write_function(f"{path}/process_end", f"""
+execute if score #process_end {ns}.data matches 0 run function {ns}:modes/_common/recap/show
+function {ns}:modes/_common/process_end/spectate_only
 """)
 
