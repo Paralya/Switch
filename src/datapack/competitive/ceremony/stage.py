@@ -7,8 +7,8 @@ import math
 
 from stewbeet import Mem, write_function
 
-from ..definitions import PODIUM_SPOTS
-from .definitions import COLUMNS, CRACK_DELAYS, ORIGIN, RAMP, SHOWS
+from ..definitions import PALACE_Z, PODIUM_SPOTS
+from .definitions import COLUMNS, CRACK_DELAYS, ORIGIN, RAMP, SHOWS, STEP_BLOCKS
 from .displays import LIT, block_pose, body, floats, stage_entity, standing_pose, tags, text_pose
 from .lighting import write_lighting
 from .waves import write_waves
@@ -33,7 +33,7 @@ TIER: float = 0.8
 NUMERAL_SCALES: tuple[int, ...] = (30, 19, 19)
 """ Size of the number behind each group, 1 being the one of a sign's text. """
 
-CROWD: tuple[tuple[int, int], ...] = tuple((side * x, z) for z in (-27, -25, -23) for x in (4, 6, 8, 10) for side in (-1, 1))
+CROWD: tuple[tuple[int, int], ...] = tuple((side * x, PALACE_Z + z) for z in (-27, -25, -23) for x in (4, 6, 8, 10) for side in (-1, 1))
 """ Where the players of the other groups stand on the square, the first ones of a longer list. """
 
 ROCKETS: tuple[tuple[int, int, int], ...] = ((-14, 12, 16), (14, 14, 18), (-24, 20, 22), (24, 20, 20), (-7, 26, 14), (7, 26, 15))
@@ -54,12 +54,13 @@ def write_stage() -> None:
 
 	# A mannequin would fall on its side for a second before it disappears, so that happens in the void
 	top: int = SHOWS[3].acts[-1].height
-	columns: str = "\n".join(f"fill {x - 1} {105 + drop} -33 {x + 1} {105 + drop + top - 1} -31 air" for x, drop in COLUMNS)
+	back, front = STEP_BLOCKS
+	columns: str = "\n".join(f"fill {x - 1} {105 + drop} {back} {x + 1} {105 + drop + top - 1} {front} air" for x, drop in COLUMNS)
 	write_function(f"{path}/clear", f"""
 execute as {stage_entity()} at @s run tp @s ~ ~-500 ~
 kill {stage_entity()}
 {columns}
-fill -15 104 -32 15 135 -21 air replace light
+fill -15 104 {PALACE_Z - 32} 15 135 {PALACE_Z - 21} air replace light
 scoreboard players set #finale_left {Mem.ctx.project_id}.data 0
 scoreboard players set #gild_left {Mem.ctx.project_id}.data 0
 """)
@@ -191,7 +192,7 @@ kill {shards}]
 """)
 
 	write_function(f"{path}/fireworks", "\n".join(
-		f'summon firework_rocket {ORIGIN[0] + x} {ORIGIN[1] + y} -24 {{LifeTime:{life},FireworksItem:{{id:"firework_rocket",count:1,components:{{"minecraft:fireworks":{{'
+		f'summon firework_rocket {ORIGIN[0] + x} {ORIGIN[1] + y} {PALACE_Z - 24} {{LifeTime:{life},FireworksItem:{{id:"firework_rocket",count:1,components:{{"minecraft:fireworks":{{'
 		f'explosions:[{{shape:"{shape}",colors:[I;16765514,16777215],fade_colors:[I;9422842],has_twinkle:true,has_trail:true}}]}}}}}}}}'
 		for (x, y, life), shape in zip(ROCKETS, ("large_ball", "large_ball", "burst", "burst", "star", "star"), strict=True)
 	))

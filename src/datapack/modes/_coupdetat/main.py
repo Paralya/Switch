@@ -16,9 +16,8 @@ def write_mode():
 	write_modes_calls(mode, calls=("joined", "start", "tick"), force_start=False, targets={"joined": f"{ns}:utils/classic_death"})
 	write_translations()
 
-	# Non-active calls: second and stop do nothing for _coupdetat
-	for call in ("second", "stop"):
-		write_function(f"{path}/calls/{call}", "# Do nothing")
+	write_function(f"{path}/calls/second", "# Do nothing")
+	write_function(f"{path}/calls/stop", f"bossbar remove {ns}:coupdetat")
 
 	# /_force_start (custom: this mode is launched by a special engine routine)
 	write_function(f"{path}/_force_start", f"""
@@ -56,9 +55,9 @@ execute if score #process_end {ns}.data matches 1 as @p[tag={ns}.coupdetat] run 
 execute if score #process_end {ns}.data matches 1 if score #detect_end {ns}.data matches 1 run scoreboard players set #add_override {ns}.money 50
 execute if score #process_end {ns}.data matches 1 if score #detect_end {ns}.data matches 1 as @p[tag={ns}.coupdetat] run function {ns}:engine/add_money
 
-# Delete bossbar and regenerate map
-execute if score #process_end {ns}.data matches 100 run bossbar remove {ns}:coupdetat
 execute if score #process_end {ns}.data matches 100 run function {ns}:maps/survival/coupdetat/regenerate
+
+execute if score #process_end {ns}.data matches 100 if score #state {ns}.competitive matches 2 run return run function {ns}:competitive/objects/coup/end
 
 # Launch the game mode
 execute if score #process_end {ns}.data matches 100 if score #detect_end {ns}.data matches 1 run scoreboard players set #no_force_start_msg {ns}.data 1
@@ -88,7 +87,7 @@ scoreboard players set #coupdetat {ns}.data 0
 scoreboard objectives remove {ns}.trigger.coupdetat_vote
 
 # Create the bossbar
-bossbar add {ns}:coupdetat {{"text":"Coup d'état","color":"green"}}
+bossbar add {ns}:coupdetat {{"text":"Coup d'État","color":"green"}}
 bossbar set {ns}:coupdetat players @a[tag=!detached]
 bossbar set {ns}:coupdetat max 100
 bossbar set {ns}:coupdetat value 100

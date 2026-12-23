@@ -1,0 +1,22 @@
+
+#> switch:competitive/reveal/rows/send
+#
+# @executed	in switch:game
+#
+# @within	switch:competitive/reveal/rows/rank {slot:1}
+#			switch:competitive/reveal/rows/rank {slot:2}
+#			switch:competitive/reveal/rows/rank {slot:3}
+#			switch:competitive/reveal/rows/rank {slot:4}
+#			switch:competitive/reveal/rows/rank {slot:5}
+#			switch:competitive/reveal/rows/rank {slot:6}
+#			switch:competitive/reveal/rows/rank {slot:7}
+#			switch:competitive/reveal/rows/rank {slot:8}
+#
+# @args		slot (int)
+#
+
+scoreboard players set #moved switch.competitive 1
+$scoreboard players operation #row_$(slot) switch.competitive = #rank_$(slot) switch.competitive
+$scoreboard players operation #to_place_$(slot) switch.competitive = #rank_$(slot) switch.competitive
+$scoreboard players operation #to_place_$(slot) switch.competitive *= #10000 switch.data
+

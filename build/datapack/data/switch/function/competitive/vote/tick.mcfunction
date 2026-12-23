@@ -22,9 +22,9 @@ scoreboard players add #remaining switch.data 1
 scoreboard players operation #bar switch.competitive = #voting_timer switch.data
 scoreboard players operation #bar switch.competitive %= #10 switch.data
 execute if score #success switch.data matches 1 run scoreboard players set #bar switch.competitive 0
-execute if score #bar switch.competitive matches 0 if score #vote_slots switch.data matches 1.. as @a[tag=!detached] run function switch:competitive/vote/bar
-execute if score #vote_slots switch.data matches 0 run title @a[scores={switch.lang=0},tag=!detached] actionbar ["", {"text": "Aucun jeu activé n'accepte ce nombre de joueurs", "color": "#FF3347"}]
-execute if score #vote_slots switch.data matches 0 run title @a[scores={switch.lang=1},tag=!detached] actionbar ["", {"text": "No game switched on accepts this number of players", "color": "#FF3347"}]
+execute if score #bar switch.competitive matches 0 if score #vote_slots switch.data matches 1.. as @a[tag=!detached] unless score @s switch.competitive.looked_at matches 1.. unless score @s switch.competitive.note matches 1.. run function switch:competitive/vote/bar
+execute if score #vote_slots switch.data matches 0 run title @a[scores={switch.lang=0},tag=!detached] actionbar ["", {"text": "✘ ", "color": "#FF3347", "extra": [{"text": "", "color": "#E4ECF7", "extra": ["Aucun jeu activé n'accepte ce nombre de joueurs"]}]}]
+execute if score #vote_slots switch.data matches 0 run title @a[scores={switch.lang=1},tag=!detached] actionbar ["", {"text": "✘ ", "color": "#FF3347", "extra": [{"text": "", "color": "#E4ECF7", "extra": ["No game switched on accepts this number of players"]}]}]
 
 execute if score #voting_timer switch.data matches 0 if score #vote_slots switch.data matches 0 run return run function switch:competitive/vote/start
 execute if score #voting_timer switch.data matches 0 run function switch:competitive/vote/close

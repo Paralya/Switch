@@ -8,7 +8,7 @@ from beet import BannerPattern, ItemModifier
 from stewbeet import JsonDict, Mem, set_json_encoder, write_function
 
 from .definitions import GROUPS, MAX_GROUPS, GroupBanner
-from .texts import ATTACHED, HEAD, LANGS, dumps, tell
+from .texts import ATTACHED, HEAD, LANGS, LIGHT_RED, dumps, tell
 
 # Constants
 SLOTS: tuple[int, ...] = tuple(9 * row + column for row in range(3) for column in (0, 1, 2, 3, 5, 6, 7, 8))
@@ -17,7 +17,7 @@ SLOTS: tuple[int, ...] = tuple(9 * row + column for row in range(3) for column i
 STATUSES: dict[str, dict[str, JsonDict]] = {
 	"free": {"fr": {"text": "Cliquez pour entrer", "color": "green"}, "en": {"text": "Click to join", "color": "green"}},
 	"open": {"fr": {"text": "Cliquez pour demander à entrer", "color": "yellow"}, "en": {"text": "Click to ask to join", "color": "yellow"}},
-	"full": {"fr": {"text": "Groupe complet", "color": "red"}, "en": {"text": "Full group", "color": "red"}},
+	"full": {"fr": {"text": "Groupe complet", "color": LIGHT_RED}, "en": {"text": "Full group", "color": LIGHT_RED}},
 	"mine": {"fr": {"text": "Votre groupe, cliquez pour le quitter", "color": "aqua"}, "en": {"text": "Your group, click to leave it", "color": "aqua"}},
 	"asked": {"fr": {"text": "Demande envoyée, en attente", "color": "gold"}, "en": {"text": "Request sent, waiting", "color": "gold"}},
 }
@@ -33,16 +33,27 @@ def write_banners() -> None:
 
 
 def write_group_data() -> None:
-	""" Write the patterns of the project, and the name and item of each group in storage {ns}:competitive groups. """
+	""" Write the patterns of the project, and the names, color and item of each group in storage {ns}:competitive groups. """
 	ns: str = Mem.ctx.project_id
 	for pattern in sorted({group.pattern for group in GROUPS if group.pattern and ":" not in group.pattern}):
 		Mem.ctx.data[ns][BannerPattern][pattern] = set_json_encoder(BannerPattern({"asset_id": f"{ns}:{pattern}", "translation_key": f"block.minecraft.banner.{ns}.{pattern}"}))
 
 	groups: str = ",".join(
-		f'"{number}":{{fr:"{group.fr}",en:"{group.en}",item:{{id:"minecraft:{group.color}_banner",count:1,components:{{"minecraft:banner_patterns":{patterns(group)}}}}}}}'
+		f'"{number}":{{fr:"{group.fr}",en:"{group.en}",color:"{group.text}",rgb:{int(group.text[1:], 16)},{labels(group)},item:{flag(group)}}}'
 		for number, group in enumerate(GROUPS, start=1)
 	)
 	write_function(f"{ns}:competitive/banners/load", f"data modify storage {ns}:competitive groups set value {{{groups}}}")
+
+
+def flag(group: GroupBanner) -> str:
+	""" SNBT of the banner of a group as the signs show it, one block high and without its pole. """
+	components: str = f'"minecraft:banner_patterns":{patterns(group)},"minecraft:item_model":"{Mem.ctx.project_id}:competitive/flag/{group.color}"'
+	return f'{{id:"minecraft:{group.color}_banner",count:1,components:{{{components}}}}}'
+
+
+def labels(group: GroupBanner) -> str:
+	""" SNBT of the name of a group as text in its color, for each language. """
+	return ",".join(f"label_{lang}:{dumps({'text': group.name(lang), 'color': group.text, 'bold': True})}" for lang in LANGS)
 
 
 def patterns(group: GroupBanner) -> str:
@@ -198,8 +209,8 @@ function {path}/refresh
 execute unless score #size {ns}.competitive matches 2.. run return 0
 {tell(
 	"@s",
-	["Choisissez votre groupe : ouvrez votre inventaire (", {"keybind": "key.inventory", "color": "yellow"}, ") et cliquez sur une bannière. Sans choix, le hasard décide au lancement."],
-	["Choose your group: open your inventory (", {"keybind": "key.inventory", "color": "yellow"}, ") and click a banner. Without a choice, the launch draws it."],
+	["Choisissez votre groupe !\nOuvrez votre inventaire (", {"keybind": "key.inventory", "color": "yellow"}, ") et cliquez sur une bannière"],
+	["Choose your group!\nOpen your inventory (", {"keybind": "key.inventory", "color": "yellow"}, ") and click a banner"],
 )}
 function {path}/draw
 """)

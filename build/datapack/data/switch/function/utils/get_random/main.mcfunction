@@ -11,6 +11,7 @@
 #			switch:engine/voting_time/group_vote
 #			string in switch:devtools/profiling/content
 #			switch:competitive/vote/draw
+#			switch:competitive/auction/start
 #
 
 data modify storage switch:main temp set value {max:0}

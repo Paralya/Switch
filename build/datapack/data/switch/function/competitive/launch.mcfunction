@@ -7,19 +7,8 @@
 #
 
 execute unless score #state switch.competitive matches 1 run return fail
-execute unless entity @a[tag=!detached] run return fail
-function switch:competitive/group/complete
-dialog clear @a[tag=!detached]
-
-scoreboard players set #state switch.competitive 2
-scoreboard players set #game switch.competitive 0
-scoreboard players set #results switch.competitive 0
-scoreboard players set #captured switch.competitive 1
-scoreboard players set #last_game switch.competitive 0
-data remove storage switch:competitive last
-data modify storage switch:competitive seen set value {}
-stopwatch create switch:competitive
-stopwatch restart switch:competitive
-execute as @a[tag=!detached] at @s run playsound minecraft:item.goat_horn.sound.0 ambient @s
-function switch:competitive/intermission
+data modify storage switch:competitive temp.names set value []
+execute if score #size switch.competitive matches 2.. as @a[tag=!detached] unless score @s switch.competitive.group matches 1.. run function switch:competitive/group/name_undecided
+execute if data storage switch:competitive temp.names[0] run return run function switch:competitive/dialog/launch/main
+function switch:competitive/force_launch
 

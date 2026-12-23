@@ -11,5 +11,6 @@
 #
 
 $data modify storage switch:competitive members append value {name:"$(name)",id:$(id),group:$(group)}
+scoreboard players set #crowd_changed switch.competitive 1
 $execute unless score #group_$(group) switch.competitive.points matches 0.. run function switch:competitive/group/begin {group:$(group)}
 

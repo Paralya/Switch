@@ -6,6 +6,7 @@
 # @within	switch:modes/_coupdetat/_force_start
 #			switch:engine/force_start_macro
 #			switch:competitive/open [ in switch:game ]
+#			switch:competitive/objects/coup/end
 #
 
 scoreboard players set #engine_state switch.data 3

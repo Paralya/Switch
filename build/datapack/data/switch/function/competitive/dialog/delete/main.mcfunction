@@ -8,5 +8,5 @@
 
 function switch:competitive/dialog/delete/texts with storage switch:competitive temp
 
-function switch:competitive/dialog/show with storage switch:competitive
+function switch:competitive/dialog/show
 

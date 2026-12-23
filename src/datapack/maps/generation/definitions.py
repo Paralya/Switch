@@ -17,7 +17,8 @@ def generate_folders_for_survival_maps() -> None:
 	"""
 	ns: str = Mem.ctx.project_id
 	clone_survival(-64, (-160,   -64, -160),   (160,    256, 160),    ("switch_space",                "Switch Space",                      "Stoupy and Switch community"),                                     view=(44.38,     127.17, 99.81,     151.06,  28.47))
-	clone_survival(100, (2000,   100, -2000),  (2052,   143, -1948),  ("laser_game",                  "LaserGame51 (2010 IRL)",            "Stoupy, Ikinox"),                                                  view=(2017.62,   111.36, -1981.66,  -31.98,  9.81))
+	clone_survival(65,  (-63,    65, -2078),   (74,     142, -1928),  ("competitive_palace",          "Palais de glace",                   "Stoupy"),                                                          view=(0.00,      122.00, -1946.00,  180.00,  12.00), biome=f"{ns}:competitive")
+	clone_survival(100, (2000,   100, -2000),  (2052,   143, -1948),  ("laser_game",                 "LaserGame51 (2010 IRL)",            "Stoupy, Ikinox"),                                                  view=(2017.62,   111.36, -1981.66,  -31.98,  9.81))
 	clone_survival(100, (2000,   100, 0),      (2100,   144, 100),    ("pitchout_1",                  "Wet Wood Dome",                     "Stoupy, ?"),                                                       view=(2081.19,   117.69, 65.08,     114.72,  15.66))
 	clone_survival(100, (2000,   100, 2000),   (2184,   189, 2155),   ("traitor_original",            "Traitor Original",                  "Stoupy, Luxio, Jugou2, etc. (Paralya)"),                           view=(2066.00,   122.20, 2033.79,   -56.61,  8.90))
 	clone_survival(100, (0,      100, 2000),   (108,    193, 2126),   ("area_51",                     "Area 51",                           "Jugou2, Stoupy, TheFRcRaZy"),                                      view=(46.90,     105.29, 2056.55,   145.40,  -2.02))

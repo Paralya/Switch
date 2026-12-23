@@ -4,6 +4,6 @@
 # @within	switch:competitive/reveal/winner/tick
 #
 
-function switch:competitive/reveal/winner/fall with storage switch:competitive temp.winner
+scoreboard players set #camera switch.competitive 2
 scoreboard players add #reveal_winner_step switch.data 1
 

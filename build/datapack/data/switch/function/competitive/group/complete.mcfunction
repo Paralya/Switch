@@ -3,7 +3,7 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:competitive/launch
+# @within	switch:competitive/force_launch
 #
 
 tag @a remove switch.competitive.drawn
@@ -15,4 +15,5 @@ scoreboard players set #lone switch.competitive 0
 execute if score #size switch.competitive matches 3.. as @a[tag=switch.competitive.drawn] run function switch:competitive/group/find_lone
 execute if score #lone switch.competitive matches 1.. as @a[tag=switch.competitive.drawn] if score #lone switch.competitive matches 1.. run function switch:competitive/group/join_lone
 tag @a remove switch.competitive.drawn
+function switch:competitive/group/name_after_players
 

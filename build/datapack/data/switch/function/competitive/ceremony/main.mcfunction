@@ -8,7 +8,7 @@ execute if score #finale_groups switch.data matches 1 run function switch:compet
 execute if score #finale_groups switch.data matches 2 run function switch:competitive/ceremony/show_2/tick
 execute if score #finale_groups switch.data matches 3 run function switch:competitive/ceremony/show_3/tick
 execute as @a[tag=switch.competitive.viewer,gamemode=spectator] run spectate @e[type=item_display,tag=switch.finale.camera,limit=1] @s
-execute in switch:competitive run function switch:competitive/ceremony/stage/tick
+execute in switch:game run function switch:competitive/ceremony/stage/tick
 
 scoreboard players operation #finale_dance switch.data = #finale_ticks switch.data
 scoreboard players operation #finale_dance switch.data %= #10 switch.data

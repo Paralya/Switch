@@ -5,18 +5,21 @@ A flight is the sum of tables of storage flight, by age in ticks: `x` from the l
 # Imports
 import json
 import math
+from itertools import pairwise
 
-from stewbeet import Mem, write_function
+from stewbeet import JsonDict, Mem, write_function
 
-from ..texts import ATTACHED, per_lang
+from ...utils.easing import ease_in, steps
+from ..definitions import PALACE_Z
+from ..texts import ATTACHED, LANGS, per_lang
 from ..vote import SLOTS
-from .definitions import CENTER, FLIGHT_TICKS, FRONT, LAYOUTS, LEFT, LONGEST_WAVES, RANK_TICK, SETTLE_TICKS, STAGES, WIDTH, Stage
+from .definitions import CENTER, FLIGHT_TICKS, FRONT, FULL, LAYOUTS, LEFT, LONGEST_WAVES, RANK_TICK, SETTLE_TICKS, STAGES, WIDTH, Stage
 
 # Constants
 LANES: tuple[float, ...] = tuple(CENTER + offset for offset in (-6.5, 4.5, -2.5, 7, -4.5, 2.5, -7.5, 6))
 """ Where the items leave from, one after the other, under the view of the camera. """
 START_Y: float = 104
-START_Z: float = -27.5
+START_Z: float = PALACE_Z - 27.5
 ARC: float = 2.6
 """ Blocks the middle of a flight is above the straight line. """
 
@@ -25,6 +28,11 @@ TIPS: int = 20
 
 NOTES: tuple[int, ...] = (0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24)
 """ Semitones above F#3 that the hits of a stage climb. """
+
+CUT_FALL: float = 9
+CUT_TICKS: int = 15
+CUT_STEP: int = 3
+""" How far what a bar loses falls, for how long, and each of the straight lines its fall is made of. """
 
 
 # Functions
@@ -35,14 +43,9 @@ def write_flight() -> None:
 	write_landing()
 
 
-def eased(part: float) -> float:
-	""" Slow at first, faster and faster toward the board. """
-	return part ** 1.7
-
-
 def flight_tables() -> str:
-	""" SNBT of the storage flight. """
-	parts: list[float] = [eased(age / FLIGHT_TICKS) for age in range(FLIGHT_TICKS + 1)]
+	""" SNBT of the storage flight, faster and faster toward the board. """
+	parts: list[float] = [ease_in(age / FLIGHT_TICKS) for age in range(FLIGHT_TICKS + 1)]
 	arcs: list[float] = [ARC * math.sin(math.pi * age / FLIGHT_TICKS) for age in range(FLIGHT_TICKS + 1)]
 	tables: dict[str, object] = {
 		"x": [[round(lane * (1 - part), 3) for part in parts] for lane in LANES],
@@ -92,12 +95,15 @@ scoreboard players set #until_wave {competitive} 1
 scoreboard players set #launching {competitive} 1
 scoreboard players set #landed {competitive} 0
 scoreboard players set #settle {competitive} {SETTLE_TICKS}
-tag @a remove {ns}.reveal.flown
 execute as {ATTACHED} run function {path}/label_{number}{f"{chr(10)}execute as {victims} run function {path}/tell_victim" if number == 2 else ""}
 """)
-		write_function(f"{path}/label_{number}", "title @s times 0 60 10\n" + per_lang(
-			"title @s actionbar TEXT", **{lang: {"text": text, "color": stage.color, "bold": True} for lang, text in (("fr", stage.fr), ("en", stage.en))},
-		))
+		players: dict[str, list[JsonDict]] = {
+			lang: [{"nbt": f"immunities[].label_{lang}", "storage": f"{ns}:competitive", "interpret": True, "separator": ", "}] if stage.key == "immunity" else []
+			for lang in LANGS
+		}
+		write_function(f"{path}/label_{number}", "title @s times 0 60 10\n" + per_lang("title @s actionbar TEXT", **{
+			lang: ["", {"text": text, "color": stage.color, "bold": True}, *players[lang]] for lang, text in (("fr", stage.fr), ("en", stage.en))
+		}))
 
 	write_function(f"{path}/tell_victim", per_lang(
 		"title @s actionbar TEXT",
@@ -159,23 +165,12 @@ $function {ns}:competitive/reveal/rows/measure {{slot:$(slot)}}
 scoreboard players operation #width {competitive} /= #tip_width {competitive}
 scoreboard players operation @s {competitive}.orb_tip = #width {competitive}
 """)
-	write_function(f"{path}/wear", f"""
-tag @s add {ns}.reveal.flown
-data modify entity @e[type=item_display,tag={ns}.reveal.new,limit=1] item set value {{id:"minecraft:player_head"}}
-item modify entity @e[type=item_display,tag={ns}.reveal.new,limit=1] contents {{type:"minecraft:fill_player_head",entity:"this"}}
-""")
 
 
 def write_throw(number: int, stage: Stage) -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive/reveal/flight"
 	competitive: str = f"{ns}.competitive"
-
-	# An open vote shows who votes: the item is then the head of a player
-	head: str = (
-		f"\n$execute if score #anonymous {competitive} matches 0 as @a[tag=!detached,tag=!{ns}.reveal.flown,scores={{{ns}.trigger.game_vote=-$(slot)}},limit=1] run function {path}/wear"
-		if number == 0 else ""
-	)
 	write_function(f"{path}/throw_{number}", f"""
 scoreboard players set #launching {competitive} 1
 $scoreboard players operation #carried {competitive} = #{number}_$(slot) {competitive}.tally
@@ -186,7 +181,7 @@ scoreboard players operation #least {competitive} *= #-1 {ns}.data
 scoreboard players operation #carried {competitive} > #least {competitive}
 $scoreboard players operation #sent_$(slot) {competitive} += #carried {competitive}
 
-summon item_display {CENTER} {START_Y} {START_Z} {{Tags:["{competitive}.board","global.ignore.kill","{ns}.reveal.thrown","{ns}.reveal.new"],Rotation:[180f,0f],teleport_duration:1,brightness:{{sky:15,block:15}},item:{{id:"minecraft:{stage.item}"}},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{stage.size}f,{stage.size}f,{stage.size}f]}}}}{head}
+summon item_display {CENTER} {START_Y} {START_Z} {{Tags:["{competitive}.board","global.ignore.kill","{ns}.reveal.thrown","{ns}.reveal.new"],Rotation:[180f,0f],teleport_duration:1,brightness:{{sky:15,block:15}},item:{stage.snbt()},transformation:{{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{stage.size}f,{stage.size}f,{stage.size}f]}}}}
 $execute as @e[type=item_display,tag={ns}.reveal.new,limit=1] run function {path}/prepare {{slot:$(slot)}}
 """)
 
@@ -228,6 +223,8 @@ def write_landing() -> None:
 	competitive: str = f"{ns}.competitive"
 	write_function(f"{path}/land", "\n".join((
 		f"execute store result storage {ns}:competitive temp.hit.slot int 1 run scoreboard players get @s {competitive}.orb_slot",
+		f"scoreboard players operation #index {competitive} = @s {competitive}.orb_slot",
+		f"execute store result storage {ns}:competitive temp.hit.index int 1 run scoreboard players remove #index {competitive} 1",
 		f"scoreboard players operation #carried {competitive} = @s {competitive}.orb_votes",
 		f"execute store result storage {ns}:competitive temp.hit.note int 1 run scoreboard players get #landed {competitive}",
 		f"execute if score #landed {competitive} matches ..{len(NOTES) - 2} run scoreboard players add #landed {competitive} 1",
@@ -241,13 +238,15 @@ def write_landing() -> None:
 		'particle item{item:"poisonous_potato"} ~ ~ ~0.2 0.1 0.2 0.1 0.15 18 force\nparticle angry_villager ~ ~ ~0.3 0.4 0.3 0.1 0 4 force',
 		"particle flash{color:-26051} ~ ~ ~0.4 0 0 0 0 1 force\nparticle firework ~ ~ ~0.4 0.2 0.2 0.1 0.22 45 force",
 		"particle sweep_attack ~ ~ ~0.4 0.2 0.2 0 0 3 force",
+		"particle flash{color:-1} ~ ~ ~0.4 0 0 0 0 1 force\nparticle end_rod ~ ~ ~0.4 1.6 0.4 0.1 0.08 40 force",
 	)
 	for number, (stage, effect) in enumerate(zip(STAGES, effects, strict=True)):
 		badge: str = stage.badge.replace("NAMESPACE", ns)
-		cut: str = f"\n$function {path}/cut {{slot:$(slot)}}" if stage.item == "shears" else ""
+		cut: str = f"\n$function {path}/cut {{slot:$(slot),parts:{stage.falling}}}" if stage.falling else ""
 		write_function(f"{path}/hit_{number}", f"""{cut}
 $scoreboard players operation #shown_$(slot) {competitive} += #carried {competitive}
 $function {ns}:competitive/reveal/rows/update {{slot:$(slot),before:{max(number - 1, 0)},color:"{stage.color}",block:"{stage.block}",badge:'{badge}'}}
+{f"$function {ns}:competitive/reveal/rows/cross_out {{slot:$(slot),index:$(index)}}" if stage.key == "immunity" else ""}
 {effect}
 particle {dust(stage, 1.6)} ~ ~ ~0.2 0.2 0.4 0.1 0 16 force
 $data modify storage {ns}:competitive temp.sound set from storage {ns}:competitive flight.pitch[$(note)]
@@ -259,27 +258,35 @@ function {path}/ring_{number} with storage {ns}:competitive temp
 			else f"execute as {ATTACHED} at @s run playsound minecraft:{stage.sound} ambient @s ~ ~ ~ 1 1"
 		))
 
-	# The half the shears take off is a second bar, which turns and falls
+	# What the bar loses, one part out of $(parts), is a second bar, which turns and falls
 	write_function(f"{path}/cut", f"""
 $function {ns}:competitive/reveal/rows/measure {{slot:$(slot)}}
 execute if score #width {competitive} matches 0 run return 0
-scoreboard players operation #width {competitive} /= #2 {ns}.data
-execute store result storage {ns}:competitive temp.cut.x double {WIDTH / 1000:.6f} run scoreboard players get #width {competitive}
+scoreboard players operation #start {competitive} = #width {competitive}
+$scoreboard players set #parts {competitive} $(parts)
+scoreboard players operation #width {competitive} /= #parts {competitive}
+scoreboard players operation #start {competitive} -= #width {competitive}
+execute store result storage {ns}:competitive temp.cut.x double {WIDTH / FULL:.9f} run scoreboard players get #start {competitive}
 $data modify storage {ns}:competitive temp.cut.slot set value $(slot)
 $execute at @e[tag={ns}.reveal.bar_$(slot),limit=1] run function {path}/cut_bar with storage {ns}:competitive temp.cut
 """)
 	write_function(f"{path}/cut_bar", f"""
-$summon block_display ~$(x) ~ ~0.05 {{Tags:["{competitive}.board","global.ignore.kill","{ns}.reveal.cut"],teleport_duration:16,brightness:{{sky:15,block:15}},block_state:"{STAGES[4].block}"}}
+$summon block_display ~$(x) ~ ~0.05 {{Tags:["{competitive}.board","global.ignore.kill","{ns}.reveal.cut"],teleport_duration:{CUT_STEP},brightness:{{sky:15,block:15}},block_state:"stone"}}
 $data modify entity @e[tag={ns}.reveal.cut,limit=1,sort=nearest] transformation set from entity @e[tag={ns}.reveal.bar_$(slot),limit=1] transformation
 $data modify entity @e[tag={ns}.reveal.cut,limit=1,sort=nearest] block_state set from entity @e[tag={ns}.reveal.bar_$(slot),limit=1] block_state
 execute as @e[tag={ns}.reveal.cut] run function {path}/cut_size
-schedule function {path}/cut_fall 2t append
+schedule function {path}/cut_fall_0 2t replace
 """)
-	write_function(f"{path}/cut_size", f"execute store result entity @s transformation.scale[0] float {WIDTH / 1000:.6f} run scoreboard players get #width {competitive}")
-	write_function(f"{path}/cut_fall", f"""
-execute as @e[tag={ns}.reveal.cut] run data merge entity @s {{start_interpolation:0,interpolation_duration:16,transformation:{{left_rotation:[0f,0f,-0.35f,0.94f]}}}}
-execute as @e[tag={ns}.reveal.cut] at @s run tp @s ~ ~-9 ~1.5
-schedule function {path}/cut_end 16t append
+	write_function(f"{path}/cut_size", f"execute store result entity @s transformation.scale[0] float {WIDTH / FULL:.9f} run scoreboard players get #width {competitive}")
+
+	fallen: list[float] = [0, *(CUT_FALL * part for _, part in steps(0, CUT_TICKS, ease_in, CUT_STEP))]
+	cut: str = f"@e[tag={ns}.reveal.cut]"
+	for index, (before, after) in enumerate(pairwise(fallen)):
+		turned: float = -0.35 * after / CUT_FALL
+		write_function(f"{path}/cut_fall_{index}", f"""
+execute as {cut} run data merge entity @s {{start_interpolation:0,interpolation_duration:{CUT_STEP},transformation:{{left_rotation:[0f,0f,{turned:.3f}f,{math.sqrt(1 - turned ** 2):.3f}f]}}}}
+execute as {cut} at @s run tp @s ~ ~{before - after:.3f} ~{(after - before) / 6:.3f}
+schedule function {path}/{f"cut_fall_{index + 1}" if index + 2 < len(fallen) else "cut_end"} {CUT_STEP}t replace
 """)
-	write_function(f"{path}/cut_end", f"kill @e[tag={ns}.reveal.cut]")
+	write_function(f"{path}/cut_end", f"kill {cut}")
 

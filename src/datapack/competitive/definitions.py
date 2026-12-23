@@ -15,12 +15,11 @@ from .scoring import RULE_OF_MODE
 # Classes
 @dataclass(frozen=True, kw_only=True)
 class Setting:
-	""" A number the host picks in the settings dialog, one digit of the trigger value being its rank in `values`. """
+	""" A number the host picks in the settings dialog. """
 	key: str
 	label: dict[str, str]
-	unit: dict[str, str]
 	values: tuple[int, ...]
-	""" Ten at most. """
+	""" From the lowest. """
 	default: int
 
 
@@ -49,19 +48,28 @@ class Trigger(IntEnum):
 	""" From here to 199999, plus the {ns}.id of the player asking to join. """
 	REFUSE = 400000
 	""" From here to 499999, likewise. """
+	HISTORY = 25
 	SHOP = 30
 	BUY_POINT = 31
-	BUY_DOUBLE = 32
-	BUY_TRIPLE = 33
-	CHOOSE_VICTIM = 34
-	CHOOSE_BOOSTED = 35
-	CHOOSE_HALVED = 36
+	BUY = 32
+	""" From here to 36, plus the rank of the good. """
 	CHOOSE_RECEIVER = 37
 	SHOW_VOTES = 38
+	OBJECTS = 39
 	BOOST = 40
 	""" From here to 49, plus the number of the game in the vote. """
 	HALVE = 50
 	""" From here to 59, likewise. """
+	PLAY = 60
+	""" From here to 69, plus the rank of the thing a group owns. """
+	PROTECT = 70
+	""" From here to 79, plus the number of the game in the vote. """
+	ROB = 700
+	""" From here to 749, plus the number of the group. """
+	HEX = 750
+	""" From here to 799, likewise. """
+	COUP = 800
+	""" From here to 999, plus the rank of the entry. """
 	GIVE_TO = 500000
 	""" From here to 599999, plus the {ns}.id of a player of the group that receives. """
 	CURSE = 600000
@@ -70,7 +78,7 @@ class Trigger(IntEnum):
 	""" From here to 799999, plus 10 times the number of the group and the rank of the amount. """
 
 	BARE = 1
-	""" What /trigger sets without a value: the menu for a host, the shop for the others. """
+	""" What /trigger sets without a value, which opens the shop. """
 	HOME = 10
 	SETTINGS = 11
 	GAMES = 12
@@ -82,6 +90,11 @@ class Trigger(IntEnum):
 	LAST_GAME = 22
 	ASK_CLOSE = 23
 	CLOSE = 24
+	FORCE_LAUNCH = 26
+	LOWER_SETTING = 80
+	""" From here to 89, plus the rank of the setting. """
+	RAISE_SETTING = 90
+	""" From here to 99, likewise. """
 	TOGGLE_GAME = 100
 	""" From here to 199, plus the rank of the entry. """
 	GAME_MAPS = 200
@@ -96,8 +109,6 @@ class Trigger(IntEnum):
 	""" From here to 699, plus the rank of the profile. """
 	TOGGLE_MAP = 1000
 	""" From here to 89999, plus 1000 times the rank of the entry and the rank of the map. """
-	SAVE_SETTINGS = 90000
-	""" From here to 99999, whose last four digits are the rank of each value picked, in the order of SETTINGS. """
 	REMOVE = 200000
 	""" From here to 299999, plus the {ns}.id of the player. """
 	ADD = 300000
@@ -141,42 +152,66 @@ MAX_PROFILES: int = 99
 
 NO_LIMIT: int = 2147483647
 
+HOLD_TICKS: int = 6
+""" A held button clicks every 4 ticks, which counts as one click until it is released this long. """
+
+AUTO: int = -1
+""" As the time the ranking is hidden: the last hour, or the last third of a session under three hours. """
+
 SETTINGS: tuple[Setting, ...] = (
-	Setting(
-		key="duration", label={"fr": "Durée", "en": "Duration"}, unit={"fr": " min", "en": " min"},
-		values=(30, 45, 60, 90, 120, 150, 180, 210, 240, 300), default=180,
-	),
-	Setting(
-		key="vote", label={"fr": "Temps de vote", "en": "Voting time"}, unit={"fr": " s", "en": " s"},
-		values=(15, 20, 30, 45, 60), default=60,
-	),
-	Setting(
-		key="options", label={"fr": "Jeux proposés", "en": "Games offered"}, unit={"fr": " + 1 aléatoire", "en": " + 1 random"},
-		values=(2, 3, 4, 5, 6, 7), default=4,
-	),
-	Setting(
-		key="size", label={"fr": "Joueurs par groupe", "en": "Players per group"}, unit={"fr": "", "en": ""},
-		values=(1, 2, 3, 4, 5, 6), default=2,
-	),
+	Setting(key="duration", label={"fr": "Durée", "en": "Duration"}, values=(30, 45, 60, 90, 120, 150, 180, 210, 240, 300), default=180),
+	Setting(key="hide", label={"fr": "Classement caché", "en": "Ranking hidden"}, values=(AUTO, 0, 10, 15, 20, 30, 45, 60, 90, 120), default=AUTO),
+	Setting(key="vote", label={"fr": "Temps de vote", "en": "Voting time"}, values=(15, 20, 30, 45, 60), default=60),
+	Setting(key="options", label={"fr": "Jeux proposés", "en": "Games offered"}, values=(2, 3, 4, 5, 6, 7), default=4),
+	Setting(key="size", label={"fr": "Joueurs par groupe", "en": "Players per group"}, values=(1, 2, 3, 4, 5, 6), default=2),
 )
 
 OFF_BY_DEFAULT: tuple[str, ...] = ("traitors_game", "glassrunner", "infected", "panic_chase", "capture_the_flag", "build_battle", "fish_fight")
 """ Games whose rules, length or maps suit a session badly, which the host can still switch on. """
 
-ARRIVAL: str = "0.5 101 11.5"
+PALACE: str = "competitive_palace"
+""" The map of a session, one of those of the games: its original is in the overworld, and the players are on its copy in {ns}:game. """
+PALACE_Z: int = -2000
+""" z of its middle, x being 0. """
+
+ARRIVAL: str = f"0.5 101 {PALACE_Z + 11.5}"
 """ Where a player reaches the map, looking north at the board. """
 PODIUM: tuple[tuple[float, int], ...] = ((0.5, 105), (-3.5, 104), (4.5, 103))
 """ (x, y) of the middle of the steps of the first, second and third groups. """
-PODIUM_Z: float = -31.5
+PODIUM_Z: float = PALACE_Z - 31.5
 PODIUM_SPOTS: tuple[tuple[float, float], ...] = ((-0.6, 0), (0.6, 0), (0, 0.9), (-1.2, 0.9), (1.2, 0.9), (0, -0.9))
 """ (x, z) from the middle of a step for each member of its group, the first two facing the crowd side by side. """
 BOARD_X: tuple[float, float] = (-9.0, 10.0)
 BOARD_Y: tuple[float, float] = (105.0, 116.0)
-BOARD_Z: float = -35.9
+BOARD_Z: float = PALACE_Z - 35.9
 """ Just in front of the board's blocks, whose face looks south. """
 
 
 # Functions
+def clock_text(minutes: int) -> str:
+	"""
+	>>> clock_text(45), clock_text(60), clock_text(150)
+	('45min', '1h', '2h30')
+	"""
+	hours, left = divmod(minutes, 60)
+	return f"{hours}h{left or ''}" if hours else f"{left}min"
+
+
+def setting_text(setting: Setting, number: int, lang: str) -> str:
+	""" How a value of a setting reads, except AUTO, which depends on another one. """
+	match setting.key:
+		case "duration":
+			return clock_text(number)
+		case "hide":
+			return clock_text(number) if number else {"fr": "jamais", "en": "never"}[lang]
+		case "vote":
+			return f"{number}s"
+		case "options":
+			return f"{number} + 1 " + {"fr": "aléatoire", "en": "random"}[lang]
+		case _:
+			return str(number)
+
+
 def map_label(name: str) -> str:
 	"""
 	>>> map_label("pitch_creep_1")

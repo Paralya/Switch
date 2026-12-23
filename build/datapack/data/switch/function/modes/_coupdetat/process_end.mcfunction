@@ -15,9 +15,9 @@ execute if score #process_end switch.data matches 1 as @p[tag=switch.coupdetat] 
 execute if score #process_end switch.data matches 1 if score #detect_end switch.data matches 1 run scoreboard players set #add_override switch.money 50
 execute if score #process_end switch.data matches 1 if score #detect_end switch.data matches 1 as @p[tag=switch.coupdetat] run function switch:engine/add_money
 
-# Delete bossbar and regenerate map
-execute if score #process_end switch.data matches 100 run bossbar remove switch:coupdetat
 execute if score #process_end switch.data matches 100 run function switch:maps/survival/coupdetat/regenerate
+
+execute if score #process_end switch.data matches 100 if score #state switch.competitive matches 2 run return run function switch:competitive/objects/coup/end
 
 # Launch the game mode
 execute if score #process_end switch.data matches 100 if score #detect_end switch.data matches 1 run scoreboard players set #no_force_start_msg switch.data 1

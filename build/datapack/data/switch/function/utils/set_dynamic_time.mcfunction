@@ -41,6 +41,7 @@
 #			switch:modes/thunder_spear/start
 #			switch:modes/tnt_run/start
 #			switch:modes/traitors_game/start
+#			switch:competitive/points/begin
 #
 
 execute store result storage switch:temp game_time.ticks int 6000 run random value 0..3

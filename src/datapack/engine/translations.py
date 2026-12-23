@@ -3,20 +3,26 @@
 from stewbeet import Mem, write_function
 
 
-def vote_option(i: int, lang: str, voted: bool) -> str:
-	""" Build the clickable chat components of the vote option i (1-8) for the given language. """
+def vote_option(i: int, lang: str, *, voted: bool, secret: bool = False) -> str:
+	""" Build the clickable chat components of the vote option i (1-8) for the given language.
+
+	Args:
+		secret: Whether its number of votes is scrambled.
+	"""
 	ns: str = Mem.ctx.project_id
 	events: str = (
 		f'"click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.game_vote set {i}"}},'
 		f'"hover_event":{{"action":"show_text","value":[{{"nbt":"selections[{i - 1}].lore_{lang}","storage":"{ns}:main","interpret":true}}]}}'
 	)
 	count_color: str = "dark_aqua" if voted else "aqua"
+	count: tuple[str, str] = ('"text":"00","obfuscated":true', '"text":" votes"') if secret else (
+		f'"score":{{"name":"#vote_game_{i}","objective":"{ns}.data"}}', f'"nbt":"msg_votes[{i - 1}]","storage":"{ns}:main","interpret":true',
+	)
 	return ",".join((
 		f'{{"text":"[","color":"yellow",{events}}}',
 		f'{{"nbt":"selections[{i - 1}].display_name_{lang}","storage":"{ns}:main","interpret":true,{events}}}',
 		f'{{"text":"] ","color":"yellow",{events}}}',
-		f'{{"score":{{"name":"#vote_game_{i}","objective":"{ns}.data"}},"color":"{count_color}",{events}}}',
-		f'{{"nbt":"msg_votes[{i - 1}]","storage":"{ns}:main","interpret":true,"color":"{count_color}",{events}}}',
+		*(f'{{{part},"color":"{count_color}",{events}}}' for part in count),
 	))
 
 
@@ -99,7 +105,7 @@ execute unless score #nb_attached {ns}.data >= #min_required {ns}.data run tellr
 		condition: str = "if" if voted else "unless"
 		return (
 			f"execute unless score #for_tutorial {ns}.data matches 1 if data storage {ns}:main selections[{i - 1}] "
-			f"{condition} score @s {ns}.trigger.game_vote matches -{i} run tellraw @s[scores={{{ns}.lang={lang_id}}}] [{vote_option(i, lang, voted)}]"
+			f"{condition} score @s {ns}.trigger.game_vote matches -{i} run tellraw @s[scores={{{ns}.lang={lang_id}}}] [{vote_option(i, lang, voted=voted)}]"
 		)
 
 	def vote_lang_block(lang: str, lang_id: int, round_1_header: str, round_2_header: tuple[str, str]) -> str:

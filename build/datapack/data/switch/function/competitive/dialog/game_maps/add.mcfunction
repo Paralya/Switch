@@ -14,7 +14,7 @@
 execute store result storage switch:competitive temp.button.trigger int 1 run scoreboard players add #base switch.competitive 1
 $data modify storage switch:competitive temp.button.label set value "$(label)"
 data modify storage switch:competitive temp.button.mark set value '{text:"✅ ",color:"green"}'
-$execute if data storage switch:competitive config.banned.$(pool).$(id) run data modify storage switch:competitive temp.button.mark set value '{text:"✘ ",color:"red"}'
+$execute if data storage switch:competitive config.banned.$(pool).$(id) run data modify storage switch:competitive temp.button.mark set value '{text:"✘ ",color:"#FFB0B0"}'
 function switch:competitive/dialog/game_maps/add_button with storage switch:competitive temp.button
 
 data remove storage switch:competitive temp.maps[0]

@@ -1,0 +1,10 @@
+
+#> switch:competitive/board/grow_8_6
+#
+# @within	switch:competitive/board/grow_8_5 4t replace [ scheduled ]
+#
+
+execute as @e[type=block_display,tag=switch.competitive.board.bar] run data merge entity @s {start_interpolation:0,interpolation_duration:4}
+execute as @e[type=block_display,tag=switch.competitive.board.bar] store result entity @s transformation.scale[0] float 0.016698 run scoreboard players get @s switch.competitive.key
+schedule function switch:competitive/board/grow_8_7 4t replace
+

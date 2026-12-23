@@ -3,7 +3,7 @@
 #
 # @executed	as @a[tag=!detached]
 #
-# @within	switch:competitive/final_title with storage switch:competitive temp
+# @within	switch:competitive/final_rank with storage switch:competitive temp
 #
 # @args		group (unknown)
 #

@@ -10,5 +10,5 @@
 #			trigger (unknown)
 #
 
-$data modify storage switch:competitive dialog.actions append value {label:[$(mark),{text:"$(label)"}],width:150,action:{type:"run_command",command:"/trigger switch.trigger.competitive set $(trigger)"}}
+$data modify storage switch:competitive dialog.actions append value {label:["",$(mark),{text:"$(label)"}],width:150,action:{type:"run_command",command:"/trigger switch.trigger.competitive set $(trigger)"}}
 

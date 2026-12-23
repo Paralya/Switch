@@ -5,6 +5,7 @@
 #
 # @within	switch:engine/stop [ in minecraft:overworld ]
 #			switch:engine/stop [ in switch:game ]
+#			switch:competitive/points/begin [ in switch:game ]
 #
 
 gamerule minecraft:max_command_forks 2147483647

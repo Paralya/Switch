@@ -9,7 +9,7 @@ from ....resource_pack.competitive import PART_STARTS, thaw_effect_path
 from ....resource_pack.intro.bars import HOLD_EFFECT
 from ...utils.timeline import timeline_start, write_timeline
 from ..texts import per_lang
-from .definitions import COLUMNS, CRACK_DELAYS, DANCE_TICKS, ORIGIN, RAMP, REVEAL_TICK, SEAT_TICK, SHOWS, Act, Show
+from .definitions import COLUMNS, CRACK_DELAYS, DANCE_TICKS, ORIGIN, RAMP, REVEAL_TICK, SEAT_TICK, SHOWS, STEP_BLOCKS, Act, Show
 from .lighting import lighting_events
 from .shots import make_shots
 from .soundtrack import soundtrack_events
@@ -17,7 +17,7 @@ from .stage import write_stage
 from .waves import wave_events
 
 # Constants
-PLACES: dict[str, tuple[str, str, str]] = {"fr": ("Victoire", "2e place", "3e place"), "en": ("Victory", "2nd place", "3rd place")}
+PLACES: dict[str, tuple[str, str, str]] = {"fr": ("Victoire", "2ème place", "3ème place"), "en": ("Victory", "2nd place", "3rd place")}
 
 LEFT: dict[str, tuple[str, str, str]] = {
 	"fr": ("Et les vainqueurs de la session...", "Il en reste deux.", "Le classement était gelé jusqu'à maintenant."),
@@ -32,7 +32,7 @@ def write_ceremony() -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive/ceremony"
 	store: str = f"storage {ns}:competitive"
-	here: str = f"execute in {ns}:competitive"
+	here: str = f"execute in {ns}:game"
 	write_stage()
 	write_subtitles(path)
 
@@ -107,7 +107,7 @@ execute as @a[tag={viewer()}] run function {path}/leave
 def show_events(groups: int, show: Show, path: str) -> list[tuple[int, str]]:
 	""" What happens at each tick of a show, in order. """
 	ns: str = Mem.ctx.project_id
-	here: str = f"execute in {ns}:competitive"
+	here: str = f"execute in {ns}:game"
 	seated: str = f"@a[tag={viewer()}]"
 	events: list[tuple[int, str]] = [
 		(SEAT_TICK - 6, f"{here} run function {path}/stage/prepare"),
@@ -146,7 +146,7 @@ def act_events(act: Act, path: str) -> list[tuple[int, str]]:
 	""" The climb of the columns, with the blocks they leave below them, then the burst of the ice. """
 	ns: str = Mem.ctx.project_id
 	x, drop = COLUMNS[act.row]
-	at_top: str = f"execute in {ns}:competitive positioned {ORIGIN[0] + x} {ORIGIN[1] + drop + act.height} {ORIGIN[2]}"
+	at_top: str = f"execute in {ns}:game positioned {ORIGIN[0] + x} {ORIGIN[1] + drop + act.height} {ORIGIN[2]}"
 	data: str = f"{ns}.data"
 	events: list[tuple[int, str]] = [
 		(act.start, f"""
@@ -170,15 +170,16 @@ scoreboard players operation #finale_gain {data} -= #finale_from {data}
 	if act.row < 2:
 		events.append((act.start + 8, f"function {path}/subtitle/left_{act.row}"))
 	if act.row == 0:
-		events += [(act.burst + delay, f"execute in {ns}:competitive run function {path}/stage/fireworks") for delay in (4, 44, 84, 118, 150)]
+		events += [(act.burst + delay, f"execute in {ns}:game run function {path}/stage/fireworks") for delay in (4, 44, 84, 118, 150)]
 
 	# A layer is placed once the top of the column hides it
+	back, front = STEP_BLOCKS
 	layer: int = act.base
 	for tick in range(act.start, act.stop + 1):
 		while layer < act.height and act.lifted(tick) > layer + 0.98:
 			fills: list[str] = [
-				f"execute in {ns}:competitive if data storage {ns}:competitive podium[{row}] run "
-				f"fill {column_x - 1} {105 + column_drop + layer} -33 {column_x + 1} {105 + column_drop + layer} -31 blue_ice"
+				f"execute in {ns}:game if data storage {ns}:competitive podium[{row}] run "
+				f"fill {column_x - 1} {105 + column_drop + layer} {back} {column_x + 1} {105 + column_drop + layer} {front} blue_ice"
 				for row, (column_x, column_drop) in enumerate(COLUMNS[:act.row + 1])
 			]
 			events.append((tick, "\n".join(fills)))

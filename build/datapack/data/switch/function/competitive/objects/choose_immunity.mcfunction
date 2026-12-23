@@ -1,0 +1,19 @@
+
+#> switch:competitive/objects/choose_immunity
+#
+# @executed	as @a[sort=random] & at @s
+#
+# @within	switch:competitive/objects/play
+#
+
+execute unless score #state switch.competitive matches 2 run return fail
+execute unless score @s switch.competitive.group matches 1.. run return fail
+function switch:competitive/shop/is_voting
+execute if score #voting switch.competitive matches 0 run function switch:competitive/objects/notice/closed
+execute if score #voting switch.competitive matches 0 run return run function switch:competitive/objects/main
+function switch:competitive/objects/read
+execute unless score #own_immunity switch.competitive matches 1.. run function switch:competitive/objects/notice/none
+execute unless score #own_immunity switch.competitive matches 1.. run return run function switch:competitive/objects/main
+
+function switch:competitive/dialog/choose_immunity/main
+

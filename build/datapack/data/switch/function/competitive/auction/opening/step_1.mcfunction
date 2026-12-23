@@ -1,0 +1,11 @@
+
+#> switch:competitive/auction/opening/step_1
+#
+# @executed	in switch:game
+#
+# @within	switch:competitive/auction/opening/tick
+#
+
+execute as @a[tag=!detached] at @s run playsound block.bell.use ambient @s ~ ~ ~ 0.9 1
+scoreboard players add #auction_opening_step switch.data 1
+

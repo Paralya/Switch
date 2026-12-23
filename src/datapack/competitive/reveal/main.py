@@ -8,7 +8,7 @@ from stewbeet import Mem, write_function
 from ...utils.timeline import timeline_start, write_timeline
 from ..texts import ATTACHED
 from ..vote import SLOTS
-from .definitions import LONGEST_WAVES, OPENING_TICKS, SEAT_TICKS, STAGES
+from .definitions import FULL, LONGEST_WAVES, OPENING_TICKS, SEAT_TICKS, STAGES
 from .flight import LANES, TIPS, flight_tables, write_flight
 from .rows import write_rows
 from .shots import stages_shot
@@ -18,7 +18,7 @@ from .winner import write_winner
 LEAST_PEAK: int = 3
 """ Votes that fill a bar when no game reaches them, so that a single vote looks small. """
 
-UNFOLD_TICK: int = 22
+UNFOLD_TICK: int = 24
 """ When the first row opens. The next ones follow, 3 ticks apart. """
 
 
@@ -55,12 +55,15 @@ scoreboard players set #peak {competitive} {LEAST_PEAK}
 data modify storage {ns}:competitive flight set value {flight_tables()}
 scoreboard players set #lanes {competitive} {len(LANES)}
 scoreboard players set #longest {competitive} {LONGEST_WAVES}
-scoreboard players set #tip_width {competitive} {1000 // TIPS}
+scoreboard players set #tip_width {competitive} {FULL // TIPS}
 
 function {ns}:competitive/board/clear
-execute in {ns}:competitive run function {path}/rows/draw
-execute in {ns}:competitive run function #cinemalya:v1/launch_path {{with:{stages_shot().cinemalya(tags=[f"{competitive}.board", f"{ns}.reveal.camera_1"])}}}
+execute in {ns}:game run function {path}/rows/draw
+execute in {ns}:game run function #cinemalya:v1/launch_path {{with:{stages_shot().cinemalya(tags=[f"{competitive}.board", f"{ns}.reveal.camera_1"])}}}
 dialog clear {ATTACHED}
+title {ATTACHED} actionbar ""
+data modify storage {ns}:competitive immunities set value []
+{chr(10).join(f"execute if score #immunity_{slot} {competitive} matches 1.. run function {path}/name_immunity {{slot:{slot}}}" for slot in slots)}
 scoreboard players set #reveal {competitive} 1
 scoreboard players set #camera {competitive} 1
 scoreboard players set #stage {competitive} -1
@@ -68,6 +71,11 @@ scoreboard players set #reveal_draw_active {ns}.data 0
 scoreboard players set #reveal_winner_active {ns}.data 0
 {timeline_start("reveal_opening")}
 """)
+	write_function(f"{path}/name_immunity", f"""
+$execute store result storage {ns}:competitive temp.group int 1 run scoreboard players get #immunity_$(slot) {competitive}
+function {path}/name_immunity_group with storage {ns}:competitive temp
+""")
+	write_function(f"{path}/name_immunity_group", f"$data modify storage {ns}:competitive immunities append from storage {ns}:competitive groups.$(group)")
 	write_function(f"{path}/find_winner", "\n".join(
 		f"execute if data storage {ns}:main selections[{slot - 1}] run data modify storage {ns}:competitive temp.key set from storage {ns}:main selections[{slot - 1}].key\n"
 		f'$execute if score #winner {competitive} matches 0 if data storage {ns}:competitive temp{{key:"$(last)"}} run scoreboard players set #winner {competitive} {slot}'
@@ -83,10 +91,10 @@ scoreboard players set #reveal_winner_active {ns}.data 0
 		),
 		(OPENING_TICKS, f"scoreboard players set #reveal_opening_active {ns}.data 0\nexecute as {ATTACHED} run stopsound @s ambient minecraft:item.elytra.flying\nfunction {path}/next"),
 	])
-	write_function(f"{path}/opening/unfold", f"$function {path}/rows/unfold {{slot:$(slot)}}\n${click} $(pitch)")
+	write_function(f"{path}/opening/unfold", f"$scoreboard players set #to_open_$(slot) {competitive} {FULL}\n${click} $(pitch)")
 	write_function(f"{path}/seat", f"""
 gamemode spectator @s
-execute in {ns}:competitive run tp @s {" ".join(map(str, stages_shot().pose(SEAT_TICKS)))}
+execute in {ns}:game run tp @s {" ".join(map(str, stages_shot().pose(SEAT_TICKS)))}
 """)
 
 
@@ -105,10 +113,11 @@ execute unless score #reveal {competitive} matches 1.. run return 0
 execute unless score #reveal {competitive} matches 1 run return 0
 
 function {path}/rows/calm
+function {path}/rows/move
 execute if score #reveal_opening_active {ns}.data matches 1 run return run function {path}/opening/tick
-execute if score #reveal_draw_active {ns}.data matches 1 run return run execute in {ns}:competitive run function {path}/draw/tick
-execute if score #reveal_winner_active {ns}.data matches 1 run return run execute in {ns}:competitive run function {path}/winner/tick
-execute in {ns}:competitive run function {path}/flight/tick
+execute if score #reveal_draw_active {ns}.data matches 1 run return run execute in {ns}:game run function {path}/draw/tick
+execute if score #reveal_winner_active {ns}.data matches 1 run return run execute in {ns}:game run function {path}/winner/tick
+execute in {ns}:game run function {path}/flight/tick
 """)
 	write_function(f"{path}/next", f"""
 scoreboard players add #stage {competitive} 1

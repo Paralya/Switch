@@ -5,27 +5,36 @@ The normal engine still plays the games. Its hooks into this package are the lin
 # Imports
 from stewbeet import JsonDict, Mem, write_function
 
+from .auction.main import write_auction
 from .banners import write_banners
 from .board import write_board
 from .ceremony.main import write_ceremony
 from .config import write_config
-from .definitions import Trigger, session_entries
-from .groups import write_groups
+from .definitions import SETTINGS, Trigger, session_entries
+from .groups import GROUP_SCORES, write_groups
+from .history import write_history
 from .limits import write_limits
+from .objects.definitions import GOODS, THINGS
+from .objects.main import write_objects
+from .palace import write_palace
 from .points import write_points
 from .profiles import write_profiles
 from .requests import write_requests
 from .reveal.main import write_reveal
 from .session import write_session
 from .shop.main import write_shop
-from .shop.prices import START_PRICES
-from .stalls import write_stalls
+from .signs import write_signs
+from .stalls.main import write_stalls
+from .stalls.targets import places
 from .texts import dumps, write_dialog_show
 from .topaz import write_topaz
 from .vote import write_vote
 
 # Constants
-OBJECTIVES: tuple[str, ...] = ("group", "ask", "ask_ticks", "clicked", "game", "kills", "out", "key", "rank", "earned", "points", "place", "topaz", "bought", "gift", "extra", "cursed", "tally", "orb_age", "orb_slot", "orb_lane", "orb_tip", "orb_votes", *(f"seen_{good}" for good in START_PRICES))
+OBJECTIVES: tuple[str, ...] = (
+	*GROUP_SCORES, "group", "ask", "ask_ticks", "clicked", "game", "kills", "out", "key", "rank", "earned", "outcome", "place",
+	"extra", "cursed", "tally", "orb_age", "orb_slot", "orb_lane", "orb_tip", "orb_votes", "hold", "note", "looked_at", "at_stall", *(f"seen_{good.key}" for good in GOODS),
+)
 """ Scores {ns}.competitive.<name>, on top of the globals of {ns}.competitive. """
 
 
@@ -35,12 +44,14 @@ def main() -> None:
 	write_load(entries)
 	write_trigger(len(entries))
 	write_dialog_show()
+	write_signs()
 	write_config(entries)
 	write_limits()
 	write_profiles()
 	write_groups()
 	write_banners()
 	write_requests()
+	write_palace()
 	write_session()
 	write_vote()
 	write_reveal()
@@ -49,6 +60,9 @@ def main() -> None:
 	write_topaz()
 	write_shop()
 	write_stalls()
+	write_objects()
+	write_history()
+	write_auction()
 	write_board()
 	write_ceremony()
 
@@ -64,13 +78,15 @@ scoreboard objectives add {ns}.competitive dummy
 scoreboard objectives add {ns}.trigger.competitive trigger
 scoreboard players add #state {ns}.competitive 0
 data modify storage {ns}:competitive entries set value {dumps(entries)}
+data modify storage {ns}:competitive places set value {dumps(places())}
 function {path}/banners/load
+execute if score #state {ns}.competitive matches 2.. run function {path}/group/name_after_players
 execute unless data storage {ns}:competitive config run function {path}/config/default
 """)
 
 
 def write_trigger(entry_count: int) -> None:
-	""" Write competitive/menu, the way in for an operator, and competitive/trigger, which answers every button. """
+	""" Write competitive/menu, which only an operator can run, and competitive/trigger, which answers every button: the game asks to confirm the ones that run a function. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive"
 	value: str = f"score #value {ns}.competitive matches"
@@ -81,18 +97,23 @@ function {path}/dialog/home/main
 
 	player_actions: dict[str, str] = {
 		f"{Trigger.ACCEPT}..{Trigger.ACCEPT + 99999}": "request/accept", f"{Trigger.REFUSE}..{Trigger.REFUSE + 99999}": "request/refuse",
-		f"{Trigger.SHOP}": "shop/main", f"{Trigger.BUY_POINT}": "shop/buy_point", f"{Trigger.BUY_DOUBLE}": "shop/buy_double", f"{Trigger.BUY_TRIPLE}": "shop/buy_triple",
-		f"{Trigger.CHOOSE_VICTIM}": "shop/choose_victim", f"{Trigger.CHOOSE_BOOSTED}": "shop/choose_boosted", f"{Trigger.CHOOSE_HALVED}": "shop/choose_halved",
-		f"{Trigger.CHOOSE_RECEIVER}": "shop/choose_receiver", f"{Trigger.SHOW_VOTES}": "vote/show",
-		f"{Trigger.BOOST + 1}..{Trigger.BOOST + 9}": "shop/boost", f"{Trigger.HALVE + 1}..{Trigger.HALVE + 9}": "shop/halve",
-		f"{Trigger.GIVE_TO}..{Trigger.GIVE_TO + 99999}": "shop/choose_amount", f"{Trigger.CURSE}..{Trigger.CURSE + 99999}": "shop/curse",
-		f"{Trigger.GIVE}..{Trigger.GIVE + 99999}": "shop/give",
+		f"{Trigger.BARE}": "shop/open", f"{Trigger.SHOP}": "shop/open", f"{Trigger.BUY_POINT}": "shop/buy_point",
+		**{f"{Trigger.BUY + rank}": f"shop/buy_{good.key}" for rank, good in enumerate(GOODS)},
+		f"{Trigger.CHOOSE_RECEIVER}": "shop/choose_receiver", f"{Trigger.SHOW_VOTES}": "vote/show", f"{Trigger.HISTORY}": "history/show",
+		f"{Trigger.GIVE_TO}..{Trigger.GIVE_TO + 99999}": "shop/choose_amount", f"{Trigger.GIVE}..{Trigger.GIVE + 99999}": "shop/give",
+		f"{Trigger.OBJECTS}": "objects/main", f"{Trigger.PLAY}..{Trigger.PLAY + len(THINGS) - 1}": "objects/play",
+		f"{Trigger.CURSE}..{Trigger.CURSE + 99999}": "objects/use_curse", f"{Trigger.BOOST + 1}..{Trigger.BOOST + 9}": "objects/use_boost",
+		f"{Trigger.HALVE + 1}..{Trigger.HALVE + 9}": "objects/use_halve", f"{Trigger.PROTECT + 1}..{Trigger.PROTECT + 9}": "objects/use_immunity",
+		f"{Trigger.ROB}..{Trigger.ROB + 49}": "objects/use_theft", f"{Trigger.HEX}..{Trigger.HEX + 49}": "objects/use_hex",
+		f"{Trigger.COUP}..{Trigger.COUP + 199}": "objects/coup/choose",
 	}
 	host_actions: dict[str, str] = {
-		f"{Trigger.BARE}": "dialog/home/main", f"{Trigger.HOME}": "dialog/home/main", f"{Trigger.SETTINGS}": "dialog/settings/main", f"{Trigger.GAMES}": "dialog/games/main",
+		f"{Trigger.HOME}": "dialog/home/main", f"{Trigger.SETTINGS}": "dialog/settings/main", f"{Trigger.GAMES}": "dialog/games/main",
 		f"{Trigger.MAPS}": "dialog/maps/main", f"{Trigger.PROFILES}": "dialog/profiles/main", f"{Trigger.PLAYERS}": "dialog/players/main",
-		f"{Trigger.OPEN}": "open", f"{Trigger.LAUNCH}": "launch", f"{Trigger.LAST_GAME}": "ask_last_game",
+		f"{Trigger.OPEN}": "open", f"{Trigger.LAUNCH}": "launch", f"{Trigger.FORCE_LAUNCH}": "force_launch", f"{Trigger.LAST_GAME}": "ask_last_game",
 		f"{Trigger.ASK_CLOSE}": "dialog/close/main", f"{Trigger.CLOSE}": "close",
+		**{f"{Trigger.LOWER_SETTING + rank}": f"config/lower_{setting.key}" for rank, setting in enumerate(SETTINGS)},
+		**{f"{Trigger.RAISE_SETTING + rank}": f"config/raise_{setting.key}" for rank, setting in enumerate(SETTINGS)},
 		f"{Trigger.TOGGLE_GAME}..{Trigger.TOGGLE_GAME + entry_count - 1}": "config/toggle_game",
 		f"{Trigger.GAME_MAPS}..{Trigger.GAME_MAPS + entry_count - 1}": "config/game_maps",
 		f"{Trigger.LOAD_PROFILE}..{Trigger.LOAD_PROFILE + 99}": "config/load_profile",
@@ -100,7 +121,6 @@ function {path}/dialog/home/main
 		f"{Trigger.OVERWRITE_PROFILE}..{Trigger.OVERWRITE_PROFILE + 99}": "config/overwrite_profile",
 		f"{Trigger.CONFIRM_DELETE}..{Trigger.CONFIRM_DELETE + 99}": "config/delete_profile",
 		f"{Trigger.TOGGLE_MAP}..{Trigger.TOGGLE_MAP + 1000 * entry_count - 1}": "config/toggle_map",
-		f"{Trigger.SAVE_SETTINGS}..{Trigger.SAVE_SETTINGS + 9999}": "config/save_settings",
 		f"{Trigger.REMOVE}..{Trigger.REMOVE + 99999}": "group/remove_by_host", f"{Trigger.ADD}..{Trigger.ADD + 99999}": "group/add_by_host",
 	}
 
@@ -113,7 +133,6 @@ scoreboard players set @s {ns}.trigger.competitive 0
 execute if {value} {Trigger.CLOSE_DIALOG} run return run dialog clear @s
 {dispatch(player_actions)}
 
-execute if {value} {Trigger.BARE} unless entity @s[tag={ns}.competitive.host] run return run function {path}/shop/main
 execute unless entity @s[tag={ns}.competitive.host] run return fail
 {dispatch(host_actions)}
 """)

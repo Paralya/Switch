@@ -1,13 +1,14 @@
 
 #> switch:competitive/reveal/flight/prepare
 #
-# @executed	in switch:competitive
+# @executed	in switch:game
 #
 # @within	switch:competitive/reveal/flight/throw_0 {slot:$(slot)}
 #			switch:competitive/reveal/flight/throw_1 {slot:$(slot)}
 #			switch:competitive/reveal/flight/throw_2 {slot:$(slot)}
 #			switch:competitive/reveal/flight/throw_3 {slot:$(slot)}
 #			switch:competitive/reveal/flight/throw_4 {slot:$(slot)}
+#			switch:competitive/reveal/flight/throw_5 {slot:$(slot)}
 #
 # @args		slot (int)
 #

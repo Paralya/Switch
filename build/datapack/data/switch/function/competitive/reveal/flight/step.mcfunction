@@ -25,6 +25,7 @@ execute if score #stage switch.competitive matches 1 run data modify storage swi
 execute if score #stage switch.competitive matches 2 run data modify storage switch:competitive temp.orb.spin set value 40
 execute if score #stage switch.competitive matches 3 run data modify storage switch:competitive temp.orb.spin set value 0
 execute if score #stage switch.competitive matches 4 run data modify storage switch:competitive temp.orb.spin set value 0
+execute if score #stage switch.competitive matches 5 run data modify storage switch:competitive temp.orb.spin set value 0
 function switch:competitive/reveal/flight/read with storage switch:competitive temp.orb
 function switch:competitive/reveal/flight/place with storage switch:competitive temp.orb
 execute if score #stage switch.competitive matches 0 at @s run particle dust{color:9422824,scale:0.8} ~ ~ ~ 0.05 0.05 0.05 0 2 force
@@ -32,4 +33,5 @@ execute if score #stage switch.competitive matches 1 at @s run particle dust{col
 execute if score #stage switch.competitive matches 2 at @s run particle dust{color:16731486,scale:0.8} ~ ~ ~ 0.05 0.05 0.05 0 2 force
 execute if score #stage switch.competitive matches 3 at @s run particle dust{color:16751164,scale:0.8} ~ ~ ~ 0.05 0.05 0.05 0 2 force
 execute if score #stage switch.competitive matches 4 at @s run particle dust{color:11889663,scale:0.8} ~ ~ ~ 0.05 0.05 0.05 0 2 force
+execute if score #stage switch.competitive matches 5 at @s run particle dust{color:16049080,scale:0.8} ~ ~ ~ 0.05 0.05 0.05 0 2 force
 

@@ -1,7 +1,7 @@
 
 #> switch:competitive/ceremony/stage/build_tiers_1
 #
-# @executed	positioned -3.5 104 -31.5
+# @executed	positioned -3.5 104 -2031.5
 #
 # @within	switch:competitive/ceremony/stage/build_1
 #

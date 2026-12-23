@@ -8,8 +8,13 @@
 #			switch:competitive/topaz/pay
 #			switch:competitive/shop/main
 #			switch:competitive/shop/buy_point
+#			switch:competitive/shop/choose_receiver
 #			switch:competitive/shop/show_amounts
 #			switch:competitive/shop/give_to
+#			switch:competitive/stalls/enter
+#			switch:competitive/stalls/line/main
+#			switch:competitive/auction/bids/offer
+#			switch:competitive/auction/bids/hud
 #
 
 scoreboard players operation #group switch.competitive = @s switch.competitive.group

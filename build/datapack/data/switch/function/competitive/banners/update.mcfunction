@@ -3,7 +3,7 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:competitive/config/save_settings
+# @within	switch:competitive/config/set
 #			switch:competitive/banners/refresh
 #			switch:competitive/open
 #

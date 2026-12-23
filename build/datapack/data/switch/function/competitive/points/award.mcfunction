@@ -17,12 +17,14 @@ function switch:competitive/group/count
 scoreboard players operation #full switch.competitive = #members switch.competitive
 scoreboard players operation #full switch.competitive > #size switch.competitive
 
-# Rounded to the nearest: earned * multiplier * full / (100 * members)
+# Rounded to the nearest: earned * factor * full / (100 * members)
+scoreboard players operation #factor switch.competitive = #multiplier switch.competitive
+function switch:competitive/objects/multiply with storage switch:competitive temp
 scoreboard players operation #divisor switch.competitive = #members switch.competitive
 scoreboard players operation #divisor switch.competitive *= #100 switch.data
 scoreboard players operation #half switch.competitive = #divisor switch.competitive
 scoreboard players operation #half switch.competitive /= #2 switch.data
-scoreboard players operation @s switch.competitive.earned *= #multiplier switch.competitive
+scoreboard players operation @s switch.competitive.earned *= #factor switch.competitive
 scoreboard players operation @s switch.competitive.earned *= #full switch.competitive
 scoreboard players operation @s switch.competitive.earned += #half switch.competitive
 scoreboard players operation @s switch.competitive.earned /= #divisor switch.competitive

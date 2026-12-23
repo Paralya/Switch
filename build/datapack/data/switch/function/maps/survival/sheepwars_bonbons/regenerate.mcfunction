@@ -34,7 +34,7 @@ execute if score #rg_sheepwars_bonbons switch.data matches 337.. in switch:game 
 execute if score #rg_sheepwars_bonbons switch.data matches 337.. in minecraft:overworld run forceload remove -9938 2000 -9917 2114
 execute if score #rg_sheepwars_bonbons switch.data matches 337.. in switch:game run forceload remove -9938 2000 -9917 2114
 
-execute if score #rg_sheepwars_bonbons switch.data matches 337.. run tellraw @a ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Sheepwars Bonbons","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"16","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
+execute if score #rg_sheepwars_bonbons switch.data matches 337.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Sheepwars Bonbons","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"16","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
 execute if score #rg_sheepwars_bonbons switch.data matches 337.. run function switch:engine/log_message/apply {message:"Map `Sheepwars Bonbons` just regenerated!"}
 
 execute if score #rg_sheepwars_bonbons switch.data matches 337.. run scoreboard players reset #rg_sheepwars_bonbons switch.data

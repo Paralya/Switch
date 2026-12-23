@@ -39,7 +39,6 @@ execute if score #waves switch.competitive matches 19.. run scoreboard players s
 scoreboard players set #until_wave switch.competitive 1
 scoreboard players set #launching switch.competitive 1
 scoreboard players set #landed switch.competitive 0
-scoreboard players set #settle switch.competitive 20
-tag @a remove switch.reveal.flown
+scoreboard players set #settle switch.competitive 14
 execute as @a[tag=!detached] run function switch:competitive/reveal/label_1
 

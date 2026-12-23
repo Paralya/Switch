@@ -1,0 +1,41 @@
+{
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:recovery_compass",
+					"modifier": [
+						{
+							"type": "minecraft:set_components",
+							"components": {
+								"minecraft:item_model": "switch:immunity_necklace",
+								"minecraft:item_name": {
+									"text": "Immunity Necklace"
+								},
+								"minecraft:lore": [
+									[
+										"",
+										{"text": "ꀁ","color": "#E4ECF7","italic": false,"font": "switch:tooltip"},
+										{"text": "뀁Switch","italic": false,"color": "#E4ECF7","font": "switch:tooltip"}
+									]
+								],
+								"minecraft:custom_data": {
+									"switch": {
+										"immunity_necklace": true
+									},
+									"smithed": {
+										"id": "switch:immunity_necklace",
+										"origin": "switch",
+										"ignore": {"functionality": true,"crafting": true}
+									}
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -3,8 +3,8 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:competitive/dialog/choose_victim/main {color:"yellow",base:600000}
-#			switch:competitive/dialog/choose_receiver/main {color:"yellow",base:500000}
+# @within	switch:competitive/dialog/choose_receiver/main {color:"yellow",base:500000}
+#			switch:competitive/dialog/choose_curse/main {color:"yellow",base:600000}
 #
 # @args		color (string)
 #			base (int)

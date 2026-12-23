@@ -1,7 +1,7 @@
 
 #> switch:competitive/ceremony/stage/stand_2
 #
-# @executed	positioned 4.5 103 -31.5
+# @executed	positioned 4.5 103 -2031.5
 #
 # @within	switch:competitive/ceremony/stage/build_2 with storage switch:competitive podium[2].members[0]
 #			switch:competitive/ceremony/stage/build_2 with storage switch:competitive podium[2].members[0] [ positioned ~-0.6 ~ ~0 ]

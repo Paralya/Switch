@@ -1,7 +1,0 @@
-{
-	"type": "switch:competitive",
-	"generator": {
-		"type": "minecraft:flat",
-		"settings": {"biome": "switch:competitive","lakes": false,"features": false,"layers": [],"structure_overrides": []}
-	}
-}

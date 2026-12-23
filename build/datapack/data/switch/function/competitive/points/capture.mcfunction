@@ -15,7 +15,10 @@ scoreboard players set @a[tag=switch.competitive.player] switch.competitive.rank
 scoreboard players set @a[tag=switch.competitive.player] switch.competitive.earned 2
 function switch:competitive/points/find_rule with storage switch:main
 function switch:competitive/points/run_rule with storage switch:competitive temp
+function switch:competitive/objects/outcomes
 execute as @a[tag=switch.competitive.player] run function switch:competitive/points/award
+function switch:competitive/objects/settle
+scoreboard players add #since_auction switch.competitive 1
 function switch:competitive/topaz/gain
 function switch:competitive/shop/prices/fall
 

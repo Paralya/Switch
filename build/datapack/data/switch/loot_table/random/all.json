@@ -8881,6 +8881,10 @@
 				},
 				{
 					"type": "minecraft:loot_table",
+					"value": "switch:i/immunity_necklace"
+				},
+				{
+					"type": "minecraft:loot_table",
 					"value": "switch:i/awakened_stardust_bow"
 				},
 				{

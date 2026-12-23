@@ -79,6 +79,7 @@ execute store result storage switch:competitive temp.row.place int 1 run scorebo
 execute store result storage switch:competitive temp.row.points int 1 run scoreboard players get #best switch.competitive
 execute store result storage switch:competitive temp.row.share int 1 run scoreboard players get #share switch.competitive
 function switch:competitive/board/read_members with storage switch:competitive temp.row
+function switch:competitive/objects/marks with storage switch:competitive temp.row
 data modify storage switch:competitive temp.rows append from storage switch:competitive temp.row
 execute if score #row switch.competitive matches ..23 run function switch:competitive/board/next_group
 

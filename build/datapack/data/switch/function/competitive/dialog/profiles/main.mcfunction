@@ -15,5 +15,5 @@ execute if score @s switch.lang matches 1 run data modify storage switch:competi
 data modify storage switch:competitive temp.profiles set from storage switch:competitive profiles
 scoreboard players set #item switch.competitive 300
 execute if data storage switch:competitive temp.profiles[0] run function switch:competitive/dialog/profiles/add with storage switch:competitive temp.profiles[0]
-function switch:competitive/dialog/show with storage switch:competitive
+function switch:competitive/dialog/show
 

@@ -1,33 +1,48 @@
-""" What the menu tells the host about the limits of a session: room for the players present, games they can play, and when a setting applies. """
+""" What the menu tells the host about a session: what each setting does, the room for the players present, and the games they can play. """
 # Imports
-from stewbeet import JsonDict, Mem, write_function
+from stewbeet import JsonDict, Mem, TextComponent, write_function
 
 from .definitions import MAX_GROUPS, NO_LIMIT, SETTINGS
 from .session import QUARTER_MULTIPLIERS
-from .texts import message, per_lang
-from .topaz import GAME_GAIN, GIFT_PART, SUPPORT_GAIN
+from .texts import LIGHT_RED, QUIET, as_macro, message, per_lang
+from .topaz import GAME_GAIN, SUPPORT_GAIN
 
 # Constants
 COUNTS: tuple[str, ...] = ("present", "places", "enabled", "playable", "needed")
 """ Scores #<name> {ns}.competitive that config/count fills, and names of $(<name>) in the notes. """
 
-LARGEST_GROUP: int = max(next(setting.values for setting in SETTINGS if setting.key == "size"))
+PLAYABLE: dict[str, str] = {"fr": "Jouables avec les présents", "en": "Playable by those here"}
 
-SETTINGS_NOTES: dict[str, tuple[str, ...]] = {
-	"fr": (
-		"Durée : un jeu lancé avant la fin se termine normalement. Le classement est caché la dernière heure, ou le dernier tiers d'une session de moins de 3 h.",
-		f"Points : {', '.join(f'x{percent / 100:g}'.replace('.', ',') for percent in QUARTER_MULTIPLIERS)}, un palier par quart de la durée.",
-		"Vote : il ferme 5 s après le dernier votant, sans reproposer le dernier jeu.",
-		f"Topaz : {GAME_GAIN} par partie et par groupe, {GAME_GAIN + SUPPORT_GAIN} pour le dernier tiers du classement. Un groupe en donne au plus {100 // GIFT_PART} % entre deux parties, et plus du tout quand le classement est caché.",
-		f"{MAX_GROUPS} groupes au maximum : {MAX_GROUPS} joueurs en solo, {2 * MAX_GROUPS} en duo, {LARGEST_GROUP * MAX_GROUPS} par {LARGEST_GROUP}.",
-	),
-	"en": (
-		"Duration: a game launched before the end is played to its end. The ranking is hidden for the last hour, or the last third of a session under 3 h.",
-		f"Points: {', '.join(f'x{percent / 100:g}' for percent in QUARTER_MULTIPLIERS)}, one step per quarter of the duration.",
-		"Vote: it closes 5 s after the last voter, without the last game played.",
-		f"Topaz: {GAME_GAIN} per game and per group, {GAME_GAIN + SUPPORT_GAIN} for the last third of the ranking. A group gives at most {100 // GIFT_PART}% of them between two games, and none once the ranking is hidden.",
-		f"{MAX_GROUPS} groups at most: {MAX_GROUPS} players alone, {2 * MAX_GROUPS} in pairs, {LARGEST_GROUP * MAX_GROUPS} by {LARGEST_GROUP}.",
-	),
+LARGEST_GROUP: int = max(next(setting.values for setting in SETTINGS if setting.key == "size"))
+QUARTERS: str = ", ".join(f"x{percent / 100:g}" for percent in QUARTER_MULTIPLIERS)
+
+SETTING_TIPS: dict[str, dict[str, str]] = {
+	"duration": {
+		"fr": f"Un jeu lancé avant la fin se termine normalement.\nLes points augmentent à chaque quart de la durée : {QUARTERS}.",
+		"en": f"A game launched before the end is played to its end.\nThe points go up with each quarter of the duration: {QUARTERS}.",
+	},
+	"hide": {
+		"fr": "Temps avant la fin où le classement disparaît du tableau. Les dons de Topaz s'arrêtent avec lui.\nAuto : la dernière heure, ou le dernier tiers d'une session de moins de 3h.",
+		"en": "Time before the end when the ranking leaves the board. The gifts of Topaz stop with it.\nAuto: the last hour, or the last third of a session under 3h.",
+	},
+	"vote": {
+		"fr": "Temps pour choisir le prochain jeu.\nLe vote ferme plus tôt, 5s après le dernier votant.",
+		"en": "Time to choose the next game.\nThe vote closes earlier, 5s after the last voter.",
+	},
+	"options": {
+		"fr": "Jeux tirés au sort à chaque vote, plus un jeu surprise.\nLe dernier jeu joué n'y est jamais.",
+		"en": "Games drawn for each vote, plus a surprise one.\nThe last game played is never among them.",
+	},
+	"size": {
+		"fr": f"{MAX_GROUPS} groupes au maximum : {MAX_GROUPS} joueurs en solo, {2 * MAX_GROUPS} en duo, {LARGEST_GROUP * MAX_GROUPS} par {LARGEST_GROUP}.\nLes groupes déjà formés restent comme ils sont.",
+		"en": f"{MAX_GROUPS} groups at most: {MAX_GROUPS} players alone, {2 * MAX_GROUPS} in pairs, {LARGEST_GROUP * MAX_GROUPS} by {LARGEST_GROUP}.\nThe groups already formed stay as they are.",
+	},
+}
+""" What is read when hovering each setting. """
+
+TOPAZ_RULE: dict[str, str] = {
+	"fr": f"Chaque partie rapporte {GAME_GAIN}$T à chaque groupe,\net {GAME_GAIN + SUPPORT_GAIN}$T à ceux du dernier tiers du classement",
+	"en": f"Each game earns each group {GAME_GAIN}$T,\nand {GAME_GAIN + SUPPORT_GAIN}$T those in the last third of the ranking",
 }
 
 
@@ -65,34 +80,39 @@ execute if data {store} temp.entries[0] run function {path}/count_entry with {st
 	present, places, playable, needed = (f"#{name} {ns}.competitive" for name in ("present", "places", "playable", "needed"))
 	write_note("players", "\n".join((
 		note(
-			f"if score {present} <= {places}", "gray",
-			fr=f"Joueurs présents : $(present), pour $(places) places ({MAX_GROUPS} groupes au maximum).",
-			en=f"Players here: $(present), for $(places) places ({MAX_GROUPS} groups at most).",
+			f"if score {present} <= {places}",
+			fr=facts(("Joueurs présents ", "$(present)", "yellow"), ("Places ", f"$(places) ({MAX_GROUPS} groupes)", "white")),
+			en=facts(("Players here ", "$(present)", "yellow"), ("Places ", f"$(places) ({MAX_GROUPS} groups)", "white")),
 		),
 		note(
-			f"if score {present} > {places}", "red",
-			fr="Joueurs présents : $(present), pour $(places) places. Ceux en trop joueront sans groupe ni points : augmentez la taille des groupes.",
-			en="Players here: $(present), for $(places) places. The others will play without a group or points: raise the group size.",
+			f"if score {present} > {places}",
+			fr={"text": "Joueurs présents : $(present), pour $(places) places. Ceux en trop joueront sans groupe ni points : augmentez la taille des groupes.", "color": LIGHT_RED},
+			en={"text": "Players here: $(present), for $(places) places. The others will play without a group or points: raise the group size.", "color": LIGHT_RED},
 		),
 	)))
+	enabled: dict[str, tuple[str, str, str]] = {"fr": ("Jeux activés ", "$(enabled)", "yellow"), "en": ("Games switched on ", "$(enabled)", "yellow")}
 	write_note("games", "\n".join((
 		note(
-			f"if score {playable} >= {needed}", "gray",
-			fr="Jeux activés : $(enabled). Jouables avec les présents ($(present)) : $(playable).",
-			en="Games switched on: $(enabled). Playable by those here ($(present)): $(playable).",
+			f"if score {playable} >= {needed}",
+			fr=facts(enabled["fr"], (f"{PLAYABLE['fr']} ", "$(playable)", "green")), en=facts(enabled["en"], (f"{PLAYABLE['en']} ", "$(playable)", "green")),
 		),
 		note(
-			f"if score {playable} < {needed} unless score {playable} matches 0", "yellow",
-			fr="Jeux activés : $(enabled). Jouables avec les présents ($(present)) : $(playable), il en faut $(needed) pour remplir chaque vote.",
-			en="Games switched on: $(enabled). Playable by those here ($(present)): $(playable), a full vote takes $(needed).",
+			f"if score {playable} < {needed} unless score {playable} matches 0",
+			fr=facts(enabled["fr"], (f"{PLAYABLE['fr']} ", "$(playable), il en faut $(needed) pour remplir chaque vote", "gold")),
+			en=facts(enabled["en"], (f"{PLAYABLE['en']} ", "$(playable), a full vote takes $(needed)", "gold")),
 		),
 		note(
-			f"if score {playable} matches 0 unless score {present} matches 0", "red",
-			fr="Aucun jeu activé ne se joue à $(present) : le vote serait vide.",
-			en="No game switched on can be played by $(present): the vote would be empty.",
+			f"if score {playable} matches 0 unless score {present} matches 0",
+			fr={"text": "Aucun jeu activé ne se joue à $(present) : le vote serait vide", "color": LIGHT_RED},
+			en={"text": "No game switched on can be played by $(present): the vote would be empty", "color": LIGHT_RED},
 		),
-		note(f"if score {present} matches 0", "gray", fr="Jeux activés : $(enabled).", en="Games switched on: $(enabled)."),
+		note(f"if score {present} matches 0", fr=facts(enabled["fr"]), en=facts(enabled["en"])),
 	)))
+
+
+def facts(*parts: tuple[str, str, str]) -> TextComponent:
+	""" A line of (label, value, color of the value), the colors telling them apart. """
+	return ["", *(part for rank, (label, shown, color) in enumerate(parts) for part in ({"text": "     " * bool(rank) + label, "color": QUIET}, {"text": shown, "color": color}))]
 
 
 def write_note(name: str, content: str) -> None:
@@ -101,11 +121,10 @@ def write_note(name: str, content: str) -> None:
 	write_function(f"{ns}:competitive/dialog/note/{name}", content)
 
 
-def note(condition: str, color: str, **texts: str) -> str:
+def note(condition: str, **texts: TextComponent) -> str:
 	""" Macro lines adding a paragraph to the dialog about to show, in the language of the player. """
 	command: str = f"execute {condition} run data modify storage {Mem.ctx.project_id}:competitive dialog.body append value TEXT"
-	lines: str = per_lang(command, **{lang: message({"text": text, "color": color}) for lang, text in texts.items()})
-	return "\n".join(f"${line}" for line in lines.splitlines())
+	return as_macro(per_lang(command, **{lang: message(text) for lang, text in texts.items()}))
 
 
 def show_notes(*names: str) -> str:

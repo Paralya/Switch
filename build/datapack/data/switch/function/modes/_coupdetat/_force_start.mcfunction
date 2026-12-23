@@ -4,6 +4,7 @@
 # @executed	as @n[tag=switch.coupdetat] & in switch:game
 #
 # @within	switch:engine/start [ as @n[tag=switch.coupdetat] & in switch:game ]
+#			switch:competitive/objects/coup/fight [ as @a[tag=...,limit=1] & in switch:game ]
 #
 
 # Stop everything

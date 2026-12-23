@@ -14,6 +14,7 @@
 #
 
 $scoreboard players remove #pulse_$(slot) switch.competitive 1
-$execute if score #pulse_$(slot) switch.competitive matches 0 if score #layout switch.competitive matches 0 run data merge entity @e[tag=switch.reveal.number_$(slot),limit=1] {start_interpolation:0,interpolation_duration:4,transformation:{scale:[2.7f,2.7f,1f]}}
-$execute if score #pulse_$(slot) switch.competitive matches 0 if score #layout switch.competitive matches 1 run data merge entity @e[tag=switch.reveal.number_$(slot),limit=1] {start_interpolation:0,interpolation_duration:4,transformation:{scale:[1.8f,1.8f,1f]}}
+$execute if score #pulse_$(slot) switch.competitive matches 1.. run return 0
+$execute if score #layout switch.competitive matches 0 run data merge entity @e[tag=switch.reveal.number_$(slot),limit=1] {start_interpolation:0,interpolation_duration:5,transformation:{scale:[2.7f,2.7f,1f]}}
+$execute if score #layout switch.competitive matches 1 run data merge entity @e[tag=switch.reveal.number_$(slot),limit=1] {start_interpolation:0,interpolation_duration:5,transformation:{scale:[1.8f,1.8f,1f]}}
 

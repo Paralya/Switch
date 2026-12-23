@@ -9,19 +9,23 @@ from itertools import product
 
 from stewbeet import Mem, write_function
 
+from ..definitions import PALACE_Z
 from .definitions import COLUMNS, FULL_ACTS, OPENING_END, ORIGIN, REVEAL_TICK, Act, Show
 from .displays import LIT, floats, stage_entity, tags
 
 # Constants
 LIGHT_SPOTS: tuple[tuple[int, int, int], ...] = (
-	*product((-4, 0, 4), range(105, 135, 2), (-30,)),
-	*product((-14, 14), range(104, 136, 6), (-31,)),
-	*product((-8, 8), range(108, 136, 6), (-29,)),
-	*product((-9, 0, 9), (104,), (-27, -21)),
+	*product((-4, 0, 4), range(105, 135, 2), (PALACE_Z - 30,)),
+	*product((-14, 14), range(104, 136, 6), (PALACE_Z - 31,)),
+	*product((-8, 8), range(108, 136, 6), (PALACE_Z - 29,)),
+	*product((-9, 0, 9), (104,), (PALACE_Z - 27, PALACE_Z - 21)),
 )
 """ In front of the columns first, since a mannequin is drawn black where there is no light, then the facade and the square. """
 
-LAMPS: tuple[tuple[float, float, float], ...] = ((-7.5, 101, -33.5), (8.5, 101, -33.5), (-9.5, 123, -36.5), (10.5, 123, -36.5), (-20.5, 126, -38.5), (21.5, 126, -38.5))
+LAMPS: tuple[tuple[float, float, float], ...] = (
+	(-7.5, 101, PALACE_Z - 33.5), (8.5, 101, PALACE_Z - 33.5), (-9.5, 123, PALACE_Z - 36.5),
+	(10.5, 123, PALACE_Z - 36.5), (-20.5, 126, PALACE_Z - 38.5), (21.5, 126, PALACE_Z - 38.5),
+)
 """ Where the searchlights stand: beside the podium, on the shoulders of the facade, and on the towers behind it. """
 
 SWEEP_TICKS: int = 24
@@ -56,7 +60,7 @@ def write_lighting(path: str) -> None:
 		x, drop = COLUMNS[act.row]
 		write_function(f"{path}/meet_{act.row}", f"""
 execute as {stage_entity("beam")} run data modify entity @s teleport_duration set value {MEET_TICKS}
-execute as {stage_entity("beam")} at @s run rotate @s facing {ORIGIN[0] + x} {ORIGIN[1] + drop + act.height + 9} -34
+execute as {stage_entity("beam")} at @s run rotate @s facing {ORIGIN[0] + x} {ORIGIN[1] + drop + act.height + 9} {PALACE_Z - 34}
 """)
 		write_function(f"{path}/color_{act.row}", f"execute as {stage_entity('beam')} run data modify entity @s background set value {ACCENTS[act.row]}")
 	write_function(f"{path}/cool", f"""
@@ -67,7 +71,7 @@ execute as {stage_entity("beam")} run data modify entity @s teleport_duration se
 
 def lighting_events(show: Show, path: str) -> list[tuple[int, str]]:
 	""" The searchlights sweep while the columns climb, meet as one stops, take the colour of its group, and dance for the winners. """
-	here: str = f"execute in {Mem.ctx.project_id}:competitive run function {path}"
+	here: str = f"execute in {Mem.ctx.project_id}:game run function {path}"
 	events: list[tuple[int, str]] = sweeps(REVEAL_TICK, OPENING_END, here)
 	for act in show.acts:
 		events += [

@@ -6,6 +6,7 @@
 #			switch:competitive/reveal/stage_2
 #			switch:competitive/reveal/stage_3
 #			switch:competitive/reveal/stage_4
+#			switch:competitive/reveal/stage_5
 #			switch:competitive/reveal/flight/tick
 #
 
@@ -15,6 +16,7 @@ execute if score #stage switch.competitive matches 1 run return run function swi
 execute if score #stage switch.competitive matches 2 run return run function switch:competitive/reveal/stage_2
 execute if score #stage switch.competitive matches 3 run return run function switch:competitive/reveal/stage_3
 execute if score #stage switch.competitive matches 4 run return run function switch:competitive/reveal/stage_4
+execute if score #stage switch.competitive matches 5 run return run function switch:competitive/reveal/stage_5
 execute if score #tied switch.competitive matches 2.. run return run function switch:competitive/reveal/draw/start
 function switch:competitive/reveal/winner/start
 

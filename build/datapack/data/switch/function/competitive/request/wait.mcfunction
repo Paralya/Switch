@@ -8,7 +8,7 @@
 
 scoreboard players remove @s switch.competitive.ask_ticks 1
 execute if score @s switch.competitive.ask_ticks matches 1.. run return 0
-execute if score @s switch.lang matches 0 run title @s actionbar {"text": "Personne n'a répondu à votre demande", "color": "#FF3347"}
-execute if score @s switch.lang matches 1 run title @s actionbar {"text": "Nobody answered your request", "color": "#FF3347"}
+execute if score @s switch.lang matches 0 run title @s actionbar {"text": "✘ ", "color": "#FF3347", "extra": [{"text": "", "color": "#E4ECF7", "extra": ["Personne n'a répondu à votre demande"]}]}
+execute if score @s switch.lang matches 1 run title @s actionbar {"text": "✘ ", "color": "#FF3347", "extra": [{"text": "", "color": "#E4ECF7", "extra": ["Nobody answered your request"]}]}
 function switch:competitive/request/end
 

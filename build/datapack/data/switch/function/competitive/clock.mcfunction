@@ -25,10 +25,12 @@ execute if score #quarter switch.competitive matches 2.. run data modify storage
 execute if score #quarter switch.competitive matches 3.. run scoreboard players set #multiplier switch.competitive 150
 execute if score #quarter switch.competitive matches 3.. run data modify storage switch:competitive factor set value "1.5"
 
-# The last hour hides the ranking, or the last third of a session shorter than three hours
+# The ranking hides #hide minutes before the end, or by itself for the last hour, the last third of a session shorter than three hours
 scoreboard players operation #hide_at switch.competitive = #total switch.competitive
 scoreboard players operation #hide_at switch.competitive /= #3 switch.data
 scoreboard players operation #hide_at switch.competitive < #3600 switch.data
+execute unless score #hide switch.competitive matches -1 run scoreboard players operation #hide_at switch.competitive = #hide switch.competitive
+execute unless score #hide switch.competitive matches -1 run scoreboard players operation #hide_at switch.competitive *= #60 switch.data
 scoreboard players set #hidden switch.competitive 0
 execute if score #left switch.competitive <= #hide_at switch.competitive run scoreboard players set #hidden switch.competitive 1
 

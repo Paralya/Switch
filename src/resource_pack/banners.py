@@ -1,4 +1,4 @@
-""" Looks of the banners that name the groups of a competitive session: their own patterns, and the badge telling a player where they stand. """
+""" Looks of the banners that name the groups of a competitive session: their own patterns, the badge telling a player where they stand, and the flags of the signs. """
 # Imports
 import stouputils as stp
 from beet import ItemModel, Model, Texture
@@ -138,7 +138,7 @@ BADGES: dict[str, tuple[tuple[int, int, int], tuple[str, ...]]] = {
 
 # Functions
 def write_banner_looks() -> None:
-	""" Register the patterns, then one item model per dye that lays the badge of the status over the vanilla banner. """
+	""" Register the patterns, then two item models per dye: the vanilla banner under the badge of its status, and the flag alone. """
 	ns: str = Mem.ctx.project_id
 	assets = Mem.ctx.assets[ns]
 	for name, rows in PATTERNS.items():
@@ -157,12 +157,21 @@ def write_banner_looks() -> None:
 		"cases": [{"when": status, "model": {"type": "minecraft:model", "model": f"{ns}:item/competitive/badge_{status}"}} for status in BADGES],
 		"fallback": {"type": "minecraft:empty"},
 	}
+	still: JsonDict = {"left_rotation": [0, 0, 0, 1], "right_rotation": [0, 0, 0, 1]}
 	for color in {group.color for group in GROUPS}:
 		banner: JsonDict = {
 			"type": "minecraft:special", "base": "minecraft:item/template_banner", "model": {"type": "minecraft:banner", "color": color},
-			"transformation": {"left_rotation": [0, 0, 0, 1], "right_rotation": [0, 0, 0, 1], "scale": [2 / 3, -2 / 3, -2 / 3], "translation": [0.5, 0, 0.5]},
+			"transformation": {**still, "scale": [2 / 3, -2 / 3, -2 / 3], "translation": [0.5, 0, 0.5]},
 		}
 		assets.item_models[f"competitive/banner/{color}"] = ItemModel(stp.json_dump({"model": {"type": "minecraft:composite", "models": [banner, badges]}}))
+
+		# A wall banner has no pole. Its 40 pixels hang from 20.5 above its origin, 9 behind it, and its template halves it
+		size: float = 2 * 16 / 40
+		flag: JsonDict = {
+			**banner, "model": {"type": "minecraft:banner", "color": color, "attachment": "wall"},
+			"transformation": {**still, "scale": [size, -size, -size], "translation": [0.5, 0.5 - size * 0.5 / 16, 0.5 + size * 9 / 16]},
+		}
+		assets.item_models[f"competitive/flag/{color}"] = ItemModel(stp.json_dump({"model": flag}))
 
 
 def pattern_sheet(rows: tuple[str, ...]) -> Image.Image:

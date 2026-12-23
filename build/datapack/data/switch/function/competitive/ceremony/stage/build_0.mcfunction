@@ -1,9 +1,9 @@
 
 #> switch:competitive/ceremony/stage/build_0
 #
-# @executed	positioned 0.5 105 -31.5
+# @executed	positioned 0.5 105 -2031.5
 #
-# @within	switch:competitive/ceremony/stage/build [ positioned 0.5 105 -31.5 ]
+# @within	switch:competitive/ceremony/stage/build [ positioned 0.5 105 -2031.5 ]
 #
 
 summon block_display ~-1 ~-0.5 ~-1 {Tags:["switch.finale","switch.finale.cap","global.ignore.kill","switch.finale.column_0","switch.finale.climbing"],teleport_duration:2,brightness:{sky:15,block:15},view_range:8f,block_state:"blue_ice",transformation:{translation:[-0.505f,-0.505f,-0.505f],scale:[1.01f,1.01f,1.01f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}

@@ -37,7 +37,7 @@ execute store result score #members switch.competitive if data storage switch:co
 
 data modify storage switch:competitive temp.banner set value {status:"free",fr:[{"text": "Cliquez pour entrer", "color": "#2EFF8B", "italic": false}],en:[{"text": "Click to join", "color": "#2EFF8B", "italic": false}]}
 execute if score #members switch.competitive matches 1.. run data modify storage switch:competitive temp.banner set value {status:"open",fr:[{"text": "Cliquez pour demander à entrer", "color": "#FFE60A", "italic": false}],en:[{"text": "Click to ask to join", "color": "#FFE60A", "italic": false}]}
-execute if score #members switch.competitive >= #size switch.competitive run data modify storage switch:competitive temp.banner set value {status:"full",fr:[{"text": "Groupe complet", "color": "#FF3347", "italic": false}],en:[{"text": "Full group", "color": "#FF3347", "italic": false}]}
+execute if score #members switch.competitive >= #size switch.competitive run data modify storage switch:competitive temp.banner set value {status:"full",fr:[{"text": "Groupe complet", "color": "#FFB0B0", "italic": false}],en:[{"text": "Full group", "color": "#FFB0B0", "italic": false}]}
 execute if data storage switch:competitive temp.members[0] run function switch:competitive/banners/add_member with storage switch:competitive temp.members[0]
 
 # The size of the stack is the number of members

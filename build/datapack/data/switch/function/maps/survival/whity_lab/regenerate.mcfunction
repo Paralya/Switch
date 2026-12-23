@@ -38,7 +38,7 @@ execute if score #rg_whity_lab switch.data matches 441.. in switch:game run forc
 execute if score #rg_whity_lab switch.data matches 441.. in minecraft:overworld run forceload remove -7918 2000 -7898 2102
 execute if score #rg_whity_lab switch.data matches 441.. in switch:game run forceload remove -7918 2000 -7898 2102
 
-execute if score #rg_whity_lab switch.data matches 441.. run tellraw @a ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Whity Lab","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"22","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
+execute if score #rg_whity_lab switch.data matches 441.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Whity Lab","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"22","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
 execute if score #rg_whity_lab switch.data matches 441.. run function switch:engine/log_message/apply {message:"Map `Whity Lab` just regenerated!"}
 
 execute if score #rg_whity_lab switch.data matches 441.. run scoreboard players reset #rg_whity_lab switch.data

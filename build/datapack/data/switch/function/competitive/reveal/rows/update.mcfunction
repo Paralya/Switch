@@ -8,6 +8,7 @@
 #			switch:competitive/reveal/flight/hit_2 {slot:$(slot),before:1,color:"#FF4D5E",block:"red_concrete",badge:'{score:{name:"#delta",objective:"switch.competitive"}}'}
 #			switch:competitive/reveal/flight/hit_3 {slot:$(slot),before:2,color:"#FF9A3C",block:"orange_concrete",badge:'"x2"'}
 #			switch:competitive/reveal/flight/hit_4 {slot:$(slot),before:3,color:"#B56BFF",block:"purple_concrete",badge:'"/2"'}
+#			switch:competitive/reveal/flight/hit_5 {slot:$(slot),before:4,color:"#F4E3B8",block:"white_concrete",badge:'""'}
 #
 # @args		slot (unknown)
 #			before (int)
@@ -22,12 +23,11 @@ $scoreboard players operation #delta switch.competitive -= #$(before)_$(slot) sw
 $data modify entity @e[tag=switch.reveal.number_$(slot),limit=1] text set value {score:{name:"#shown",objective:"switch.competitive"},bold:true}
 $data modify entity @e[tag=switch.reveal.badge_$(slot),limit=1] text set value {text:"",color:"$(color)",bold:true,extra:[$(badge)]}
 
-# The bar, whose width is in thousandths of the row
 $function switch:competitive/reveal/rows/measure {slot:$(slot)}
+$scoreboard players operation #to_bar_$(slot) switch.competitive = #width switch.competitive
 $data modify entity @e[tag=switch.reveal.bar_$(slot),limit=1] block_state set value "minecraft:$(block)"
-$execute as @e[tag=switch.reveal.bar_$(slot)] run function switch:competitive/reveal/rows/grow
 
 $scoreboard players set #pulse_$(slot) switch.competitive 3
 $execute if score #layout switch.competitive matches 0 run data merge entity @e[tag=switch.reveal.number_$(slot),limit=1] {start_interpolation:0,interpolation_duration:1,transformation:{scale:[4.05f,4.05f,1f]}}
-$execute if score #layout switch.competitive matches 1 run data merge entity @e[tag=switch.reveal.number_$(slot),limit=1] {start_interpolation:0,interpolation_duration:1,transformation:{scale:[2.70f,2.70f,1f]}}
+$execute if score #layout switch.competitive matches 1 run data merge entity @e[tag=switch.reveal.number_$(slot),limit=1] {start_interpolation:0,interpolation_duration:1,transformation:{scale:[2.7f,2.7f,1f]}}
 

@@ -3,7 +3,7 @@
 #
 # @executed	as @a[tag=!detached]
 #
-# @within	switch:competitive/config/save_settings [ as @a[tag=!detached] ]
+# @within	switch:competitive/config/set [ as @a[tag=!detached] ]
 #			switch:competitive/banners/answer
 #
 

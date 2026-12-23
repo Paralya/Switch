@@ -6,17 +6,17 @@ from beet.contrib.worldgen import Dimension, DimensionType, WorldgenBiome
 from beet.library.data_pack import Timeline, WorldClock
 from stewbeet.core import Mem, set_json_encoder
 
-from ...resource_pack.sky import NIGHT, sky_color, sky_tracks
+from ...resource_pack.sky import sky_tracks
 
 
-def void_generator(dimension_type: str, biome: str = "minecraft:the_void") -> dict[str, Any]:
-	""" A fresh flat-void dimension of the given type (shared shape by the game, void, build_battle and competitive dimensions). """
+def void_generator(dimension_type: str) -> dict[str, Any]:
+	""" A fresh flat-void dimension of the given type (shared shape by the game, void and build_battle dimensions). """
 	return {
 		"type": dimension_type,
 		"generator": {
 			"type": "minecraft:flat",
 			"settings": {
-				"biome": biome,
+				"biome": "minecraft:the_void",
 				"lakes": False,
 				"features": False,
 				"layers": [],
@@ -102,17 +102,11 @@ def write_dimensions() -> None:
 	}))
 	switch[Dimension]["game"] = set_json_encoder(Dimension(void_generator(f"{ns}:game")))
 	switch[Dimension]["void"] = set_json_encoder(Dimension(void_generator("minecraft:overworld")))
-	write_competitive_dimension()
 
-
-def write_competitive_dimension() -> None:
-	""" The map of the competitive session, in an endless night with the aurora of `core/sky` and a light snowfall.
-		Its biome is its own because `minecraft:the_void` sets a sky color, which wins over the one of the dimension type.
-	"""
-	ns: str = Mem.ctx.project_id
-	switch = Mem.ctx.data[ns]
+	# The palace of the competitive session: a light snowfall, and nights less dark than those of the games
 	switch[WorldgenBiome]["competitive"] = set_json_encoder(WorldgenBiome({
 		"attributes": {
+			"minecraft:visual/ambient_light_color": "#14161f",
 			"minecraft:visual/ambient_particles": [
 				{"particle": {"type": "minecraft:snowflake"}, "probability": 0.0015},
 				{"particle": {"type": "minecraft:white_ash"}, "probability": 0.004},
@@ -125,33 +119,4 @@ def write_competitive_dimension() -> None:
 		"has_precipitation": False,
 		"temperature": 0.0,
 	}))
-	switch[DimensionType]["competitive"] = set_json_encoder(DimensionType({
-		"ambient_light": 0.0,
-		"attributes": {
-			"minecraft:gameplay/eyeblossom_open": True,
-			"minecraft:gameplay/sky_light_level": 0.26666668,
-			"minecraft:visual/ambient_light_color": "#0f1018",
-			"minecraft:visual/cloud_color": "#00ffffff",
-			"minecraft:visual/fog_color": "#0c0f16",
-			"minecraft:visual/fog_start_distance": 60.0,
-			"minecraft:visual/fog_end_distance": 700.0,
-			"minecraft:visual/moon_angle": 40.0,
-			"minecraft:visual/sky_color": sky_color(NIGHT),
-			"minecraft:visual/sky_light_color": "#8a9cff",
-			"minecraft:visual/sky_light_factor": 0.34,
-			"minecraft:visual/star_brightness": 0.5,
-			"minecraft:visual/sun_angle": 180.0,
-		},
-		"coordinate_scale": 1.0,
-		"has_ceiling": False,
-		"has_ender_dragon_fight": False,
-		"has_skylight": True,
-		"height": 384,
-		"infiniburn": "#minecraft:infiniburn_overworld",
-		"logical_height": 384,
-		"min_y": -64,
-		"monster_spawn_block_light_limit": 0,
-		"monster_spawn_light_level": 0,
-	}))
-	switch[Dimension]["competitive"] = set_json_encoder(Dimension(void_generator(f"{ns}:competitive", f"{ns}:competitive")))
 

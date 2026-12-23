@@ -7,6 +7,6 @@
 #
 
 dialog clear @s
-tellraw @s[scores={switch.lang=0}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", "Les 24 groupes sont complets : ce joueur n'est pas ajouté."]
-tellraw @s[scores={switch.lang=1}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", "The 24 groups are full: this player is not added."]
+tellraw @s[scores={switch.lang=0}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", "Les 24 groupes sont complets\nCe joueur n'est pas ajouté"]
+tellraw @s[scores={switch.lang=1}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", "The 24 groups are full\nThis player is not added"]
 

@@ -1,0 +1,8 @@
+{
+	"model": {
+		"type": "minecraft:special",
+		"base": "minecraft:item/template_banner",
+		"model": {"type": "minecraft:banner","color": "white","attachment": "wall"},
+		"transformation": {"left_rotation": [0,0,0,1],"right_rotation": [0,0,0,1],"scale": [0.8,-0.8,-0.8],"translation": [0.5,0.475,0.95]}
+	}
+}

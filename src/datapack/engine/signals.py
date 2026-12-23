@@ -84,7 +84,7 @@ function {ns}:engine/signals/macro_second with storage {ns}:main input
 
 	# /signals/start
 	write_function(f"{path}/signals/start", f"""
-execute if score #state {ns}.competitive matches 2 run function {ns}:competitive/points/begin
+execute if score #state {ns}.competitive matches 2 unless data storage {ns}:main {{current_game:"_coupdetat"}} run function {ns}:competitive/points/begin
 
 # Reset the game tick counter (drives the intro grace of the per-second signal, see signals/second)
 scoreboard players set #game_ticks {ns}.data 0

@@ -1,6 +1,7 @@
 """ Messages and dialogs of the session, each written in both languages. """
 # Imports
 import json
+from collections.abc import Sequence
 
 from stewbeet import JsonDict, Mem, TextComponent, write_function
 
@@ -11,6 +12,11 @@ LANGS: tuple[str, ...] = ("fr", "en")
 """ Languages in the order of the score {ns}.lang. """
 
 ATTACHED: str = "@a[tag=!detached]"
+
+QUIET: str = "#D5DCE6"
+""" Color of the secondary texts of a menu, light enough for a button and for the world behind a page. """
+LIGHT_RED: str = "#FFB0B0"
+""" Color of a danger, or of the price or the number that keeps a button from working. """
 
 HEAD: str = '{object:"player",player:{name:"$(name)"}}'
 """ SNBT of the head of the player $(name), in a macro line. """
@@ -25,14 +31,21 @@ def per_lang(command: str, **texts: object) -> str:
 	""" One line per language, run by the players reading it.
 
 	Args:
-		command: Holds TEXT where the text goes.
+		command: Holds TEXT where the text goes, and LANG where the key of the language does.
 		texts:   The text of each language, by its key of LANGS.
 	"""
 	ns: str = Mem.ctx.project_id
-	return "\n".join(f"execute if score @s {ns}.lang matches {score} run {command.replace('TEXT', dumps(texts[lang]))}" for score, lang in enumerate(LANGS))
+	return "\n".join(
+		f"execute if score @s {ns}.lang matches {score} run {command.replace('LANG', lang).replace('TEXT', dumps(texts.get(lang)))}" for score, lang in enumerate(LANGS)
+	)
 
 
-def tell(selector: str, fr: list[TextComponent], en: list[TextComponent]) -> str:
+def as_macro(commands: str) -> str:
+	""" The same commands, each a line of a macro. """
+	return "\n".join(f"${line}" for line in commands.splitlines())
+
+
+def tell(selector: str, fr: Sequence[TextComponent], en: Sequence[TextComponent]) -> str:
 	""" A chat message behind the Paralya badge, whose `@s` scores are those of the function's own executor.
 
 	Args:
@@ -58,6 +71,25 @@ def with_scores(selector: str, scores: str) -> str:
 def value(name: str) -> JsonDict:
 	""" The score of a fake player of the session. """
 	return {"score": {"name": name, "objective": f"{Mem.ctx.project_id}.competitive"}, "color": "yellow"}
+
+
+def points_unit(score: str) -> str:
+	""" Commands that set storage temp.unit, which `unit` shows, to the word that goes after a number of points. It is the same in both languages.
+
+	Args:
+		score: Holder and objective of the number.
+	"""
+	unit: str = f"storage {Mem.ctx.project_id}:competitive temp.unit"
+	return f'data modify {unit} set value "points"\nexecute if score {score} matches ..1 run data modify {unit} set value "point"'
+
+
+def unit() -> JsonDict:
+	return {"nbt": "temp.unit", "storage": f"{Mem.ctx.project_id}:competitive", "interpret": True}
+
+
+def refusal(*parts: object) -> JsonDict:
+	""" Why something is refused: white behind a red cross, which reads over any part of the map. """
+	return {"text": "✘ ", "color": "red", "extra": [{"text": "", "color": "white", "extra": list(parts)}]}
 
 
 def chat_button(label: str, trigger: int | str, hover: str, color: str = "green") -> JsonDict:
@@ -100,23 +132,31 @@ def message(contents: TextComponent) -> JsonDict:
 	return {"type": "minecraft:plain_message", "width": 400, "contents": contents}
 
 
-def write_dialog(name: str, fr: JsonDict, en: JsonDict, fill: str = "", source: str = "") -> None:
+def write_dialog(name: str, fr: JsonDict, en: JsonDict, fill: str = "", source: str = "", before: str = "") -> None:
 	""" Write competitive/dialog/<name>, which shows a dialog to the player running it.
 
 	Args:
 		fill:   Commands that complete the storage {ns}:competitive dialog before it shows.
 		source: Path in that storage of the values its texts name as $(value), none by default.
+		before: Commands that fill the source.
 	"""
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive/dialog"
 	content: str = per_lang(f"data modify storage {ns}:competitive dialog set value TEXT", fr=fr, en=en)
 	if source:
-		write_function(f"{path}/{name}/texts", content.replace("execute if", "$execute if"))
+		write_function(f"{path}/{name}/texts", as_macro(content))
 		content = f"function {path}/{name}/texts with storage {ns}:competitive {source}"
-	write_function(f"{path}/{name}/main", f"{content}\n{fill}\nfunction {path}/show with storage {ns}:competitive")
+	write_function(f"{path}/{name}/main", f"{before}\n{content}\n{fill}\nfunction {path}/show")
 
 
 def write_dialog_show() -> None:
+	""" Write dialog/show. A page opened at a stand has no main page of the shop to go back to, so the button at its foot closes it. """
 	ns: str = Mem.ctx.project_id
-	write_function(f"{ns}:competitive/dialog/show", "$dialog show @s $(dialog)")
+	path: str = f"{ns}:competitive/dialog"
+	foot: str = f"storage {ns}:competitive dialog.exit_action"
+	opened_at_stall: str = f'execute if score @s {ns}.competitive.at_stall matches 1 if data {foot}.action{{command:"{trigger_command(Trigger.SHOP)}"}}'
+	write_function(f"{path}/show", per_lang(
+		f"{opened_at_stall} run data modify {foot} set value TEXT", fr=button("Fermer", Trigger.CLOSE_DIALOG), en=button("Close", Trigger.CLOSE_DIALOG),
+	) + f"\nfunction {path}/send with storage {ns}:competitive")
+	write_function(f"{path}/send", "$dialog show @s $(dialog)")
 

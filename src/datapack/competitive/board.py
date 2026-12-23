@@ -1,23 +1,31 @@
-""" The ranking on the big board of the map: one row per group with its banner, its place, the heads and names of its players, its points and a bar.
+""" The ranking on the big board of the map: one row per group with its flag, its place, the heads and names of its players, its points and a bar.
 
 It is built again at each return to the map, and its displays are spared by the mass kill of the engine.
 """
 # Imports
+import math
 from dataclasses import dataclass
 
 from stewbeet import Mem, write_function
 
+from ..utils.easing import ease_out, steps
+from .auction.definitions import EVERY
 from .definitions import BOARD_X, BOARD_Y, BOARD_Z, MAX_GROUPS, PODIUM_SPOTS
+from .signs import on_signs
 from .texts import dumps, value
 
 # Constants
 FIRST_ROW: float = 112.55
 """ Height of the bottom of the first label. """
 MARGIN: float = 0.5
-GROWTH_TICKS: int = 40
+GROWTH_TICKS: int = 48
+GROWTH_STEP: int = 4
+""" How long the bars take to grow, and each of the straight lines their growth is made of. """
 
 PIXEL: float = 0.025
 """ Blocks per pixel of a text display at scale 1. """
+SPACE_PIXELS: int = 4
+""" Width of a space. """
 
 LABEL_PIXELS: int = 75
 NAME_PIXELS: int = 90
@@ -27,8 +35,10 @@ PLACE_STYLES: tuple[tuple[str, str], ...] = (("gold_block", "#FFD24A"), ("iron_b
 """ (block of the bar, color of the texts) of the first three places. """
 OTHER_STYLE: tuple[str, str] = ("light_blue_concrete", "#8FC7E8")
 
-BANNER_WIDTH: float = 0.5
-""" Blocks a banner takes at the start of a row one block high. """
+BANNER_WIDTH: float = 0.42
+FLAG_HEIGHT: float = 0.6
+FLAG_MIDDLE: float = 0.26
+""" Blocks a banner takes at the start of a row one block high, then its own height and where its middle is, between the bar of its row and the one above. """
 
 
 # Classes
@@ -55,12 +65,17 @@ class Layout:
 	def left(self, column: int) -> float:
 		return BOARD_X[0] + MARGIN + column * (self.width + MARGIN)
 
-	def names(self, size: int) -> dict[str, object]:
-		""" Macro values of the names of a group, whose texts shrink until they fit beside the points. """
+	def names(self, cells: int) -> dict[str, object]:
+		""" Macro values of the names of a group, whose texts shrink until they fit beside the points.
+
+		Args:
+			cells: How many names there is to fit, a curse or a blessing taking the room of one.
+		"""
 		banner: float = BANNER_WIDTH * self.height
-		scale: float = min(self.scale, (self.width - banner) / PIXEL / (LABEL_PIXELS + NAME_PIXELS * size))
+		scale: float = min(self.scale, (self.width - banner) / PIXEL / (LABEL_PIXELS + NAME_PIXELS * cells))
 		drop: float = PIXEL * (10 * scale - 4 * (self.scale - scale))
-		return {"scale": f"{scale:.3f}", "spaces": spaces(self.width, scale), "indent": spaces(banner, scale), "drop": f"{-drop:.3f}"}
+		indent: str = " " * math.ceil(banner / (PIXEL * scale) / SPACE_PIXELS)
+		return {"scale": f"{scale:.3f}", "spaces": spaces(self.width, scale), "indent": indent, "drop": f"{-drop:.3f}"}
 
 
 LAYOUTS: tuple[Layout, ...] = (
@@ -73,8 +88,8 @@ LAYOUTS: tuple[Layout, ...] = (
 
 # Functions
 def spaces(width: float, scale: float) -> str:
-	""" As many as it takes to fill some blocks. A space is 4 pixels wide. """
-	return " " * round(width / (PIXEL * scale) / 4)
+	""" As many as it takes to fill some blocks. """
+	return " " * round(width / (PIXEL * scale) / SPACE_PIXELS)
 
 
 def write_board() -> None:
@@ -92,13 +107,13 @@ def write_build() -> None:
 	write_function(f"{path}/clear", f"kill @e[tag={ns}.competitive.board]")
 	write_function(f"{path}/build", f"""
 function {path}/clear
-execute in {ns}:competitive run function {path}/header
+execute in {ns}:game run function {path}/header
 scoreboard players set @a {ns}.competitive.place 0
 execute if score #state {ns}.competitive matches 1 run return 0
 function {path}/rank
 execute if score #hidden {ns}.competitive matches 1 run return 0
 
-{chr(10).join(f"execute if score #row {ns}.competitive matches ..{layout.groups} in {ns}:competitive run return run function {path}/draw_{layout.groups}" for layout in LAYOUTS)}
+{chr(10).join(f"execute if score #row {ns}.competitive matches ..{layout.groups} in {ns}:game run return run function {path}/draw_{layout.groups}" for layout in LAYOUTS)}
 """)
 	write_function(f"{path}/rank", f"""
 # Rows of storage temp.rows, from the best group down
@@ -136,6 +151,7 @@ execute store result {store} temp.row.place int 1 run scoreboard players get #pl
 execute store result {store} temp.row.points int 1 run scoreboard players get #best {ns}.competitive
 execute store result {store} temp.row.share int 1 run scoreboard players get #share {ns}.competitive
 function {path}/read_members with {store} temp.row
+function {ns}:competitive/objects/marks with {store} temp.row
 data modify {store} temp.rows append from {store} temp.row
 execute if score #row {ns}.competitive matches ..{MAX_GROUPS - 1} run function {path}/next_group
 """)
@@ -148,25 +164,43 @@ $data modify {store} temp.row.item set from {store} groups.$(group).item
 
 
 def write_header() -> None:
-	""" Write the title of the board and the line below it: the time left, or why there is no ranking. """
+	""" Write the title of the board and the line below it: the time left and the next auction, or why there is no ranking. """
 	ns: str = Mem.ctx.project_id
 	center: float = (BOARD_X[0] + BOARD_X[1]) / 2
 	state: str = f"if score #state {ns}.competitive matches"
 	hidden: str = f"score #hidden {ns}.competitive matches 1"
 
-	def text(y: float, scale: float, content: object, condition: str = "") -> str:
-		summon: str = f'summon text_display {center} {y} {BOARD_Z} {{Tags:["{ns}.competitive.board","global.ignore.kill"],background:0,shadow:true,line_width:800,brightness:{{sky:15,block:15}},transformation:{scaled(scale)},text:{dumps(content)}}}'
-		return f"execute {condition} run {summon}" if condition else summon
+	def text(y: float, scale: float, condition: str, *contents: object) -> str:
+		""" A line in French then in English, summoned under a condition that ends with "run ", or none. """
+		french, english = contents
+		return on_signs((
+			f'{condition}summon text_display {center} {y} {BOARD_Z} {{Tags:["{ns}.competitive.board","global.ignore.kill"],background:0,shadow:true,'
+			f"line_width:800,brightness:{{sky:15,block:15}},transformation:{scaled(scale)},text:TEXT}}"
+		), fr=french, en=english)
 
-	hours: list[object] = [value("#hours"), " h ", value("#minutes"), " min"]
+	def quiet(*parts: object) -> dict[str, object]:
+		return {"text": "", "color": "#C9CDD6", "extra": list(parts)}
+
+	hours: list[object] = [value("#hours"), "h ", value("#minutes"), "min      "]
 	title: float = BOARD_Y[1] - 1.45
 	below: float = BOARD_Y[1] - 2.05
+	until: str = f"#until_auction {ns}.competitive"
+	soon: dict[str, tuple[list[object], list[object]]] = {
+		"1": (["Enchère après la prochaine partie"], ["Auction after the next game"]),
+		"2..": (["Enchère dans ", value("#until_auction"), " parties"], ["Auction in ", value("#until_auction"), " games"]),
+	}
 	write_function(f"{ns}:competitive/board/header", "\n".join((
-		text(title, 3.2, {"text": "SESSION COMPÉTITIVE", "color": "#FFD24A", "bold": True}),
-		text(below, 1.4, {"text": "Formez vos groupes", "color": "#C9CDD6"}, f"{state} 1"),
-		text(below, 1.4, ["", {"text": "Temps restant : ", "color": "#C9CDD6"}, *hours], f"{state} 2"),
-		text(below, 1.4, {"text": "Classement final", "color": "#C9CDD6"}, f"{state} 3"),
-		text(110, 2.4, {"text": "Classement caché jusqu'à la fin", "color": "#8FC7E8"}, f"{state} 2 if {hidden}"),
+		f"scoreboard players set {until} {EVERY}",
+		f"scoreboard players operation {until} -= #since_auction {ns}.competitive",
+		f"execute if score {until} matches ..0 run scoreboard players set {until} 1",
+		text(title, 3.2, "", *({"text": words, "color": "#FFD24A", "bold": True} for words in ("SESSION COMPÉTITIVE", "COMPETITIVE SESSION"))),
+		text(below, 1.4, f"execute {state} 1 run ", quiet("Formez vos groupes"), quiet("Form your groups")),
+		*(
+			text(below, 1.4, f"execute {state} 2 if score {until} matches {games} run ", quiet("Temps restant : ", *hours, *french), quiet("Time left: ", *hours, *english))
+			for games, (french, english) in soon.items()
+		),
+		text(below, 1.4, f"execute {state} 3 run ", quiet("Classement final"), quiet("Final ranking")),
+		text(110, 2.4, f"execute {state} 2 if {hidden} run ", *({"text": words, "color": "#8FC7E8"} for words in ("Classement caché jusqu'à la fin", "Ranking hidden until the end"))),
 	)))
 
 
@@ -192,24 +226,27 @@ def write_rows() -> None:
 			f"execute if data {store} temp.rows[{rank}] positioned {layout.left(rank // layout.rows):.3f} {FIRST_ROW - layout.height * (rank % layout.rows):.3f} {BOARD_Z} "
 			f"run function {path}/row_{layout.groups} with {store} temp.rows[{rank}]"
 			for rank in range(layout.groups)
-		) + f"\nschedule function {path}/grow_{layout.groups} 5t replace")
+		) + f"\nschedule function {path}/grow_{layout.groups}_0 5t replace")
 
 		# The second line of a label holds only spaces as wide as the row, so that its edges are known, and hangs below it
 		label: str = f"background:0,shadow:true,line_width:2000,{light}"
 		filler: str = f'"\\n{spaces(layout.width, layout.scale)}"'
 		middle: str = f"~{layout.width / 2:.3f}"
 		sizes: str = "\n".join(
-			f"execute if data {store} temp.members[{size - 1}] run data modify {store} temp merge value {dumps(layout.names(size))}"
-			for size in range(1, len(PODIUM_SPOTS) + 1)
+			f"execute if score #cells {ns}.competitive matches {cells} run data modify {store} temp merge value {dumps(layout.names(cells))}"
+			for cells in range(1, len(PODIUM_SPOTS) + 2)
 		)
 		write_function(f"{path}/row_{layout.groups}", f"""
 $data modify {store} temp.names set value ["",{{text:"$(place)  ",color:"$(color)",bold:true}}]
 $data modify {store} temp.members set value $(members)
+$data modify {store} temp.marks set value $(marks)
+execute store result score #cells {ns}.competitive if data {store} temp.members[]
+execute if data {store} temp.marks[1] run scoreboard players add #cells {ns}.competitive 1
 {sizes}
 function {path}/add_name with {store} temp.members[0]
 function {path}/names_{layout.groups} with {store} temp
-$summon text_display {middle} ~{-10 * PIXEL * layout.scale:.3f} ~0.03 {{Tags:[{tags}],alignment:"right",{label},transformation:{scaled(layout.scale)},text:["",{{text:"$(points) pts",color:"$(color)",bold:true}},{filler}]}}
-$summon item_display ~{BANNER_WIDTH * layout.height / 2:.3f} ~{layout.height * 0.1:.3f} ~0.05 {{Tags:[{tags}],item:$(item),item_display:"fixed",{light},transformation:{scaled(round(layout.height, 3))}}}
+$summon text_display {middle} ~{-10 * PIXEL * layout.scale:.3f} ~0.03 {{Tags:[{tags}],alignment:"right",{label},transformation:{scaled(layout.scale)},text:["",$(marks),{{text:"$(points) pts",color:"$(color)",bold:true}},{filler}]}}
+$summon item_display ~{BANNER_WIDTH * layout.height / 2:.3f} ~{layout.height * FLAG_MIDDLE:.3f} ~0.05 {{Tags:[{tags}],item:$(item),item_display:"fixed",{light},transformation:{scaled(round(layout.height * FLAG_HEIGHT, 3))}}}
 {bar(layout, "", "gray_concrete", f"{layout.width:.3f}", -0.03)}
 ${bar(layout, f',"{board}.bar"', "$(bar)", "0.01", 0)}
 $scoreboard players set @n[type=block_display,tag={board}.bar] {ns}.competitive.key $(share)
@@ -217,9 +254,12 @@ $scoreboard players set @n[type=block_display,tag={board}.bar] {ns}.competitive.
 		write_function(f"{path}/names_{layout.groups}", (
 			f'$summon text_display {middle} ~$(drop) ~0.03 {{Tags:[{tags}],alignment:"left",{label},transformation:{scaled("$(scale)")},text:["$(indent)",$(names),"\\n$(spaces)"]}}'
 		))
-		write_function(f"{path}/grow_{layout.groups}", f"""
-execute as @e[type=block_display,tag={board}.bar] run data merge entity @s {{start_interpolation:0,interpolation_duration:{GROWTH_TICKS}}}
-execute as @e[type=block_display,tag={board}.bar] store result entity @s transformation.scale[0] float {layout.width / 1000:.6f} run scoreboard players get @s {ns}.competitive.key
+		growth: list[tuple[int, float]] = steps(0, GROWTH_TICKS, ease_out, GROWTH_STEP)
+		for index, (_, part) in enumerate(growth):
+			write_function(f"{path}/grow_{layout.groups}_{index}", f"""
+execute as @e[type=block_display,tag={board}.bar] run data merge entity @s {{start_interpolation:0,interpolation_duration:{GROWTH_STEP}}}
+execute as @e[type=block_display,tag={board}.bar] store result entity @s transformation.scale[0] float {part * layout.width / 1000:.6f} run scoreboard players get @s {ns}.competitive.key
+{f"schedule function {path}/grow_{layout.groups}_{index + 1} {GROWTH_STEP}t replace" if index + 1 < len(growth) else ""}
 """)
 
 	write_function(f"{path}/add_name", f"""

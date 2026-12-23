@@ -7,7 +7,7 @@ from stewbeet import JsonDict, Mem, write_function
 
 from ..shop.shared_memory import icon
 from .definitions import MAX_GROUPS
-from .texts import tell, value
+from .texts import points_unit, tell, unit, value
 
 # Constants
 GAME_GAIN: int = 5
@@ -16,21 +16,23 @@ SUPPORT_GAIN: int = 3
 GIFT_PART: int = 4
 """ A group gives at most one part out of this many of what it has after a game, until the next one ends. """
 
-TOPAZ: JsonDict = {"text": " ", "extra": [{**icon("topaz"), "bold": False, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "gold"}}}]}
-""" The icon, after an amount or the word. """
+TOPAZ: JsonDict = {**icon("topaz"), "bold": False, "hover_event": {"action": "show_text", "value": {"text": "Topaz", "color": "gold"}}}
+""" The icon, right after an amount as the one of the sapphires, with no dot behind it. """
 
 
 # Functions
 def topaz_text(text: str) -> JsonDict:
-	""" The text with the icon after each "Topaz" it holds, like the one of the sapphires.
+	""" The text with the icon after each "Topaz" it holds, and in place of each "$T", which follows an amount.
 
 	>>> topaz_text("Back")
 	{'text': 'Back'}
-	>>> topaz_text("Give Topaz") == {"text": "Give ", "extra": ["Topaz", TOPAZ]}
+	>>> topaz_text("Give Topaz") == {"text": "Give Topaz ", "extra": [TOPAZ]}
+	True
+	>>> topaz_text("5$T left") == {"text": "5", "extra": [TOPAZ, " left"]}
 	True
 	"""
-	first, *others = text.split("Topaz")
-	extra: list[JsonDict | str] = [part for other in others for part in ("Topaz", TOPAZ, other) if part]
+	first, *others = text.replace("Topaz", "Topaz $T").split("$T")
+	extra: list[JsonDict | str] = [part for other in others for part in (TOPAZ, other) if part]
 	return {"text": first, **({"extra": extra} if extra else {})}
 
 
@@ -120,10 +122,11 @@ function {path}/convert_point
 $scoreboard players operation #group_$(group) {ns}.competitive.points += #converted {ns}.competitive
 $scoreboard players operation #group_$(group) {ns}.competitive.topaz = #topaz {ns}.competitive
 $scoreboard players operation #group_$(group) {ns}.competitive.bought = #bought {ns}.competitive
+{points_unit(f"#converted {ns}.competitive")}
 {tell(
 	f"@a[tag=!detached,predicate={ns}:competitive/same_group]",
-	["Vos ", value("#had"), TOPAZ, " deviennent ", value("#converted"), " point(s)."],
-	["Your ", value("#had"), TOPAZ, " turn into ", value("#converted"), " point(s)."],
+	["Il restait ", value("#had"), TOPAZ, " à votre groupe : +", value("#converted"), " ", unit()],
+	["Your group had ", value("#had"), TOPAZ, " left: +", value("#converted"), " ", unit()],
 )}
 """)
 	write_function(f"{path}/convert_point", f"""

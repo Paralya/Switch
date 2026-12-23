@@ -7,7 +7,8 @@
 #
 
 # Replace the item with the custom one
-execute as @n[type=item,nbt={Item:{id:"minecraft:stone"}},distance=..1] run function switch:custom_blocks/awakened_stardust_block/replace_item
+function switch:custom_blocks/_drop/find {host:"minecraft:stone"}
+execute as @e[type=item,tag=switch.drop,distance=..16] run function switch:custom_blocks/awakened_stardust_block/replace_item
 
 # Decrease count scores
 scoreboard players remove #total_custom_blocks switch.data 1

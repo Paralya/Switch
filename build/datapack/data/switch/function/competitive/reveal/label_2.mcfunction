@@ -7,6 +7,6 @@
 #
 
 title @s times 0 60 10
-execute if score @s switch.lang matches 0 run title @s actionbar {"text": "Les votes négatifs", "color": "#FF4D5E", "bold": true}
-execute if score @s switch.lang matches 1 run title @s actionbar {"text": "The negative votes", "color": "#FF4D5E", "bold": true}
+execute if score @s switch.lang matches 0 run title @s actionbar ["", {"text": "Les votes négatifs", "color": "#FF4D5E", "bold": true}]
+execute if score @s switch.lang matches 1 run title @s actionbar ["", {"text": "The negative votes", "color": "#FF4D5E", "bold": true}]
 

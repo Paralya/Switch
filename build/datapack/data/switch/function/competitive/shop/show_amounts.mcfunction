@@ -11,17 +11,17 @@ function switch:competitive/topaz/read
 execute store result storage switch:competitive temp.receiver int 1 run scoreboard players get #receiver switch.competitive
 function switch:competitive/shop/read_receiver with storage switch:competitive temp
 execute store result storage switch:competitive temp.gift.left int 1 run scoreboard players get #gift switch.competitive
-data modify storage switch:competitive temp.gift.color_0 set value "dark_gray"
+data modify storage switch:competitive temp.gift.color_0 set value "#FFB0B0"
 execute if score #gift switch.competitive matches 1.. run data modify storage switch:competitive temp.gift.color_0 set value "white"
-data modify storage switch:competitive temp.gift.color_1 set value "dark_gray"
+data modify storage switch:competitive temp.gift.color_1 set value "#FFB0B0"
 execute if score #gift switch.competitive matches 2.. run data modify storage switch:competitive temp.gift.color_1 set value "white"
-data modify storage switch:competitive temp.gift.color_2 set value "dark_gray"
+data modify storage switch:competitive temp.gift.color_2 set value "#FFB0B0"
 execute if score #gift switch.competitive matches 3.. run data modify storage switch:competitive temp.gift.color_2 set value "white"
-data modify storage switch:competitive temp.gift.color_3 set value "dark_gray"
+data modify storage switch:competitive temp.gift.color_3 set value "#FFB0B0"
 execute if score #gift switch.competitive matches 5.. run data modify storage switch:competitive temp.gift.color_3 set value "white"
-data modify storage switch:competitive temp.gift.color_4 set value "dark_gray"
+data modify storage switch:competitive temp.gift.color_4 set value "#FFB0B0"
 execute if score #gift switch.competitive matches 10.. run data modify storage switch:competitive temp.gift.color_4 set value "white"
-data modify storage switch:competitive temp.gift.color_5 set value "dark_gray"
+data modify storage switch:competitive temp.gift.color_5 set value "#FFB0B0"
 execute if score #gift switch.competitive matches 20.. run data modify storage switch:competitive temp.gift.color_5 set value "white"
 scoreboard players operation #trigger switch.competitive = #receiver switch.competitive
 scoreboard players operation #trigger switch.competitive *= #10 switch.data

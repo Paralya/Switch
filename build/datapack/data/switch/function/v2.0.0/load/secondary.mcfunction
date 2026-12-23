@@ -32,14 +32,19 @@ scoreboard players set #32 switch.data 32
 scoreboard players set #36 switch.data 36
 scoreboard players set #40 switch.data 40
 scoreboard players set #50 switch.data 50
+scoreboard players set #55 switch.data 55
 scoreboard players set #60 switch.data 60
 scoreboard players set #64 switch.data 64
+scoreboard players set #65 switch.data 65
 scoreboard players set #100 switch.data 100
+scoreboard players set #150 switch.data 150
 scoreboard players set #200 switch.data 200
 scoreboard players set #360 switch.data 360
+scoreboard players set #600 switch.data 600
 scoreboard players set #1000 switch.data 1000
 scoreboard players set #3600 switch.data 3600
 scoreboard players set #5000 switch.data 5000
+scoreboard players set #10000 switch.data 10000
 scoreboard players set #100000 switch.data 100000
 scoreboard players set #1000000 switch.data 1000000
 tag Stoupy51 add convention.debug

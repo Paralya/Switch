@@ -4,5 +4,5 @@
 # @within	switch:engine/signals/macro_stop
 #
 
-# Do nothing
+bossbar remove switch:coupdetat
 

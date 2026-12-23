@@ -11,6 +11,7 @@
 
 $scoreboard players operation #shown_$(slot) switch.competitive += #carried switch.competitive
 $function switch:competitive/reveal/rows/update {slot:$(slot),before:2,color:"#FF9A3C",block:"orange_concrete",badge:'"x2"'}
+
 particle flash{color:-26051} ~ ~ ~0.4 0 0 0 0 1 force
 particle firework ~ ~ ~0.4 0.2 0.2 0.1 0.22 45 force
 particle dust{color:16751164,scale:1.6} ~ ~ ~0.2 0.2 0.4 0.1 0 16 force

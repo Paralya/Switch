@@ -10,8 +10,9 @@ execute if score #camera switch.competitive matches 2 as @a[tag=!detached,gamemo
 execute unless score #reveal switch.competitive matches 1 run return 0
 
 function switch:competitive/reveal/rows/calm
+function switch:competitive/reveal/rows/move
 execute if score #reveal_opening_active switch.data matches 1 run return run function switch:competitive/reveal/opening/tick
-execute if score #reveal_draw_active switch.data matches 1 run return run execute in switch:competitive run function switch:competitive/reveal/draw/tick
-execute if score #reveal_winner_active switch.data matches 1 run return run execute in switch:competitive run function switch:competitive/reveal/winner/tick
-execute in switch:competitive run function switch:competitive/reveal/flight/tick
+execute if score #reveal_draw_active switch.data matches 1 run return run execute in switch:game run function switch:competitive/reveal/draw/tick
+execute if score #reveal_winner_active switch.data matches 1 run return run execute in switch:game run function switch:competitive/reveal/winner/tick
+execute in switch:game run function switch:competitive/reveal/flight/tick
 

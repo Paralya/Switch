@@ -2,9 +2,13 @@
 # Imports
 from dataclasses import dataclass, replace
 
+from ..definitions import PALACE_Z, PODIUM_Z
+
 # Constants
-ORIGIN: tuple[float, float, float] = (0.5, 105, -31.5)
+ORIGIN: tuple[float, float, float] = (0.5, 105, PODIUM_Z)
 """ Middle of the top of the winners' step on the podium of the map, whose board stands behind it, in the north. """
+STEP_BLOCKS: tuple[int, int] = (PALACE_Z - 33, PALACE_Z - 31)
+""" First and last blocks of a step along the z axis. """
 
 COLUMNS: tuple[tuple[int, int], ...] = ((0, 0), (-4, -1), (4, -2))
 """ Offsets x and y of the three steps, 3 blocks wide, the winners' first. A column of ice rises from each. """

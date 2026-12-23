@@ -46,6 +46,7 @@
 #			switch:modes/thunder_spear/process_end
 #			switch:modes/traitors_game/process_end
 #			switch:modes/warden_escape/process_end
+#			switch:competitive/objects/coup/end
 #
 
 # For each player, update their stats storage, then sort player stats arrays

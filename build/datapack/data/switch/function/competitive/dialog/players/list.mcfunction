@@ -3,7 +3,7 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:competitive/dialog/players/main {color:"red",base:200000}
+# @within	switch:competitive/dialog/players/main {color:"#FFB0B0",base:200000}
 #			switch:competitive/dialog/players/list_others {color:"$(color)",base:$(base)}
 #
 # @args		base (int)

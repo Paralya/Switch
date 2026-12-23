@@ -11,5 +11,5 @@ function switch:competitive/dialog/game_maps/texts with storage switch:competiti
 data modify storage switch:competitive temp.maps set from storage switch:competitive temp.entry.maps
 scoreboard players set #item switch.competitive 0
 execute if data storage switch:competitive temp.maps[0] run function switch:competitive/dialog/game_maps/add with storage switch:competitive temp.maps[0]
-function switch:competitive/dialog/show with storage switch:competitive
+function switch:competitive/dialog/show
 

@@ -26,7 +26,7 @@ execute if score #rg_gg_grass_1 switch.data matches 107.. in switch:game run for
 execute if score #rg_gg_grass_1 switch.data matches 107.. in minecraft:overworld run forceload remove 10021 8047 10041 8092
 execute if score #rg_gg_grass_1 switch.data matches 107.. in switch:game run forceload remove 10021 8047 10041 8092
 
-execute if score #rg_gg_grass_1 switch.data matches 107.. run tellraw @a ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Gracy Grass","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"5","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
+execute if score #rg_gg_grass_1 switch.data matches 107.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Gracy Grass","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"5","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
 execute if score #rg_gg_grass_1 switch.data matches 107.. run function switch:engine/log_message/apply {message:"Map `Gracy Grass` just regenerated!"}
 
 execute if score #rg_gg_grass_1 switch.data matches 107.. run scoreboard players reset #rg_gg_grass_1 switch.data

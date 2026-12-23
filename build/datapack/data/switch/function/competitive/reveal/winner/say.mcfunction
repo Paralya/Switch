@@ -1,7 +1,7 @@
 
 #> switch:competitive/reveal/winner/say
 #
-# @within	switch:competitive/reveal/winner/cut {index:$(index)}
+# @within	switch:competitive/reveal/winner/open {index:$(index)}
 #
 # @args		index (unknown)
 #

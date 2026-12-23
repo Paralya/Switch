@@ -4,11 +4,11 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:competitive/shop/buy_point
+#			switch:competitive/shop/buy_curse
 #			switch:competitive/shop/buy_double
 #			switch:competitive/shop/buy_triple
-#			switch:competitive/shop/boost_slot
-#			switch:competitive/shop/halve_slot
-#			switch:competitive/shop/curse
+#			switch:competitive/shop/buy_boost
+#			switch:competitive/shop/buy_halve
 #			switch:competitive/shop/give_to
 #
 

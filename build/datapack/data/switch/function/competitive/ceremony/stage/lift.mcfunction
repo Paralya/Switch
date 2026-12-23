@@ -1,7 +1,7 @@
 
 #> switch:competitive/ceremony/stage/lift
 #
-# @executed	in switch:competitive
+# @executed	in switch:game
 #
 # @within	switch:competitive/ceremony/stage/climb with storage switch:competitive finale
 #

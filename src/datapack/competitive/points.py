@@ -6,7 +6,7 @@ A game is worth points from the tick its end begins, so one that is cancelled or
 from stewbeet import JsonDict, Mem, write_function
 
 from .scoring import LOSING_POINTS, point_rules
-from .texts import tell, value
+from .texts import dumps, per_lang, points_unit, tell, unit, value
 from .topaz import TOPAZ
 
 # Constants
@@ -32,11 +32,14 @@ def write_tracking() -> None:
 	write_function(f"{path}/begin", f"""
 scoreboard players add #game {ns}.competitive 1
 scoreboard players set #captured {ns}.competitive 0
+function {ns}:competitive/history/open_game with storage {ns}:competitive
 function {ns}:competitive/clock
 data modify storage {ns}:competitive played_factor set from storage {ns}:competitive factor
 
-# The modes expect their players in the dimension of the games
-execute in {ns}:game run tp @a[tag=!detached] 0 69 0
+# The games start from the hour and the rules they know, not from those of the palace
+execute in {ns}:game run function {ns}:utils/reset_gamerules
+execute in {ns}:game run gamerule minecraft:send_command_feedback false
+function {ns}:utils/set_dynamic_time
 
 scoreboard players operation @a[tag=!detached] {ns}.competitive.game = #game {ns}.competitive
 scoreboard players set @a[tag=!detached] {out} 0
@@ -78,7 +81,10 @@ scoreboard players set {players} {ns}.competitive.rank 0
 scoreboard players set {players} {earned} {LOSING_POINTS}
 function {path}/find_rule with storage {ns}:main
 function {path}/run_rule with {store} temp
+function {ns}:competitive/objects/outcomes
 execute as {players} run function {path}/award
+function {ns}:competitive/objects/settle
+scoreboard players add #since_auction {ns}.competitive 1
 function {ns}:competitive/topaz/gain
 function {ns}:competitive/shop/prices/fall
 """)
@@ -100,12 +106,14 @@ function {ns}:competitive/group/count
 scoreboard players operation #full {ns}.competitive = #members {ns}.competitive
 scoreboard players operation #full {ns}.competitive > #size {ns}.competitive
 
-# Rounded to the nearest: earned * multiplier * full / (100 * members)
+# Rounded to the nearest: earned * factor * full / (100 * members)
+scoreboard players operation #factor {ns}.competitive = #multiplier {ns}.competitive
+function {ns}:competitive/objects/multiply with {store} temp
 scoreboard players operation #divisor {ns}.competitive = #members {ns}.competitive
 scoreboard players operation #divisor {ns}.competitive *= #100 {ns}.data
 scoreboard players operation #half {ns}.competitive = #divisor {ns}.competitive
 scoreboard players operation #half {ns}.competitive /= #2 {ns}.data
-scoreboard players operation @s {earned} *= #multiplier {ns}.competitive
+scoreboard players operation @s {earned} *= #factor {ns}.competitive
 scoreboard players operation @s {earned} *= #full {ns}.competitive
 scoreboard players operation @s {earned} += #half {ns}.competitive
 scoreboard players operation @s {earned} /= #divisor {ns}.competitive
@@ -182,19 +190,27 @@ def write_report() -> None:
 	def parts(lang: str) -> JsonDict:
 		return {"nbt": f"parts_{lang}[]", "storage": f"{ns}:competitive", "interpret": True, "separator": "", "color": "gray"}
 
+	# The list of the vote pushes the detail out of the chat at once, so the points are on the screen too
+	earned: list[JsonDict | str] = [{"text": "+"}, mine("earned"), " ", unit()]
 	write_function(f"{ns}:competitive/points/report", f"""
+{points_unit(f"@s {ns}.competitive.earned")}
+title @s times 5 50 15
+{per_lang("title @s subtitle TEXT", fr=["et ", mine("topaz"), TOPAZ, " pour votre groupe"], en=["and ", mine("topaz"), TOPAZ, " for your group"])}
+title @s title {dumps(["", {"text": "", "color": "yellow", "extra": earned}])}
+
 data modify {store} parts_fr set value []
 data modify {store} parts_en set value []
 {detail(f"if score @s {ns}.competitive.rank matches 1..", f'[", place ",{rank}," sur ",{players}]', f'[", place ",{rank}," of ",{players}]')}
 {detail(f"if score @s {ns}.competitive.kills matches 1..", f'[", dont ",{kills}," pour les kills"]', f'[", ",{kills}," of them for kills"]')}
 {detail(f'unless data {store} {{played_factor:"1"}}', f'[", points x",{factor}]', f'[", points x",{factor}]')}
-{tell("@s", [{"text": "+"}, mine("earned"), " points", parts("fr"), "."], [{"text": "+"}, mine("earned"), " points", parts("en"), "."])}
+{tell("@s", [*earned, parts("fr")], [*earned, parts("en")])}
 
 function {ns}:competitive/topaz/read
 {tell(
 	"@s",
-	["Votre groupe gagne ", mine("topaz"), TOPAZ, " et en a maintenant ", value("#topaz"), TOPAZ, "."],
-	["Your group earns ", mine("topaz"), TOPAZ, " and now has ", value("#topaz"), TOPAZ, "."],
+	["Votre groupe gagne ", mine("topaz"), TOPAZ, " et en possède ", value("#topaz"), TOPAZ],
+	["Your group earns ", mine("topaz"), TOPAZ, " and now has ", value("#topaz"), TOPAZ],
 )}
+function {ns}:competitive/objects/report
 """)
 

@@ -8,11 +8,14 @@
 
 scoreboard players add #game switch.competitive 1
 scoreboard players set #captured switch.competitive 0
+function switch:competitive/history/open_game with storage switch:competitive
 function switch:competitive/clock
 data modify storage switch:competitive played_factor set from storage switch:competitive factor
 
-# The modes expect their players in the dimension of the games
-execute in switch:game run tp @a[tag=!detached] 0 69 0
+# The games start from the hour and the rules they know, not from those of the palace
+execute in switch:game run function switch:utils/reset_gamerules
+execute in switch:game run gamerule minecraft:send_command_feedback false
+function switch:utils/set_dynamic_time
 
 scoreboard players operation @a[tag=!detached] switch.competitive.game = #game switch.competitive
 scoreboard players set @a[tag=!detached] switch.competitive.out 0

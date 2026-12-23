@@ -1,7 +1,7 @@
 
 #> switch:competitive/ceremony/stage/gild
 #
-# @executed	in switch:competitive
+# @executed	in switch:game
 #
 # @within	switch:competitive/ceremony/stage/tick
 #

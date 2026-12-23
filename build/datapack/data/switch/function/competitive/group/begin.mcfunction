@@ -12,4 +12,16 @@ $scoreboard players set #group_$(group) switch.competitive.points 0
 $scoreboard players set #group_$(group) switch.competitive.topaz 0
 $scoreboard players set #group_$(group) switch.competitive.bought 0
 $scoreboard players set #group_$(group) switch.competitive.gift 0
+$scoreboard players set #group_$(group) switch.competitive.own_curse 0
+$scoreboard players set #group_$(group) switch.competitive.own_double 0
+$scoreboard players set #group_$(group) switch.competitive.own_triple 0
+$scoreboard players set #group_$(group) switch.competitive.own_boost 0
+$scoreboard players set #group_$(group) switch.competitive.own_halve 0
+$scoreboard players set #group_$(group) switch.competitive.own_immunity 0
+$scoreboard players set #group_$(group) switch.competitive.own_theft 0
+$scoreboard players set #group_$(group) switch.competitive.own_hex 0
+$scoreboard players set #group_$(group) switch.competitive.own_blessing 0
+$scoreboard players set #group_$(group) switch.competitive.own_coup 0
+$scoreboard players set #group_$(group) switch.competitive.hexed 0
+$scoreboard players set #group_$(group) switch.competitive.blessed 0
 

@@ -3,8 +3,10 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:competitive/shop/choose_victim
-#			switch:competitive/shop/choose_receiver
+# @within	switch:competitive/shop/choose_receiver
+#			switch:competitive/objects/choose_curse
+#			switch:competitive/objects/choose_theft
+#			switch:competitive/objects/choose_hex
 #
 
 execute store result score #others switch.competitive if data storage switch:competitive members[]

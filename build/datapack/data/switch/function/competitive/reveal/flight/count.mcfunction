@@ -41,6 +41,14 @@
 #			switch:competitive/reveal/stage_4 {stage:4,slot:6,unit:1000000}
 #			switch:competitive/reveal/stage_4 {stage:4,slot:7,unit:1000000}
 #			switch:competitive/reveal/stage_4 {stage:4,slot:8,unit:1000000}
+#			switch:competitive/reveal/stage_5 {stage:5,slot:1,unit:1000000}
+#			switch:competitive/reveal/stage_5 {stage:5,slot:2,unit:1000000}
+#			switch:competitive/reveal/stage_5 {stage:5,slot:3,unit:1000000}
+#			switch:competitive/reveal/stage_5 {stage:5,slot:4,unit:1000000}
+#			switch:competitive/reveal/stage_5 {stage:5,slot:5,unit:1000000}
+#			switch:competitive/reveal/stage_5 {stage:5,slot:6,unit:1000000}
+#			switch:competitive/reveal/stage_5 {stage:5,slot:7,unit:1000000}
+#			switch:competitive/reveal/stage_5 {stage:5,slot:8,unit:1000000}
 #
 # @args		stage (int)
 #			slot (int)

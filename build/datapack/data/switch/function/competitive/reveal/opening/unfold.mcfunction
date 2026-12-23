@@ -14,6 +14,6 @@
 #			pitch (double)
 #
 
-$function switch:competitive/reveal/rows/unfold {slot:$(slot)}
+$scoreboard players set #to_open_$(slot) switch.competitive 10000
 $execute as @a[tag=!detached] at @s run playsound minecraft:block.iron_trapdoor.open ambient @s ~ ~ ~ 0.5 $(pitch)
 

@@ -4,6 +4,6 @@
 # @within	switch:competitive/reveal/winner/tick
 #
 
-execute in switch:competitive run summon firework_rocket -4.5 106 -33 {Tags:["global.ignore.kill"],Life:0,LifeTime:17,FireworksItem:{id:"minecraft:firework_rocket",components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"large_ball",colors:[I;16731550],fade_colors:[I;16777215],has_trail:true,has_twinkle:true}]}}}}
+data merge entity @e[tag=switch.reveal.gold,limit=1] {start_interpolation:0,interpolation_duration:2,transformation:{translation:[-9.25f,-3.0775f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[18.5f,6.155f,0.24f]}}
 scoreboard players add #reveal_winner_step switch.data 1
 

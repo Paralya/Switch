@@ -1,10 +1,10 @@
 
 #> switch:competitive/ceremony/stage/scatter_1
 #
-# @executed	in switch:competitive & positioned -3.5 118 -31.5
+# @executed	in switch:game & positioned -3.5 118 -2031.5
 #
-# @within	switch:competitive/ceremony/show_2/step_96 [ in switch:competitive & positioned -3.5 118 -31.5 ]
-#			switch:competitive/ceremony/show_3/step_165 [ in switch:competitive & positioned -3.5 118 -31.5 ]
+# @within	switch:competitive/ceremony/show_2/step_96 [ in switch:game & positioned -3.5 118 -2031.5 ]
+#			switch:competitive/ceremony/show_3/step_165 [ in switch:game & positioned -3.5 118 -2031.5 ]
 #
 
 execute as @e[type=text_display,tag=switch.finale.numeral,tag=switch.finale.column_1] run data merge entity @s {start_interpolation:-1,interpolation_duration:7,transformation:{translation:[0f,0f,0f],scale:[21.85f,21.85f,21.85f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}

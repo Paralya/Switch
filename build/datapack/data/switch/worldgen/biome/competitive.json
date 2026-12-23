@@ -1,5 +1,6 @@
 {
 	"attributes": {
+		"minecraft:visual/ambient_light_color": "#14161f",
 		"minecraft:visual/ambient_particles": [{"particle": {"type": "minecraft:snowflake"},"probability": 0.0015},{"particle": {"type": "minecraft:white_ash"},"probability": 0.004}]
 	},
 	"carvers": [],

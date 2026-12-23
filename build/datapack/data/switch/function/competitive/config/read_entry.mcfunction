@@ -6,6 +6,7 @@
 # @within	switch:competitive/config/toggle_game with storage switch:competitive temp
 #			switch:competitive/config/show_maps with storage switch:competitive temp
 #			switch:competitive/config/toggle_map with storage switch:competitive temp
+#			switch:competitive/objects/coup/choose with storage switch:competitive temp
 #
 # @args		rank (unknown)
 #

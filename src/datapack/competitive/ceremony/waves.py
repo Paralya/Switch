@@ -4,11 +4,12 @@ import math
 
 from stewbeet import Mem, write_function
 
+from ..definitions import PALACE_Z
 from .definitions import PARTY_DELAY, Show
 from .displays import LIT, floats, stage_entity, tags
 
 # Constants
-SQUARE: tuple[tuple[int, int], ...] = tuple((x, z) for z in range(-28, -20) for x in range(-10, 11) if abs(x) <= 6 or z < -22)
+SQUARE: tuple[tuple[int, int], ...] = tuple((x, PALACE_Z + z) for z in range(-28, -20) for x in range(-10, 11) if abs(x) <= 6 or z < -22)
 """ The blocks x and z of the square with nothing on them, up to the camera that watches the crowd. """
 
 SQUARE_Y: int = 100
@@ -16,7 +17,7 @@ SQUARE_Y: int = 100
 RINGS: dict[int, list[tuple[int, int]]] = {}
 """ The same blocks by their distance from the podium. """
 for block_x, block_z in SQUARE:
-	RINGS.setdefault(round(math.hypot(block_x, block_z + 31)), []).append((block_x, block_z))
+	RINGS.setdefault(round(math.hypot(block_x, block_z - PALACE_Z + 31)), []).append((block_x, block_z))
 
 WAVES: tuple[int, ...] = (0, 14, 28, 42)
 """ Ticks from the cut to the crowd at which each wave leaves. """
@@ -41,7 +42,7 @@ def write_waves(path: str) -> None:
 
 def wave_events(show: Show, path: str) -> list[tuple[int, str]]:
 	party: int = show.acts[-1].burst + PARTY_DELAY
-	here: str = f"execute in {Mem.ctx.project_id}:competitive run function {path}"
+	here: str = f"execute in {Mem.ctx.project_id}:game run function {path}"
 	events: list[tuple[int, str]] = []
 	for delay in WAVES:
 		for ring in RINGS:

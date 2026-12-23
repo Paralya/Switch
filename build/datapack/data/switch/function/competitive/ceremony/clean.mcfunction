@@ -9,5 +9,5 @@
 
 scoreboard players set #finale_active switch.data 0
 execute as @a[tag=switch.competitive.viewer] run function switch:competitive/ceremony/leave
-execute in switch:competitive run function switch:competitive/ceremony/stage/clear
+execute in switch:game run function switch:competitive/ceremony/stage/clear
 

@@ -12,5 +12,6 @@
 $execute unless data storage switch:competitive members[{id:$(id)}] run return fail
 $data modify storage switch:competitive temp merge from storage switch:competitive members[{id:$(id)}]
 $data remove storage switch:competitive members[{id:$(id)}]
+scoreboard players set #crowd_changed switch.competitive 1
 function switch:competitive/group/forget with storage switch:competitive temp
 

@@ -3,7 +3,7 @@
 from stewbeet import JsonDict, Mem, write_function
 
 from .definitions import MAX_PROFILES, OFF_BY_DEFAULT, SETTINGS, Trigger
-from .texts import button, dialog, dumps, per_lang, tell, write_dialog
+from .texts import LIGHT_RED, as_macro, button, dialog, dumps, per_lang, tell, write_dialog
 
 # Constants
 NAME_LENGTH: int = 24
@@ -61,10 +61,10 @@ data remove {store} temp.profiles[0]
 execute if data {store} temp.profiles[0] run function {path}/add with {store} temp.profiles[0]
 """)
 	load_button: JsonDict = button({"text": "$(name)", "color": "aqua"}, "$(load)")
-	delete_buttons: dict[str, JsonDict] = {lang: button({"text": verb, "color": "red"}, "$(delete)") for lang, verb in (("fr", "Supprimer"), ("en", "Delete"))}
+	delete_buttons: dict[str, JsonDict] = {lang: button({"text": verb, "color": LIGHT_RED}, "$(delete)") for lang, verb in (("fr", "Supprimer"), ("en", "Delete"))}
 	write_function(f"{path}/add_buttons", f"""
 $data modify {store} dialog.actions append value {dumps(load_button)}
-{per_lang(f"data modify {store} dialog.actions append value TEXT", **delete_buttons).replace("execute if", "$execute if")}
+{as_macro(per_lang(f"data modify {store} dialog.actions append value TEXT", **delete_buttons))}
 """)
 
 
@@ -75,7 +75,7 @@ def write_question(name: str, fr: tuple[str, str, str], en: tuple[str, str, str]
 		fr: Title, question and label of the button.
 	"""
 	french, english = (
-		dialog(title, [question], [button({"text": label, "color": "red"}, "$(trigger)")], 1, button(back, Trigger.PROFILES))
+		dialog(title, [question], [button({"text": label, "color": LIGHT_RED}, "$(trigger)")], 1, button(back, Trigger.PROFILES))
 		for (title, question, label), back in ((fr, "Annuler"), (en, "Cancel"))
 	)
 	write_dialog(name, fr=french, en=english, source="temp")

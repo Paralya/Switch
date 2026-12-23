@@ -12,8 +12,8 @@ tag @s add detached
 tag @s add switch.competitive.spectator
 clear @s
 gamemode spectator @s
-execute in switch:competitive run tp @s 0.5 101 11.5 180 0
+execute in switch:game run tp @s 0.5 101 -1988.5 180 0
 tp @s @r[tag=!detached]
-tellraw @s[scores={switch.lang=0}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", "Une session compétitive est en cours, vous la regardez en spectateur. Un organisateur peut vous y ajouter."]
-tellraw @s[scores={switch.lang=1}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", "A competitive session is running, you are watching it as a spectator. An organizer can add you to it."]
+tellraw @s[scores={switch.lang=0}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", "Une session compétitive est en cours\nVous la regardez en spectateur\nUn organisateur peut vous y ajouter"]
+tellraw @s[scores={switch.lang=1}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", "A competitive session is running\nYou are watching it as a spectator\nAn organizer can add you to it"]
 

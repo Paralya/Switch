@@ -127,6 +127,7 @@ function {ns}:engine/launch_game/intro/remove
 function {ns}:engine/role_card/remove
 function {ns}:engine/ambiance/remove
 execute if entity @s[tag={ns}.competitive.viewer] run function {ns}:competitive/ceremony/leave
+execute if entity @s[tag={ns}.competitive.in_shop] run function {ns}:competitive/stalls/leave
 
 # Add 0 to every shop score
 function {ns}:shop/initialize_shop_scores

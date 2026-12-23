@@ -8,6 +8,7 @@ def setup_misc_items() -> None:
 	""" Setup misc items """
 	ns: str = Mem.ctx.project_id
 	Item(id="letter")
+	Item(id="immunity_necklace")
 	Item(id="awakened_stardust_bow", base_item="minecraft:bow")
 	Item(id="awakened_stardust_sniper", override_model={"parent": "minecraft:item/handheld"})
 	# awakened_stardust_block is auto-generated, just set vanilla_block

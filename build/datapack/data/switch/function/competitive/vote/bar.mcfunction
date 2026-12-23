@@ -6,9 +6,6 @@
 # @within	switch:competitive/vote/tick [ as @a[tag=!detached] ]
 #
 
-execute unless score @s switch.trigger.game_vote matches ..-1 run return run function switch:competitive/vote/bar_none
-scoreboard players set #index switch.competitive -1
-scoreboard players operation #index switch.competitive -= @s switch.trigger.game_vote
-execute store result storage switch:competitive temp.index int 1 run scoreboard players get #index switch.competitive
-function switch:competitive/vote/bar_chosen with storage switch:competitive temp
+execute if score @s switch.lang matches 0 run title @s actionbar {"text": "Fin du vote dans ", "color": "#00E5FF", "extra": [{"score": {"name": "#remaining", "objective": "switch.data"}, "color": "#FFE60A"}, "s   ", {"score": {"name": "#vote_count", "objective": "switch.data"}, "color": "#FFE60A"}, "/", {"score": {"name": "#player_count", "objective": "switch.data"}, "color": "#FFE60A"}, " votes"]}
+execute if score @s switch.lang matches 1 run title @s actionbar {"text": "The vote ends in ", "color": "#00E5FF", "extra": [{"score": {"name": "#remaining", "objective": "switch.data"}, "color": "#FFE60A"}, "s   ", {"score": {"name": "#vote_count", "objective": "switch.data"}, "color": "#FFE60A"}, "/", {"score": {"name": "#player_count", "objective": "switch.data"}, "color": "#FFE60A"}, " votes"]}
 

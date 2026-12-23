@@ -3,17 +3,18 @@
 from dataclasses import dataclass
 
 from ..definitions import BOARD_X, BOARD_Y, BOARD_Z
-from ..vote import SLOTS
+from ..objects.definitions import THING
+from ..vote import IMMUNE_LOSS, SLOTS
 
 
 # Classes
 @dataclass(frozen=True, kw_only=True)
 class Stage:
 	""" One kind of votes, thrown at the board as items: each one that lands moves the bar of its game. """
+	key: str
+	""" The one of the thing behind it, if it is a single one. """
 	fr: str
 	en: str
-	item: str
-	""" The one its good has in the shop, a ballot for the votes. """
 	size: float
 	spin: int
 	""" Degrees of yaw per tick. """
@@ -25,6 +26,15 @@ class Stage:
 	badge: str
 	""" SNBT of what follows the number of a game it changes. """
 	sound: str
+	falling: int = 0
+	""" The bar loses one part out of this many, which falls, none by default. """
+
+	def snbt(self) -> str:
+		""" The item: the one of the thing, or a ballot, which shines when it was bought. """
+		if self.key in THING:
+			return THING[self.key].snbt()
+		glint: str = ',components:{"minecraft:enchantment_glint_override":true}' if self.key == "extra" else ""
+		return f'{{id:"minecraft:paper"{glint}}}'
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -47,30 +57,34 @@ class Rows:
 
 
 # Constants
-WHOLE: int = 1000000
+WHOLE: int = IMMUNE_LOSS
 """ As a unit: a single item carries everything. """
 
 DELTA: str = '{score:{name:"#delta",objective:"NAMESPACE.competitive"}}'
 STAGES: tuple[Stage, ...] = (
 	Stage(
-		fr="Les votes", en="The votes", item="paper", size=0.8, spin=28, unit=1,
+		key="votes", fr="Les votes", en="The votes", size=0.8, spin=28, unit=1,
 		block="light_blue_concrete", color="#8FC7E8", badge='""', sound="block.note_block.bell",
 	),
 	Stage(
-		fr="Les votes en plus", en="The extra votes", item="enchanted_book", size=1, spin=28, unit=1,
+		key="extra", fr="Les votes en plus", en="The extra votes", size=0.9, spin=28, unit=1,
 		block="lime_concrete", color="#8CF03C", badge=f'"+",{DELTA}', sound="block.note_block.chime",
 	),
 	Stage(
-		fr="Les votes négatifs", en="The negative votes", item="poisonous_potato", size=1.2, spin=40, unit=2,
-		block="red_concrete", color="#FF4D5E", badge=DELTA, sound="block.note_block.didgeridoo",
+		key="curse", fr="Les votes négatifs", en="The negative votes", size=1.2, spin=40, unit=2,
+		block="red_concrete", color=THING["curse"].color, badge=DELTA, sound="block.note_block.didgeridoo",
 	),
 	Stage(
-		fr="Les votes doublés", en="The doubled votes", item="firework_rocket", size=2.4, spin=0, unit=WHOLE,
-		block="orange_concrete", color="#FF9A3C", badge='"x2"', sound="entity.firework_rocket.large_blast",
+		key="boost", fr="Les votes doublés", en="The doubled votes", size=2.4, spin=0, unit=WHOLE,
+		block="orange_concrete", color=THING["boost"].color, badge='"x2"', sound="entity.firework_rocket.large_blast",
 	),
 	Stage(
-		fr="Les votes divisés par 2", en="The halved votes", item="shears", size=2.4, spin=0, unit=WHOLE,
-		block="purple_concrete", color="#B56BFF", badge='"/2"', sound="entity.sheep.shear",
+		key="halve", fr="Les votes divisés par 2", en="The halved votes", size=2.4, spin=0, unit=WHOLE,
+		block="purple_concrete", color=THING["halve"].color, badge='"/2"', sound="entity.sheep.shear", falling=2,
+	),
+	Stage(
+		key="immunity", fr="Collier d'immunité joué par ", en="Immunity necklace played by ", size=2.4, spin=0, unit=WHOLE,
+		block="white_concrete", color=THING["immunity"].color, badge='""', sound="item.shield.break", falling=1,
 	),
 )
 """ In the order they apply. """
@@ -85,12 +99,15 @@ CENTER: float = (BOARD_X[0] + BOARD_X[1]) / 2
 MIDDLE: float = (BOARD_Y[0] + BOARD_Y[1]) / 2
 LEFT: float = BOARD_X[0] + 0.5
 WIDTH: float = BOARD_X[1] - BOARD_X[0] - 1
-FRONT: float = BOARD_Z + 0.3
+FRONT: float = round(BOARD_Z + 0.3, 1)
 """ In front of the bars, where the texts are and where the items land. """
+
+FULL: int = 10000
+""" A row, a full bar and an open row, for the scores of what moves. """
 
 SEAT_TICKS: int = 6
 """ Between the summon of a camera and the first look through it. """
-OPENING_TICKS: int = 50
+OPENING_TICKS: int = 54
 """ Until the first item leaves, the time the camera takes to reach the board. """
 
 FLIGHT_TICKS: int = 14
@@ -98,18 +115,25 @@ FLIGHT_TICKS: int = 14
 LONGEST_WAVES: int = 36
 """ Launches of a stage at most: with more votes for one game, each item carries several. """
 
-SETTLE_TICKS: int = 20
-RANK_TICK: int = 12
-""" Rest after the last hit of a stage, and how long before its end the rows take their new places. """
+SETTLE_TICKS: int = 14
+RANK_TICK: int = 5
+""" Rest after the last hit of a stage, and how long before its end the rows leave for their new places, which they reach while the next items fly. """
 
 DRAW_DELAYS: tuple[int, ...] = (2, 2, 2, 3, 3, 4, 5, 7, 9, 13)
 """ Ticks the light of a tie stays on each row, the last one being the winner. """
 
-CUT_TICK: int = 14
-WINNER_TICKS: int = 84
-""" From the fall of the other games to the cut that shows the winner, then to the intro card. """
+GILD_TICK: int = 6
+CLOSE_TICK: int = 12
+CENTER_TICK: int = 16
+SPREAD_TICK: int = 26
+OPEN_TICK: int = 38
+WINNER_TICKS: int = 108
+""" The bar of the winner turns to gold, the other rows close, it goes to the middle, its gold spreads over the board, then opens on its name until the intro card. """
 
-STAGES_TICKS: int = 380
+PULL_TICKS: int = 48
+""" The camera takes to go back during that. """
+
+STAGES_TICKS: int = 420
 CARD_TICKS: int = 160
 """ The longest the stages can last, and the intro card: a camera must not let go before the next one, or before the game. """
 

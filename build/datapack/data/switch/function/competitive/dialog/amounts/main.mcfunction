@@ -8,5 +8,5 @@
 
 function switch:competitive/dialog/amounts/texts with storage switch:competitive temp.gift
 function switch:competitive/shop/add_notice
-function switch:competitive/dialog/show with storage switch:competitive
+function switch:competitive/dialog/show
 

@@ -6,6 +6,7 @@
 # @within	switch:competitive/intermission
 #			switch:competitive/vote/start_again
 #			switch:competitive/vote/tick
+#			switch:competitive/auction/leave
 #
 
 # Every game the settings allow for this number of players, but the last one played unless no other is left
@@ -57,6 +58,14 @@ scoreboard players set #halve_5 switch.competitive 0
 scoreboard players set #halve_6 switch.competitive 0
 scoreboard players set #halve_7 switch.competitive 0
 scoreboard players set #halve_8 switch.competitive 0
+scoreboard players set #immunity_1 switch.competitive 0
+scoreboard players set #immunity_2 switch.competitive 0
+scoreboard players set #immunity_3 switch.competitive 0
+scoreboard players set #immunity_4 switch.competitive 0
+scoreboard players set #immunity_5 switch.competitive 0
+scoreboard players set #immunity_6 switch.competitive 0
+scoreboard players set #immunity_7 switch.competitive 0
+scoreboard players set #immunity_8 switch.competitive 0
 scoreboard players set @a switch.trigger.game_vote 0
 scoreboard players operation #voting_timer switch.data = #vote switch.competitive
 scoreboard players operation #voting_timer switch.data *= #20 switch.data

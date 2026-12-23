@@ -7,7 +7,7 @@ A group that refused a player gets no other request from them, so nobody can flo
 from stewbeet import JsonDict, Mem, write_function
 
 from .definitions import Trigger
-from .texts import ATTACHED, chat_button, per_lang, tell
+from .texts import ATTACHED, as_macro, chat_button, per_lang, refusal, tell
 
 # Constants
 REQUEST_TICKS: int = 400
@@ -54,13 +54,10 @@ function {ns}:competitive/banners/deny
 	name: JsonDict = {"text": " $(name)", "color": "yellow"}
 	message: str = tell(
 		f"@a[tag=!detached,predicate={ns}:competitive/same_group]",
-		[head, name, " demande à rejoindre votre groupe. ", chat_button("Accepter", "$(accept)", "Faire entrer ce joueur"), " ", chat_button("Refuser", "$(refuse)", "Ce joueur ne pourra plus demander", "red")],
-		[head, name, " asks to join your group. ", chat_button("Accept", "$(accept)", "Let this player in"), " ", chat_button("Refuse", "$(refuse)", "This player will not be able to ask again", "red")],
+		[head, name, " demande à rejoindre votre groupe\n", chat_button("Accepter", "$(accept)", "Faire entrer ce joueur"), " ", chat_button("Refuser", "$(refuse)", "Ce joueur ne pourra plus demander", "red")],
+		[head, name, " asks to join your group\n", chat_button("Accept", "$(accept)", "Let this player in"), " ", chat_button("Refuse", "$(refuse)", "This player will not be able to ask again", "red")],
 	)
-	write_function(f"{path}/send", "\n".join((
-		*(f"${line}" for line in message.splitlines()),
-		f"execute as @a[tag=!detached,predicate={ns}:competitive/same_group] at @s run playsound block.note_block.bell ambient @s",
-	)))
+	write_function(f"{path}/send", f"{as_macro(message)}\nexecute as @a[tag=!detached,predicate={ns}:competitive/same_group] at @s run playsound block.note_block.bell ambient @s")
 
 	write_function(f"{path}/wait", f"""
 scoreboard players remove @s {ns}.competitive.ask_ticks 1
@@ -130,5 +127,5 @@ function {path}/end
 
 def bar(fr: str, en: str) -> str:
 	""" A line above the hotbar of the player, each replacing the last one, which clicks repeated cannot pile up. """
-	return per_lang("title @s actionbar TEXT", **{lang: {"text": text, "color": "red"} for lang, text in (("fr", fr), ("en", en))})
+	return per_lang("title @s actionbar TEXT", fr=refusal(fr), en=refusal(en))
 

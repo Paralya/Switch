@@ -7,6 +7,7 @@
 #			switch:engine/log_message/game_stopped {message:"Arret d'une partie de `$(current_game_name)` !"}
 #			switch:engine/log_message/map_selected {message:"Selected map: `$(map)`!"}
 #			switch:maps/survival/switch_space/regenerate {message:"Map `Switch Space` just regenerated!"}
+#			switch:maps/survival/competitive_palace/regenerate {message:"Map `Palais de glace` just regenerated!"}
 #			switch:maps/survival/laser_game/regenerate {message:"Map `LaserGame51 (2010 IRL)` just regenerated!"}
 #			switch:maps/survival/pitchout_1/regenerate {message:"Map `Wet Wood Dome` just regenerated!"}
 #			switch:maps/survival/traitor_original/regenerate {message:"Map `Traitor Original` just regenerated!"}

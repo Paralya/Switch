@@ -18,6 +18,9 @@ from .shared_memory import generated_maps, survival_maps
 MAP_TITLE_TICKS: int = 195
 """ Ticks the players are held on the establishing shot: the mode's intro card hides the first 120, then the map title shows. """
 
+BIOME_LAYERS: int = 16
+""" Height of the box that one /fillbiome covers. """
+
 TRAVEL_TICKS: int = 50
 """ Ticks of the flight from the establishing shot down to each player's spot. """
 
@@ -50,11 +53,19 @@ def clone_survival(
 	end_pos: tuple[int, ...],
 	identity: tuple[str, ...],
 	view: tuple[float, float, float, float, float],
-	racing_pos: tuple[tuple[float, ...], int, int] | tuple[()] = ()
+	racing_pos: tuple[tuple[float, ...], int, int] | tuple[()] = (),
+	biome: str = ""
 ) -> None:
-	""" Generates a folder for a gamemode using /clone for regeneration
+	""" Declare a map whose copy in {ns}:game is made again from its original in the overworld, with /clone.
+
 	Args:
-		paste_start_height	(int)	: The y coordinate where the regeneration starts start_pos			(tuple)	: The coordinates of the start position end_pos				(tuple)	: The coordinates of the end position identity			(tuple)	: The identity of the gamemode (namespace, name, credits) view				(tuple)	: The coordinates and orientation to teleport the players racing_pos			(tuple)	: Start position (tuple), orientation (int), and count (int) for the start line
+		paste_start_height: y of the bottom of the copy.
+		start_pos:          First corner of the original, whose x and z are also those of the copy.
+		end_pos:            Its last corner, included.
+		identity:           Namespace, name and credits.
+		view:               Where the players discover the map from, (x, y, z, yaw, pitch).
+		racing_pos:         Place, orientation and number of players of the start line of a race.
+		biome:              The one of the copy, since /clone leaves the one that is there.
 	"""
 	ns: str = Mem.ctx.project_id
 	# Validate view + extract identity (namespace, name, credits)
@@ -115,8 +126,15 @@ execute if score #rg_{namespace}_mod {ns}.data matches {len(splitted_coordinates
 kill @s
 """)
 
-	# Write the last lines
+	# Write the biome commands, a few layers at a time: the rule max_block_modifications limits each of them
 	i = (maxY - minY + 1) * len(splitted_coordinates)
+	if biome:
+		write_function(f"{ns}:maps/survival/{namespace}/regenerate", "\n".join(
+			f"{base_condition} {i} in {ns}:game run fillbiome {x1} {low} {z1} {x2} {min(low + BIOME_LAYERS - 1, maxY)} {z2} {biome}"
+			for x1, z1, x2, z2 in splitted_coordinates for low in range(minY, maxY + 1, BIOME_LAYERS)
+		))
+
+	# Write the last lines
 	write_last_lines_of_regenerate(name, namespace, base_condition, splitted_coordinates, (x, y, z), i, divider, "[/clone]")
 
 	# Write the spread_players file

@@ -4,9 +4,8 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:competitive/shop/main
-#			switch:competitive/shop/choose_boosted
-#			switch:competitive/shop/choose_halved
-#			switch:competitive/shop/choose_victim
+#			switch:competitive/stalls/click
+#			switch:competitive/stalls/line/main
 #
 
 scoreboard players operation @s switch.competitive.seen_curse = #price_curse switch.competitive

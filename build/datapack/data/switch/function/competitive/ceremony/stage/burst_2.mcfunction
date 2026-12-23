@@ -1,9 +1,9 @@
 
 #> switch:competitive/ceremony/stage/burst_2
 #
-# @executed	in switch:competitive & positioned 4.5 110 -31.5
+# @executed	in switch:game & positioned 4.5 110 -2031.5
 #
-# @within	switch:competitive/ceremony/show_3/step_87 [ in switch:competitive & positioned 4.5 110 -31.5 ]
+# @within	switch:competitive/ceremony/show_3/step_87 [ in switch:game & positioned 4.5 110 -2031.5 ]
 #
 
 execute as @e[tag=switch.finale.ice,tag=switch.finale.column_2] at @s run particle block{block_state:"packed_ice"} ~ ~ ~ 0.4 0.4 0.4 0.2 60 force

@@ -15,6 +15,7 @@ function switch:engine/launch_game/intro/remove
 function switch:engine/role_card/remove
 function switch:engine/ambiance/remove
 execute if entity @s[tag=switch.competitive.viewer] run function switch:competitive/ceremony/leave
+execute if entity @s[tag=switch.competitive.in_shop] run function switch:competitive/stalls/leave
 
 # Add 0 to every shop score
 function switch:shop/initialize_shop_scores
