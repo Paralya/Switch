@@ -34,10 +34,8 @@ def beet_default(ctx: Context) -> None:
 	ns: str = Mem.ctx.project_id
 	write_load_file(f"function {ns}:load")
 	write_tick_file(f"function {ns}:tick")
-	ctx.data.mcmeta.data["filter"] = {"block": [
-		{"namespace": "minecraft", "path": "advancement"},
-		{"namespace": "grappling_hook", "path": "advancement/.*first_guide.*"}
-	]}
+	# One block only: the game applies every path to every namespace, and the hook needs its versioned advancements
+	ctx.data.mcmeta.data["filter"] = {"block": [{"namespace": "minecraft|grappling_hook", "path": r"advancement/(?!v\d)"}]}
 
 	# Generate all modes related logics
 	generate_all_modes()
