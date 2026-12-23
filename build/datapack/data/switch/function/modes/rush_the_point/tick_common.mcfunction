@@ -20,7 +20,7 @@ execute if score #rush_the_point_seconds switch.data matches ..-1 run setblock -
 # Kill all entities under the map & Manage dropped items
 execute as @e[tag=!detached,type=!marker,type=!item_display,type=!armor_stand] at @s run kill @s[y=0,dy=20]
 execute as @e[type=item,tag=!switch.checked] run function switch:modes/rush_the_point/items_check
-execute as @e[type=tnt,nbt={Fuse:1s}] at @s run function switch:modes/rush_the_point/explode_tnt
+execute as @e[type=tnt,nbt={fuse:1s}] at @s run function switch:modes/rush_the_point/explode_tnt
 
 # Manage Fireball Stick
 scoreboard players remove @a[scores={switch.temp.fireball_cooldown=1..}] switch.temp.fireball_cooldown 1

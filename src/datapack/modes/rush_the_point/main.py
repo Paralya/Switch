@@ -523,7 +523,7 @@ execute if score #rush_the_point_seconds {ns}.data matches ..-1 run setblock -19
 # Kill all entities under the map & Manage dropped items
 execute as @e[tag=!detached,type=!marker,type=!item_display,type=!armor_stand] at @s run kill @s[y=0,dy=20]
 execute as @e[type=item,tag=!{ns}.checked] run function {ns}:modes/rush_the_point/items_check
-execute as @e[type=tnt,nbt={{Fuse:1s}}] at @s run function {ns}:modes/rush_the_point/explode_tnt
+execute as @e[type=tnt,nbt={{fuse:1s}}] at @s run function {ns}:modes/rush_the_point/explode_tnt
 
 # Manage Fireball Stick
 scoreboard players remove @a[scores={{{ns}.temp.fireball_cooldown=1..}}] {ns}.temp.fireball_cooldown 1

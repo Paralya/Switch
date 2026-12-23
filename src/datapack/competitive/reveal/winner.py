@@ -146,7 +146,7 @@ execute in {ns}:competitive run particle flash{{color:-11190}} {CENTER} {MIDDLE}
 execute in {ns}:competitive run particle totem_of_undying {CENTER} {MIDDLE} {FRONT + 0.5} 5 1.5 0.3 0.5 160 force
 $execute as {ATTACHED} run function {path}/say {{index:$(index)}}
 execute as {ATTACHED} at @s run playsound minecraft:ui.toast.challenge_complete ambient @s ~ ~ ~ 0.8 1
-execute as {ATTACHED} at @s run playsound minecraft:entity.generic.explode ambient @s ~ ~ ~ 0.4 1.4
+execute as {ATTACHED} at @s run playsound {ns}:explosion ambient @s ~ ~ ~ 0.4 1.4
 """)
 	big: float = NAME_SCALE * 1.18
 	write_function(f"{path}/swell", "\n".join((

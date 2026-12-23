@@ -21,7 +21,7 @@ execute if score #modulo_explosion switch.data matches 50 at @n[tag=switch.coupd
 
 # Set the boss as owner of the wolf and set the angry target
 data modify entity @n[tag=switch.coupdetat.stoupy] Owner set from entity @n[tag=switch.coupdetat.boss] UUID
-data modify entity @n[tag=switch.coupdetat.stoupy] AngryAt set from entity @p[tag=!detached] UUID
+data modify entity @n[tag=switch.coupdetat.stoupy] angry_at set from entity @p[tag=switch.coupdetat] UUID
 loot replace entity @n[tag=switch.coupdetat.boss] weapon loot switch:i/solarium_sword
 
 # Store boss health in the bossbar

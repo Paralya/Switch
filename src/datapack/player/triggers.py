@@ -44,12 +44,6 @@ execute if score @s {ns}.tutorial matches 6 run function {ns}:player/tutorial/fi
 execute unless entity @s[team={ns}.tutorial] run tag @s add detached
 execute unless entity @s[team={ns}.tutorial] run function {ns}:player/trigger/detach/basic_stuff
 
-# Privileged actions
-execute if score @s {ns}.trigger.detach matches 20231211 run tp @s 84069 100 84069
-execute if score @s {ns}.trigger.detach matches 20231211 run gamemode creative @s
-execute if score @s {ns}.trigger.detach matches 20240927 in {ns}:void run tp @s 152.08 79.16 -128.08 80.11 26.04
-execute if score @s {ns}.trigger.detach matches 20240927 run gamemode creative @s
-
 # Reset score
 scoreboard players set @s {ns}.trigger.detach 0
 """)

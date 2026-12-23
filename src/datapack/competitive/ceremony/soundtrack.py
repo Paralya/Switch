@@ -1,5 +1,7 @@
 """ Soundtrack of the ceremony: E minor under the ice, then a fanfare in C, D and E major for the third, the second and the first group. """
 # Imports
+from stewbeet import Mem
+
 from ...utils.score import Cue, Part, score_events
 from .definitions import CRACK_DELAYS, OPENING_END, PARTY_DELAY, REVEAL_TICK, Act, Show
 from .waves import WAVES
@@ -67,7 +69,7 @@ def burst_cues(act: Act) -> list[Cue]:
 		Cue(tick=act.burst, sound="block.glass.break", volume=0.45, pitch=0.6),
 		Cue(tick=act.burst, sound="block.glass.break", volume=0.3),
 		Cue(tick=act.burst, sound="block.amethyst_cluster.break", volume=0.35, pitch=0.7),
-		Cue(tick=act.burst, sound="entity.generic.explode", volume=0.2, pitch=1.2),
+		Cue(tick=act.burst, sound=f"{Mem.ctx.project_id}:explosion", volume=0.2, pitch=1.2),
 		*Part(instrument="trumpet", volume=0.21, start=act.burst, step=3, notes=f"{FANFARES[act.row]} . . {FANFARES[act.row]} {FANFARES[act.row]}").cues(),
 		*Part(instrument="bass", volume=0.45, start=act.burst, step=9, notes=f"{ROOTS[act.row]} {ROOTS[act.row]} {ROOTS[act.row]}").cues(),
 		*Part(instrument="bell", volume=0.5, start=act.burst + 14, step=3, notes=TWINKLES[act.row]).cues(),

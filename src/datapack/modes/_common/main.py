@@ -470,8 +470,8 @@ execute unless score #test_mode {ns}.data matches 1 if entity @s[tag={ns}.blue_f
 execute unless score #test_mode {ns}.data matches 1 if entity @s[tag={ns}.red_flag] run advancement grant @p[tag={ns}.has_red_flag] only {ns}:visible/33
 execute as @a[tag=!detached] at @s run playsound entity.firework_rocket.blast ambient @s
 
-execute if entity @s[tag={ns}.blue_flag] run summon firework_rocket ~ ~ ~ {{LifeTime:0,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:firework_explosion":{{"shape":"burst","has_trail":true,"has_flicker":true,"colors":[16711680],"fade_colors":[16711680]}}}}}}}}
-execute if entity @s[tag={ns}.red_flag] run summon firework_rocket ~ ~ ~ {{LifeTime:0,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:firework_explosion":{{"shape":"burst","has_trail":true,"has_flicker":true,"colors":[255],"fade_colors":[255]}}}}}}}}
+execute if entity @s[tag={ns}.blue_flag] run summon firework_rocket ~ ~ ~ {{LifeTime:0,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:fireworks":{{explosions:[{{shape:"burst",has_trail:true,has_twinkle:true,colors:[I;16711680],fade_colors:[I;16711680]}}]}}}}}}}}
+execute if entity @s[tag={ns}.red_flag] run summon firework_rocket ~ ~ ~ {{LifeTime:0,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:fireworks":{{explosions:[{{shape:"burst",has_trail:true,has_twinkle:true,colors:[I;255],fade_colors:[I;255]}}]}}}}}}}}
 
 # Add point, to the team and to the carrier who brought the flag home
 execute if entity @s[tag={ns}.blue_flag] run scoreboard players add #red_points {ns}.data 1

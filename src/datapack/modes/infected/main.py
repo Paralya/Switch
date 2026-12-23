@@ -400,7 +400,7 @@ execute if score #health {ns}.data matches ..0 run return run function {ns}:mode
 
 # Else, apply the damage to the victim
 data modify storage {ns}:main input set value {{damage:0}}
-execute store result storage {ns}:main input.damage int 0.01 run scoreboard players get #damage {ns}.data
+execute store result storage {ns}:main input.damage float 0.01 run scoreboard players get #damage {ns}.data
 function {ns}:modes/infected/advancements/apply_damage with storage {ns}:main input
 """)
 

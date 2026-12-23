@@ -55,7 +55,6 @@ EFFECTS: tuple[Cue, ...] = (
 	Cue(tick=CONVERGE_TICK, sound="block.portal.trigger", volume=0.5, pitch=1.3),
 	Cue(tick=IMPLODE_TICK - 24, sound="entity.warden.sonic_charge"),
 	Cue(tick=IMPLODE_TICK, sound="block.beacon.deactivate", pitch=0.5),
-	Cue(tick=IMPACT_TICK, sound="entity.generic.explode", volume=0.7, pitch=0.5),
 	Cue(tick=IMPACT_TICK, sound="item.trident.thunder", volume=0.7, pitch=0.8),
 	Cue(tick=IMPACT_TICK, sound="item.totem.use", volume=0.6),
 	Cue(tick=LANDING_TICK, sound="item.mace.smash_ground_heavy", pitch=0.7),
@@ -66,8 +65,9 @@ EFFECTS: tuple[Cue, ...] = (
 # Functions
 def soundtrack_events() -> list[tuple[int, str]]:
 	""" Commands of each tick of the ceremony that plays a sound. """
+	impact = Cue(tick=IMPACT_TICK, sound=f"{Mem.ctx.project_id}:explosion", volume=0.7, pitch=0.5)
 	return [
-		*score_events(listeners(), [*EFFECTS, *(cue for part in SCORE for cue in part.cues())]),
+		*score_events(listeners(), [*EFFECTS, impact, *(cue for part in SCORE for cue in part.cues())]),
 		(SILENCE_TICK, f"stopsound {listeners()}"),
 	]
 

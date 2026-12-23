@@ -75,7 +75,7 @@ function {ns}:modes/race/translations/checkpoints_check_player_pos
 	write_function(f"{path}/checkpoints/forced_respawn", f"""
 function {ns}:modes/race/checkpoints/respawn/hard
 function {ns}:modes/race/translations/checkpoints_forced_respawn
-execute at @s run playsound stardust:wormhole_potion ambient @s ^ ^ ^3
+execute at @s run playsound {ns}:wormhole_potion ambient @s ^ ^ ^3
 execute at @s run particle portal ^ ^1 ^1 1 1 1 1 1000
 """)
 

@@ -33,6 +33,6 @@ execute if score #health switch.data matches ..0 run return run function switch:
 
 # Else, apply the damage to the victim
 data modify storage switch:main input set value {damage:0}
-execute store result storage switch:main input.damage int 0.01 run scoreboard players get #damage switch.data
+execute store result storage switch:main input.damage float 0.01 run scoreboard players get #damage switch.data
 function switch:modes/infected/advancements/apply_damage with storage switch:main input
 
