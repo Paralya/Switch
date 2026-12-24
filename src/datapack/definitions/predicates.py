@@ -11,6 +11,9 @@ CHANCES: dict[str, float] = {
 	"0.33": 0.3333, "0.5": 0.5, "0.66": 0.6666, "0.9": 0.9,
 }
 
+KEYS: tuple[str, ...] = ("forward", "backward", "left", "right", "jump", "sneak", "sprint")
+""" Keys the game tells the server about, whatever the player does with them. """
+
 
 def entity_properties(predicate: dict[str, Any]) -> dict[str, Any]:
 	""" entity_properties predicate on 'this'. """
@@ -57,6 +60,9 @@ def write_predicates() -> None:
 	# Entity property checks
 	predicates["is_moving"] = set_json_encoder(Predicate(entity_properties({"movement": {"horizontal_speed": {"min": 0.1}}})))
 	predicates["is_sneaking"] = set_json_encoder(Predicate(entity_properties({"flags": {"is_sneaking": True}})))
+	predicates["presses_a_key"] = set_json_encoder(Predicate({
+		"type": "minecraft:any_of", "terms": [entity_properties({"minecraft:type_specific/player": {"input": {key: True}}}) for key in KEYS],
+	}))
 	predicates["has_vehicle"] = set_json_encoder(Predicate(entity_properties({"vehicle": {}})))
 	predicates["has_vehicle_with_tag"] = set_json_encoder(Predicate(entity_properties({"vehicle": {"nbt": f"{{Tags:[\"{ns}.temp\"]}}"}})))
 	predicates["has_passenger"] = set_json_encoder(Predicate(entity_properties({"passenger": {}})))

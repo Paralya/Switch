@@ -14,6 +14,7 @@
 
 tag @s remove switch.next_turn
 tag @s remove switch.in_head
+scoreboard players set @s switch.competitive.idle 0
 title @s times 0 25 5
 title @s subtitle ""
 $execute if score @s switch.lang matches 0 run title @s title {"text": "$(fr)", "color": "#FFE60A"}

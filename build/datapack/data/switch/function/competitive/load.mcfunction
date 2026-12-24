@@ -61,6 +61,8 @@ scoreboard objectives add switch.competitive.seen_triple dummy
 scoreboard objectives add switch.competitive.seen_boost dummy
 scoreboard objectives add switch.competitive.seen_halve dummy
 scoreboard objectives add switch.competitive.roll dummy
+scoreboard objectives add switch.competitive.idle dummy
+scoreboard objectives add switch.competitive.view dummy
 scoreboard objectives add switch.competitive.boat_place_x dummy
 scoreboard objectives add switch.competitive.boat_place_z dummy
 scoreboard objectives add switch.competitive.boat_speed_x dummy

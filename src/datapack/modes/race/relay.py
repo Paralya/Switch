@@ -23,7 +23,7 @@ def write_relay() -> None:
 
 
 def write_turns() -> None:
-	""" Write turn/begin, turn/give, run as the driver at a checkpoint, and turn/take_over, for a driver who left the server. """
+	""" Write turn/begin, turn/give, run as the driver at a checkpoint or as an absent one, and turn/take_over, for one who left the server. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:modes/race/turn"
 	turns: str = f"{ns}:competitive/squads/turns"
@@ -47,6 +47,10 @@ execute if score #map_type {ns}.data matches 1 as @e[tag={ns}.given] run functio
 execute at @s as @a[tag={ns}.next_turn] run function {path}/take
 execute as @e[tag={ns}.given] run tag @s remove {ns}.given
 function {turns}/watch
+""")
+
+	write_function(f"{path}/tick", f"""
+execute if score #race_seconds {ns}.data matches 1.. if score #detect_end {ns}.data matches 0 as @a[tag=!detached,tag=!{ns}.watcher,scores={{{ns}.alive=1}}] if function {turns}/is_absent run function {path}/give
 """)
 
 	# /turn/take (at the former driver, whose view the next one keeps)

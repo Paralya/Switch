@@ -9,7 +9,7 @@ NOT_PLAYED: int = -1
 
 # Functions
 def write_turns() -> None:
-	""" Write turn/tick, which ends the turns, turn/give, run as the player who shot, and turn/take_over, for a player who left the server. """
+	""" Write turn/tick, which ends the turns, turn/give, run as the one who shot or is absent, and turn/take_over, for one who left the server. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:modes/minigolf/turn"
 	turns: str = f"{ns}:competitive/squads/turns"
@@ -18,10 +18,12 @@ def write_turns() -> None:
 	last_spot: str = 'item.components."minecraft:custom_data".Pos'
 	welcome: str = f'function {turns}/welcome {{fr:"À vous de jouer !",en:"Your turn to play!"}}'
 
-	write_function(
-		f"{path}/tick",
-		f"execute as @a[tag=!detached,tag=!{ns}.watcher,scores={{{ns}.alive=1,golf_ball.cooldown=0,golf_ball.shots=1..}}] run function {path}/give",
-	)
+	write_function(f"{path}/tick", f"""
+execute as @a[tag=!detached,tag=!{ns}.watcher,scores={{{ns}.alive=1,golf_ball.cooldown=0,golf_ball.shots=1..}}] run function {path}/give
+
+scoreboard players set @a[scores={{golf_ball.right_click=1..}}] {ns}.competitive.idle 0
+execute if score #minigolf_seconds {ns}.data matches 1.. if score #remaining_time {ns}.data matches 1.. as @a[tag=!detached,tag=!{ns}.watcher,scores={{{ns}.alive=1}}] if function {turns}/is_absent run function {path}/give
+""")
 	write_function(f"{path}/give", f"""
 scoreboard players set @s golf_ball.cooldown {NOT_PLAYED}
 execute unless function {turns}/pass run return 0

@@ -7,6 +7,7 @@ from stewbeet import JsonDict, Mem, write_function
 
 from ..definitions import GROUPS
 from ..texts import ATTACHED, as_macro, dumps, tell
+from .absent import write_absence
 from .definitions import ME, SQUAD_GAMES, TEAM_COLORS, WAITING
 from .results import write_results
 from .turns import write_turns
@@ -24,6 +25,7 @@ def write_squads() -> None:
 	write_shared_scores()
 	write_places()
 	write_turns()
+	write_absence()
 	write_results()
 
 

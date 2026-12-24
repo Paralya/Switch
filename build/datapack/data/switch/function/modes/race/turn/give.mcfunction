@@ -1,9 +1,10 @@
 
 #> switch:modes/race/turn/give
 #
-# @executed	as @a[tag=!detached,gamemode=!spectator,distance=..20,predicate=switch:has_same_checkpoint]
+# @executed	as @a[tag=!...,scores={switch.alive=1}]
 #
-# @within	switch:modes/race/checkpoints/player_in
+# @within	switch:modes/race/turn/tick [ as @a[tag=!...,scores={switch.alive=1}] ]
+#			switch:modes/race/checkpoints/player_in
 #
 
 scoreboard players operation #group switch.competitive = @s switch.competitive.group
