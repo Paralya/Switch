@@ -1,9 +1,9 @@
 
 #> switch:maps/survival/plains_routine/teleport_players
 #
-# @executed	as @a[tag=!detached,sort=random]
+# @executed	as @a[tag=!...,sort=random]
 #
-# @within	switch:maps/survival/plains_routine/main [ as @a[tag=!detached,sort=random] ]
+# @within	switch:maps/survival/plains_routine/main [ as @a[tag=!...,sort=random] ]
 #
 
 execute if score #count switch.data matches 0 in switch:game positioned 6787.0 103.69 -5574.5 run tp @s ~0 ~ ~-0 90 0

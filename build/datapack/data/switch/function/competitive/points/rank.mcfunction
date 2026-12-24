@@ -9,6 +9,8 @@
 #
 
 tag @a[tag=switch.competitive.player] add switch.competitive.unranked
+execute if score #squads switch.competitive matches 1 run function switch:competitive/squads/keep_captains
 scoreboard players set #rank switch.competitive 1
 execute if entity @a[tag=switch.competitive.unranked] run function switch:competitive/points/rank_next
+execute if score #squads switch.competitive matches 1 run function switch:competitive/squads/share_places
 

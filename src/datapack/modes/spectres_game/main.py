@@ -267,6 +267,12 @@ scoreboard players remove #count {ns}.data 1
 execute if score #count {ns}.data matches 0.. run function {ns}:modes/spectres_game/percentage/get_spectre_id_loop
 """)
 
+	# /percentage/follow_group
+	write_function(f"{path}/percentage/follow_group", f"""
+function {ns}:modes/_common/next_role {{deal:"small",roles:3}}
+execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.spectre @s
+""")
+
 	# /percentage/select_roles
 	write_function(f"{path}/percentage/select_roles", f"""
 # Set everyone to visible
@@ -278,8 +284,9 @@ execute store result score #spectre_to_choose {ns}.data if entity @a[team={ns}.t
 scoreboard players add #spectre_to_choose {ns}.data 2
 scoreboard players operation #spectre_to_choose {ns}.data /= #3 {ns}.data
 
-# Choose all spectres
-execute if score #spectre_to_choose {ns}.data matches 1.. run function {ns}:modes/spectres_game/percentage/choose_spectre
+# Choose all spectres, whole groups in a competitive session
+execute if score #state {ns}.competitive matches 2 as @a[tag=!detached] run function {ns}:modes/spectres_game/percentage/follow_group
+execute unless score #state {ns}.competitive matches 2 if score #spectre_to_choose {ns}.data matches 1.. run function {ns}:modes/spectres_game/percentage/choose_spectre
 
 # Probabilities
 scoreboard players add @a[team={ns}.temp.visible] {ns}.games_not_being_spectre 1

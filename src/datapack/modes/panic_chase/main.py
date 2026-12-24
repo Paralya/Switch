@@ -84,7 +84,7 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 	write_function(f"{path}/roles", f"""
 ## Role selection (1/6 chasseurs)
 scoreboard players add #next_player_id {ns}.data 1
-scoreboard players add #next_role {ns}.data 1
+function {ns}:modes/_common/next_role {{deal:"small",roles:6}}
 execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.hunter @s
 execute if score #next_role {ns}.data matches 2.. run team join {ns}.temp.mouse @s
 
@@ -101,9 +101,6 @@ execute if score #next_role {ns}.data matches 3 if data storage {ns}:main {{map:
 execute if score #next_role {ns}.data matches 4 if data storage {ns}:main {{map:"nether_storm"}} run tp @s 10007 120 4032 -90 0
 execute if score #next_role {ns}.data matches 5.. if data storage {ns}:main {{map:"nether_storm"}} run tp @s 10039.0 123 4066.0 180 0
 execute if score #next_role {ns}.data matches 2.. if data storage {ns}:main {{map:"yeti_in_panic"}} run tp @s 4034 114 -11973 0 65
-
-# Reset
-execute if score #next_role {ns}.data matches 6.. run scoreboard players set #next_role {ns}.data 0
 """)
 
 	# /second

@@ -21,7 +21,7 @@ execute if score #spread_found switch.data matches 1 if score #respawn_marker_co
 execute if score #respawn_marker_count switch.data matches 9.. run function switch:modes/one_shot/respawn/kill_worst_marker
 
 ## Détection de fin de partie
-execute if score #winner switch.data matches 0 if entity @a[tag=!detached,scores={switch.temp.kills=18..}] run scoreboard players set #winner switch.data 1
+execute if score #winner switch.data matches 0 as @a[tag=!detached] if score @s switch.temp.kills >= #goal switch.data run scoreboard players set #winner switch.data 1
 execute if score #winner switch.data matches 1 run return run function switch:modes/one_shot/process_end
 execute if score #remaining_time switch.data matches ..0 run function switch:modes/one_shot/process_end
 

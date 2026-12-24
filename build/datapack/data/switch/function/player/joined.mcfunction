@@ -7,6 +7,7 @@
 #			switch:prestige/ceremony/viewer/rejoin [ at @s ]
 #
 
+execute unless score #squads switch.competitive matches 1 run tag @s remove switch.watcher
 # A player who left during a prestige ceremony comes back in the middle of its stage: the rest runs from where they were before it
 execute if entity @s[tag=switch.prestige.viewer] run return run function switch:prestige/ceremony/viewer/rejoin
 

@@ -22,3 +22,6 @@ execute if score @s switch.checkpoint matches 0 if score @s switch.lap > #total_
 # Checkpoint remember
 function switch:modes/race/checkpoints/remember/main
 
+# In a competitive session played in groups, a teammate drives on
+execute if score #squads switch.competitive matches 1 if score @s switch.alive matches 1 run function switch:modes/race/turn/give
+

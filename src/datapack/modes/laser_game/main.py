@@ -224,7 +224,7 @@ scoreboard players set #do_spreadplayers {ns}.data 0
 function {ns}:maps/choose_map_for {{id:"laser_game", maps:["laser_game"]}}
 
 # Teleport players to their team spawn
-scoreboard players set #team_boolean {ns}.data 0
+scoreboard players set #next_role {ns}.data 0
 execute as @a[tag=!detached,sort=random] run function {ns}:modes/laser_game/teleport_players
 
 scoreboard objectives add {ns}.temp.individual_points dummy {{"text":"Individual Points","color":"yellow"}}
@@ -289,15 +289,13 @@ effect give @s weakness infinite 255 true
 xp set @s 130 levels
 xp set @s 1000 points
 
-execute if score #team_boolean {ns}.data matches 0 if data storage {ns}:main {{map:"laser_game"}} in {ns}:game run tp @s 2050 110 -1998 45 0
-execute if score #team_boolean {ns}.data matches 0 run team join {ns}.laser_game.blue @s
-execute if score #team_boolean {ns}.data matches 0 run scoreboard players set @s {ns}.alive 10
-execute if score #team_boolean {ns}.data matches 1 if data storage {ns}:main {{map:"laser_game"}} in {ns}:game run tp @s 2002 110 -1950 -135 0
-execute if score #team_boolean {ns}.data matches 1 run team join {ns}.laser_game.red @s
-execute if score #team_boolean {ns}.data matches 1 run scoreboard players set @s {ns}.alive 11
-
-scoreboard players add #team_boolean {ns}.data 1
-scoreboard players operation #team_boolean {ns}.data %= #2 {ns}.data
+function {ns}:modes/_common/next_role {{deal:"equal",roles:2}}
+execute if score #next_role {ns}.data matches 1 if data storage {ns}:main {{map:"laser_game"}} in {ns}:game run tp @s 2050 110 -1998 45 0
+execute if score #next_role {ns}.data matches 1 run team join {ns}.laser_game.blue @s
+execute if score #next_role {ns}.data matches 1 run scoreboard players set @s {ns}.alive 10
+execute if score #next_role {ns}.data matches 2 if data storage {ns}:main {{map:"laser_game"}} in {ns}:game run tp @s 2002 110 -1950 -135 0
+execute if score #next_role {ns}.data matches 2 run team join {ns}.laser_game.red @s
+execute if score #next_role {ns}.data matches 2 run scoreboard players set @s {ns}.alive 11
 """)
 
 	# /tick

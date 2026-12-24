@@ -1,9 +1,10 @@
 
 #> switch:modes/race/summon_kart
 #
-# @executed	as @a[tag=!detached] & at @s
+# @executed	at @s
 #
-# @within	switch:modes/race/give_items [ as @a[tag=!detached] & at @s ]
+# @within	switch:modes/race/turn/take_over [ at @s ]
+#			switch:modes/race/give_items [ as @a[tag=!...] & at @s ]
 #
 
 execute if score @s switch.race.kart matches ..0 run scoreboard players set @s shopping_kart.current_model 0

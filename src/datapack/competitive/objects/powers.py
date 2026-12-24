@@ -39,7 +39,9 @@ $scoreboard players operation {stolen} = #group_$(target) {ns}.competitive.point
 scoreboard players operation {stolen} < #{THEFT_POINTS} {ns}.data
 {refuse(f"if score {stolen} matches ..0", "penniless")}
 $scoreboard players operation #group_$(target) {ns}.competitive.points -= {stolen}
+$scoreboard players operation #group_$(target) {ns}.competitive.lost += {stolen}
 $scoreboard players operation #group_$(group) {ns}.competitive.points += {stolen}
+$scoreboard players operation #group_$(group) {ns}.competitive.taken += {stolen}
 function {ns}:competitive/objects/read_names with storage {ns}:competitive temp
 {use(THEFT, aimed=True, amount="#stolen")}
 {proclaim(

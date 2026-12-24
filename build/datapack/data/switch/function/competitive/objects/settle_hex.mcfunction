@@ -13,6 +13,8 @@ $execute if score #group_$(group) switch.competitive.outcome matches 1 run retur
 
 # The board has no room below 0
 $scoreboard players set #hex_result_$(group) switch.competitive 1
+$scoreboard players operation #group_$(group) switch.competitive.lost += #group_$(group) switch.competitive.points
 $scoreboard players remove #group_$(group) switch.competitive.points 2
 $execute if score #group_$(group) switch.competitive.points matches ..-1 run scoreboard players set #group_$(group) switch.competitive.points 0
+$scoreboard players operation #group_$(group) switch.competitive.lost -= #group_$(group) switch.competitive.points
 

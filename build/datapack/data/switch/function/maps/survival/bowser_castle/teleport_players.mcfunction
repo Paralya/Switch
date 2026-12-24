@@ -1,9 +1,9 @@
 
 #> switch:maps/survival/bowser_castle/teleport_players
 #
-# @executed	as @a[tag=!detached,sort=random]
+# @executed	as @a[tag=!...,sort=random]
 #
-# @within	switch:maps/survival/bowser_castle/main [ as @a[tag=!detached,sort=random] ]
+# @within	switch:maps/survival/bowser_castle/main [ as @a[tag=!...,sort=random] ]
 #
 
 execute if score #count switch.data matches 0 in switch:game positioned -5934.5 130.69 -1831.5 run tp @s ~0 ~ ~0 180 0

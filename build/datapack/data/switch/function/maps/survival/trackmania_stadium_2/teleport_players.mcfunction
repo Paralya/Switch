@@ -1,9 +1,9 @@
 
 #> switch:maps/survival/trackmania_stadium_2/teleport_players
 #
-# @executed	as @a[tag=!detached,sort=random]
+# @executed	as @a[tag=!...,sort=random]
 #
-# @within	switch:maps/survival/trackmania_stadium_2/main [ as @a[tag=!detached,sort=random] ]
+# @within	switch:maps/survival/trackmania_stadium_2/main [ as @a[tag=!...,sort=random] ]
 #
 
 execute if score #count switch.data matches 0 in switch:game positioned 4356.5 110.69 6180.5 run tp @s ~0 ~ ~0 180 0

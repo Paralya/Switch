@@ -19,6 +19,8 @@ execute if score #race_seconds switch.data matches ..-8 if score #map_type switc
 execute if score #race_seconds switch.data matches -7..-1 if score #map_type switch.data matches 0 run scoreboard players set @e[tag=shopping_kart.kart,scores={shopping_kart.engine=200..}] shopping_kart.engine 200
 execute if score #race_seconds switch.data matches 0 as @e[tag=switch.vehicle] run data modify entity @s NoAI set value 0b
 
+execute if score #squads switch.competitive matches 1 run function switch:modes/race/turn/tick
+
 # Force riding the kart
 execute as @a[tag=!detached,gamemode=adventure,predicate=!switch:has_vehicle] at @s run ride @s mount @n[tag=switch.vehicle,predicate=!switch:has_player_passenger,distance=..100]
 

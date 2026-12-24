@@ -119,13 +119,12 @@ execute if data storage {ns}:main {{map:"dark_forest_hills"}} run spreadplayers 
 
 	# /roles
 	write_function(f"{path}/roles", f"""
-# Role selection
-scoreboard players add #next_role {ns}.data 1
-execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.red_king @s
-execute if score #next_role {ns}.data matches 2 run team join {ns}.temp.blue_king @s
-execute if score #next_role {ns}.data matches 3 run team join {ns}.temp.red @s
-execute if score #next_role {ns}.data matches 4 run team join {ns}.temp.blue @s
-execute if score #next_role {ns}.data matches 4 run scoreboard players set #next_role {ns}.data 2
+# Role selection: the first player of a camp is its king
+function {ns}:modes/_common/next_role {{deal:"equal",roles:2}}
+execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.red @s
+execute if score #next_role {ns}.data matches 2 run team join {ns}.temp.blue @s
+execute if score #next_role {ns}.data matches 1 unless entity @a[team={ns}.temp.red_king] run team join {ns}.temp.red_king @s
+execute if score #next_role {ns}.data matches 2 unless entity @a[team={ns}.temp.blue_king] run team join {ns}.temp.blue_king @s
 """)
 
 	# /second

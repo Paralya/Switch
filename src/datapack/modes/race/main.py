@@ -5,6 +5,7 @@ from stewbeet import Mem, write_function
 
 from .._common.main import RANKING_TEAMS
 from ..emit import write_modes_calls, write_time_xp_bar
+from .relay import write_relay
 from .shop import BOATS, KARTS
 from .translations import write_translations
 
@@ -25,6 +26,7 @@ def write_mode():
 	# Write /calls/ and /translations/ functions
 	write_modes_calls(mode)
 	write_translations()
+	write_relay()
 
 
 	# /advancements/inventory_changed
@@ -96,6 +98,9 @@ execute if score @s {ns}.checkpoint matches 0 if score @s {ns}.lap > #total_laps
 
 # Checkpoint remember
 function {ns}:modes/race/checkpoints/remember/main
+
+# In a competitive session played in groups, a teammate drives on
+execute if score #squads {ns}.competitive matches 1 if score @s {ns}.alive matches 1 run function {path}/turn/give
 """)
 
 	# /checkpoints/remember/get_from_kart
@@ -283,24 +288,24 @@ execute unless score @s {ns}.temp matches 1 run function {ns}:modes/race/classem
 	write_function(f"{path}/classement/find_anyone_in_same_cp_more", f"""
 tag @s add {ns}.temp
 scoreboard players operation #predicate {ns}.data = @s {ns}.temp.classement 
-scoreboard players set @a[tag=!detached,tag=!{ns}.temp,predicate={ns}:has_same_classement] {ns}.temp 1
+scoreboard players set @a[tag=!detached,tag=!{ns}.watcher,tag=!{ns}.temp,predicate={ns}:has_same_classement] {ns}.temp 1
 tag @s remove {ns}.temp
 """)
 
 	# /classement/has_same_classement
 	write_function(f"{path}/classement/has_same_classement", f"""
 scoreboard players operation #checkpoint {ns}.data = @s {ns}.temp.checkpoint
-tag @a[tag=!detached,predicate={ns}:has_same_temp_checkpoint] add {ns}.process
+tag @a[tag=!detached,tag=!{ns}.watcher,predicate={ns}:has_same_temp_checkpoint] add {ns}.process
 
 scoreboard players operation #checkpoint {ns}.data = @s {ns}.checkpoint
 scoreboard players add #checkpoint {ns}.data 1
 scoreboard players operation #checkpoint {ns}.data %= #modulo {ns}.data
 
 scoreboard players set #add {ns}.data 0
-execute at @e[type=marker,tag={ns}.checkpoint,predicate={ns}:has_same_checkpoint,sort=nearest,limit=1] as @a[tag=!detached,tag={ns}.process,sort=nearest] run function {ns}:modes/race/classement/increase
+execute at @e[type=marker,tag={ns}.checkpoint,predicate={ns}:has_same_checkpoint,sort=nearest,limit=1] as @a[tag=!detached,tag=!{ns}.watcher,tag={ns}.process,sort=nearest] run function {ns}:modes/race/classement/increase
 
-scoreboard players reset @a[tag=!detached,tag={ns}.process] {ns}.temp
-tag @a[tag=!detached,tag={ns}.process] remove {ns}.process
+scoreboard players reset @a[tag=!detached,tag=!{ns}.watcher,tag={ns}.process] {ns}.temp
+tag @a[tag=!detached,tag=!{ns}.watcher,tag={ns}.process] remove {ns}.process
 """)
 
 	# /classement/increase
@@ -310,32 +315,32 @@ scoreboard players add #add {ns}.data 1
 """)
 
 	# /classement/main
-	team_joins: str = "\n".join(f"team join {ns}.temp.{i} @a[scores={{{ns}.temp.classement={i}}}]" for i in range(1, len(RANKING_TEAMS) + 1))
+	team_joins: str = "\n".join(f"team join {ns}.temp.{i} @a[tag=!{ns}.watcher,scores={{{ns}.temp.classement={i}}}]" for i in range(1, len(RANKING_TEAMS) + 1))
 	write_function(f"{path}/classement/main", f"""
 # Définition du classement selon le nombre de checkpoints passés
-scoreboard players set @a[tag=!detached] {ns}.temp.classement 1
-execute as @a[tag=!detached] at @a[tag=!detached] if score @s {ns}.temp.checkpoint < @p {ns}.temp.checkpoint run scoreboard players add @s {ns}.temp.classement 1
+scoreboard players set @a[tag=!detached,tag=!{ns}.watcher] {ns}.temp.classement 1
+execute as @a[tag=!detached,tag=!{ns}.watcher] at @a[tag=!detached,tag=!{ns}.watcher] if score @s {ns}.temp.checkpoint < @p[tag=!{ns}.watcher] {ns}.temp.checkpoint run scoreboard players add @s {ns}.temp.classement 1
 
 
 # Amélioration du classement selon leur distance du prochain checkpoint si des joueurs ont le même nombre de checkpoints
-execute as @a[tag=!detached] run function {ns}:modes/race/classement/find_anyone_in_same_cp
-execute as @a[tag=!detached] run function {ns}:modes/race/classement/try
+execute as @a[tag=!detached,tag=!{ns}.watcher] run function {ns}:modes/race/classement/find_anyone_in_same_cp
+execute as @a[tag=!detached,tag=!{ns}.watcher] run function {ns}:modes/race/classement/try
 
 
 # Attribution des places
 {team_joins}
-team join {ns}.temp.25+ @a[scores={{{ns}.temp.classement=26..}}]
-execute as @a[tag=!detached] run scoreboard players operation @s {ns}.temp.pv_classement = @s {ns}.temp.classement
+team join {ns}.temp.25+ @a[tag=!{ns}.watcher,scores={{{ns}.temp.classement=26..}}]
+execute as @a[tag=!detached,tag=!{ns}.watcher] run scoreboard players operation @s {ns}.temp.pv_classement = @s {ns}.temp.classement
 
 
 # Repositionnement des joueurs selon leur place dans le scoreboard sidebar
 scoreboard players set #max {ns}.temp.classement 0
-scoreboard players operation #max {ns}.temp.classement > @a[tag=!detached] {ns}.temp.classement
-scoreboard players operation @a[tag=!detached] {ns}.temp.classement -= #max {ns}.temp.classement
-scoreboard players operation @a[tag=!detached] {ns}.temp.classement *= #-1 {ns}.data
+scoreboard players operation #max {ns}.temp.classement > @a[tag=!detached,tag=!{ns}.watcher] {ns}.temp.classement
+scoreboard players operation @a[tag=!detached,tag=!{ns}.watcher] {ns}.temp.classement -= #max {ns}.temp.classement
+scoreboard players operation @a[tag=!detached,tag=!{ns}.watcher] {ns}.temp.classement *= #-1 {ns}.data
 
 # Application des changements à droite
-execute as @a[tag=!detached] run scoreboard players operation @s {ns}.temp.sidebar = @s {ns}.temp.classement
+execute as @a[tag=!detached,tag=!{ns}.watcher] run scoreboard players operation @s {ns}.temp.sidebar = @s {ns}.temp.classement
 """)
 
 	# /classement/try
@@ -360,6 +365,7 @@ scoreboard players operation #digit {ns}.data *= #5 {ns}.data
 scoreboard players operation #digit {ns}.data %= #100 {ns}.data
 
 scoreboard players set @s {ns}.alive 2
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/turns/finish
 function {ns}:modes/race/translations/finished
 function {path}/record_save with storage {ns}:main
 execute if score #remaining_time {ns}.data matches 61.. run scoreboard players set #remaining_time {ns}.data 60
@@ -373,7 +379,7 @@ tag @s remove {ns}.temp
 
 # Advancement
 scoreboard players remove @s {ns}.temp.pos_on_last_lap 5
-execute unless score #test_mode {ns}.data matches 1 if score @s {ns}.temp.pv_classement <= @s {ns}.temp.pos_on_last_lap run advancement grant @s only {ns}:visible/20
+execute unless score #test_mode {ns}.data matches 1 unless score #squads {ns}.competitive matches 1 if score @s {ns}.temp.pv_classement <= @s {ns}.temp.pos_on_last_lap run advancement grant @s only {ns}:visible/20
 
 # Clear people the vote items
 clear @a[tag=!detached] warped_fungus_on_a_stick[custom_data~{{{ns}:{{vote:true}}}}]
@@ -388,10 +394,10 @@ function {ns}:maps/load_gamemode
 
 # Summon vehicles or give items depending on the map type
 scoreboard players set #lock_model shopping_kart.data 1
-execute if score #map_type {ns}.data matches 0 as @a[tag=!detached] at @s run function {path}/summon_kart
+execute if score #map_type {ns}.data matches 0 as @a[tag=!detached,tag=!{ns}.watcher] at @s run function {path}/summon_kart
 execute if score #map_type {ns}.data matches 0 run tag @e[tag=shopping_kart.kart] add {ns}.vehicle
-execute if score #map_type {ns}.data matches 1 as @a[tag=!detached] at @s run function {path}/summon_boat
-execute if score #map_type {ns}.data matches 1 as @a[tag=!detached] at @s run tp @n[tag={ns}.vehicle] ~ ~ ~ ~ ~
+execute if score #map_type {ns}.data matches 1 as @a[tag=!detached,tag=!{ns}.watcher] at @s run function {path}/summon_boat
+execute if score #map_type {ns}.data matches 1 as @a[tag=!detached,tag=!{ns}.watcher] at @s run tp @n[tag={ns}.vehicle] ~ ~ ~ ~ ~
 """)
 
 	# /summon_kart and /summon_boat, in the look the player wears from the shop (ShoppingKart's own model trigger is locked above)
@@ -407,7 +413,7 @@ execute if score #map_type {ns}.data matches 1 as @a[tag=!detached] at @s run tp
 	write_function(f"{path}/give_items", f"""
 
 # Set up hotbar inventory
-execute as @a[tag=!detached] at @s run function {ns}:modes/race/advancements/inventory_changed_confirm
+execute as @a[tag=!detached,tag=!{ns}.watcher] at @s run function {ns}:modes/race/advancements/inventory_changed_confirm
 """)
 
 	# /joined
@@ -860,7 +866,7 @@ scoreboard players add #process_end {ns}.data 1
 function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 as @a[team={ns}.temp.1,tag=!detached,scores={{{ns}.alive=2}}] at @s run function {ns}:engine/add_win
-function {ns}:modes/race/translations/process_end
+execute unless score #squads {ns}.competitive matches 1 run function {ns}:modes/race/translations/process_end
 execute if score #process_end {ns}.data matches 1 run scoreboard players reset @a[tag=!detached] {ns}.alive
 execute if score #process_end {ns}.data matches 1 at @n[type=marker,tag={ns}.selected_map] run tag @a[tag=!detached,distance=..100] add {ns}.temp.near_map
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run function {ns}:modes/race/complete
@@ -878,6 +884,7 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 	# /record_save (executed as the finisher, macro: the current map)
 	write_function(f"{path}/record_save", f"""
 execute if score #test_mode {ns}.data matches 1 run return 0
+execute if score #squads {ns}.competitive matches 1 run return 0
 
 # Time of the run in hundredths of a second
 scoreboard players operation #time {ns}.data = #race_seconds {ns}.data
@@ -1006,6 +1013,8 @@ execute if data storage {ns}:main {{map:"boat_race_2"}} run scoreboard players s
 
 # Record of the map
 function {path}/record_tellraw with storage {ns}:main
+
+execute if score #squads {ns}.competitive matches 1 run function {path}/turn/begin
 """)
 
 	# /stop
@@ -1071,6 +1080,8 @@ execute if score #race_seconds {ns}.data matches -7..-1 as @e[tag={ns}.vehicle] 
 execute if score #race_seconds {ns}.data matches ..-8 if score #map_type {ns}.data matches 0 run scoreboard players set @e[tag=shopping_kart.kart] shopping_kart.engine 0
 execute if score #race_seconds {ns}.data matches -7..-1 if score #map_type {ns}.data matches 0 run scoreboard players set @e[tag=shopping_kart.kart,scores={{shopping_kart.engine=200..}}] shopping_kart.engine 200
 execute if score #race_seconds {ns}.data matches 0 as @e[tag={ns}.vehicle] run data modify entity @s NoAI set value 0b
+
+execute if score #squads {ns}.competitive matches 1 run function {path}/turn/tick
 
 # Force riding the kart
 execute as @a[tag=!detached,gamemode=adventure,predicate=!{ns}:has_vehicle] at @s run ride @s mount @n[tag={ns}.vehicle,predicate=!{ns}:has_player_passenger,distance=..100]

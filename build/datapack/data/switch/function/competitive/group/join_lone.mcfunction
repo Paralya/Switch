@@ -6,6 +6,7 @@
 # @within	switch:competitive/group/complete [ as @a[tag=switch.competitive.drawn] ]
 #
 
+execute unless score #lone switch.competitive matches 1.. run return 0
 function switch:competitive/group/count_mine
 execute unless score #members switch.competitive matches 3.. run return fail
 function switch:competitive/group/leave

@@ -25,6 +25,10 @@ scoreboard players reset * switch.competitive.points
 scoreboard players reset * switch.competitive.topaz
 scoreboard players reset * switch.competitive.bought
 scoreboard players reset * switch.competitive.gift
+scoreboard players reset * switch.competitive.won
+scoreboard players reset * switch.competitive.taken
+scoreboard players reset * switch.competitive.converted
+scoreboard players reset * switch.competitive.lost
 scoreboard players reset * switch.competitive.own_curse
 scoreboard players reset * switch.competitive.own_double
 scoreboard players reset * switch.competitive.own_triple
@@ -38,6 +42,7 @@ scoreboard players reset * switch.competitive.own_coup
 scoreboard players reset * switch.competitive.hexed
 scoreboard players reset * switch.competitive.blessed
 scoreboard players reset * switch.competitive.game
+scoreboard players reset * switch.competitive.small
 scoreboard players reset * switch.competitive.ask
 scoreboard players reset * switch.competitive.ask_ticks
 data modify storage switch:competitive refusals set value []

@@ -32,6 +32,8 @@ execute if entity @s[tag=detached,tag=!{ns}.lobby_setup] run function {ns}:playe
 
 	# /signals/joined
 	write_function(f"{path}/signals/joined", f"""
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/turns/rejoin
+
 # Launch joined signal
 data modify storage {ns}:main input set value {{id:""}}
 data modify storage {ns}:main input.id set from storage {ns}:main current_game
@@ -126,6 +128,7 @@ function {ns}:engine/log_message/game_stopped with storage {ns}:main
 data modify storage {ns}:main input set value {{id:""}}
 data modify storage {ns}:main input.id set from storage {ns}:main current_game
 function {ns}:engine/signals/macro_stop with storage {ns}:main input
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/end
 """)
 
 	# /signals/tick

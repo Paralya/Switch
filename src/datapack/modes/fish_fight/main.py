@@ -591,10 +591,9 @@ scoreboard players set #next_role {ns}.data 0
 	# /teams_tp/teams
 	write_function(f"{path}/teams_tp/teams", f"""
 # Répartition en équipes
-scoreboard players add #next_role {ns}.data 1
+function {ns}:modes/_common/next_role {{deal:"equal",roles:2}}
 execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.red @s
 execute if score #next_role {ns}.data matches 2 run team join {ns}.temp.blue @s
-execute if score #next_role {ns}.data matches 2 run scoreboard players set #next_role {ns}.data 0
 """)
 
 	# /teams_tp/tp_give (brace-heavy: plain string)

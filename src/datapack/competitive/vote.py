@@ -102,10 +102,12 @@ execute if score #draws {ns}.competitive matches 1.. run function {path}/draw
 	write_function(f"{path}/take", f"""
 $data modify storage {ns}:main selections append from {store} temp.pool[$(rank)]
 $data remove {store} temp.pool[$(rank)]
+{chr(10).join(f"execute unless score #size {ns}.competitive matches 2.. run data remove storage {ns}:main selections[-1].mention_{lang}" for lang in LANGS)}
 """)
 	write_function(f"{path}/hide_random", "\n".join(line for lang, (name, lore) in RANDOM_LORE.items() for line in (
 		f"data modify storage {ns}:main selections[-1].display_name_{lang} set value " + dumps({"text": name, "color": "yellow"}),
 		f"data modify storage {ns}:main selections[-1].lore_{lang} set value " + dumps(["", {"text": f"[{name}]\n", "color": "yellow"}, {"text": lore}]),
+		f"data remove storage {ns}:main selections[-1].mention_{lang}",
 	)))
 
 
@@ -131,9 +133,10 @@ def write_message() -> None:
 			for kind, text in enumerate(("", anonymous))
 		]
 		for i in range(1, SLOTS + 1):
+			mention: str = dumps({"nbt": f"selections[{i - 1}].mention_{lang}", "storage": f"{ns}:main", "interpret": True, "color": QUIET})
 			lines += [
 				f"execute if data storage {ns}:main selections[{i - 1}] if score #anonymous {ns}.competitive matches {kind} {voted} score @s {ns}.trigger.game_vote matches -{i} "
-				f"run tellraw {reader} [{vote_option(i, lang, voted=voted == 'if', secret=kind == 1)}]"
+				f"run tellraw {reader} [{vote_option(i, lang, voted=voted == 'if', secret=kind == 1)},{mention}]"
 				for kind in (0, 1) for voted in ("unless", "if")
 			]
 	buttons: dict[str, list[object]] = {

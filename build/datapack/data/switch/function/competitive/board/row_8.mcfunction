@@ -16,8 +16,9 @@
 #			color (unknown)
 #			members (unknown)
 #			marks (unknown)
-#			points (unknown)
 #			item (unknown)
+#			group (unknown)
+#			points (unknown)
 #			bar (unknown)
 #			share (unknown)
 #
@@ -36,9 +37,12 @@ execute if score #cells switch.competitive matches 6 run data modify storage swi
 execute if score #cells switch.competitive matches 7 run data modify storage switch:competitive temp merge value {"scale": "0.997", "spaces": "                                                                                                                                                                                     ", "indent": "     ", "drop": "-0.179"}
 function switch:competitive/board/add_name with storage switch:competitive temp.members[0]
 function switch:competitive/board/names_8 with storage switch:competitive temp
-$summon text_display ~9.000 ~-0.425 ~0.03 {Tags:["switch.competitive.board","global.ignore.kill"],alignment:"right",background:0,shadow:true,line_width:2000,brightness:{sky:15,block:15},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[1.7f,1.7f,1.7f],right_rotation:[0f,0f,0f,1f]},text:["",$(marks),{text:"$(points) pts",color:"$(color)",bold:true},"\n                                                                                                          "]}
 $summon item_display ~0.216 ~0.268 ~0.05 {Tags:["switch.competitive.board","global.ignore.kill"],item:$(item),item_display:"fixed",brightness:{sky:15,block:15},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[0.618f,0.618f,0.618f],right_rotation:[0f,0f,0f,1f]}}
 summon block_display ~ ~-0.288 ~-0.03 {Tags:["switch.competitive.board","global.ignore.kill"],block_state:"gray_concrete",brightness:{sky:15,block:15},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[18.000f,0.196f,0.02f]}}
+
+# At the end, the points and the bar show where the points come from
+$execute if score #state switch.competitive matches 3 run return run function switch:competitive/details/score_8 {group:$(group)}
+$summon text_display ~9.000 ~-0.425 ~0.03 {Tags:["switch.competitive.board","global.ignore.kill"],alignment:"right",background:0,shadow:true,line_width:2000,brightness:{sky:15,block:15},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[1.7f,1.7f,1.7f],right_rotation:[0f,0f,0f,1f]},text:["",$(marks),{text:"$(points) pts",color:"$(color)",bold:true},"\n                                                                                                          "]}
 $summon block_display ~ ~-0.288 ~0 {Tags:["switch.competitive.board","global.ignore.kill","switch.competitive.board.bar"],block_state:"$(bar)",brightness:{sky:15,block:15},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[0.01f,0.196f,0.02f]}}
 $scoreboard players set @n[type=block_display,tag=switch.competitive.board.bar] switch.competitive.key $(share)
 

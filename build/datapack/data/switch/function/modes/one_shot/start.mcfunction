@@ -21,7 +21,10 @@ function switch:maps/choose_map_for {id:"one_shot", maps:["friends_pvpbox_hills"
 function switch:modes/one_shot/translations/start
 
 scoreboard objectives add switch.temp.damages dummy
-scoreboard objectives add switch.temp.kills playerKillCount {"text":"[Goal: 18 Kills]","color":"#FFA600"}
+
+scoreboard players set #goal switch.data 18
+execute if score #squads switch.competitive matches 1 run function switch:modes/one_shot/raise_goal
+scoreboard objectives add switch.temp.kills playerKillCount {"text":"[Goal: ","color":"#FFA600","extra":[{"score":{"name":"#goal","objective":"switch.data"}}," Kills]"]}
 scoreboard objectives setdisplay sidebar switch.temp.kills
 
 scoreboard players set #remaining_time switch.data 591

@@ -3,7 +3,7 @@
 #
 # @executed	as @n[tag=switch.coupdetat] & in switch:game
 #
-# @within	switch:competitive/points/begin with storage switch:competitive
+# @within	switch:competitive/points/open_game with storage switch:competitive
 #
 # @args		last (unknown)
 #

@@ -97,6 +97,7 @@ scoreboard objectives add {ns}.temp.cooldown_kill dummy
 data modify storage {ns}:temp castagne set value []
 scoreboard players set #initial_count {ns}.data -1
 execute as @a[tag=!detached] run function {path}/give_items
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/gather
 """)
 
 	# /stop
@@ -113,8 +114,7 @@ scoreboard players add #castagne_ticks {ns}.data 1
 function {ns}:modes/_common/pvp_arena/combat_tick
 
 ## End game
-scoreboard players set #remaining_players {ns}.data 0
-execute store result score #remaining_players {ns}.data if entity @a[tag=!detached,gamemode=survival]
+function {ns}:modes/_common/count_survivors
 execute if score #castagne_seconds {ns}.data matches 1.. if score #remaining_players {ns}.data matches ..1 run function {path}/process_end
 execute if score #remaining_time {ns}.data matches ..0 run function {path}/process_end
 """)

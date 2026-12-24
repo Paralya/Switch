@@ -1,10 +1,12 @@
 
 #> switch:modes/race/advancements/inventory_changed_confirm
 #
-# @executed	as the player & at current position
+# @executed	as @a[tag=switch.next_turn]
 #
-# @within	switch:modes/race/advancements/inventory_changed
-#			switch:modes/race/give_items [ as @a[tag=!detached] & at @s ]
+# @within	switch:modes/race/turn/take
+#			switch:modes/race/turn/take_over
+#			switch:modes/race/advancements/inventory_changed
+#			switch:modes/race/give_items [ as @a[tag=!...] & at @s ]
 #
 
 # Copy for faster nbt check

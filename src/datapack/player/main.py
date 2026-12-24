@@ -119,6 +119,7 @@ give @s oak_sign[item_name={{"text":"Friends Cube - far away"}},block_entity_dat
 
 	# /joined
 	write_function(f"{path}/joined", f"""
+execute unless score #squads {ns}.competitive matches 1 run tag @s remove {ns}.watcher
 # A player who left during a prestige ceremony comes back in the middle of its stage: the rest runs from where they were before it
 execute if entity @s[tag={ns}.prestige.viewer] run return run function {ns}:prestige/ceremony/viewer/rejoin
 

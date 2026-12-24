@@ -11,10 +11,9 @@
 tag @s add switch.temp
 
 # Role selection
-scoreboard players add #next_role switch.data 1
+function switch:modes/_common/next_role {deal:"equal",roles:2}
 execute if score #next_role switch.data matches 1 run team join switch.rush_the_point.red @s
 execute if score #next_role switch.data matches 2 run team join switch.rush_the_point.blue @s
-execute if score #next_role switch.data matches 2 run scoreboard players set #next_role switch.data 0
 
 # Linked marker for offline players
 setblock 0 8 0 yellow_shulker_box

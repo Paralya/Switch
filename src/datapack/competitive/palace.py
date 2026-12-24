@@ -9,6 +9,9 @@ from .texts import ATTACHED, dumps, tell
 ARRIVAL_FLOOR: str = f"0 100 {PALACE_Z + 11}"
 """ A block of the ground, there as soon as the map is. """
 
+FALL_Y: int = 95
+""" Under every floor of the palace, but above the islets around it and the barriers of the border. """
+
 ARRIVAL_AREA: str = f"0 {PALACE_Z + 11} 1 4 under 101 false"
 CROWD_AREA: str = f"0 {PALACE_Z + 6} 1.5 5 under 101 false"
 WIDE_AREA: str = f"0 {PALACE_Z + 4} 1.5 10 under 101 false"

@@ -6,6 +6,12 @@ from ...kits import Kit, KitItem
 from ..emit import write_modes_calls, write_no_drop, write_time_xp_bar
 from .translations import write_translations
 
+# Constants
+GOAL: int = 18
+""" Kills that end the game. """
+MATE_GOAL: int = 6
+""" What each player past the first adds to it when a group counts its kills together. """
+
 
 def write_mode():
 	ns: str = Mem.ctx.project_id
@@ -49,15 +55,23 @@ function {path}/give_items
 scoreboard players add #process_end {ns}.data 1
 function {ns}:modes/_common/process_end/grace
 
-# Reward the player(s) with the most kills (reaching 18 kills ends the game early, on timeout the current leader(s) win)
+# Reward the player(s) with the most kills (reaching #goal kills ends the game early, on timeout the current leader(s) win)
 scoreboard players set #max_kills {ns}.data 0
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] run scoreboard players operation #max_kills {ns}.data > @s {ns}.temp.kills
 execute if score #process_end {ns}.data matches 1 if score #max_kills {ns}.data matches 1.. as @a[tag=!detached] if score @s {ns}.temp.kills = #max_kills {ns}.data at @s run function {ns}:engine/add_win
-function {translations}/process_end
+execute unless score #squads {ns}.competitive matches 1 run function {translations}/process_end
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run gamemode spectator @s
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
+""")
+
+	# /raise_goal
+	write_function(f"{path}/raise_goal", f"""
+scoreboard players set #factor {ns}.data {MATE_GOAL}
+scoreboard players operation #goal {ns}.data = #size {ns}.competitive
+scoreboard players operation #goal {ns}.data *= #factor {ns}.data
+scoreboard players add #goal {ns}.data {GOAL - MATE_GOAL}
 """)
 
 	# /second
@@ -99,7 +113,10 @@ function {ns}:maps/choose_map_for {{id:"one_shot", maps:["friends_pvpbox_hills",
 function {translations}/start
 
 scoreboard objectives add {ns}.temp.damages dummy
-scoreboard objectives add {ns}.temp.kills playerKillCount {{"text":"[Goal: 18 Kills]","color":"gold"}}
+
+scoreboard players set #goal {ns}.data {GOAL}
+execute if score #squads {ns}.competitive matches 1 run function {path}/raise_goal
+scoreboard objectives add {ns}.temp.kills playerKillCount {{"text":"[Goal: ","color":"gold","extra":[{{"score":{{"name":"#goal","objective":"{ns}.data"}}}}," Kills]"]}}
 scoreboard objectives setdisplay sidebar {ns}.temp.kills
 
 scoreboard players set #remaining_time {ns}.data 591
@@ -149,7 +166,7 @@ execute if score #respawn_marker_count {ns}.data matches 9.. run function {path}
 
 
 ## Détection de fin de partie
-execute if score #winner {ns}.data matches 0 if entity @a[tag=!detached,scores={{{ns}.temp.kills=18..}}] run scoreboard players set #winner {ns}.data 1
+execute if score #winner {ns}.data matches 0 as @a[tag=!detached] if score @s {ns}.temp.kills >= #goal {ns}.data run scoreboard players set #winner {ns}.data 1
 execute if score #winner {ns}.data matches 1 run return run function {path}/process_end
 execute if score #remaining_time {ns}.data matches ..0 run function {path}/process_end
 """)

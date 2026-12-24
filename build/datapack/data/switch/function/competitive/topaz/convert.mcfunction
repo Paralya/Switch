@@ -38,6 +38,7 @@ scoreboard players set #converted switch.competitive 0
 function switch:competitive/topaz/convert_point
 
 $scoreboard players operation #group_$(group) switch.competitive.points += #converted switch.competitive
+$scoreboard players operation #group_$(group) switch.competitive.converted = #converted switch.competitive
 $scoreboard players operation #group_$(group) switch.competitive.topaz = #topaz switch.competitive
 $scoreboard players operation #group_$(group) switch.competitive.bought = #bought switch.competitive
 data modify storage switch:competitive temp.unit set value "points"

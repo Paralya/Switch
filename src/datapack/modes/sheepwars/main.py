@@ -273,10 +273,9 @@ scoreboard objectives remove {ns}.temp.killed_sheep
 	# /team_and_give (brace-heavy: plain string)
 	write_function(f"{path}/team_and_give", f"""
 # Team selection
-scoreboard players add #next_role {ns}.data 1
+function {ns}:modes/_common/next_role {{deal:"equal",roles:2}}
 execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.red @s
 execute if score #next_role {ns}.data matches 2 run team join {ns}.temp.blue @s
-execute if score #next_role {ns}.data matches 2 run scoreboard players set #next_role {ns}.data 0
 
 # Teleport to team spawn
 execute if data storage {ns}:main {{map:"sheepwars_dirigeables"}} if entity @s[team={ns}.temp.red] run function {ns}:maps/survival/sheepwars_dirigeables/tp_red_player

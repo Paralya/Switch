@@ -75,7 +75,7 @@ execute if score #process_end {ns}.data matches 1 run scoreboard players operati
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] if score #max {ns}.data = @s {ns}.temp.kills run tag @s add {ns}.winner
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached,tag={ns}.winner] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 store result score #remaining_players {ns}.data if entity @a[tag=!detached,tag={ns}.winner]
-function {translations}/process_end
+execute unless score #squads {ns}.competitive matches 1 run function {translations}/process_end
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:utils/classic_death
 execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.winner
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
@@ -152,8 +152,8 @@ scoreboard players reset @a[scores={{{ns}.temp.reload=40..}}] {ns}.temp.reload
 execute as @a[tag=!detached] if items entity @s weapon.offhand *[custom_data~{{grappling_hook:1b}}] run item modify entity @s weapon.offhand {{"type":"minecraft:set_components","components":{{"minecraft:charged_projectiles":[{{"id":"minecraft:arrow"}}]}}}}
 execute as @a[tag=!detached] if items entity @s weapon.mainhand *[custom_data~{{grappling_hook:1b}}] run item modify entity @s weapon.mainhand {{"type":"minecraft:set_components","components":{{"minecraft:charged_projectiles":[{{"id":"minecraft:arrow"}}]}}}}
 
-# Advancement
-execute unless score #test_mode {ns}.data matches 1 run advancement grant @a[scores={{{ns}.temp.kills=10..}}] only {ns}:visible/67
+# Advancement, for the kills of a single player
+execute unless score #test_mode {ns}.data matches 1 unless score #squads {ns}.competitive matches 1 run advancement grant @a[scores={{{ns}.temp.kills=10..}}] only {ns}:visible/67
 
 ## End game
 execute if score #remaining_time {ns}.data matches ..0 run function {ns}:modes/thunder_spear/process_end

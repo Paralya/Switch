@@ -7,7 +7,7 @@ from stewbeet import Mem, write_function
 
 from .definitions import AUTO, PALACE, PALACE_Z, PODIUM, PODIUM_SPOTS, PODIUM_Z, Trigger
 from .groups import GROUP_SCORES
-from .palace import ARRIVAL_FLOOR, LOADED_AREAS
+from .palace import ARRIVAL_FLOOR, FALL_Y, LOADED_AREAS
 from .texts import ATTACHED, chat_button, points_unit, tell, unit
 
 # Constants
@@ -53,6 +53,7 @@ data modify storage {ns}:competitive members set value []
 scoreboard players reset * {ns}.competitive.group
 {chr(10).join(f"scoreboard players reset * {ns}.competitive.{name}" for name in GROUP_SCORES)}
 scoreboard players reset * {ns}.competitive.game
+scoreboard players reset * {ns}.competitive.small
 scoreboard players reset * {ns}.competitive.ask
 scoreboard players reset * {ns}.competitive.ask_ticks
 data modify storage {ns}:competitive refusals set value []
@@ -108,7 +109,7 @@ def write_hooks() -> None:
 	path: str = f"{ns}:competitive"
 	write_function(f"{path}/tick", f"""
 execute if score #finale_active {ns}.data matches 1 run function {path}/ceremony/main
-execute in {ns}:game as @a[tag=!detached,gamemode=adventure,x=-300,y=-64,z={PALACE_Z - 300},dx=600,dy=70,dz=600] run function {path}/to_arrival
+execute in {ns}:game as @a[tag=!detached,gamemode=adventure,x=-300,y=-64,z={PALACE_Z - 300},dx=600,dy={FALL_Y + 63},dz=600] run function {path}/to_arrival
 execute if score #state {ns}.competitive matches 1 run function {path}/banners/tick
 execute if score #state {ns}.competitive matches 1 as @a[tag=!detached,scores={{{ns}.competitive.ask_ticks=1..}}] run function {path}/request/wait
 execute if score #state {ns}.competitive matches 2 if score #engine_state {ns}.data matches 2 run function {path}/vote/tick
@@ -210,7 +211,9 @@ function {path}/ceremony/start
 	write_function(f"{path}/results", f"""
 function {path}/gather
 scoreboard players set #hidden {ns}.competitive 0
+function {path}/details/measure
 function {path}/board/build
+function {path}/details/start
 
 {chr(10).join(f"execute as @a[tag=!detached,scores={{{ns}.competitive.place={place}}}] in {ns}:game run function {path}/podium_{place}" for place in range(1, len(PODIUM) + 1))}
 title {ATTACHED} times 10 100 20
@@ -249,6 +252,7 @@ execute if score @s {ns}.competitive.place matches 1 run data modify storage {ns
 	"@s", ["Votre groupe finit ", rank, nth, " avec ", points, " ", unit()],
 	["Your group finishes ", {"text": "#", "color": "gold"}, rank, " with ", points, " ", unit()],
 )}
+function {path}/details/tell with storage {ns}:competitive temp
 """)
 
 	write_function(f"{path}/ask_last_game", f"""

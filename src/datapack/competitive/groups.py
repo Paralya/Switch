@@ -12,8 +12,11 @@ from .objects.definitions import OBJECT_SCORES
 from .texts import HEAD, LANGS, tell
 
 # Constants
-GROUP_SCORES: tuple[str, ...] = ("points", "topaz", "bought", "gift", *OBJECT_SCORES)
-""" Scores {ns}.competitive.<name> of #group_<number>, `bought` being how many points came from Topaz and `gift` the Topaz it can still give. """
+GROUP_SCORES: tuple[str, ...] = ("points", "topaz", "bought", "gift", "won", "taken", "converted", "lost", *OBJECT_SCORES)
+""" Scores {ns}.competitive.<name> of #group_<number>. `gift` is the Topaz it can still give, and `bought` how many points came from Topaz.
+
+Of its points, `won` come from games, `taken` from other groups and `converted` from the Topaz left at the end. `lost` are the ones it had and lost.
+"""
 
 
 # Functions
@@ -122,7 +125,7 @@ execute if score #size {ns}.competitive matches 2.. as @a[tag=!detached,sort=ran
 # Groups of three or more: the last player drawn may be alone, and takes a player from another drawn group
 scoreboard players set #lone {ns}.competitive 0
 execute if score #size {ns}.competitive matches 3.. as @a[tag={ns}.competitive.drawn] run function {path}/find_lone
-execute if score #lone {ns}.competitive matches 1.. as @a[tag={ns}.competitive.drawn] if score #lone {ns}.competitive matches 1.. run function {path}/join_lone
+execute if score #lone {ns}.competitive matches 1.. as @a[tag={ns}.competitive.drawn] run function {path}/join_lone
 tag @a remove {ns}.competitive.drawn
 function {path}/name_after_players
 """)
@@ -152,6 +155,7 @@ function {path}/count_mine
 execute if score #members {ns}.competitive matches 1 run scoreboard players operation #lone {ns}.competitive = #group {ns}.competitive
 """)
 	write_function(f"{path}/join_lone", f"""
+execute unless score #lone {ns}.competitive matches 1.. run return 0
 function {path}/count_mine
 execute unless score #members {ns}.competitive matches 3.. run return fail
 function {path}/leave

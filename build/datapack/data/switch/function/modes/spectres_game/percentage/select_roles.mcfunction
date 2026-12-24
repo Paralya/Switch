@@ -15,8 +15,9 @@ execute store result score #spectre_to_choose switch.data if entity @a[team=swit
 scoreboard players add #spectre_to_choose switch.data 2
 scoreboard players operation #spectre_to_choose switch.data /= #3 switch.data
 
-# Choose all spectres
-execute if score #spectre_to_choose switch.data matches 1.. run function switch:modes/spectres_game/percentage/choose_spectre
+# Choose all spectres, whole groups in a competitive session
+execute if score #state switch.competitive matches 2 as @a[tag=!detached] run function switch:modes/spectres_game/percentage/follow_group
+execute unless score #state switch.competitive matches 2 if score #spectre_to_choose switch.data matches 1.. run function switch:modes/spectres_game/percentage/choose_spectre
 
 # Probabilities
 scoreboard players add @a[team=switch.temp.visible] switch.games_not_being_spectre 1

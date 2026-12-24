@@ -10,6 +10,8 @@
 #
 
 tag @s remove switch.place_pillar
+tag @s remove switch.next_pillar
 $execute positioned ^ ^ ^$(distance_to_center) align xyz run tp @s ~0.5 ~0.5 ~0.5 ~180 0
 execute at @s run summon item_display ~ ~ ~ {Tags:["switch.pillars_of_fortune"]}
+function switch:modes/pillars_of_fortune/choose_next
 

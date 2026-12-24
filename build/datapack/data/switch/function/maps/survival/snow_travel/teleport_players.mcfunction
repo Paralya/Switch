@@ -1,9 +1,9 @@
 
 #> switch:maps/survival/snow_travel/teleport_players
 #
-# @executed	as @a[tag=!detached,sort=random]
+# @executed	as @a[tag=!...,sort=random]
 #
-# @within	switch:maps/survival/snow_travel/main [ as @a[tag=!detached,sort=random] ]
+# @within	switch:maps/survival/snow_travel/main [ as @a[tag=!...,sort=random] ]
 #
 
 execute if score #count switch.data matches 0 in switch:game positioned -5937.0 136.69 -3958.5 run tp @s ~-0 ~ ~0 270 0

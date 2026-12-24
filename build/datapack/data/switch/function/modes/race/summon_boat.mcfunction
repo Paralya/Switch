@@ -1,9 +1,10 @@
 
 #> switch:modes/race/summon_boat
 #
-# @executed	as @a[tag=!detached] & at @s
+# @executed	at @s
 #
-# @within	switch:modes/race/give_items [ as @a[tag=!detached] & at @s ]
+# @within	switch:modes/race/turn/take_over [ at @s ]
+#			switch:modes/race/give_items [ as @a[tag=!...] & at @s ]
 #
 
 execute if score @s switch.race.boat matches ..0 run summon bamboo_chest_raft ~ ~ ~ {Tags:["switch.vehicle"]}

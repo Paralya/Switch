@@ -148,7 +148,7 @@ scoreboard objectives remove {ns}.temp.killed_yellow
 	# /team_and_give
 	write_function(f"{path}/team_and_give", f"""
 # Team selection
-scoreboard players add #next_role {ns}.data 1
+function {ns}:modes/_common/next_role {{deal:"equal",roles:4}}
 execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.red @s
 execute if score #next_role {ns}.data matches 2 run team join {ns}.temp.blue @s
 execute if score #next_role {ns}.data matches 3 run team join {ns}.temp.green @s
@@ -157,7 +157,6 @@ execute if score #next_role {ns}.data matches 1 run scoreboard players add #tota
 execute if score #next_role {ns}.data matches 2 run scoreboard players add #total {ns}.temp.killed_blue 1
 execute if score #next_role {ns}.data matches 3 run scoreboard players add #total {ns}.temp.killed_green 1
 execute if score #next_role {ns}.data matches 4 run scoreboard players add #total {ns}.temp.killed_yellow 1
-execute if score #next_role {ns}.data matches 4 run scoreboard players set #next_role {ns}.data 0
 
 # Teleport to team spawn
 execute if data storage {ns}:main {{map:"layers_4_teams"}} if entity @s[team={ns}.temp.red] run tp @s -5973 158.69 8017 32.5 0

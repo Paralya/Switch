@@ -1,9 +1,9 @@
 
 #> switch:maps/survival/dk_mountain/teleport_players
 #
-# @executed	as @a[tag=!detached,sort=random]
+# @executed	as @a[tag=!...,sort=random]
 #
-# @within	switch:maps/survival/dk_mountain/main [ as @a[tag=!detached,sort=random] ]
+# @within	switch:maps/survival/dk_mountain/main [ as @a[tag=!...,sort=random] ]
 #
 
 execute if score #count switch.data matches 0 in switch:game positioned 6507.5 107.69 -4822.5 run tp @s ~-0 ~ ~0 270 0

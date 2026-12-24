@@ -12,6 +12,10 @@ $scoreboard players reset #group_$(group) switch.competitive.points
 $scoreboard players reset #group_$(group) switch.competitive.topaz
 $scoreboard players reset #group_$(group) switch.competitive.bought
 $scoreboard players reset #group_$(group) switch.competitive.gift
+$scoreboard players reset #group_$(group) switch.competitive.won
+$scoreboard players reset #group_$(group) switch.competitive.taken
+$scoreboard players reset #group_$(group) switch.competitive.converted
+$scoreboard players reset #group_$(group) switch.competitive.lost
 $scoreboard players reset #group_$(group) switch.competitive.own_curse
 $scoreboard players reset #group_$(group) switch.competitive.own_double
 $scoreboard players reset #group_$(group) switch.competitive.own_triple

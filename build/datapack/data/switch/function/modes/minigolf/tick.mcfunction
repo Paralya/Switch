@@ -17,6 +17,9 @@ execute as @a[scores={switch.alive=1},predicate=golf_ball:has_vehicle] at @s if 
 execute as @a[scores={switch.alive=1},predicate=golf_ball:has_vehicle] at @s if block ~ ~-3 ~ barrier run tag @s add switch.in_hole
 execute as @a[scores={switch.alive=1},predicate=golf_ball:has_vehicle] at @s if block ~ ~-4 ~ barrier run tag @s add switch.in_hole
 
+# In a competitive session played in groups, a teammate plays the next shot
+execute if score #squads switch.competitive matches 1 run function switch:modes/minigolf/turn/tick
+
 # Check if some players lost their ball (finished or give up)
 execute as @a[scores={switch.alive=1},predicate=!golf_ball:has_vehicle] at @s run function switch:modes/minigolf/check_lost_ball
 

@@ -10,6 +10,7 @@ from ..modes.catalogue import MODES
 from ..modes.definitions import mode_entry, variant_entry
 from ..modes.spec import ModeSpec
 from .scoring import RULE_OF_MODE
+from .squads.definitions import MENTION, SQUAD_GAMES
 
 
 # Classes
@@ -232,6 +233,7 @@ def session_entries() -> list[JsonDict]:
 			"key": key,
 			**{field: base[field] for field in ("id", "variant", "name_fr", "lore_fr", "lore_en", "index") if field in base},
 			**{f"display_name_{lang}": {"text": name, "color": "yellow"} for lang, name in names.items()},
+			**({f"mention_{lang}": text for lang, text in MENTION.items()} if mode.id in SQUAD_GAMES else {}),
 			"min_players": mode.min_players,
 			"max_players": NO_LIMIT if mode.max_players is None else mode.max_players,
 			"rule": RULE_OF_MODE[mode.id],

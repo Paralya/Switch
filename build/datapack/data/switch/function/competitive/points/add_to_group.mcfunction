@@ -9,4 +9,5 @@
 #
 
 $scoreboard players operation #group_$(group) switch.competitive.points += @s switch.competitive.earned
+$scoreboard players operation #group_$(group) switch.competitive.won += @s switch.competitive.earned
 

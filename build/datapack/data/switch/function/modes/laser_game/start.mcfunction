@@ -22,7 +22,7 @@ scoreboard players set #do_spreadplayers switch.data 0
 function switch:maps/choose_map_for {id:"laser_game", maps:["laser_game"]}
 
 # Teleport players to their team spawn
-scoreboard players set #team_boolean switch.data 0
+scoreboard players set #next_role switch.data 0
 execute as @a[tag=!detached,sort=random] run function switch:modes/laser_game/teleport_players
 
 scoreboard objectives add switch.temp.individual_points dummy {"text":"Individual Points","color":"#FFE60A"}

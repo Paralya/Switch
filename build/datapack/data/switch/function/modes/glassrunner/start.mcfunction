@@ -21,7 +21,7 @@ function switch:utils/set_dynamic_time
 
 ## Téléportation des joueurs dans quatres coins + give d'items
 function switch:maps/choose_map_for {id:"glassrunner", maps:["glassrunner"]}
-scoreboard players set #count switch.data 0
+scoreboard players set #next_role switch.data 0
 execute as @a[tag=!detached,sort=random] at @s run function switch:modes/glassrunner/start/team
 execute as @a[tag=!detached] at @s run function switch:modes/glassrunner/death/death
 

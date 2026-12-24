@@ -120,6 +120,7 @@ scoreboard players set #converted {ns}.competitive 0
 function {path}/convert_point
 
 $scoreboard players operation #group_$(group) {ns}.competitive.points += #converted {ns}.competitive
+$scoreboard players operation #group_$(group) {ns}.competitive.converted = #converted {ns}.competitive
 $scoreboard players operation #group_$(group) {ns}.competitive.topaz = #topaz {ns}.competitive
 $scoreboard players operation #group_$(group) {ns}.competitive.bought = #bought {ns}.competitive
 {points_unit(f"#converted {ns}.competitive")}

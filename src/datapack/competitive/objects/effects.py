@@ -78,7 +78,7 @@ def write_settle() -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive/objects"
 	outcome: str = f"{ns}.competitive.outcome"
-	hexed, blessed, points = (f"#group_$(group) {ns}.competitive.{name}" for name in ("hexed", "blessed", "points"))
+	hexed, blessed, points, lost = (f"#group_$(group) {ns}.competitive.{name}" for name in ("hexed", "blessed", "points", "lost"))
 	hex_result: str = f"scoreboard players set #hex_result_$(group) {ns}.competitive"
 	write_function(f"{path}/settle", "\n".join(
 		f"execute if entity @a[tag={ns}.competitive.player,scores={{{ns}.competitive.group={group}}}] run function {path}/settle_group {{group:{group}}}"
@@ -97,8 +97,10 @@ $execute if score #group_$(group) {outcome} matches {HELD} run return run {hex_r
 
 # The board has no room below 0
 ${hex_result} {HURT}
+$scoreboard players operation {lost} += {points}
 $scoreboard players remove {points} {HEX_POINTS}
 $execute if score {points} matches ..-1 run scoreboard players set {points} 0
+$scoreboard players operation {lost} -= {points}
 """)
 
 

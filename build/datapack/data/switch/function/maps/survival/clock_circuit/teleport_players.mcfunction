@@ -1,9 +1,9 @@
 
 #> switch:maps/survival/clock_circuit/teleport_players
 #
-# @executed	as @a[tag=!detached,sort=random]
+# @executed	as @a[tag=!...,sort=random]
 #
-# @within	switch:maps/survival/clock_circuit/main [ as @a[tag=!detached,sort=random] ]
+# @within	switch:maps/survival/clock_circuit/main [ as @a[tag=!...,sort=random] ]
 #
 
 execute if score #count switch.data matches 0 in switch:game positioned 6128.0 143.69 -4983.0 run tp @s ~0 ~ ~-0 90 0

@@ -8,6 +8,8 @@
 #
 
 scoreboard players add #ring switch.data 1
+scoreboard players operation #last_angle switch.data = #start switch.data
+scoreboard players operation #last_angle switch.data -= #step switch.data
 scoreboard players operation #weight switch.data = #rings switch.data
 scoreboard players set #factor switch.data 2
 scoreboard players operation #weight switch.data *= #factor switch.data
@@ -35,6 +37,9 @@ scoreboard players operation #start switch.data /= #factor switch.data
 scoreboard players operation #parity switch.data = #ring switch.data
 scoreboard players operation #parity switch.data %= #factor switch.data
 execute if score #parity switch.data matches 1 run scoreboard players set #start switch.data 0
+
+# In a game played in groups, a ring starts next to the last player of the ring before, who may be a teammate
+execute if score #squads switch.competitive matches 1 if score #ring switch.data matches 2.. run scoreboard players operation #start switch.data += #last_angle switch.data
 
 data modify storage switch:temp input set value {angle_difference:0.0f,distance_to_center:0.0f,start_angle:0.0f}
 execute store result storage switch:temp input.angle_difference float 0.001 run scoreboard players get #step switch.data

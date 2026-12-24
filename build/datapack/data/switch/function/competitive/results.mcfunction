@@ -11,7 +11,9 @@
 
 function switch:competitive/gather
 scoreboard players set #hidden switch.competitive 0
+function switch:competitive/details/measure
 function switch:competitive/board/build
+function switch:competitive/details/start
 
 execute as @a[tag=!detached,scores={switch.competitive.place=1}] in switch:game run function switch:competitive/podium_1
 execute as @a[tag=!detached,scores={switch.competitive.place=2}] in switch:game run function switch:competitive/podium_2

@@ -91,10 +91,12 @@ effect clear @s
 clear @s
 """)
 
-	# /define_color
+	# /define_color (the first player of a group chooses for all of them in a game a competitive session plays in groups)
 	write_function(f"{path}/define_color", f"""
+execute if score @s {ns}.temp.color matches 0.. run return 0
 scoreboard players operation @s {ns}.temp.color = #position {ns}.data
 scoreboard players add #position {ns}.data 1
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/copy {{objective:"{ns}.temp.color"}}
 """)
 
 	# /explode_marker

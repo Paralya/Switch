@@ -440,10 +440,9 @@ tag @s add {ns}.to_tp
 tag @s add {ns}.temp
 
 # Role selection
-scoreboard players add #next_role {ns}.data 1
+function {ns}:modes/_common/next_role {{deal:"equal",roles:2}}
 execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.red @s
 execute if score #next_role {ns}.data matches 2 run team join {ns}.temp.blue @s
-execute if score #next_role {ns}.data matches 2 run scoreboard players set #next_role {ns}.data 0
 
 # Linked marker for offline players
 setblock 0 6 0 yellow_shulker_box

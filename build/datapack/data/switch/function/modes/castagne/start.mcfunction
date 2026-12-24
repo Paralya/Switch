@@ -29,4 +29,5 @@ scoreboard objectives add switch.temp.cooldown_kill dummy
 data modify storage switch:temp castagne set value []
 scoreboard players set #initial_count switch.data -1
 execute as @a[tag=!detached] run function switch:modes/castagne/give_items
+execute if score #squads switch.competitive matches 1 run function switch:competitive/squads/gather
 

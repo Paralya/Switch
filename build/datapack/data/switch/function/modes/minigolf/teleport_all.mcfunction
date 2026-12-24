@@ -20,11 +20,11 @@ execute if data storage switch:main {map:"gg_end_1"} run tp @a[tag=!detached] 10
 execute if data storage switch:main {map:"gg_chamber"} run tp @a[tag=!detached] 10070 109 8120 160 0
 
 execute if score #summon_balls switch.data matches 1 run scoreboard players reset * golf_ball.shots
-execute if score #summon_balls switch.data matches 1 as @a[tag=!detached] at @s run function golf_ball:summon
+execute if score #summon_balls switch.data matches 1 as @a[tag=!detached,tag=!switch.watcher] at @s run function golf_ball:summon
 execute if score #summon_balls switch.data matches 1 run scoreboard players set @a[tag=!detached] golf_ball.cooldown 50
 execute if score #summon_balls switch.data matches 1 run scoreboard players set @a[tag=!detached] golf_ball.shots 0
 execute if score #summon_balls switch.data matches 1 run scoreboard objectives setdisplay sidebar golf_ball.shots
-execute if score #summon_balls switch.data matches 1 run scoreboard players set @a[tag=!detached] switch.alive 1
-execute if score #summon_balls switch.data matches 1 as @a[tag=!detached] run gamemode adventure @s
+execute if score #summon_balls switch.data matches 1 run scoreboard players set @a[tag=!detached,tag=!switch.watcher] switch.alive 1
+execute if score #summon_balls switch.data matches 1 as @a[tag=!detached,tag=!switch.watcher] run gamemode adventure @s
 scoreboard players set #summon_balls switch.data 0
 

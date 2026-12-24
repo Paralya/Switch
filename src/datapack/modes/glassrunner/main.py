@@ -88,7 +88,7 @@ function {ns}:utils/set_dynamic_time
 
 ## Téléportation des joueurs dans quatres coins + give d'items
 function {ns}:maps/choose_map_for {{id:"glassrunner", maps:["glassrunner"]}}
-scoreboard players set #count {ns}.data 0
+scoreboard players set #next_role {ns}.data 0
 execute as @a[tag=!detached,sort=random] at @s run function {ns}:modes/glassrunner/start/team
 execute as @a[tag=!detached] at @s run function {ns}:modes/glassrunner/death/death
 
@@ -328,13 +328,11 @@ fill ~ ~-2 ~-1 ~ ~-2 ~1 light_blue_stained_glass replace blue_stained_glass
 
 	# /start/team
 	write_function(f"{path}/start/team", f"""
-execute if score #count {ns}.data matches 0 run team join {ns}.glassrunner.red @s
-execute if score #count {ns}.data matches 1 run team join {ns}.glassrunner.blue @s
+function {ns}:modes/_common/next_role {{deal:"equal",roles:2}}
+execute if score #next_role {ns}.data matches 1 run team join {ns}.glassrunner.red @s
+execute if score #next_role {ns}.data matches 2 run team join {ns}.glassrunner.blue @s
 
 function {ns}:modes/glassrunner/death/death
-
-scoreboard players add #count {ns}.data 1
-scoreboard players operation #count {ns}.data %= #2 {ns}.data
 """)
 
 	# /apocalypse/end

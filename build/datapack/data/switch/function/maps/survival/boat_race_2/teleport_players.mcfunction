@@ -1,9 +1,9 @@
 
 #> switch:maps/survival/boat_race_2/teleport_players
 #
-# @executed	as @a[tag=!detached,sort=random]
+# @executed	as @a[tag=!...,sort=random]
 #
-# @within	switch:maps/survival/boat_race_2/main [ as @a[tag=!detached,sort=random] ]
+# @within	switch:maps/survival/boat_race_2/main [ as @a[tag=!...,sort=random] ]
 #
 
 execute if score #count switch.data matches 0 in switch:game positioned -7930.5 159 -5908.5 run tp @s ~0 ~ ~0 180 0

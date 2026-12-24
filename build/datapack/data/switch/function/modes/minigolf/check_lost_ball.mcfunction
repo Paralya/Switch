@@ -22,7 +22,8 @@ execute if block ~ ~-3 ~ barrier run scoreboard players set #finished switch.dat
 execute if block ~ ~-4 ~ barrier run scoreboard players set #finished switch.data 1
 tag @s remove switch.in_hole
 execute if score #finished switch.data matches 1 run scoreboard players operation @s switch.alive = #minigolf_seconds switch.data
-execute unless score #test_mode switch.data matches 1 if score #finished switch.data matches 1 if score @s golf_ball.shots matches ..5 run advancement grant @s only switch:visible/48
+execute if score #squads switch.competitive matches 1 run function switch:competitive/squads/turns/finish
+execute unless score #test_mode switch.data matches 1 unless score #squads switch.competitive matches 1 if score #finished switch.data matches 1 if score @s golf_ball.shots matches ..5 run advancement grant @s only switch:visible/48
 
 # Gave up
 function switch:modes/minigolf/translations/check_lost_ball

@@ -241,13 +241,10 @@ data modify entity @s data.Inventory set from storage {ns}:main Inventory
 
 	# /roles/main
 	write_function(f"{path}/roles/main", f"""
-# Role selection (1/4 kings)
-scoreboard players add #next_role {ns}.data 1
+# Role selection (1/5 kings)
+function {ns}:modes/_common/next_role {{deal:"small",roles:5}}
 execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.king @s
-execute if score #next_role {ns}.data matches 2..5 run team join {ns}.temp.civil @s
-execute if score #next_role {ns}.data matches 6 run team join {ns}.temp.king @s
-execute if score #next_role {ns}.data matches 7..10 run team join {ns}.temp.civil @s
-execute if score #next_role {ns}.data matches 10.. run scoreboard players set #next_role {ns}.data 0
+execute if score #next_role {ns}.data matches 2.. run team join {ns}.temp.civil @s
 
 # Linked marker for offline players
 setblock 0 3 0 yellow_shulker_box

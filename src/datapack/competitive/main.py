@@ -8,9 +8,11 @@ from stewbeet import JsonDict, Mem, write_function
 from .auction.main import write_auction
 from .banners import write_banners
 from .board import write_board
+from .camps import write_camps
 from .ceremony.main import write_ceremony
 from .config import write_config
 from .definitions import SETTINGS, Trigger, session_entries
+from .details import write_details
 from .groups import GROUP_SCORES, write_groups
 from .history import write_history
 from .limits import write_limits
@@ -24,6 +26,7 @@ from .reveal.main import write_reveal
 from .session import write_session
 from .shop.main import write_shop
 from .signs import write_signs
+from .squads.main import write_squads
 from .stalls.main import write_stalls
 from .stalls.targets import places
 from .texts import dumps, write_dialog_show
@@ -32,8 +35,9 @@ from .vote import write_vote
 
 # Constants
 OBJECTIVES: tuple[str, ...] = (
-	*GROUP_SCORES, "group", "ask", "ask_ticks", "clicked", "game", "kills", "out", "key", "rank", "earned", "outcome", "place",
-	"extra", "cursed", "tally", "orb_age", "orb_slot", "orb_lane", "orb_tip", "orb_votes", "hold", "note", "looked_at", "at_stall", *(f"seen_{good.key}" for good in GOODS),
+	*GROUP_SCORES, "group", "ask", "ask_ticks", "clicked", "game", "camp", "present", "small", "shared", "turns", "kills", "out", "key", "rank", "earned", "outcome", "place",
+	"extra", "cursed", "purchased", "tally", "orb_age", "orb_slot", "orb_lane", "orb_tip", "orb_votes", "hold", "note", "looked_at", "at_stall", *(f"seen_{good.key}" for good in GOODS),
+	*(f"boat_{name}_{axis}" for name in ("place", "speed", "given") for axis in ("x", "z")),
 )
 """ Scores {ns}.competitive.<name>, on top of the globals of {ns}.competitive. """
 
@@ -56,6 +60,8 @@ def main() -> None:
 	write_vote()
 	write_reveal()
 	write_map_choice()
+	write_camps()
+	write_squads()
 	write_points()
 	write_topaz()
 	write_shop()
@@ -64,6 +70,7 @@ def main() -> None:
 	write_history()
 	write_auction()
 	write_board()
+	write_details()
 	write_ceremony()
 
 

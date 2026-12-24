@@ -9,6 +9,7 @@
 #
 
 execute if score #test_mode switch.data matches 1 run return 0
+execute if score #squads switch.competitive matches 1 run return 0
 
 # Time of the run in hundredths of a second
 scoreboard players operation #time switch.data = #race_seconds switch.data

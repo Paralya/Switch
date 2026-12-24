@@ -103,12 +103,11 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 	write_function(f"{path}/roles", f"""
 # Role selection (1/4 shooters)
 scoreboard players add #next_player_id {ns}.data 1
-scoreboard players add #next_role {ns}.data 1
+function {ns}:modes/_common/next_role {{deal:"small",roles:4}}
 execute if score #next_role {ns}.data matches 1 run tp @s 10034 124 -9981 0 0
 execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.shooters @s
 execute if score #next_role {ns}.data matches 2.. run tp @s 10057 119 -9956 0 0
 execute if score #next_role {ns}.data matches 2.. run team join {ns}.temp.gays @s
-execute if score #next_role {ns}.data matches 4.. run scoreboard players set #next_role {ns}.data 0
 """)
 
 	# /second

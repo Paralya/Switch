@@ -11,7 +11,7 @@ function switch:modes/_common/process_end/grace
 
 execute if score #process_end switch.data matches 1 if score #remaining_players switch.data matches 1 store result score #health switch.data run data get entity @r[gamemode=survival] Health
 execute if score #process_end switch.data matches 1 if score #remaining_players switch.data matches 1 as @a[tag=!detached,gamemode=survival] at @s run function switch:engine/add_win
-function switch:translations/common/process_end_winner_health
+execute unless score #squads switch.competitive matches 1 run function switch:translations/common/process_end_winner_health
 execute if score #process_end switch.data = #end_at switch.data as @a[tag=!detached] run function switch:utils/to_spectator
 execute if score #process_end switch.data = #end_at switch.data as @a[tag=!detached] run function switch:player/trigger/rating/print_current_game
 

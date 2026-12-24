@@ -12,6 +12,10 @@ $scoreboard players set #group_$(group) switch.competitive.points 0
 $scoreboard players set #group_$(group) switch.competitive.topaz 0
 $scoreboard players set #group_$(group) switch.competitive.bought 0
 $scoreboard players set #group_$(group) switch.competitive.gift 0
+$scoreboard players set #group_$(group) switch.competitive.won 0
+$scoreboard players set #group_$(group) switch.competitive.taken 0
+$scoreboard players set #group_$(group) switch.competitive.converted 0
+$scoreboard players set #group_$(group) switch.competitive.lost 0
 $scoreboard players set #group_$(group) switch.competitive.own_curse 0
 $scoreboard players set #group_$(group) switch.competitive.own_double 0
 $scoreboard players set #group_$(group) switch.competitive.own_triple 0

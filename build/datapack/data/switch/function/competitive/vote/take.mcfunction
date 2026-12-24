@@ -10,4 +10,6 @@
 
 $data modify storage switch:main selections append from storage switch:competitive temp.pool[$(rank)]
 $data remove storage switch:competitive temp.pool[$(rank)]
+execute unless score #size switch.competitive matches 2.. run data remove storage switch:main selections[-1].mention_fr
+execute unless score #size switch.competitive matches 2.. run data remove storage switch:main selections[-1].mention_en
 

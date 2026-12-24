@@ -26,14 +26,22 @@ function {path}/place_rings
 	# /place_one (macro: distance_to_center)
 	write_function(f"{path}/place_one", f"""
 tag @s remove {ns}.place_pillar
+tag @s remove {ns}.next_pillar
 $execute positioned ^ ^ ^$(distance_to_center) align xyz run tp @s ~0.5 ~0.5 ~0.5 ~180 0
 execute at @s run summon item_display ~ ~ ~ {{Tags:["{ns}.pillars_of_fortune"]}}
+function {path}/choose_next
+""")
+
+	# /choose_next (tags the player of the next pillar: a teammate first in a game a competitive session plays in groups)
+	write_function(f"{path}/choose_next", f"""
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/pick_mate {{from:"{ns}.place_pillar",tag:"{ns}.next_pillar"}}
+execute unless entity @e[tag={ns}.next_pillar] run tag @e[tag={ns}.place_pillar,sort=random,limit=1] add {ns}.next_pillar
 """)
 
 	# /place_player (a single circle, every player a step further around it)
 	write_function(f"{path}/place_player", f"""
 function {path}/place_one with storage {ns}:temp input
-$execute rotated ~$(angle_difference) 0 as @e[tag={ns}.place_pillar,sort=random,limit=1] run function {path}/place_player with storage {ns}:temp input
+$execute rotated ~$(angle_difference) 0 as @e[tag={ns}.next_pillar,limit=1] run function {path}/place_player with storage {ns}:temp input
 """)
 
 	# /place_rings (concentric circles around the center, denser toward the edge so the outer players are not the loneliest)
@@ -88,6 +96,8 @@ execute if score #capacity {ns}.data < #needed {ns}.data run function {path}/pla
 	# /place_rings_loop (ring k gets the players between the cumulative weights of rings k-1 and k, so the shares add up to everyone)
 	write_function(f"{path}/place_rings_loop", f"""
 scoreboard players add #ring {ns}.data 1
+scoreboard players operation #last_angle {ns}.data = #start {ns}.data
+scoreboard players operation #last_angle {ns}.data -= #step {ns}.data
 scoreboard players operation #weight {ns}.data = #rings {ns}.data
 scoreboard players set #factor {ns}.data 2
 scoreboard players operation #weight {ns}.data *= #factor {ns}.data
@@ -116,6 +126,9 @@ scoreboard players operation #parity {ns}.data = #ring {ns}.data
 scoreboard players operation #parity {ns}.data %= #factor {ns}.data
 execute if score #parity {ns}.data matches 1 run scoreboard players set #start {ns}.data 0
 
+# In a game played in groups, a ring starts next to the last player of the ring before, who may be a teammate
+execute if score #squads {ns}.competitive matches 1 if score #ring {ns}.data matches 2.. run scoreboard players operation #start {ns}.data += #last_angle {ns}.data
+
 data modify storage {ns}:temp input set value {{angle_difference:0.0f,distance_to_center:0.0f,start_angle:0.0f}}
 execute store result storage {ns}:temp input.angle_difference float 0.001 run scoreboard players get #step {ns}.data
 execute store result storage {ns}:temp input.distance_to_center float 0.001 run scoreboard players get #distance {ns}.data
@@ -127,14 +140,15 @@ execute if score #ring {ns}.data < #rings {ns}.data run function {path}/place_ri
 
 	# /place_ring (macro: start_angle)
 	write_function(f"{path}/place_ring", f"""
-$execute rotated $(start_angle) 0 as @e[tag={ns}.place_pillar,sort=random,limit=1] run function {path}/place_ring_player with storage {ns}:temp input
+execute unless entity @e[tag={ns}.next_pillar] run function {path}/choose_next
+$execute rotated $(start_angle) 0 as @e[tag={ns}.next_pillar,limit=1] run function {path}/place_ring_player with storage {ns}:temp input
 """)
 
 	# /place_ring_player (macro: angle_difference)
 	write_function(f"{path}/place_ring_player", f"""
 function {path}/place_one with storage {ns}:temp input
 scoreboard players remove #ring_left {ns}.data 1
-$execute if score #ring_left {ns}.data matches 1.. rotated ~$(angle_difference) 0 as @e[tag={ns}.place_pillar,sort=random,limit=1] run function {path}/place_ring_player with storage {ns}:temp input
+$execute if score #ring_left {ns}.data matches 1.. rotated ~$(angle_difference) 0 as @e[tag={ns}.next_pillar,limit=1] run function {path}/place_ring_player with storage {ns}:temp input
 """)
 
 	# /process_end
@@ -252,8 +266,7 @@ execute if score #pillars_of_fortune_seconds {ns}.data matches ..0 at @e[tag={ns
 
 
 ## End game
-scoreboard players set #remaining_players {ns}.data 0
-execute store result score #remaining_players {ns}.data if entity @a[tag=!detached,gamemode=survival]
+function {ns}:modes/_common/count_survivors
 execute if score #pillars_of_fortune_seconds {ns}.data matches 1.. if score #remaining_players {ns}.data matches ..1 run function {path}/process_end
 execute if score #remaining_time {ns}.data matches ..0 run function {path}/process_end
 """)

@@ -30,9 +30,10 @@ def write_tracking() -> None:
 	path: str = f"{ns}:competitive/points"
 	out: str = f"{ns}.competitive.out"
 	write_function(f"{path}/begin", f"""
-scoreboard players add #game {ns}.competitive 1
+# A race whose players vote for another map starts again before its end: it is the same game
+execute if score #captured {ns}.competitive matches 1 run function {path}/open_game
 scoreboard players set #captured {ns}.competitive 0
-function {ns}:competitive/history/open_game with storage {ns}:competitive
+scoreboard players set #dealt {ns}.competitive 0
 function {ns}:competitive/clock
 data modify storage {ns}:competitive played_factor set from storage {ns}:competitive factor
 
@@ -44,10 +45,16 @@ function {ns}:utils/set_dynamic_time
 scoreboard players operation @a[tag=!detached] {ns}.competitive.game = #game {ns}.competitive
 scoreboard players set @a[tag=!detached] {out} 0
 execute as @a[tag=!detached] run scoreboard players operation @s {ns}.competitive.kills = @s {ns}.stats.kills
+function {ns}:competitive/squads/begin
+""")
+	write_function(f"{path}/open_game", f"""
+scoreboard players add #game {ns}.competitive 1
+function {ns}:competitive/history/open_game with storage {ns}:competitive
 """)
 	write_function(f"{path}/tick", f"""
 execute if score #captured {ns}.competitive matches 1 run return 0
 execute if score #process_end {ns}.data matches 1.. run return run function {path}/capture
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/tick
 
 # {out} is the tick a player last became a spectator, 0 while they play: the intro and a lost life make them one for a while.
 # In MLG à Coudre everyone but the jumper is a spectator, so only the lives count
@@ -121,7 +128,9 @@ scoreboard players operation @s {earned} /= #divisor {ns}.competitive
 scoreboard players operation @s {ns}.competitive.points += @s {earned}
 function {path}/add_to_group with {store} temp
 """)
-	write_function(f"{path}/add_to_group", f"$scoreboard players operation #group_$(group) {ns}.competitive.points += @s {earned}")
+	write_function(f"{path}/add_to_group", "\n".join(
+		f"$scoreboard players operation #group_$(group) {ns}.competitive.{score} += @s {earned}" for score in ("points", "won")
+	))
 	write_function(f"{path}/read_total", f"$execute store result score #my_total {ns}.competitive run scoreboard players get #group_$(group) {ns}.competitive.points")
 
 
@@ -134,8 +143,10 @@ def write_ranking() -> None:
 	same: str = f"{ns}.competitive.same"
 	write_function(f"{path}/rank", f"""
 tag @a[tag={ns}.competitive.player] add {unranked}
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/keep_captains
 scoreboard players set #rank {ns}.competitive 1
 execute if entity @a[tag={unranked}] run function {path}/rank_next
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/share_places
 """)
 	write_function(f"{path}/rank_next", f"""
 # The players tied for the best key left share this place, and the next one starts after all of them

@@ -16,7 +16,9 @@ scoreboard players operation #stolen switch.competitive < #10 switch.data
 execute if score #stolen switch.competitive matches ..0 run function switch:competitive/objects/notice/penniless
 execute if score #stolen switch.competitive matches ..0 run return run function switch:competitive/objects/main
 $scoreboard players operation #group_$(target) switch.competitive.points -= #stolen switch.competitive
+$scoreboard players operation #group_$(target) switch.competitive.lost += #stolen switch.competitive
 $scoreboard players operation #group_$(group) switch.competitive.points += #stolen switch.competitive
+$scoreboard players operation #group_$(group) switch.competitive.taken += #stolen switch.competitive
 function switch:competitive/objects/read_names with storage switch:competitive temp
 data modify storage switch:competitive temp.deed set value {key:"theft",refund:0b}
 data modify storage switch:competitive temp.deed.fr set from storage switch:competitive temp.aimed.fr

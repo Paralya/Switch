@@ -4,6 +4,7 @@ from stewbeet import Mem, write_function
 
 from ..emit import write_modes_calls, write_time_xp_bar
 from .translations import write_translations
+from .turns import write_turns
 
 
 def write_mode():
@@ -15,6 +16,7 @@ def write_mode():
 	# Write /calls/ and /translations/ functions
 	write_modes_calls(mode, targets={"joined": f"{ns}:utils/classic_death"})
 	write_translations()
+	write_turns()
 
 
 	# /check_lost_ball
@@ -35,7 +37,8 @@ execute if block ~ ~-3 ~ barrier run scoreboard players set #finished {ns}.data 
 execute if block ~ ~-4 ~ barrier run scoreboard players set #finished {ns}.data 1
 tag @s remove {ns}.in_hole
 execute if score #finished {ns}.data matches 1 run scoreboard players operation @s {ns}.alive = #minigolf_seconds {ns}.data
-execute unless score #test_mode {ns}.data matches 1 if score #finished {ns}.data matches 1 if score @s golf_ball.shots matches ..5 run advancement grant @s only {ns}:visible/48
+execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/turns/finish
+execute unless score #test_mode {ns}.data matches 1 unless score #squads {ns}.competitive matches 1 if score #finished {ns}.data matches 1 if score @s golf_ball.shots matches ..5 run advancement grant @s only {ns}:visible/48
 
 # Gave up
 function {translations}/check_lost_ball
@@ -72,8 +75,8 @@ execute if score #process_end {ns}.data matches 1 as @a[tag=!detached,scores={{g
 
 # Give the winner money and tellraw
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached,tag={ns}.winner] at @s run function {ns}:engine/add_win
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached,tag={ns}.winner] run function {path}/record_save with storage {ns}:records minigolf
-function {translations}/process_end
+execute if score #process_end {ns}.data matches 1 unless score #squads {ns}.competitive matches 1 as @a[tag=!detached,tag={ns}.winner] run function {path}/record_save with storage {ns}:records minigolf
+execute unless score #squads {ns}.competitive matches 1 run function {translations}/process_end
 execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.winner
 
 # Other stuff
@@ -188,12 +191,12 @@ execute if data storage {ns}:main {{map:"gg_end_1"}} run tp @a[tag=!detached] 10
 execute if data storage {ns}:main {{map:"gg_chamber"}} run tp @a[tag=!detached] 10070 109 8120 160 0
 
 execute if score #summon_balls {ns}.data matches 1 run scoreboard players reset * golf_ball.shots
-execute if score #summon_balls {ns}.data matches 1 as @a[tag=!detached] at @s run function golf_ball:summon
+execute if score #summon_balls {ns}.data matches 1 as @a[tag=!detached,tag=!{ns}.watcher] at @s run function golf_ball:summon
 execute if score #summon_balls {ns}.data matches 1 run scoreboard players set @a[tag=!detached] golf_ball.cooldown 50
 execute if score #summon_balls {ns}.data matches 1 run scoreboard players set @a[tag=!detached] golf_ball.shots 0
 execute if score #summon_balls {ns}.data matches 1 run scoreboard objectives setdisplay sidebar golf_ball.shots
-execute if score #summon_balls {ns}.data matches 1 run scoreboard players set @a[tag=!detached] {ns}.alive 1
-execute if score #summon_balls {ns}.data matches 1 as @a[tag=!detached] run gamemode adventure @s
+execute if score #summon_balls {ns}.data matches 1 run scoreboard players set @a[tag=!detached,tag=!{ns}.watcher] {ns}.alive 1
+execute if score #summon_balls {ns}.data matches 1 as @a[tag=!detached,tag=!{ns}.watcher] run gamemode adventure @s
 scoreboard players set #summon_balls {ns}.data 0
 """)
 
@@ -211,6 +214,9 @@ execute as @a[scores={{{ns}.alive=1}},predicate=golf_ball:has_vehicle] at @s if 
 execute as @a[scores={{{ns}.alive=1}},predicate=golf_ball:has_vehicle] at @s if block ~ ~-2 ~ barrier run tag @s add {ns}.in_hole
 execute as @a[scores={{{ns}.alive=1}},predicate=golf_ball:has_vehicle] at @s if block ~ ~-3 ~ barrier run tag @s add {ns}.in_hole
 execute as @a[scores={{{ns}.alive=1}},predicate=golf_ball:has_vehicle] at @s if block ~ ~-4 ~ barrier run tag @s add {ns}.in_hole
+
+# In a competitive session played in groups, a teammate plays the next shot
+execute if score #squads {ns}.competitive matches 1 run function {path}/turn/tick
 
 # Check if some players lost their ball (finished or give up)
 execute as @a[scores={{{ns}.alive=1}},predicate=!golf_ball:has_vehicle] at @s run function {path}/check_lost_ball

@@ -35,6 +35,10 @@ PLACE_STYLES: tuple[tuple[str, str], ...] = (("gold_block", "#FFD24A"), ("iron_b
 """ (block of the bar, color of the texts) of the first three places. """
 OTHER_STYLE: tuple[str, str] = ("light_blue_concrete", "#8FC7E8")
 
+BAR_DROP: float = 0.28
+BAR_HEIGHT: float = 0.19
+""" How far below the start of its row a bar is, and how high, for a row one block high. """
+
 BANNER_WIDTH: float = 0.42
 FLAG_HEIGHT: float = 0.6
 FLAG_MIDDLE: float = 0.26
@@ -199,7 +203,7 @@ def write_header() -> None:
 			text(below, 1.4, f"execute {state} 2 if score {until} matches {games} run ", quiet("Temps restant : ", *hours, *french), quiet("Time left: ", *hours, *english))
 			for games, (french, english) in soon.items()
 		),
-		text(below, 1.4, f"execute {state} 3 run ", quiet("Classement final"), quiet("Final ranking")),
+		text(below, 1.9, f"execute {state} 3 run ", quiet("Classement final"), quiet("Final ranking")).replace("Tags:[", f'Tags:["{ns}.details.legend",'),
 		text(110, 2.4, f"execute {state} 2 if {hidden} run ", *({"text": words, "color": "#8FC7E8"} for words in ("Classement caché jusqu'à la fin", "Ranking hidden until the end"))),
 	)))
 
@@ -218,8 +222,8 @@ def write_rows() -> None:
 	light: str = "brightness:{sky:15,block:15}"
 
 	def bar(layout: Layout, tag: str, block: str, width: str, depth: float) -> str:
-		transformation: str = f"translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{width}f,{layout.height * 0.19:.3f}f,0.02f]"
-		return f'summon block_display ~ ~{-layout.height * 0.28:.3f} ~{depth} {{Tags:[{tags}{tag}],block_state:"{block}",{light},transformation:{{{transformation}}}}}'
+		transformation: str = f"translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[{width}f,{layout.height * BAR_HEIGHT:.3f}f,0.02f]"
+		return f'summon block_display ~ ~{-layout.height * BAR_DROP:.3f} ~{depth} {{Tags:[{tags}{tag}],block_state:"{block}",{light},transformation:{{{transformation}}}}}'
 
 	for layout in LAYOUTS:
 		write_function(f"{path}/draw_{layout.groups}", "\n".join(
@@ -245,9 +249,12 @@ execute if data {store} temp.marks[1] run scoreboard players add #cells {ns}.com
 {sizes}
 function {path}/add_name with {store} temp.members[0]
 function {path}/names_{layout.groups} with {store} temp
-$summon text_display {middle} ~{-10 * PIXEL * layout.scale:.3f} ~0.03 {{Tags:[{tags}],alignment:"right",{label},transformation:{scaled(layout.scale)},text:["",$(marks),{{text:"$(points) pts",color:"$(color)",bold:true}},{filler}]}}
 $summon item_display ~{BANNER_WIDTH * layout.height / 2:.3f} ~{layout.height * FLAG_MIDDLE:.3f} ~0.05 {{Tags:[{tags}],item:$(item),item_display:"fixed",{light},transformation:{scaled(round(layout.height * FLAG_HEIGHT, 3))}}}
 {bar(layout, "", "gray_concrete", f"{layout.width:.3f}", -0.03)}
+
+# At the end, the points and the bar show where the points come from
+$execute if score #state {ns}.competitive matches 3 run return run function {ns}:competitive/details/score_{layout.groups} {{group:$(group)}}
+$summon text_display {middle} ~{-10 * PIXEL * layout.scale:.3f} ~0.03 {{Tags:[{tags}],alignment:"right",{label},transformation:{scaled(layout.scale)},text:["",$(marks),{{text:"$(points) pts",color:"$(color)",bold:true}},{filler}]}}
 ${bar(layout, f',"{board}.bar"', "$(bar)", "0.01", 0)}
 $scoreboard players set @n[type=block_display,tag={board}.bar] {ns}.competitive.key $(share)
 """)

@@ -46,3 +46,5 @@ execute if data storage switch:main {map:"boat_race_2"} run scoreboard players s
 # Record of the map
 function switch:modes/race/record_tellraw with storage switch:main
 
+execute if score #squads switch.competitive matches 1 run function switch:modes/race/turn/begin
+

@@ -4,6 +4,7 @@ from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem
 from ..emit import badge, firework_style
+from .camps import write_camps
 from .recap import write_recap
 
 
@@ -60,6 +61,7 @@ def write_mode():
 	path: str = f"{ns}:modes/_common"
 
 	write_recap()
+	write_camps()
 
 	# /creeper_boom (at the explosion): the sound of the game carries 64 blocks and is muted, too many explode at once. This one stays close, three a second at most for each player
 	write_function(f"{path}/creeper_boom", f"""
@@ -400,7 +402,7 @@ execute if score #process_end {ns}.data matches 1 run scoreboard players set #ma
 execute if score #process_end {ns}.data matches 1 run scoreboard players operation #max {ns}.data > @a[tag=!detached] {ns}.temp.points
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] if score @s {ns}.temp.points = #max {ns}.data run tag @s add {ns}.winner
 execute if score #process_end {ns}.data matches 1 as @a[tag=!detached,tag={ns}.winner] at @s run function {ns}:engine/add_win
-function {ns}:translations/common/process_end_winner_points
+execute unless score #squads {ns}.competitive matches 1 run function {ns}:translations/common/process_end_winner_points
 execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.winner
 """)
 
@@ -429,6 +431,12 @@ execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached]
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)
 
+	# /count_survivors (#remaining_players: the players left in survival, or the groups that have one in a game a competitive session plays in groups)
+	write_function(f"{path}/count_survivors", f"""
+execute store result score #remaining_players {ns}.data if entity @a[tag=!detached,gamemode=survival]
+execute if score #squads {ns}.competitive matches 1 if score #remaining_players {ns}.data matches 2.. run function {ns}:competitive/squads/count_alive
+""")
+
 	# /process_end/winner_by_health (shared core for survival last-standing modes): reward the lone survivor and show their health, set everyone to spectator in place, then rate. The caller adds its own restart tail and any extra logic
 	write_function(f"{path}/process_end/winner_by_health", f"""
 scoreboard players add #process_end {ns}.data 1
@@ -436,7 +444,7 @@ function {ns}:modes/_common/process_end/grace
 
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 store result score #health {ns}.data run data get entity @r[gamemode=survival] Health
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,gamemode=survival] at @s run function {ns}:engine/add_win
-function {ns}:translations/common/process_end_winner_health
+execute unless score #squads {ns}.competitive matches 1 run function {ns}:translations/common/process_end_winner_health
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:utils/to_spectator
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 """)
@@ -453,7 +461,8 @@ execute if score #process_end {ns}.data matches 1 if score #remaining_players {n
 	write_function(f"{path}/process_end/stage", f"""
 $execute in {ns}:game run function {ns}:modes/$(id)/process_end
 
-execute if score #process_end {ns}.data matches 2 if score #end_winners {ns}.data matches 1 as @a[tag={ns}.end_winner] run function {ns}:modes/_common/process_end/winner_title
+execute if score #process_end {ns}.data matches 2 if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/winners/main
+execute if score #process_end {ns}.data matches 2 unless score #squads {ns}.competitive matches 1 if score #end_winners {ns}.data matches 1 as @a[tag={ns}.end_winner] run function {ns}:modes/_common/process_end/winner_title
 execute if score #process_end {ns}.data matches 2 as @a[tag={ns}.end_winner] at @s run function {ns}:cosmetics/victory
 execute if score #process_end {ns}.data matches 2..99 run effect give @a[tag=!detached,gamemode=!spectator] resistance 1 255 true
 """)
@@ -535,32 +544,6 @@ execute in {ns}:game run gamerule minecraft:natural_health_regeneration false
 execute in {ns}:game run gamerule minecraft:keep_inventory true
 """)
 
-	# /detect_2team_state (shared red/blue "who's left standing" check for the 2-team elimination modes
-	# layers_2_teams / sheepwars: #game_state = 1 red wins, 2 blue wins, 3 nobody left; ends the timer)
-	write_function(f"{path}/detect_2team_state", f"""
-# On regarde l'état de la partie
-scoreboard players set #game_state {ns}.data 0
-execute if entity @a[tag=!detached,gamemode=!spectator,team={ns}.temp.red] unless entity @a[tag=!detached,gamemode=!spectator,team=!{ns}.temp.red] run scoreboard players add #game_state {ns}.data 1
-execute if entity @a[tag=!detached,gamemode=!spectator,team={ns}.temp.blue] unless entity @a[tag=!detached,gamemode=!spectator,team=!{ns}.temp.blue] run scoreboard players add #game_state {ns}.data 2
-execute unless entity @a[tag=!detached,gamemode=!spectator] run scoreboard players add #game_state {ns}.data 3
-
-# 1 = Victoire Rouge
-# 2 = Victoire Bleue
-# 3 = Plus personne
-
-# Cas de fin de partie
-execute if score #game_state {ns}.data matches 1..3 run scoreboard players set #remaining_time {ns}.data 0
-""")
-
-	# /setup_teams_red_blue {team} (creates {ns}.<team>.red and {ns}.<team>.blue with their name, color and badge; each mode sets its own team rules)
-	write_function(f"{path}/setup_teams_red_blue", f"""
-$team add {ns}.$(team).red {{"text":"[Red]","color":"red"}}
-$team add {ns}.$(team).blue {{"text":"[Blue]","color":"blue"}}
-$team modify {ns}.$(team).red color red
-$team modify {ns}.$(team).blue color blue
-$team modify {ns}.$(team).red prefix ["",{badge("red")}," "]
-$team modify {ns}.$(team).blue prefix ["",{badge("blue")}," "]
-""")
 
 	# /no_pvp_start (shared pitch_creep / warden_escape /start head: pvp off, 1 life, buff effects, night)
 	write_function(f"{path}/no_pvp_start", f"""
@@ -580,14 +563,6 @@ scoreboard objectives remove {ns}.temp.old_z
 scoreboard objectives remove {ns}.temp.blocks_run
 """)
 
-	# /assign_random_roles (macro: shared gay_shooter / panic_chase role kickoff: reset the counters then
-	# hand out roles + items in random order. $(mode) is the caller's modes/<mode> function path.)
-	write_function(f"{path}/assign_random_roles", f"""
-scoreboard players set #next_role {ns}.data 0
-scoreboard players set #next_player_id {ns}.data 0
-$execute as @a[tag=!detached,sort=random] at @s run function $(mode)/roles
-$execute as @a[tag=!detached] at @s run function $(mode)/give_items
-""")
 
 	# /sidebar_setup (shared Blue/Red sidebar rows + the fixed §-fakeplayer ordering, used by the
 	# Red-vs-Blue point modes; callers set their own sidebar.5 "Goal" and sidebar.3 "Time" suffixes)
