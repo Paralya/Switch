@@ -17,5 +17,6 @@ tag @a remove switch.competitive.candidate
 scoreboard players add @a[tag=switch.next_turn] switch.competitive.turns 1
 tag @a[tag=switch.next_turn] remove switch.watcher
 tag @s add switch.watcher
+title @s actionbar ""
 return 1
 

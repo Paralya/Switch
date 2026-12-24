@@ -15,7 +15,7 @@ clear @s
 effect clear @s invisibility
 attribute @s scale base reset
 scoreboard players reset @s switch.alive
-execute as @a[tag=switch.next_turn] run function switch:modes/minigolf/turn/take
+execute at @s as @a[tag=switch.next_turn] run function switch:modes/minigolf/turn/take
 execute as @e[tag=switch.given] run tag @s remove switch.given
 function switch:competitive/squads/turns/watch
 

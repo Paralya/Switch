@@ -72,6 +72,7 @@ tag @a remove {candidate}
 scoreboard players add @a[tag={ns}.next_turn] {turns} 1
 tag @a[tag={ns}.next_turn] remove {ns}.watcher
 tag @s add {ns}.watcher
+title @s actionbar ""
 return 1
 """)
 

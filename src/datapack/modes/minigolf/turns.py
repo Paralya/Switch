@@ -32,11 +32,12 @@ clear @s
 effect clear @s invisibility
 attribute @s scale base reset
 scoreboard players reset @s {ns}.alive
-execute as @a[tag={ns}.next_turn] run function {path}/take
+execute at @s as @a[tag={ns}.next_turn] run function {path}/take
 execute as @e[tag={ns}.given] run tag @s remove {ns}.given
 function {turns}/watch
 """)
 
+	# /turn/take (at the one who shot, whose view the next one keeps)
 	# The library puts the player whose head the ball carries back on it every tick. The spot of the last shot is kept beside that head
 	write_function(f"{path}/take", f"""
 scoreboard players set @s {ns}.alive 1
@@ -50,7 +51,7 @@ loot replace entity {display} container.0 loot golf_ball:player_head
 data modify entity {display} {last_spot} set from storage {ns}:temp last_spot
 tag {display} remove {ns}.given_display
 
-tp @s {ball}
+execute positioned as {ball} run tp @s ~ ~ ~ ~ ~
 ride @s mount {ball}
 {welcome}
 """)

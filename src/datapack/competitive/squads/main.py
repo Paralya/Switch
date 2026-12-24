@@ -38,10 +38,14 @@ execute unless score #size {ns}.competitive matches 2.. run return 0
 {chr(10).join(f'{game_is}"{game}"}} run return run function {path}/begin/{game}' for game in SQUAD_GAMES)}
 """)
 	for game, rules in SQUAD_GAMES.items():
+		shared: str = rules.shared_score.format(ns=ns)
+
+		# The strokes of a MiniGolf stay after it, and would be shared as a gain of the next one
 		write_function(f"{path}/begin/{game}", f"""
 scoreboard players set #squads {ns}.competitive 1
 {f"function {path}/teams/create" if rules.fights else ""}
-{f"scoreboard players set {ATTACHED} {ns}.competitive.shared 0" if rules.shared_score else ""}
+{f"scoreboard players set {ATTACHED} {ns}.competitive.shared 0" if shared else ""}
+{f"scoreboard players reset {ATTACHED} {shared}" if shared else ""}
 {f"function {path}/turns/begin" if rules.takes_turns else ""}
 execute as {ATTACHED} run function {path}/brief {{fr:{dumps(rules.fr)},en:{dumps(rules.en)}}}
 """)

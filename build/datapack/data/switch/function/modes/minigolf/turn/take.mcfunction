@@ -1,9 +1,9 @@
 
 #> switch:modes/minigolf/turn/take
 #
-# @executed	as @a[tag=switch.next_turn]
+# @executed	at @s & as @a[tag=switch.next_turn]
 #
-# @within	switch:modes/minigolf/turn/give [ as @a[tag=switch.next_turn] ]
+# @within	switch:modes/minigolf/turn/give [ at @s & as @a[tag=switch.next_turn] ]
 #
 
 scoreboard players set @s switch.alive 1
@@ -17,7 +17,7 @@ loot replace entity @e[type=item_display,tag=switch.given_display,limit=1] conta
 data modify entity @e[type=item_display,tag=switch.given_display,limit=1] item.components."minecraft:custom_data".Pos set from storage switch:temp last_spot
 tag @e[type=item_display,tag=switch.given_display,limit=1] remove switch.given_display
 
-tp @s @e[tag=switch.given,limit=1]
+execute positioned as @e[tag=switch.given,limit=1] run tp @s ~ ~ ~ ~ ~
 ride @s mount @e[tag=switch.given,limit=1]
 function switch:competitive/squads/turns/welcome {fr:"À vous de jouer !",en:"Your turn to play!"}
 

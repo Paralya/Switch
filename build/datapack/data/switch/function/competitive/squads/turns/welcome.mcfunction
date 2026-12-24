@@ -1,7 +1,7 @@
 
 #> switch:competitive/squads/turns/welcome
 #
-# @executed	as @a[tag=switch.next_turn]
+# @executed	at @s & as @a[tag=switch.next_turn]
 #
 # @within	switch:modes/minigolf/turn/take {fr:"À vous de jouer !",en:"Your turn to play!"}
 #			switch:modes/minigolf/turn/take_over {fr:"À vous de jouer !",en:"Your turn to play!"}

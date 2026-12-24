@@ -37,7 +37,7 @@ from .vote import write_vote
 OBJECTIVES: tuple[str, ...] = (
 	*GROUP_SCORES, "group", "ask", "ask_ticks", "clicked", "game", "camp", "present", "small", "shared", "turns", "kills", "out", "key", "rank", "earned", "outcome", "place",
 	"extra", "cursed", "purchased", "tally", "orb_age", "orb_slot", "orb_lane", "orb_tip", "orb_votes", "hold", "note", "looked_at", "at_stall", *(f"seen_{good.key}" for good in GOODS),
-	*(f"boat_{name}_{axis}" for name in ("place", "speed", "given") for axis in ("x", "z")),
+	"roll", *(f"boat_{name}_{axis}" for name in ("place", "speed", "given") for axis in ("x", "z")),
 )
 """ Scores {ns}.competitive.<name>, on top of the globals of {ns}.competitive. """
 

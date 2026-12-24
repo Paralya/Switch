@@ -18,13 +18,14 @@ scoreboard players operation @a[tag=!detached,predicate=switch:competitive/same_
 execute unless function switch:competitive/squads/turns/pass run return 0
 
 execute on vehicle run tag @s add switch.given
+execute if score #map_type switch.data matches 0 if predicate shopping_kart:input/forward as @e[tag=switch.given] run function switch:modes/race/turn/roll_on
 ride @s dismount
 clear @s
 scoreboard players reset @s switch.alive
 scoreboard players operation @a[tag=switch.next_turn] switch.temp.sidebar = @s switch.temp.sidebar
 scoreboard players reset @s switch.temp.sidebar
 execute if score #map_type switch.data matches 1 as @e[tag=switch.given] run function switch:modes/race/turn/keep_speed
-execute as @a[tag=switch.next_turn] run function switch:modes/race/turn/take
+execute at @s as @a[tag=switch.next_turn] run function switch:modes/race/turn/take
 execute as @e[tag=switch.given] run tag @s remove switch.given
 function switch:competitive/squads/turns/watch
 
