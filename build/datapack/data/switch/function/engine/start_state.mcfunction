@@ -19,7 +19,7 @@ function switch:utils/reset_players
 # spectating: that would leave them stuck in spectator with the counter still claiming it is alive.
 # It also spares smithed.strict, the libraries' own entities (the player_motion helper marker).
 execute as @a[tag=!detached] run function #cinemalya:v1/stop {with:{restore:false}}
-function switch:utils/safe_kill_macro {selector:"@e[type=!player,tag=!detached,tag=!global.ignore.kill,tag=!smithed.strict]"}
+execute as @e[type=!player,tag=!detached,tag=!global.ignore.kill,tag=!smithed.strict] run function switch:utils/safe_kill
 function switch:engine/signals/start
 
 # Disable the practice mode of the players joining the game (force start / coup d'état attach without the attach trigger)

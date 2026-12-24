@@ -8,7 +8,7 @@ scoreboard players add #warden_escape_ticks switch.data 1
 
 # Manage death and items
 function switch:utils/on_death_run_function {function:"switch:modes/warden_escape/death"}
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 # Player tick to change Warden Sus
 execute as @a[tag=!detached,gamemode=adventure] at @s run function switch:modes/warden_escape/player_tick

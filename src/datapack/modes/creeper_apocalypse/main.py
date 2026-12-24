@@ -19,6 +19,7 @@ def write_mode():
 
 	# /creeper_exploded
 	write_function(f"{path}/creeper_exploded", f"""
+function {ns}:modes/_common/creeper_boom
 execute if predicate {ns}:chance/0.5 run summon creeper ~.5 ~ ~1 {{AbsorptionAmount:2048.0f,Motion:[0.3d,1.69d,0.5d],attributes:[{{id:"minecraft:max_absorption",base:2048.0}}],powered:true}}
 execute if predicate {ns}:chance/0.5 run summon creeper ~.5 ~ ~-1 {{AbsorptionAmount:2048.0f,Motion:[0.3d,1.69d,-0.5d],attributes:[{{id:"minecraft:max_absorption",base:2048.0}}],powered:true}}
 execute if predicate {ns}:chance/0.5 run summon creeper ~1 ~ ~.5 {{AbsorptionAmount:2048.0f,Motion:[0.5d,1.69d,0.3d],attributes:[{{id:"minecraft:max_absorption",base:2048.0}}],powered:true}}
@@ -159,7 +160,7 @@ execute as @e[type=area_effect_cloud] at @s run function {path}/creeper_exploded
 execute as @e[type=creeper] run scoreboard players add @e[type=creeper,sort=random,limit=1] {ns}.temp.duplication 1
 execute as @e[type=creeper,scores={{{ns}.temp.duplication=200..}}] run data modify entity @s ignited set value 1b
 execute as @e[type=creeper] at @s if block ~ ~-1 ~ barrier run tp @s 0 -10000 0
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 # Creeper Count
 scoreboard players set #creeper_count {ns}.data 0

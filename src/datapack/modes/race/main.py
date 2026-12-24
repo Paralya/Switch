@@ -367,8 +367,8 @@ scoreboard players add @s {ns}.temp.checkpoint 1000000
 scoreboard players operation @s {ns}.temp.checkpoint -= #race_ticks {ns}.data
 
 tag @s add {ns}.temp
-function {ns}:utils/safe_kill_macro {{selector:"@e[tag={ns}.vehicle,predicate={ns}:have_temp_player_passenger]"}}
-kill @e[type=item]
+execute as @e[tag={ns}.vehicle,predicate={ns}:have_temp_player_passenger] run function {ns}:utils/safe_kill
+kill @e[type=item,distance=0..]
 tag @s remove {ns}.temp
 
 # Advancement
@@ -735,8 +735,8 @@ execute as @e[tag={ns}.vehicle,scores={{{ns}.temp.compteur=1..}}] run function {
 # for i in range(0,total+1):
 #    print('tp @s[scores={{{ns}.temp.compteur='+str(i+1)+'}}]', round(l1[0] + i*dx, 4), round(l1[1] + i*dy, 4), round(l1[2] + i*dz, 4))
 
-execute if score @s {ns}.temp.compteur matches 1 run particle explosion 7225 110 -4994 2 2 2 0 10 force
-execute if score @s {ns}.temp.compteur matches 1 run playsound {ns}:explosion block @a[tag=!detached] 7225 110 -4994
+execute if score @s {ns}.temp.compteur matches 1 run particle explosion 4091 139 6015 2 2 2 0 10 force
+execute if score @s {ns}.temp.compteur matches 1 run playsound {ns}:explosion block @a[tag=!detached] 4091 139 6015
 execute at @s run particle flame ~ ~ ~ .5 .5 .5 0 50 force
 
 tp @s[scores={{{ns}.temp.compteur=1}}] 4091.0 139.0 6015.0
@@ -868,8 +868,8 @@ tag @a[tag={ns}.temp.near_map] remove {ns}.temp.near_map
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 # Safe kill karts and checkpoints
-function {ns}:utils/safe_kill_macro {{selector:"@e[tag={ns}.vehicle]"}}
-function {ns}:utils/safe_kill_macro {{selector:"@e[tag={ns}.checkpoint]"}}
+execute as @e[tag={ns}.vehicle] run function {ns}:utils/safe_kill
+execute as @e[tag={ns}.checkpoint] run function {ns}:utils/safe_kill
 
 # Obligatoire
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
@@ -1014,8 +1014,8 @@ execute at @e[tag={ns}.checkpoint] run forceload remove ~ ~
 execute at @e[tag={ns}.effect_block] run forceload remove ~ ~
 
 # Safe kill karts and checkpoints
-function {ns}:utils/safe_kill_macro {{selector:"@e[tag={ns}.vehicle]"}}
-function {ns}:utils/safe_kill_macro {{selector:"@e[tag={ns}.checkpoint]"}}
+execute as @e[tag={ns}.vehicle] run function {ns}:utils/safe_kill
+execute as @e[tag={ns}.checkpoint] run function {ns}:utils/safe_kill
 
 schedule clear {ns}:modes/race/give_items
 schedule clear {ns}:modes/race/post_load
@@ -1077,7 +1077,7 @@ execute as @a[tag=!detached,gamemode=adventure,predicate=!{ns}:has_vehicle] at @
 
 # Remove items and death prevention
 function {ns}:utils/on_death_run_function {{function:"{ns}:modes/race/joined"}}
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 # Maps tick for special events
 execute if data storage {ns}:main {{map:"plains_routine"}} run function {ns}:modes/race/map_tick/plains_routine

@@ -385,7 +385,7 @@ function {ns}:utils/on_death_run_function {{function:"{ns}:utils/classic_death"}
 effect give @a[tag=!detached,predicate={ns}:in_water,nbt=!{{active_effects:[{{id:"minecraft:wither"}}]}}] wither 2 2 true
 
 # Kill items without custom data and give saturation
-kill @e[type=item,nbt=!{{Item:{{components:{{"minecraft:custom_data":{{}}}}}}}}]
+kill @e[type=item,distance=0..,nbt=!{{Item:{{components:{{"minecraft:custom_data":{{}}}}}}}}]
 execute if score #sheepwars_seconds {ns}.data matches 1.. as @a[tag=!detached,nbt=!{{foodLevel:20}}] run effect give @s saturation 1 0 true
 
 # Kill too low entities

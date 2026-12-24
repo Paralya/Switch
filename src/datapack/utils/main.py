@@ -176,15 +176,9 @@ execute as @a run function {ns}:engine/ambiance/remove
 
 	# /safe_kill
 	write_function(f"{path}/safe_kill", """
-tp @s 0 -10000 0
+execute on passengers run ride @s[type=player] dismount
+execute at @s run tp @s 0 -10000 0
 kill @s
-""")
-
-	# /safe_kill_macro
-	write_function(f"{path}/safe_kill_macro", """
-$execute as $(selector) on passengers run ride @s[type=player] dismount
-$tp $(selector) 0 -10000 0
-$kill $(selector)
 """)
 
 	# /set_dynamic_time (dawn, noon, dusk or midnight; sheepwars draws without midnight, its night comes from a sheep)

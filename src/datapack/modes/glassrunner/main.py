@@ -21,6 +21,7 @@ def write_mode():
 	write_function(f"{path}/arrow_explosion", f"""
 function {ns}:modes/glassrunner/destroy_glass_around
 
+function {ns}:modes/_common/creeper_boom
 summon creeper ~ ~ ~ {{DeathLootTable:"null",ExplosionRadius:5b,Fuse:0,ignited:true,Invulnerable:true}}
 summon creeper ~ ~ ~ {{DeathLootTable:"null",ExplosionRadius:5b,Fuse:1,ignited:true,Invulnerable:true}}
 summon creeper ~ ~ ~ {{DeathLootTable:"null",ExplosionRadius:5b,Fuse:2,ignited:true,Invulnerable:true}}
@@ -361,6 +362,7 @@ summon lightning_bolt ~100 ~ ~-100
 	# /apocalypse/tick_player
 	write_function(f"{path}/apocalypse/tick_player", f"""
 fill ~-10 ~-10 ~-10 ~10 ~10 ~10 air replace #{ns}:glassrunner/glass
+function {ns}:modes/_common/creeper_boom
 execute align xyz run summon creeper ~ ~2 ~ {{DeathLootTable:"null",ExplosionRadius:10b,Fuse:0,ignited:true,Invulnerable:true}}
 """)
 
@@ -613,6 +615,7 @@ execute if score @s {ns}.glassrunner.money matches 25.. run scoreboard players r
 	write_function(f"{path}/shop/apocalypse_player", f"""
 # effect give @s minecraft:levitation 1 80 true
 fill ~-5 ~-5 ~-5 ~5 ~5 ~5 air replace #{ns}:glassrunner/glass
+execute if score @s {ns}.glassrunner.apocalypse matches ..5 run function {ns}:modes/_common/creeper_boom
 execute if score @s {ns}.glassrunner.apocalypse matches ..5 align xyz run summon creeper ~ ~3 ~ {{DeathLootTable:"null",ExplosionRadius:5b,Fuse:0,ignited:true,Invulnerable:true}}
 scoreboard players remove @s {ns}.glassrunner.apocalypse 1
 """)

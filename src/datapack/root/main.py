@@ -109,7 +109,7 @@ execute if score #temp {ns}.data matches 0 as @a[team={ns}.tutorial] at @s run f
 execute if score #players_in_lobby {ns}.data matches 1.. in minecraft:overworld positioned 0 69 0 run function {ns}:lobby/second
 
 # Additional black hole for switch_space in {ns}:game
-execute in {ns}:game positioned 0 100 0 if loaded ~ ~ ~ unless entity 20180612-2024-2025-2026-000000000003 run summon item_display ~ ~ ~ {{UUID:uuid("20180612-2024-2025-2026-000000000003"),item:{{id:"stone",count:1,components:{{"item_model":"{ns}:bg_black_hole"}}}},Tags:["{ns}.black_hole_lobby"],transformation:{{scale:[-300f,-200f,-300f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f]}}}}
+execute in {ns}:game positioned 0 100 0 if loaded ~ ~ ~ unless entity 20180612-2024-2025-2026-000000000003 run summon item_display ~ ~ ~ {{UUID:uuid("20180612-2024-2025-2026-000000000003"),item:{{id:"stone",count:1,components:{{"item_model":"{ns}:bg_black_hole"}}}},Tags:["{ns}.black_hole_lobby"],transformation:{{scale:[-300f,-200f,-300f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f]}},view_range:4.0f,width:300f,height:200f}}
 """)
 
 	# switch:load (called by the load function tag, registered in link.py)
@@ -135,6 +135,7 @@ scoreboard objectives add {ns}.lobby_respawn dummy
 scoreboard objectives add {ns}.death deathCount
 scoreboard objectives add {ns}.kill playerKillCount
 scoreboard objectives add {ns}.last_death dummy
+scoreboard objectives add {ns}.next_boom dummy
 
 scoreboard objectives add {ns}.trigger.lang trigger
 scoreboard objectives add {ns}.trigger.help trigger
@@ -267,9 +268,8 @@ execute if score #engine_state {ns}.data matches 3 run tell none game en cours
 # Games and maps picks history
 execute unless data storage {ns}:main history run data modify storage {ns}:main history set value {{games:[],maps:[],time_since_last_play:{{}}}}
 
-# Resume any map regeneration that a /reload or a server restart interrupted: a /reload clears every
-# scheduled function, which leaves the #rg_<map> counter stuck and makes the map's NEXT end-of-game
-# regeneration resume from the stale layer instead of doing a full pass (bridges below it survive).
+# Resume any map regeneration that a crash cut short: with its scheduled function lost, the #rg_<map> counter stays stuck
+# and the map's NEXT end-of-game regeneration would start from that layer instead of doing a full pass (bridges below it survive).
 function {ns}:maps/resume_regeneration
 """)
 
@@ -289,6 +289,11 @@ execute as @a[sort=random] at @s run function {ns}:player/tick
 # second of real time has elapsed (at most one catch-up second per tick). The 20-tick rule is only
 # a safety fallback so nothing ever freezes if the /stopwatch command is unavailable.
 execute store result score #now_secs {ns}.data run stopwatch query {ns}:game_clock 1
+
+# The clock runs on while an empty server is paused: past a minute late, those seconds are skipped, not caught up
+scoreboard players operation #late_secs {ns}.data = #now_secs {ns}.data
+scoreboard players operation #late_secs {ns}.data -= #clock_secs {ns}.data
+execute if score #late_secs {ns}.data matches 60.. run scoreboard players operation #clock_secs {ns}.data = #now_secs {ns}.data
 execute if score #now_secs {ns}.data > #clock_secs {ns}.data run function {ns}:second
 execute if score #tick {ns}.data matches 20.. run function {ns}:second
 

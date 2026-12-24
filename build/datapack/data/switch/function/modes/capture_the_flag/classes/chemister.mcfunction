@@ -22,7 +22,7 @@ item replace entity @s[team=switch.temp.red] hotbar.7 with red_wool 12
 item replace entity @s[team=switch.temp.blue] hotbar.7 with blue_wool 12
 item replace entity @s hotbar.8 with bread 21
 attribute @s movement_speed base set 0.10
-attribute @s attack_speed base set 2048
+attribute @s attack_speed base set 1024
 attribute @s max_health base reset
 attribute @s jump_strength base reset
 

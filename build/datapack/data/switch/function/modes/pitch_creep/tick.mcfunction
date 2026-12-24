@@ -9,6 +9,10 @@ scoreboard players add #pitch_creep_ticks switch.data 1
 kill @e[type=item,nbt={Item:{id:"minecraft:gunpowder"}}]
 kill @e[type=experience_orb]
 
+# A creeper under an effect leaves a cloud where it exploded
+execute at @e[type=area_effect_cloud,distance=0..] run function switch:modes/_common/creeper_boom
+kill @e[type=area_effect_cloud,distance=0..]
+
 function switch:utils/on_death_run_function {function:"switch:modes/pitch_creep/death"}
 execute unless score #process_end switch.data matches 1.. at @n[type=marker,tag=switch.selected_map] run kill @a[tag=!detached,distance=50..,scores={switch.alive=1..}]
 

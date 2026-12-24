@@ -88,7 +88,7 @@ execute if score #build_battle_repair {ns}.data matches 0 as @e[type=marker,tag=
 execute as @e[type=marker,tag={ns}.build_battle_marker,sort=random,limit=5] at @s run function {path}/tick_marker
 
 # While people are voting, display the themes in inventory and check their votes
-execute if score #build_battle_state {ns}.data matches 0 run kill @e[type=item]
+execute if score #build_battle_state {ns}.data matches 0 run kill @e[type=item,distance=0..]
 execute if score #build_battle_state {ns}.data matches 0 as @a[tag=!detached] if data entity @s Inventory[0] run function {path}/preparation/check_player_vote
 execute if score #build_battle_state {ns}.data matches 0 as @a[tag=!detached] in {ns}:build_battle run function {path}/preparation/display_themes
 

@@ -13,7 +13,7 @@ execute if data storage switch:main {map:"old_japan_apocalypse"} run tp @s 4013 
 execute if data storage switch:main {map:"lost_graveyard_remastered"} run tp @s 2055 129 10046 -90 0
 scoreboard players enable @s switch.temp.dont_want_to_be_infected
 scoreboard players set @s switch.temp.hits_gotten 0
-attribute @s attack_speed base set 2048.0
+attribute @s attack_speed base set 1024
 effect clear @s
 clear @s
 

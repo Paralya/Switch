@@ -17,8 +17,8 @@ tag @a[tag=switch.temp.near_map] remove switch.temp.near_map
 execute if score #process_end switch.data = #end_at switch.data as @a[tag=!detached] run function switch:player/trigger/rating/print_current_game
 
 # Safe kill karts and checkpoints
-function switch:utils/safe_kill_macro {selector:"@e[tag=switch.vehicle]"}
-function switch:utils/safe_kill_macro {selector:"@e[tag=switch.checkpoint]"}
+execute as @e[tag=switch.vehicle] run function switch:utils/safe_kill
+execute as @e[tag=switch.checkpoint] run function switch:utils/safe_kill
 
 # Obligatoire
 execute if score #process_end switch.data matches 200 run function switch:engine/restart

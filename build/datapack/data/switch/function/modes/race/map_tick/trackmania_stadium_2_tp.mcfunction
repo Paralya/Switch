@@ -15,8 +15,8 @@
 # for i in range(0,total+1):
 #    print('tp @s[scores={switch.temp.compteur='+str(i+1)+'}]', round(l1[0] + i*dx, 4), round(l1[1] + i*dy, 4), round(l1[2] + i*dz, 4))
 
-execute if score @s switch.temp.compteur matches 1 run particle explosion 7225 110 -4994 2 2 2 0 10 force
-execute if score @s switch.temp.compteur matches 1 run playsound switch:explosion block @a[tag=!detached] 7225 110 -4994
+execute if score @s switch.temp.compteur matches 1 run particle explosion 4091 139 6015 2 2 2 0 10 force
+execute if score @s switch.temp.compteur matches 1 run playsound switch:explosion block @a[tag=!detached] 4091 139 6015
 execute at @s run particle flame ~ ~ ~ .5 .5 .5 0 50 force
 
 tp @s[scores={switch.temp.compteur=1}] 4091.0 139.0 6015.0

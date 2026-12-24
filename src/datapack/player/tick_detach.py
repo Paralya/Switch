@@ -18,6 +18,10 @@ def write_tick_detach() -> None:
 		f"advancement grant @s[x={x},y={y},z={z},distance=..{d},gamemode=!creative,gamemode=!spectator,tag={ns}.practice] only {ns}:visible/jump_practice"
 		for _, key, _, _, _, (x, y, z, d) in JUMPS if key != "duality"
 	)
+	clicked_jumps: str = "\n".join(
+		f"execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_{key}:true}}}}] run scoreboard players set @s {ns}.lobby_respawn {jump_id}"
+		for jump_id, key, *_ in JUMPS
+	)
 	duality_id: int = next(jump_id for jump_id, key, _, _, _, _ in JUMPS if key == "duality")
 	ox, oy, oz, od = next(end for _, key, _, _, _, end in JUMPS if key == "obsidian")
 	write_function(f"{path}/tick_detach", f"""
@@ -39,20 +43,8 @@ scoreboard players set #inventory {ns}.data 0
 execute store result score #inventory {ns}.data if items entity @s inventory.* *[custom_data~{{{ns}:{{jump:true}}}}]
 
 # If lost (only) one item, check where
-execute unless score #inventory {ns}.data matches 13 unless score #inventory {ns}.data matches 0 run scoreboard players set #inventory {ns}.data -1
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_green:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 1
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_white:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 2
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_blue:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 3
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_yellow:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 4
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_red:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 5
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_brown:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 6
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_purple:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 7
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_dripstone:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 8
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_pink:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 9
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_bricks:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 10
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_obsidian:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 11
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_duality:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 12
-execute if score #inventory {ns}.data matches -1 unless items entity @s inventory.* *[custom_data~{{{ns}:{{jump_graviglitch:true}}}}] run scoreboard players set @s {ns}.lobby_respawn 13
+execute unless score #inventory {ns}.data matches {len(JUMPS)} unless score #inventory {ns}.data matches 0 run scoreboard players set #inventory {ns}.data -1
+{clicked_jumps}
 execute if score #inventory {ns}.data matches -1 run tag @s add {ns}.lobby_respawn
 execute if score #inventory {ns}.data matches -1 run clear @s
 
@@ -79,7 +71,7 @@ execute if entity @s[tag={ns}.lobby_respawn,scores={{{ns}.lobby_respawn=13}}] ru
 tag @s remove {ns}.lobby_respawn
 
 # If lost at least one item, setup inventory
-execute unless score #inventory {ns}.data matches 13 run function {ns}:player/setup_lobby_inventory
+execute unless score #inventory {ns}.data matches {len(JUMPS)} run function {ns}:player/setup_lobby_inventory
 
 
 ## Jump timers (start lines detection, timer ticking + actionbar)

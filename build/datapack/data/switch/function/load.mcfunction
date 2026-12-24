@@ -25,6 +25,7 @@ scoreboard objectives add switch.lobby_respawn dummy
 scoreboard objectives add switch.death deathCount
 scoreboard objectives add switch.kill playerKillCount
 scoreboard objectives add switch.last_death dummy
+scoreboard objectives add switch.next_boom dummy
 
 scoreboard objectives add switch.trigger.lang trigger
 scoreboard objectives add switch.trigger.help trigger
@@ -154,9 +155,8 @@ execute if score #engine_state switch.data matches 3 run tell none game en cours
 # Games and maps picks history
 execute unless data storage switch:main history run data modify storage switch:main history set value {games:[],maps:[],time_since_last_play:{}}
 
-# Resume any map regeneration that a /reload or a server restart interrupted: a /reload clears every
-# scheduled function, which leaves the #rg_<map> counter stuck and makes the map's NEXT end-of-game
-# regeneration resume from the stale layer instead of doing a full pass (bridges below it survive).
+# Resume any map regeneration that a crash cut short: with its scheduled function lost, the #rg_<map> counter stays stuck
+# and the map's NEXT end-of-game regeneration would start from that layer instead of doing a full pass (bridges below it survive).
 function switch:maps/resume_regeneration
 
 # Practice mode storage (lobby jumps checkpoints)

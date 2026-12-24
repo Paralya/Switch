@@ -44,7 +44,7 @@ scoreboard players set #detect_end {ns}.data 0
 scoreboard players add #boat_race_ticks {ns}.data 1
 
 # Fall in void or unknown death
-function {ns}:utils/on_death_run_function {{function:"{path}/death/"}}
+function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
 execute as @a[scores={{{ns}.alive=1..}}] at @s if entity @s[y=-64,dy=64] run function {path}/death
 
 # Détecte si tous les joueurs ont finis
@@ -79,7 +79,7 @@ execute if score #boat_race_seconds {ns}.data matches ..-1 in {ns}:game run fill
 execute if score #boat_race_seconds {ns}.data matches ..-1 in {ns}:game run fill -7971 139 -5964 -7958 139 -5964 quartz_slab
 
 # Clear des anciens mobs si il y en a
-execute if score #boat_race_seconds {ns}.data matches ..-7 run function {ns}:utils/safe_kill_macro {{selector:"@e[type=#minecraft:boat]"}}
+execute if score #boat_race_seconds {ns}.data matches ..-7 as @e[type=#minecraft:boat] run function {ns}:utils/safe_kill
 """)
 
 	# /death

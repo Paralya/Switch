@@ -15,7 +15,7 @@ execute as @e[type=area_effect_cloud] at @s run function switch:modes/creeper_ap
 execute as @e[type=creeper] run scoreboard players add @e[type=creeper,sort=random,limit=1] switch.temp.duplication 1
 execute as @e[type=creeper,scores={switch.temp.duplication=200..}] run data modify entity @s ignited set value 1b
 execute as @e[type=creeper] at @s if block ~ ~-1 ~ barrier run tp @s 0 -10000 0
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 # Creeper Count
 scoreboard players set #creeper_count switch.data 0

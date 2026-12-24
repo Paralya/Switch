@@ -18,6 +18,11 @@ execute as @a[sort=random] at @s run function switch:player/tick
 # second of real time has elapsed (at most one catch-up second per tick). The 20-tick rule is only
 # a safety fallback so nothing ever freezes if the /stopwatch command is unavailable.
 execute store result score #now_secs switch.data run stopwatch query switch:game_clock 1
+
+# The clock runs on while an empty server is paused: past a minute late, those seconds are skipped, not caught up
+scoreboard players operation #late_secs switch.data = #now_secs switch.data
+scoreboard players operation #late_secs switch.data -= #clock_secs switch.data
+execute if score #late_secs switch.data matches 60.. run scoreboard players operation #clock_secs switch.data = #now_secs switch.data
 execute if score #now_secs switch.data > #clock_secs switch.data run function switch:second
 execute if score #tick switch.data matches 20.. run function switch:second
 

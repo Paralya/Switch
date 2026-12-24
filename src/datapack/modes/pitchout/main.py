@@ -22,7 +22,7 @@ def write_mode():
 function {ns}:modes/_common/xp_bar/three_lives
 
 scoreboard players set @s {ns}.temp.cooldown 100
-item replace entity @s armor.chest with diamond_chestplate[enchantments={{binding_curse:1}},attribute_modifiers=[{{type:"knockback_resistance",slot:"chest",id:"{ns}.invulnerable",amount:100,operation:"add_value"}}]]
+item replace entity @s armor.chest with diamond_chestplate[enchantments={{binding_curse:1}},attribute_modifiers=[{{type:"knockback_resistance",slot:"chest",id:"{ns}.invulnerable",amount:1,operation:"add_value"}}]]
 attribute @s jump_strength base set 0
 
 execute store result score @s {ns}.temp.old_x run data get entity @s Pos[0]

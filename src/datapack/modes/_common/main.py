@@ -29,7 +29,7 @@ def pvp_arena_kit() -> Kit:
 	))
 
 # The stone-tools loadout shared by layers_2_teams and layers_4_teams.
-LAYERS_STARTER_KIT: Kit = Kit("layers_starter", pre="attribute @s attack_speed base set 2048", items=(
+LAYERS_STARTER_KIT: Kit = Kit("layers_starter", pre="attribute @s attack_speed base set 1024", items=(
 	KitItem(item="stone_pickaxe", slot="hotbar.0"),
 	KitItem(item="stone_axe", slot="hotbar.1"),
 	KitItem(item="netherite_upgrade_smithing_template", count=5, slot="hotbar.2"),
@@ -60,6 +60,17 @@ def write_mode():
 	path: str = f"{ns}:modes/_common"
 
 	write_recap()
+
+	# /creeper_boom (at the explosion): the sound of the game carries 64 blocks and is muted, too many explode at once. This one stays close, three a second at most for each player
+	write_function(f"{path}/creeper_boom", f"""
+execute store result score #now {ns}.data run time query gametime
+execute as @a[tag=!detached,distance=..16] unless score @s {ns}.next_boom > #now {ns}.data run function {path}/hear_creeper_boom
+""")
+	write_function(f"{path}/hear_creeper_boom", f"""
+scoreboard players operation @s {ns}.next_boom = #now {ns}.data
+scoreboard players add @s {ns}.next_boom 7
+playsound {ns}:explosion hostile @s ~ ~ ~ 0.5
+""")
 
 	# /death_spectator
 	write_function(f"{path}/death_spectator", f"""

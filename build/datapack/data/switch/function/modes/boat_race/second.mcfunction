@@ -16,5 +16,5 @@ execute if score #boat_race_seconds switch.data matches ..-1 in switch:game run 
 execute if score #boat_race_seconds switch.data matches ..-1 in switch:game run fill -7971 139 -5964 -7958 139 -5964 quartz_slab
 
 # Clear des anciens mobs si il y en a
-execute if score #boat_race_seconds switch.data matches ..-7 run function switch:utils/safe_kill_macro {selector:"@e[type=#minecraft:boat]"}
+execute if score #boat_race_seconds switch.data matches ..-7 as @e[type=#minecraft:boat] run function switch:utils/safe_kill
 

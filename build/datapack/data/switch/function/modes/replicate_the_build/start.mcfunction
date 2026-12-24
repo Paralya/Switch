@@ -15,6 +15,7 @@ effect give @a[tag=!detached] weakness infinite 2 true
 function switch:utils/set_dynamic_time
 
 execute in switch:game run gamerule minecraft:block_drops false
+execute in switch:game run forceload add -29999997 1603
 
 ## Téléportation des joueurs
 tp @a[tag=!detached] 102000 100 102000

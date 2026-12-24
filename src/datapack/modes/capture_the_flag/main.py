@@ -407,7 +407,7 @@ item replace entity @s[team={ns}.temp.blue] armor.head with leather_helmet[dyed_
 	# /classes/_soldier_attrs
 	write_function(f"{path}/classes/_soldier_attrs", """
 attribute @s movement_speed base set 0.10
-attribute @s attack_speed base set 2048
+attribute @s attack_speed base set 1024
 attribute @s max_health base reset
 attribute @s jump_strength base reset
 """)

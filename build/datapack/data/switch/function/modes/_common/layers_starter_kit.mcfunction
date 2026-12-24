@@ -8,7 +8,7 @@
 #
 
 function switch:player/layout/deactivate
-attribute @s attack_speed base set 2048
+attribute @s attack_speed base set 1024
 item replace entity @s hotbar.0 with stone_pickaxe
 item replace entity @s hotbar.1 with stone_axe
 item replace entity @s hotbar.2 with netherite_upgrade_smithing_template 5

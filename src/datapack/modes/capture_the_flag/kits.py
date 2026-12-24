@@ -1,6 +1,6 @@
 """ The five capture_the_flag class loadouts.
 
-Each class ends on the same three items (a suicide potion, a stack of team wool and bread), which used to be repeated verbatim in five functions; here they are the suicide / wool / BREAD pieces below.
+Each class ends on the same three items (a suicide potion, a stack of team wool and bread): the suicide / wool / BREAD pieces below.
 The armour and attribute lines that surround a kit stay raw, in `pre` / `post`.
 
 The kits embed the project namespace (axe modifier id, wool teams, pre/post function calls), so they are built lazily by classes() instead of living at module level: the stewbeet CLI imports this module before Mem.ctx exists.
@@ -62,7 +62,7 @@ def classes() -> dict[str, Kit]:
 		BREAD,
 	), post="""
 attribute @s movement_speed base set 0.11
-attribute @s attack_speed base set 2048
+attribute @s attack_speed base set 1024
 attribute @s max_health base reset
 attribute @s jump_strength base reset
 """)
@@ -82,7 +82,7 @@ attribute @s jump_strength base reset
 		BREAD,
 	), post="""
 attribute @s movement_speed base set 0.10
-attribute @s attack_speed base set 2048
+attribute @s attack_speed base set 1024
 attribute @s max_health base reset
 attribute @s jump_strength base reset
 """)
@@ -108,7 +108,7 @@ attribute @s jump_strength base reset
 		BREAD,
 	), post="""
 attribute @s movement_speed base set 0.09
-attribute @s attack_speed base set 2048
+attribute @s attack_speed base set 1024
 attribute @s max_health base set 24
 attribute @s jump_strength base reset
 """)

@@ -7,7 +7,7 @@
 scoreboard players add #boat_race_ticks switch.data 1
 
 # Fall in void or unknown death
-function switch:utils/on_death_run_function {function:"switch:modes/boat_race/death/"}
+function switch:utils/on_death_run_function {function:"switch:modes/boat_race/death"}
 execute as @a[scores={switch.alive=1..}] at @s if entity @s[y=-64,dy=64] run function switch:modes/boat_race/death
 
 # Détecte si tous les joueurs ont finis

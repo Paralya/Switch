@@ -139,7 +139,7 @@ execute if score #remaining_time {ns}.data matches -6 run kill @a[tag=!detached,
 clear @a[tag=!detached]
 effect clear @a[tag=!detached]
 
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 effect give @a[tag=!detached] saturation infinite 255 true
 effect give @a[tag=!detached] regeneration 5 255 true

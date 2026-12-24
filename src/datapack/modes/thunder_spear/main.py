@@ -137,9 +137,9 @@ function {ns}:utils/on_death_run_function {{function:"{ns}:modes/thunder_spear/g
 
 # Summon tnt to arrows on ground and remove them & Modify arrow damage & Kill all items
 execute as @e[type=arrow,nbt={{inGround:1b}}] at @s run function {ns}:modes/thunder_spear/explode_arrow
-execute as @e[type=arrow,nbt=!{{weapon:{{components:{{}}}}}}] run data modify entity @s damage set value 100.0d
-execute as @e[type=arrow,nbt={{weapon:{{components:{{}}}}}}] run data modify entity @s damage set value 0.0d
-kill @e[type=item]
+execute as @e[type=arrow,nbt=!{{weapon:{{components:{{"minecraft:custom_data":{{grappling_hook:1b}}}}}}}}] run data modify entity @s damage set value 100.0d
+execute as @e[type=arrow,nbt={{weapon:{{components:{{"minecraft:custom_data":{{grappling_hook:1b}}}}}}}}] run data modify entity @s damage set value 0.0d
+kill @e[type=item,distance=0..]
 
 # Auto reload system
 item replace entity @a[tag=!detached] inventory.0 with arrow 1

@@ -477,7 +477,7 @@ execute if data storage {ns}:main {{map:"old_japan_apocalypse"}} run tp @s 4013 
 execute if data storage {ns}:main {{map:"lost_graveyard_remastered"}} run tp @s 2055 129 10046 -90 0
 scoreboard players enable @s {ns}.temp.dont_want_to_be_infected
 scoreboard players set @s {ns}.temp.hits_gotten 0
-attribute @s attack_speed base set 2048.0
+attribute @s attack_speed base set 1024
 effect clear @s
 clear @s
 
@@ -522,7 +522,7 @@ execute unless entity @s[team={ns}.temp.zombie] run function {ns}:engine/role_ca
 team join {ns}.temp.zombie @s
 scoreboard players reset @s {ns}.temp.infection
 attribute @s attack_damage base set 0.00001
-attribute @s attack_speed base set 2048.0
+attribute @s attack_speed base set 1024
 effect clear @s
 effect give @s hunger infinite 0 true
 effect give @s resistance infinite 0 true
@@ -777,7 +777,7 @@ summon chicken ~ ~-5 ~4 {{DeathLootTable:"none",Passengers:[{{id:"chest_minecart
 
 	# /secrets/area_51/giant
 	write_function(f"{path}/secrets/area_51/giant", f"""
-execute positioned 53 105 2104 run function {ns}:utils/safe_kill_macro {{selector:"@e[tag={ns}.giant,distance=..100]"}}
+execute positioned 53 105 2104 as @e[tag={ns}.giant,distance=..100] run function {ns}:utils/safe_kill
 summon zombie 53 105 2104 {{NoAI:true,Rotation:[180.0f,0.0f],Tags:["{ns}.giant"],Invulnerable:true,Team:"{ns}.temp.zombie",attributes:[{{id:"minecraft:scale",base:6.4d}}]}}
 """)
 
@@ -831,7 +831,7 @@ scoreboard players add #infected_secret {ns}.data 1
 
 	# /secrets/area_51/slime
 	write_function(f"{path}/secrets/area_51/slime", f"""
-execute positioned 92 122 2087 run function {ns}:utils/safe_kill_macro {{selector:"@e[type=slime,distance=..500]"}}
+execute positioned 92 122 2087 as @e[type=slime,distance=..500] run function {ns}:utils/safe_kill
 summon slime 92 122 2087 {{Size:5,Silent:true,Tags:["{ns}.infected.slime"]}}
 """)
 

@@ -66,7 +66,7 @@ function {ns}:modes/replicate_the_build/round/_common
 
 	# /round/3 (translation ref rewritten)
 	write_function(f"{path}/round/3", f"""
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 kill @e[type=arrow]
 kill @e[tag={ns}.rtb.verify,type=marker]
 
@@ -99,7 +99,7 @@ execute as @a[scores={{{ns}.alive=1..}},sort=random] run function {ns}:modes/rep
 
 execute as @a[scores={{{ns}.alive=1..}}] run gamemode adventure @s
 clear @a[tag=!detached]
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 
 # Tirage au sort de la structure
@@ -142,7 +142,7 @@ execute positioned -29999997 24 1603 run function {ns}:modes/replicate_the_build
 
 execute as @a[scores={{{ns}.alive=1..}}] run gamemode survival @s
 clear @a[tag=!detached]
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 execute in {ns}:game run gamerule minecraft:block_drops true
 execute positioned -29999997 24 1603 run function {ns}:modes/replicate_the_build/structure/give_player
 """)
@@ -267,7 +267,7 @@ scoreboard players set #rtb_wait_explosion {ns}.data 40
 	write_function(f"{path}/round/8", f"""
 scoreboard players remove #rtb_wait_explosion {ns}.data 1
 execute if score #rtb_wait_explosion {ns}.data matches ..0 run function {ns}:modes/replicate_the_build/round/8_end
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 kill @e[type=arrow]
 kill @e[tag={ns}.rtb.verify,type=marker]
 """)
@@ -282,7 +282,7 @@ execute as @e[type=marker,tag={ns}.rtb.island] run function {ns}:modes/replicate
 execute as @e[type=marker,tag={ns}.rtb.center] run function {ns}:modes/replicate_the_build/structure/destroy
 execute at @a[tag=!detached] run playsound minecraft:block.note_block.harp ambient @a[tag=!detached] ~ ~ ~ 1 0.5
 
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 kill @e[type=arrow]
 kill @e[tag={ns}.rtb.verify,type=marker]
 """)
@@ -292,7 +292,7 @@ kill @e[tag={ns}.rtb.verify,type=marker]
 scoreboard players add #rtb_round_state {ns}.data 1
 execute at @a[tag=!detached] run playsound minecraft:block.note_block.harp ambient @a[tag=!detached] ~ ~ ~ 1 1
 
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 kill @e[type=arrow]
 kill @e[tag={ns}.rtb.verify,type=marker]
 """)
@@ -318,6 +318,7 @@ effect give @a[tag=!detached] weakness infinite 2 true
 function {ns}:utils/set_dynamic_time
 
 execute in {ns}:game run gamerule minecraft:block_drops false
+execute in {ns}:game run forceload add -29999997 1603
 
 ## Téléportation des joueurs
 tp @a[tag=!detached] 102000 100 102000

@@ -78,7 +78,7 @@ execute if score #feed_fast_seconds {ns}.data matches 0 at @e[limit=8] at @a[tag
 execute if score #feed_fast_seconds {ns}.data matches 1.. at @a[tag=!detached,gamemode=!spectator] run function {path}/summon_food
 execute if score #feed_fast_seconds {ns}.data matches 0.. as @e[type=item,nbt={{Item:{{components:{{"minecraft:custom_data":{{{ns}:{{}}}}}}}}}}] run data modify entity @s Glowing set value 1b
 
-execute if score #feed_fast_seconds {ns}.data matches ..-1 run kill @e[type=item]
+execute if score #feed_fast_seconds {ns}.data matches ..-1 run kill @e[type=item,distance=0..]
 execute if score #feed_fast_seconds {ns}.data matches ..-1 run scoreboard players set @a[tag=!detached,gamemode=!spectator] {ns}.temp.previous_food 20
 execute if score #feed_fast_seconds {ns}.data matches ..-1 run scoreboard players reset @a[tag=!detached,gamemode=!spectator] {ns}.temp.points
 """)

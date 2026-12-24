@@ -138,7 +138,7 @@ execute if entity @e[tag={ns}.laser_game.base,distance=..1.69,nbt={{Glowing:true
 tp @s ~ ~ ~ facing entity @p[tag={ns}.temp] eyes
 execute if score #color {ns}.data matches 0 run particle dust{{color:[0.0,0.0,1.0],scale:0.5}} ~ ~ ~ 0 0 0 0 1
 execute if score #color {ns}.data matches 1 run particle dust{{color:[1.0,0.0,0.0],scale:0.5}} ~ ~ ~ 0 0 0 0 1
-tp @s ^ ^ ^.025
+tp @s ^ ^ ^.1
 
 execute unless entity @a[tag=!detached,tag={ns}.temp,distance=..2] at @s run function {ns}:modes/laser_game/shoot_particles
 """)
@@ -307,7 +307,7 @@ scoreboard players add #laser_game_ticks {ns}.data 1
 execute as @a[tag=!detached] run function {ns}:modes/laser_game/xp_bar
 execute as @a[tag=!detached,scores={{{ns}.right_click=1..}},sort=random] at @s run function {ns}:modes/laser_game/right_click
 execute as @a[tag=!detached] run function {ns}:modes/laser_game/give_items
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 function {ns}:utils/on_death_run_function {{function:"{ns}:modes/laser_game/teleport_players"}}
 

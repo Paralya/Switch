@@ -55,6 +55,10 @@ scoreboard players add #pitch_creep_ticks {ns}.data 1
 kill @e[type=item,nbt={{Item:{{id:"minecraft:gunpowder"}}}}]
 kill @e[type=experience_orb]
 
+# A creeper under an effect leaves a cloud where it exploded
+execute at @e[type=area_effect_cloud,distance=0..] run function {ns}:modes/_common/creeper_boom
+kill @e[type=area_effect_cloud,distance=0..]
+
 function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
 execute unless score #process_end {ns}.data matches 1.. at @n[type=marker,tag={ns}.selected_map] run kill @a[tag=!detached,distance=50..,scores={{{ns}.alive=1..}}]
 
@@ -63,7 +67,7 @@ execute if score #remaining_time {ns}.data matches 0 run function {path}/process
 """)
 
 	# /second
-	creeper_nbt: str = f'{{Health:2048.0f,Tags:["{ns}.new"],attributes:[{{id:"max_health",base:2048.0}},{{id:"follow_range",base:128}}]}}'
+	creeper_nbt: str = f'{{Health:2048.0f,Tags:["{ns}.new"],attributes:[{{id:"max_health",base:2048.0}},{{id:"follow_range",base:128}}],active_effects:[{{id:"luck",duration:-1,show_particles:false}}]}}'
 	write_function(f"{path}/second", f"""
 scoreboard players add #pitch_creep_seconds {ns}.data 1
 execute if score #remaining_time {ns}.data matches 1.. run scoreboard players remove #remaining_time {ns}.data 1
@@ -79,7 +83,7 @@ execute if score #pitch_creep_seconds {ns}.data matches 0.. if data storage {ns}
 execute if score #pitch_creep_seconds {ns}.data matches 0.. if data storage {ns}:main {{map:"octogone_nether_ice"}} positioned 8040 135 -11960 run summon creeper ~ ~ ~-0.2 {creeper_nbt}
 execute if score #pitch_creep_seconds {ns}.data matches 0.. if data storage {ns}:main {{map:"octogone_nether_ice"}} positioned 8040 135 -11960 run summon creeper ~ ~ ~0.2 {creeper_nbt}
 execute if score #pitch_creep_seconds {ns}.data matches 0.. run tag @e[type=creeper,tag={ns}.new] remove {ns}.new
-execute if score #pitch_creep_seconds {ns}.data matches ..-1 at @n[type=marker,tag={ns}.selected_map] run function {ns}:utils/safe_kill_macro {{selector:"@e[type=creeper,distance=..100]"}}
+execute if score #pitch_creep_seconds {ns}.data matches ..-1 at @n[type=marker,tag={ns}.selected_map] as @e[type=creeper,distance=..100] run function {ns}:utils/safe_kill
 """)
 
 	# /joined

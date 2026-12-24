@@ -166,7 +166,7 @@ function {ns}:utils/reset_players
 # spectating: that would leave them stuck in spectator with the counter still claiming it is alive.
 # It also spares smithed.strict, the libraries' own entities (the player_motion helper marker).
 execute as @a[tag=!detached] run function #cinemalya:v1/stop {{with:{{restore:false}}}}
-function {ns}:utils/safe_kill_macro {{selector:"@e[type=!player,tag=!detached,tag=!global.ignore.kill,tag=!smithed.strict]"}}
+execute as @e[type=!player,tag=!detached,tag=!global.ignore.kill,tag=!smithed.strict] run function {ns}:utils/safe_kill
 function {ns}:engine/signals/start
 
 # Disable the practice mode of the players joining the game (force start / coup d'état attach without the attach trigger)
@@ -251,7 +251,7 @@ execute in {ns}:game run function {ns}:utils/reset_gamerules
 
 function {ns}:engine/signals/stop
 execute as @a[tag=!detached] run function #cinemalya:v1/stop {{with:{{restore:false}}}}
-function {ns}:utils/safe_kill_macro {{selector:"@e[type=!player,tag=!detached,tag=!global.ignore.kill,tag=!smithed.strict]"}}
+execute as @e[type=!player,tag=!detached,tag=!global.ignore.kill,tag=!smithed.strict] run function {ns}:utils/safe_kill
 
 # Update the stats of the minigame
 execute if score #test_mode {ns}.data matches 1.. run return 1

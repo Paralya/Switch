@@ -13,7 +13,7 @@ execute unless entity @s[team=switch.temp.zombie] run function switch:engine/rol
 team join switch.temp.zombie @s
 scoreboard players reset @s switch.temp.infection
 attribute @s attack_damage base set 0.00001
-attribute @s attack_speed base set 2048.0
+attribute @s attack_speed base set 1024
 effect clear @s
 effect give @s hunger infinite 0 true
 effect give @s resistance infinite 0 true

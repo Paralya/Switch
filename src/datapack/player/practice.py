@@ -3,6 +3,7 @@
 from stewbeet import Mem, write_function
 
 from ..music.note_block_studio import get_song_score
+from .jumps import JUMPS
 from .practice_translations import write_practice_translations
 
 # Song played on loop while the practice mode is enabled (name of a song of the note_block_studio folder)
@@ -31,7 +32,7 @@ execute unless data storage {ns}:practice players run data modify storage {ns}:p
 	# /tick (called by {ns}:player/tick_detach, before the lobby respawn detection)
 	write_function(f"{path}/tick", f"""
 # Toggle item detection (only when the jump inventory is stable, setup_lobby_inventory handles the other cases)
-execute if score #inventory {ns}.data matches 13 run function {ns}:player/practice/check_inventory
+execute if score #inventory {ns}.data matches {len(JUMPS)} run function {ns}:player/practice/check_inventory
 
 # The rest is only for players with practice mode enabled
 execute unless entity @s[tag={ns}.practice] run return 1

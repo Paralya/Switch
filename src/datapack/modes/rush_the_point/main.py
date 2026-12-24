@@ -111,7 +111,7 @@ scoreboard players set #bonus_reload {ns}.data 0
 	write_function(f"{path}/classes/_common", """
 clear @s
 effect clear @s
-attribute @s attack_speed base set 2048
+attribute @s attack_speed base set 1024
 attribute @s jump_strength base reset
 """)
 

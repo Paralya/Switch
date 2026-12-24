@@ -12,7 +12,7 @@ execute as @e[type=marker,tag=switch.rtb.island] run function switch:modes/repli
 execute as @e[type=marker,tag=switch.rtb.center] run function switch:modes/replicate_the_build/structure/destroy
 execute at @a[tag=!detached] run playsound minecraft:block.note_block.harp ambient @a[tag=!detached] ~ ~ ~ 1 0.5
 
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 kill @e[type=arrow]
 kill @e[tag=switch.rtb.verify,type=marker]
 

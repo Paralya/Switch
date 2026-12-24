@@ -4,7 +4,7 @@
 # @within	switch:modes/replicate_the_build/second
 #
 
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 kill @e[type=arrow]
 kill @e[tag=switch.rtb.verify,type=marker]
 
@@ -37,7 +37,7 @@ execute as @a[scores={switch.alive=1..},sort=random] run function switch:modes/r
 
 execute as @a[scores={switch.alive=1..}] run gamemode adventure @s
 clear @a[tag=!detached]
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 # Tirage au sort de la structure
 execute store result score #random switch.data run random value 0..10

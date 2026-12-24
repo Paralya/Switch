@@ -24,7 +24,7 @@ execute as @a[tag=!detached,gamemode=adventure,predicate=!switch:has_vehicle] at
 
 # Remove items and death prevention
 function switch:utils/on_death_run_function {function:"switch:modes/race/joined"}
-kill @e[type=item]
+kill @e[type=item,distance=0..]
 
 # Maps tick for special events
 execute if data storage switch:main {map:"plains_routine"} run function switch:modes/race/map_tick/plains_routine
