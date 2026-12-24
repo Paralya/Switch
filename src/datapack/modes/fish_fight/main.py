@@ -329,8 +329,8 @@ function {ns}:modes/fish_fight/translations/second
 scoreboard players set @a[tag=!detached] {ns}.alive 3
 function {ns}:utils/set_dynamic_time
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:fall_damage false
+gamerule minecraft:keep_inventory true
 
 # Equipes une partie sur deux, seulement à partir de 4 joueurs et en nombre pair
 scoreboard players set #TEAM_FISH {ns}.data 0

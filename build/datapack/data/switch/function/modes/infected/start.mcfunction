@@ -14,10 +14,10 @@ execute as @a[tag=!detached] run function switch:modes/infected/death/early_resp
 function switch:modes/infected/translations/start
 execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @s
 
-execute in switch:game run gamerule minecraft:natural_health_regeneration false
-execute in switch:game run gamerule minecraft:keep_inventory true
-execute in switch:game run gamerule minecraft:show_death_messages false
-execute in switch:game run gamerule minecraft:block_drops false
+gamerule minecraft:natural_health_regeneration false
+gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:block_drops false
 
 scoreboard objectives add switch.temp.dont_want_to_be_infected trigger
 scoreboard objectives add switch.temp.infection dummy

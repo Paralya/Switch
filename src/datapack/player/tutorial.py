@@ -48,8 +48,9 @@ execute in minecraft:overworld positioned -500 69.69 -500 unless entity @s[dista
 gamemode adventure @s[gamemode=!adventure]
 
 # Init dialog
-execute if score @s {ns}.tutorial matches 0 run data modify storage {ns}:temp cutted_username set string entity @s equipment.head.components."minecraft:profile".name 0 4
-execute if score @s {ns}.tutorial matches 0 run data modify storage {ns}:temp username set from entity @s equipment.head.components."minecraft:profile".name
+execute if score @s {ns}.tutorial matches 0 run function {ns}:utils/read_profile
+execute if score @s {ns}.tutorial matches 0 run data modify storage {ns}:temp cutted_username set string storage {ns}:temp profile.name 0 4
+execute if score @s {ns}.tutorial matches 0 run data modify storage {ns}:temp username set from storage {ns}:temp profile.name
 execute if score @s {ns}.tutorial matches 0 run scoreboard players operation #dialog_type {ns}.data = @s {ns}.id
 execute if score @s {ns}.tutorial matches 0 run scoreboard players operation #dialog_type {ns}.data %= #6 {ns}.data
 
@@ -92,11 +93,10 @@ execute unless score @s {ns}.stats.wins matches 1.. run scoreboard players set @
 execute unless score @s {ns}.money matches 100.. run scoreboard players set @s {ns}.money 100
 function {ns}:player/trigger/reset
 
-# Teleport & Get username
+# Teleport
 execute in minecraft:overworld run tp @s -500 69.69 -500 0 0
 gamemode adventure @s
 clear @s
-loot replace entity @s armor.head loot {ns}:get_username
 execute at @s run playsound ui.toast.challenge_complete ambient @s
 
 advancement revoke @s only {ns}:a_switch

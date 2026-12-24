@@ -10,13 +10,10 @@ def write_username_change() -> None:
 	# /username_change/check
 	write_function(f"{path}/username_change/check", f"""
 # Get username and UUID
-setblock 0 15 0 air
-setblock 0 15 0 yellow_shulker_box
-loot insert 0 15 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 data modify storage {ns}:temp input set value {{username:"",UUID:[]}}
-data modify storage {ns}:temp input.username set from block 0 15 0 Items[0].components."minecraft:profile".name
+data modify storage {ns}:temp input.username set from storage {ns}:temp profile.name
 data modify storage {ns}:temp input.UUID set from entity @s UUID
-setblock 0 15 0 air
 
 # Macro with UUID and username
 function {ns}:player/username_change/with_macro with storage {ns}:temp input

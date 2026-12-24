@@ -152,13 +152,10 @@ function {ns}:player/jump_timer/cancel
 function {ns}:player/jump_timer/compute_display
 
 # Get the username of the player
-setblock 0 11 0 air
-setblock 0 11 0 yellow_shulker_box
-loot insert 0 11 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 $data modify storage {ns}:temp jt_input set value {{jump:"$(jump)",times:"$(jump)",player:"",time:0,s:0,d1:0,d2:0}}
 $execute if entity @s[tag={ns}.practice] run data modify storage {ns}:temp jt_input.times set value "practice.$(jump)"
-data modify storage {ns}:temp jt_input.player set from block 0 11 0 Items[0].components."minecraft:profile".name
-setblock 0 11 0 air
+data modify storage {ns}:temp jt_input.player set from storage {ns}:temp profile.name
 
 # Fill the time values and update the leaderboard
 execute store result storage {ns}:temp jt_input.time int 1 run scoreboard players get #jump_time {ns}.data

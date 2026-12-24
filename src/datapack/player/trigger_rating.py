@@ -27,11 +27,8 @@ execute store result storage {ns}:temp input.index_hundred int 100 run scoreboar
 execute store result storage {ns}:temp input.digits int 1 run scoreboard players get #digits {ns}.data
 
 # Get username
-setblock 0 12 0 air
-setblock 0 12 0 yellow_shulker_box
-loot insert 0 12 0 loot {ns}:get_username
-data modify storage {ns}:temp input.player set from block 0 12 0 Items[0].components."minecraft:profile".name
-setblock 0 12 0 air
+function {ns}:utils/read_profile
+data modify storage {ns}:temp input.player set from storage {ns}:temp profile.name
 
 # If the digit is 0, print function
 execute if score #digits {ns}.data matches 0 run function {ns}:player/trigger/rating/print with storage {ns}:temp input

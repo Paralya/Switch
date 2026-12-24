@@ -904,9 +904,8 @@ $execute store result storage {ns}:records race.$(map).time int 1 run scoreboard
 $execute store result storage {ns}:records race.$(map).seconds int 1 run scoreboard players get #race_seconds {ns}.data
 $execute store result storage {ns}:records race.$(map).tens int 1 run scoreboard players get #tens {ns}.data
 $execute store result storage {ns}:records race.$(map).units int 1 run scoreboard players get #units {ns}.data
-loot replace entity @s hotbar.0 loot {ns}:get_username
-$data modify storage {ns}:records race.$(map).player set from entity @s Inventory[0].components."minecraft:profile".name
-clear @s
+function {ns}:utils/read_profile
+$data modify storage {ns}:records race.$(map).player set from storage {ns}:temp profile.name
 execute as @a[tag=!detached] at @s run playsound ui.toast.challenge_complete ambient @s ~ ~ ~ 0.5
 $function {path}/translations/record_new with storage {ns}:records race.$(map)
 """)

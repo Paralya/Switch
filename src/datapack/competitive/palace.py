@@ -65,10 +65,10 @@ def write_settling() -> None:
 	write_function(f"{ns}:competitive/palace/settle", f"""
 {loaded}
 time of {ns}:game set 18000
-execute in {ns}:game run gamerule minecraft:pvp false
-execute in {ns}:game run gamerule minecraft:fall_damage false
-execute in {ns}:game run gamerule minecraft:random_tick_speed 0
-execute in {ns}:game run gamerule minecraft:send_command_feedback false
+gamerule minecraft:pvp false
+gamerule minecraft:fall_damage false
+gamerule minecraft:random_tick_speed 0
+gamerule minecraft:send_command_feedback false
 """)
 
 

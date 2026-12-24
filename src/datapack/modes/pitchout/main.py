@@ -130,7 +130,7 @@ effect give @a[tag=!detached] saturation infinite 255 true
 effect give @a[tag=!detached] resistance infinite 255 true
 function {ns}:utils/set_dynamic_time
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
+gamerule minecraft:fall_damage false
 
 ## Téléportation des joueurs
 function {ns}:maps/choose_map_for {{id:"pitchout", maps:["pitchout_1","pitchout_halloween"]}}

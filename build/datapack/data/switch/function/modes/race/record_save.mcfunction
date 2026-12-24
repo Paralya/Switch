@@ -29,9 +29,8 @@ $execute store result storage switch:records race.$(map).time int 1 run scoreboa
 $execute store result storage switch:records race.$(map).seconds int 1 run scoreboard players get #race_seconds switch.data
 $execute store result storage switch:records race.$(map).tens int 1 run scoreboard players get #tens switch.data
 $execute store result storage switch:records race.$(map).units int 1 run scoreboard players get #units switch.data
-loot replace entity @s hotbar.0 loot switch:get_username
-$data modify storage switch:records race.$(map).player set from entity @s Inventory[0].components."minecraft:profile".name
-clear @s
+function switch:utils/read_profile
+$data modify storage switch:records race.$(map).player set from storage switch:temp profile.name
 execute as @a[tag=!detached] at @s run playsound ui.toast.challenge_complete ambient @s ~ ~ ~ 0.5
 $function switch:modes/race/translations/record_new with storage switch:records race.$(map)
 

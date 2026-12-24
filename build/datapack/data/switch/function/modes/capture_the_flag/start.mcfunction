@@ -11,8 +11,8 @@ function switch:utils/set_dynamic_time
 ## Placement de la map et des joueurs
 function switch:modes/capture_the_flag/choose_map_for
 
-execute in switch:game run gamerule minecraft:block_drops false
-execute in switch:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:block_drops false
+gamerule minecraft:keep_inventory true
 
 scoreboard objectives add switch.temp.chosen_class dummy
 function switch:modes/_common/recap/start/points

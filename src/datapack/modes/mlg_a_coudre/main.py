@@ -150,9 +150,9 @@ weather clear
 ## Téléportation des joueurs
 function {ns}:maps/choose_map_for {{id:"mlg_a_coudre", maps:["mlg_a_coudre_1"]}}
 
-execute in {ns}:game run gamerule minecraft:show_death_messages false
-execute in {ns}:game run gamerule minecraft:natural_health_regeneration false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:natural_health_regeneration false
+gamerule minecraft:keep_inventory true
 
 scoreboard players set #mlg_a_coudre_seconds {ns}.data -1
 scoreboard players set #mlg_a_coudre_ticks {ns}.data 0

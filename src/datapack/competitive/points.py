@@ -38,8 +38,8 @@ function {ns}:competitive/clock
 data modify storage {ns}:competitive played_factor set from storage {ns}:competitive factor
 
 # The games start from the hour and the rules they know, not from those of the palace
-execute in {ns}:game run function {ns}:utils/reset_gamerules
-execute in {ns}:game run gamerule minecraft:send_command_feedback false
+function {ns}:utils/reset_gamerules
+gamerule minecraft:send_command_feedback false
 function {ns}:utils/set_dynamic_time
 
 scoreboard players operation @a[tag=!detached] {ns}.competitive.game = #game {ns}.competitive

@@ -313,12 +313,10 @@ execute if score #next_role {ns}.data matches 1 run team join {ns}.rush_the_poin
 execute if score #next_role {ns}.data matches 2 run team join {ns}.rush_the_point.blue @s
 
 # Linked marker for offline players
-setblock 0 8 0 yellow_shulker_box
-loot insert 0 8 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 summon marker 0 8 0 {{Tags:["{ns}.temp.player","{ns}.new"]}}
 scoreboard players operation #player_id {ns}.id = @s {ns}.id
 execute as @e[tag={ns}.new] run function {ns}:modes/rush_the_point/roles/marker
-setblock 0 8 0 air
 
 tag @s remove {ns}.temp
 
@@ -329,7 +327,7 @@ execute at @s run playsound entity.player.levelup ambient @s
 	# /roles/marker
 	write_function(f"{path}/roles/marker", f"""
 scoreboard players operation @s {ns}.id = #player_id {ns}.id
-data modify entity @s data.name set from block 0 8 0 Items[0].components."minecraft:profile".name
+data modify entity @s data.name set from storage {ns}:temp profile.name
 tag @s add {ns}.temp.player
 tag @s remove {ns}.new
 """)
@@ -399,9 +397,9 @@ function {ns}:utils/set_dynamic_time
 ## Placement de la map et des joueurs
 function {ns}:maps/choose_map_for {{id:"rush_the_point", maps:["rush_the_point_1"]}}
 
-execute in {ns}:game run gamerule minecraft:natural_health_regeneration false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
-execute in {ns}:game run gamerule minecraft:block_drops false
+gamerule minecraft:natural_health_regeneration false
+gamerule minecraft:keep_inventory true
+gamerule minecraft:block_drops false
 
 scoreboard objectives add {ns}.temp.cooldown dummy
 scoreboard objectives add {ns}.temp.fireball_cooldown dummy

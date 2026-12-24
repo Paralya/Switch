@@ -537,11 +537,11 @@ scoreboard players set #do_spreadplayers {ns}.data 1
 
 	# /standard_combat_rules (mob griefing on, hidden death messages, no natural regen, kept inventory;
 	# shared by creeper_apocalypse / spectres_game / traitors_game)
-	write_function(f"{path}/standard_combat_rules", f"""
-execute in {ns}:game run gamerule minecraft:mob_griefing true
-execute in {ns}:game run gamerule minecraft:show_death_messages false
-execute in {ns}:game run gamerule minecraft:natural_health_regeneration false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
+	write_function(f"{path}/standard_combat_rules", """
+gamerule minecraft:mob_griefing true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:natural_health_regeneration false
+gamerule minecraft:keep_inventory true
 """)
 
 

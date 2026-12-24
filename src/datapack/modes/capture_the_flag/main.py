@@ -241,8 +241,8 @@ function {ns}:utils/set_dynamic_time
 ## Placement de la map et des joueurs
 function {path}/choose_map_for
 
-execute in {ns}:game run gamerule minecraft:block_drops false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:block_drops false
+gamerule minecraft:keep_inventory true
 
 scoreboard objectives add {ns}.temp.chosen_class dummy
 function {ns}:modes/_common/recap/start/points
@@ -445,12 +445,10 @@ execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.red @s
 execute if score #next_role {ns}.data matches 2 run team join {ns}.temp.blue @s
 
 # Linked marker for offline players
-setblock 0 6 0 yellow_shulker_box
-loot insert 0 6 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 summon marker 0 6 0 {{Tags:["{ns}.temp.player","{ns}.new"]}}
 scoreboard players operation #player_id {ns}.id = @s {ns}.id
 execute as @e[tag={ns}.new] run function {path}/roles/marker
-setblock 0 6 0 air
 
 tag @s remove {ns}.temp
 
@@ -461,7 +459,7 @@ execute at @s run playsound entity.player.levelup ambient @s
 	# /roles/marker
 	write_function(f"{path}/roles/marker", f"""
 scoreboard players operation @s {ns}.id = #player_id {ns}.id
-data modify entity @s data.name set from block 0 6 0 Items[0].components."minecraft:profile".name
+data modify entity @s data.name set from storage {ns}:temp profile.name
 tag @s add {ns}.temp.player
 tag @s remove {ns}.new
 """)

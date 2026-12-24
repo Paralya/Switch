@@ -82,12 +82,9 @@ $execute store result storage {ns}:stats all.player.advancement_count[{{name:"$(
 	# /update_stats_storage/main
 	write_function(f"{path}/update_stats_storage/main", f"""
 # Get username
-setblock 0 14 0 air
-setblock 0 14 0 yellow_shulker_box
-loot insert 0 14 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 data modify storage {ns}:main input set value {{player:""}}
-data modify storage {ns}:main input.player set from block 0 14 0 Items[0].components."minecraft:profile".name
-setblock 0 14 0 air
+data modify storage {ns}:main input.player set from storage {ns}:temp profile.name
 
 # Insert global stats
 function {ns}:player/update_stats_storage/global_stats with storage {ns}:main input

@@ -14,8 +14,8 @@ function switch:utils/set_dynamic_time
 ## Placement de la map et des joueurs
 function switch:maps/choose_map_for {id:"panic_chase", maps:["arti_box","nether_storm","yeti_in_panic"]}
 
-execute in switch:game run gamerule minecraft:natural_health_regeneration false
-execute in switch:game run gamerule minecraft:fall_damage false
+gamerule minecraft:natural_health_regeneration false
+gamerule minecraft:fall_damage false
 
 execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @s
 

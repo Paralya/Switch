@@ -246,8 +246,7 @@ scoreboard players reset #dont_regenerate {ns}.data
 scoreboard objectives setdisplay sidebar
 scoreboard players reset #disable {ns}.data
 scoreboard players reset * {ns}.alive
-execute in minecraft:overworld run function {ns}:utils/reset_gamerules
-execute in {ns}:game run function {ns}:utils/reset_gamerules
+function {ns}:utils/reset_gamerules
 
 function {ns}:engine/signals/stop
 execute as @a[tag=!detached] run function #cinemalya:v1/stop {{with:{{restore:false}}}}

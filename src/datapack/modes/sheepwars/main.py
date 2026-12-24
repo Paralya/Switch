@@ -228,8 +228,8 @@ function {ns}:utils/set_game_time with storage {ns}:temp game_time
 
 ## Chargement de la map
 function {ns}:maps/choose_map_for {{id:"sheepwars", maps:["sheepwars_dirigeables","survival_boat","sheepwars_bonbons","sheepwars_plateforme","sheepwars_ilots","sheepwars_colored_sheeps"]}}
-execute in {ns}:game run gamerule minecraft:keep_inventory true
-execute in {ns}:game run gamerule minecraft:block_drops false
+gamerule minecraft:keep_inventory true
+gamerule minecraft:block_drops false
 
 execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @s
 

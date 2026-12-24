@@ -89,9 +89,6 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 
 	# /record_save
 	write_function(f"{path}/record_save", f"""
-# Get username
-loot replace entity @s hotbar.0 loot {ns}:get_username
-
 # Get last record on the map (shots and time)
 scoreboard players set #record {ns}.data 100000
 scoreboard players set #time {ns}.data 100000
@@ -105,7 +102,8 @@ execute if score #min {ns}.data = #record {ns}.data if score @s {ns}.alive < #ti
 # If it's better, save it
 $execute if score #new_record {ns}.data matches 1 store result storage {ns}:records minigolf.$(current_map).shots int 1 run scoreboard players get #min {ns}.data
 $execute if score #new_record {ns}.data matches 1 store result storage {ns}:records minigolf.$(current_map).time int 1 run scoreboard players get @s {ns}.alive
-$execute if score #new_record {ns}.data matches 1 run data modify storage {ns}:records minigolf.$(current_map).player set from entity @s Inventory[0].components."minecraft:profile".name
+execute if score #new_record {ns}.data matches 1 run function {ns}:utils/read_profile
+$execute if score #new_record {ns}.data matches 1 run data modify storage {ns}:records minigolf.$(current_map).player set from storage {ns}:temp profile.name
 execute if score #new_record {ns}.data matches 1 as @a[tag=!detached] at @s run playsound ui.toast.challenge_complete ambient @s ~ ~ ~ 0.5
 $execute if score #new_record {ns}.data matches 1 run function {path}/record_tellraw_macro with storage {ns}:records minigolf.$(current_map)
 """)
@@ -143,10 +141,10 @@ effect give @a[tag=!detached] resistance infinite 255 true
 effect give @a[tag=!detached] saturation infinite 255 true
 function {ns}:utils/set_dynamic_time
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
-execute in {ns}:game run gamerule minecraft:fire_damage false
-execute in {ns}:game run gamerule minecraft:drowning_damage false
-execute in {ns}:game run gamerule minecraft:freeze_damage false
+gamerule minecraft:fall_damage false
+gamerule minecraft:fire_damage false
+gamerule minecraft:drowning_damage false
+gamerule minecraft:freeze_damage false
 
 ## Téléportation des joueurs
 function {ns}:maps/choose_map_for {{id:"minigolf", maps:["gg_grass_1","gg_grass_2","gg_grass_3","gg_snow_1","gg_snow_2","gg_ice_1","gg_temple","gg_volcano","gg_desert_1","gg_end_1","gg_chamber"]}}

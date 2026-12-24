@@ -190,10 +190,10 @@ execute as @a[tag=!detached] run function {ns}:modes/infected/death/early_respaw
 function {ns}:modes/infected/translations/start
 execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @s
 
-execute in {ns}:game run gamerule minecraft:natural_health_regeneration false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
-execute in {ns}:game run gamerule minecraft:show_death_messages false
-execute in {ns}:game run gamerule minecraft:block_drops false
+gamerule minecraft:natural_health_regeneration false
+gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:block_drops false
 
 scoreboard objectives add {ns}.temp.dont_want_to_be_infected trigger
 scoreboard objectives add {ns}.temp.infection dummy
@@ -839,7 +839,7 @@ summon slime 92 122 2087 {{Size:5,Silent:true,Tags:["{ns}.infected.slime"]}}
 	write_function(f"{path}/secrets/lost_graveyard/_load", f"""
 scoreboard players set #infected_secret {ns}.data 0
 scoreboard objectives add {ns}.temp.secret_kills playerKillCount
-execute in {ns}:game run gamerule minecraft:block_drops true
+gamerule minecraft:block_drops true
 
 # Place some stardust ore
 execute positioned 2121 113 10047 run function {ns}:custom_blocks/deepslate_stardust_ore/place_main
@@ -914,7 +914,7 @@ scoreboard players add #infected_secret {ns}.data 1
 	# /secrets/old_japan_apocalypse/_load
 	write_function(f"{path}/secrets/old_japan_apocalypse/_load", f"""
 scoreboard players set #infected_secret {ns}.data 0
-execute in {ns}:game run gamerule minecraft:block_drops true
+gamerule minecraft:block_drops true
 
 # Add an trigger objective for listening to the radio
 scoreboard objectives add {ns}.temp.radio_trigger trigger

@@ -6,7 +6,6 @@
 # @within	switch:modes/block_party/death
 #
 
-loot replace entity @s hotbar.0 loot switch:get_username
-data modify storage switch:temp block_party_wave append from entity @s Inventory[0].components."minecraft:profile".name
-clear @s
+function switch:utils/read_profile
+data modify storage switch:temp block_party_wave append from storage switch:temp profile.name
 

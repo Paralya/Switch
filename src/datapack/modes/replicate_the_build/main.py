@@ -143,7 +143,7 @@ execute positioned -29999997 24 1603 run function {ns}:modes/replicate_the_build
 execute as @a[scores={{{ns}.alive=1..}}] run gamemode survival @s
 clear @a[tag=!detached]
 kill @e[type=item,distance=0..]
-execute in {ns}:game run gamerule minecraft:block_drops true
+gamerule minecraft:block_drops true
 execute positioned -29999997 24 1603 run function {ns}:modes/replicate_the_build/structure/give_player
 """)
 
@@ -249,7 +249,7 @@ tag @r[scores={{{ns}.alive=1..}},tag={ns}.looser_score,tag={ns}.looser_time,limi
 
 function {ns}:modes/replicate_the_build/translations/round_7_end
 
-execute in {ns}:game run gamerule minecraft:block_drops false
+gamerule minecraft:block_drops false
 
 execute as @p[tag={ns}.looser] run function {ns}:modes/replicate_the_build/utils/explose_island
 
@@ -317,7 +317,7 @@ effect give @a[tag=!detached] resistance infinite 255 true
 effect give @a[tag=!detached] weakness infinite 2 true
 function {ns}:utils/set_dynamic_time
 
-execute in {ns}:game run gamerule minecraft:block_drops false
+gamerule minecraft:block_drops false
 execute in {ns}:game run forceload add -29999997 1603
 
 ## Téléportation des joueurs

@@ -8,8 +8,8 @@
 #			switch:modes/traitors_game/start
 #
 
-execute in switch:game run gamerule minecraft:mob_griefing true
-execute in switch:game run gamerule minecraft:show_death_messages false
-execute in switch:game run gamerule minecraft:natural_health_regeneration false
-execute in switch:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:mob_griefing true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:natural_health_regeneration false
+gamerule minecraft:keep_inventory true
 

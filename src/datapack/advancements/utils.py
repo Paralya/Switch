@@ -54,11 +54,9 @@ def make_update_percentages() -> None:
 	# Write the first part of the file
 	write_function(f"{ns}:{UPDATE_PERCENTAGES_FILE}", f"""
 # Update percentage
-setblock 0 16 0 air
-setblock 0 16 0 yellow_shulker_box
-loot insert 0 16 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 data modify storage {ns}:main input set value {{id:"", username:""}}
-data modify storage {ns}:main input.username set from block 0 16 0 Items[0].components."minecraft:profile".name
+data modify storage {ns}:main input.username set from storage {ns}:temp profile.name
 
 ## For each advancement, check if the player has the advancement
 scoreboard players set @s {ns}.advancements 0
@@ -71,9 +69,6 @@ scoreboard players set @s {ns}.advancements 0
 		if not string_id.startswith('"') and not string_id.endswith('"'):
 			string_id = f'"{string_id}"'
 		write_function(f"{ns}:{UPDATE_PERCENTAGES_FILE}", f"execute if entity @s[advancements={{{ns}:visible/{id}=true}}] run function {ns}:advancements/_pre_macro {{id:{string_id}}}")
-
-	# Write the last part of the file
-	write_function(f"{ns}:{UPDATE_PERCENTAGES_FILE}", "setblock 0 16 0 air")
 
 
 def hidden_advancements() -> None:

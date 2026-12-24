@@ -20,7 +20,7 @@ tag @r[scores={switch.alive=1..},tag=switch.looser_score,tag=switch.looser_time,
 
 function switch:modes/replicate_the_build/translations/round_7_end
 
-execute in switch:game run gamerule minecraft:block_drops false
+gamerule minecraft:block_drops false
 
 execute as @p[tag=switch.looser] run function switch:modes/replicate_the_build/utils/explose_island
 

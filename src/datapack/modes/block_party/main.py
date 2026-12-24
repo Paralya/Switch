@@ -179,21 +179,20 @@ function {ns}:maps/survival/block_party/regenerate
 execute if score #rg_block_party {ns}.data matches 1.. run function {path}/verify_regeneration
 """)
 
-	# /record_runner_up (executed as a player who just went out, right after their inventory was cleared)
+	# /record_runner_up (executed as a player who just went out)
 	write_function(f"{path}/record_runner_up", f"""
-loot replace entity @s hotbar.0 loot {ns}:get_username
-data modify storage {ns}:temp block_party_wave append from entity @s Inventory[0].components."minecraft:profile".name
-clear @s
+function {ns}:utils/read_profile
+data modify storage {ns}:temp block_party_wave append from storage {ns}:temp profile.name
 """)
 
 	# /record_save
 	write_function(f"{path}/record_save", f"""
 clear @s
-loot replace entity @s hotbar.0 loot {ns}:get_username
+function {ns}:utils/read_profile
 scoreboard players set #record {ns}.data 0
 execute store result score #record {ns}.data run data get storage {ns}:records block_party.round
 execute if score #block_party_round {ns}.data > #record {ns}.data store result storage {ns}:records block_party.round int 1 run scoreboard players get #block_party_round {ns}.data
-execute if score #block_party_round {ns}.data > #record {ns}.data run data modify storage {ns}:records block_party.player set from entity @s Inventory[0].components."minecraft:profile".name
+execute if score #block_party_round {ns}.data > #record {ns}.data run data modify storage {ns}:records block_party.player set from storage {ns}:temp profile.name
 execute if score #block_party_round {ns}.data > #record {ns}.data run data modify storage {ns}:records block_party.runners_up set from storage {ns}:temp block_party_wave
 execute if score #block_party_round {ns}.data > #record {ns}.data as @a[tag=!detached] at @s run playsound ui.toast.challenge_complete ambient @s ~ ~ ~ 0.5
 execute if score #block_party_round {ns}.data > #record {ns}.data run function {translations}/record_new with storage {ns}:records block_party

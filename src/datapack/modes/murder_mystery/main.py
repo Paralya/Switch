@@ -29,11 +29,8 @@ execute if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{c
 data merge entity @s {{Invulnerable:true,Silent:true,hide_description:true,pose:"sleeping",immovable:true}}
 data modify entity @s Rotation set from storage {ns}:main Rotation
 
-# Copy name to CustomName
-data modify entity @s profile set from block 0 7 0 Items[0].components."minecraft:profile"
-setblock 0 7 0 oak_sign{{allow_op_features:true}}
-data modify block 0 7 0 front_text.messages[0] set value {{"nbt":"temp","storage":"{ns}:main","interpret":true}}
-data modify entity @s CustomName set from block 0 7 0 front_text.messages[0]
+data modify entity @s profile set from storage {ns}:temp profile
+data modify entity @s CustomName set from storage {ns}:temp profile.name
 """)
 
 	# /compass
@@ -105,11 +102,9 @@ execute if entity @s[gamemode=!spectator] run scoreboard players add @s {ns}.sta
 gamemode spectator @s
 
 # Summon dead body with username
-setblock 0 7 0 yellow_shulker_box
-loot insert 0 7 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 data modify storage {ns}:main Rotation set from entity @s Rotation
 execute summon mannequin run function {ns}:modes/murder_mystery/apply_properties_to_mannequin
-setblock 0 7 0 air
 
 # Drop bow if detective
 execute if data entity @s Inventory[].components."minecraft:custom_data".{ns}.detective_bow run summon item_display ~ ~1 ~ {{item:{{id:"bow",count:1}},Tags:["{ns}.detective_bow"],Glowing:true}}
@@ -191,8 +186,8 @@ effect give @a[tag=!detached] resistance infinite 255 true
 effect give @a[tag=!detached] weakness infinite 255 true
 function {ns}:utils/set_dynamic_time
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:fall_damage false
+gamerule minecraft:keep_inventory true
 
 ## Chargement de la map
 scoreboard players set #do_spreadplayers {ns}.data 1

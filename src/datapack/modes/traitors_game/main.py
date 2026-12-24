@@ -351,12 +351,10 @@ execute if score #next_role {ns}.data matches 14 run scoreboard players set #nex
 
 
 ## Linked marker for offline players
-setblock 0 11 0 yellow_shulker_box
-loot insert 0 11 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 summon marker 0 11 0 {{Tags:["{ns}.temp.player","{ns}.new"]}}
 scoreboard players operation #player_id {ns}.id = @s {ns}.id
 execute as @e[tag={ns}.new] run function {ns}:modes/traitors_game/roles/marker
-setblock 0 11 0 air
 
 tag @s remove {ns}.temp
 """)
@@ -364,7 +362,7 @@ tag @s remove {ns}.temp
 	# /roles/marker
 	write_function(f"{path}/roles/marker", f"""
 scoreboard players operation @s {ns}.id = #player_id {ns}.id
-data modify entity @s data.name set from block 0 11 0 Items[0].components."minecraft:profile".name
+data modify entity @s data.name set from storage {ns}:temp profile.name
 data modify entity @s Tags set from entity @p[tag={ns}.temp] Tags
 scoreboard players operation @s {ns}.temp.role = @p[tag={ns}.temp] {ns}.temp.role
 tag @s add {ns}.temp.player
@@ -406,7 +404,7 @@ execute if score #traitors_game_seconds {ns}.data matches 0.. run function {ns}:
 execute if score #traitors_game_seconds {ns}.data matches 0 run function {ns}:modes/traitors_game/roles/announcement
 execute if score #traitors_game_seconds {ns}.data matches 5 if score #has_scenarios {ns}.data matches 1 run function {ns}:modes/traitors_game/announce_scenarios
 
-execute if score #traitors_game_seconds {ns}.data matches 30 in {ns}:game run gamerule minecraft:fall_damage true
+execute if score #traitors_game_seconds {ns}.data matches 30 run gamerule minecraft:fall_damage true
 
 # Lootboxes summon
 execute if score #traitors_game_seconds {ns}.data matches 30 run function {ns}:modes/traitors_game/summon_lootboxes
@@ -441,8 +439,8 @@ function {ns}:maps/choose_map_for {{id:"traitors_game", maps:["traitor_original"
 
 function {ns}:modes/_common/standard_combat_rules
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
-execute in {ns}:game run gamerule minecraft:locator_bar false
+gamerule minecraft:fall_damage false
+gamerule minecraft:locator_bar false
 function {ns}:modes/traitors_game/translations/start
 execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @s
 

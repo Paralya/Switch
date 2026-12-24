@@ -114,10 +114,17 @@ attribute @s friction_modifier base reset
 attribute @s name_tag_distance base reset
 """)
 
+	# /read_profile (as a player: storage {ns}:temp profile, their name, id and skin)
+	write_function(f"{path}/read_profile", f"""
+execute in minecraft:overworld run setblock 0 13 0 yellow_shulker_box
+execute in minecraft:overworld run loot replace block 0 13 0 container.0 loot {ns}:get_username
+execute in minecraft:overworld run data modify storage {ns}:temp profile set from block 0 13 0 Items[0].components."minecraft:profile"
+execute in minecraft:overworld run setblock 0 13 0 air
+""")
+
 	# /reset_gamerules
 	write_function(f"{path}/reset_gamerules", """
 gamerule minecraft:max_command_forks 2147483647
-gamerule minecraft:max_command_sequence_length 2147483647
 gamerule minecraft:send_command_feedback true
 gamerule minecraft:mob_griefing false
 gamerule minecraft:show_death_messages true

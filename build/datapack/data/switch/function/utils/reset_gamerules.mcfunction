@@ -1,15 +1,11 @@
 
 #> switch:utils/reset_gamerules
 #
-# @executed	in minecraft:overworld
-#
-# @within	switch:engine/stop [ in minecraft:overworld ]
-#			switch:engine/stop [ in switch:game ]
-#			switch:competitive/points/begin [ in switch:game ]
+# @within	switch:engine/stop
+#			switch:competitive/points/begin
 #
 
 gamerule minecraft:max_command_forks 2147483647
-gamerule minecraft:max_command_sequence_length 2147483647
 gamerule minecraft:send_command_feedback true
 gamerule minecraft:mob_griefing false
 gamerule minecraft:show_death_messages true

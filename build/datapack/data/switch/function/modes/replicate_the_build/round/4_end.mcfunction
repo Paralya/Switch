@@ -21,6 +21,6 @@ execute positioned -29999997 24 1603 run function switch:modes/replicate_the_bui
 execute as @a[scores={switch.alive=1..}] run gamemode survival @s
 clear @a[tag=!detached]
 kill @e[type=item,distance=0..]
-execute in switch:game run gamerule minecraft:block_drops true
+gamerule minecraft:block_drops true
 execute positioned -29999997 24 1603 run function switch:modes/replicate_the_build/structure/give_player
 

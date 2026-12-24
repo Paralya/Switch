@@ -36,11 +36,8 @@ def write_membership() -> None:
 
 	write_function(f"{ns}:competitive/name", f"""
 # As a player: storage temp.name
-execute in minecraft:overworld run setblock 0 13 0 air
-execute in minecraft:overworld run setblock 0 13 0 yellow_shulker_box
-execute in minecraft:overworld run loot insert 0 13 0 loot {ns}:get_username
-execute in minecraft:overworld run data modify {store} temp.name set from block 0 13 0 Items[0].components."minecraft:profile".name
-execute in minecraft:overworld run setblock 0 13 0 air
+function {ns}:utils/read_profile
+data modify {store} temp.name set from storage {ns}:temp profile.name
 """)
 
 	# /group/join (as a player: enters the group #group)

@@ -12,11 +12,9 @@ execute if score #next_role switch.data matches 1 run team join switch.temp.king
 execute if score #next_role switch.data matches 2.. run team join switch.temp.civil @s
 
 # Linked marker for offline players
-setblock 0 3 0 yellow_shulker_box
-loot insert 0 3 0 loot switch:get_username
+function switch:utils/read_profile
 scoreboard players operation #player_id switch.id = @s switch.id
 tag @s add switch.temp
 execute summon marker run function switch:modes/beat_the_kings/roles/marker
 tag @s remove switch.temp
-setblock 0 3 0 air
 

@@ -16,8 +16,8 @@ scoreboard players set #dont_regenerate switch.data 1
 scoreboard players set #do_spreadplayers switch.data 1
 function switch:maps/choose_map_for {id:"feed_fast", maps:["mushroom_plains","friends_pvpbox_ice","friends_pvpbox_hills","friends_pvpbox_end","kart_racer_relai","nature_house"]}
 
-execute in switch:game run gamerule minecraft:show_death_messages false
-execute in switch:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:keep_inventory true
 
 execute if data storage switch:records feed_fast run function switch:modes/feed_fast/translations/record_tellraw with storage switch:records feed_fast
 

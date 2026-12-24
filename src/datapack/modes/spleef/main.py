@@ -187,7 +187,7 @@ effect give @a[tag=!detached] mining_fatigue 5 255 true
 effect give @a[tag=!detached] weakness infinite 255 true
 effect give @a[tag=!detached] saturation infinite 255 true
 function {ns}:utils/set_dynamic_time
-execute in {ns}:game run gamerule minecraft:block_drops false
+gamerule minecraft:block_drops false
 
 ## Téléportation des joueurs
 function {ns}:maps/choose_map_for {{id:"spleef", maps:["spleef_1"]}}

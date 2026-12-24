@@ -14,8 +14,8 @@ function switch:competitive/clock
 data modify storage switch:competitive played_factor set from storage switch:competitive factor
 
 # The games start from the hour and the rules they know, not from those of the palace
-execute in switch:game run function switch:utils/reset_gamerules
-execute in switch:game run gamerule minecraft:send_command_feedback false
+function switch:utils/reset_gamerules
+gamerule minecraft:send_command_feedback false
 function switch:utils/set_dynamic_time
 
 scoreboard players operation @a[tag=!detached] switch.competitive.game = #game switch.competitive

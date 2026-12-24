@@ -9,8 +9,8 @@
 scoreboard players set @a[tag=!detached] switch.alive 3
 function switch:utils/set_dynamic_time
 
-execute in switch:game run gamerule minecraft:fall_damage false
-execute in switch:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:fall_damage false
+gamerule minecraft:keep_inventory true
 
 # Equipes une partie sur deux, seulement à partir de 4 joueurs et en nombre pair
 scoreboard players set #TEAM_FISH switch.data 0

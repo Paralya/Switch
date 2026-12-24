@@ -92,8 +92,8 @@ scoreboard players set #next_role {ns}.data 0
 execute as @a[tag=!detached,sort=random] at @s run function {ns}:modes/glassrunner/start/team
 execute as @a[tag=!detached] at @s run function {ns}:modes/glassrunner/death/death
 
-execute in {ns}:game run gamerule minecraft:show_death_messages false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:keep_inventory true
 
 scoreboard players set #process_end {ns}.data 0
 scoreboard players set #glassrunner_ticks {ns}.data 0

@@ -128,8 +128,8 @@ function {ns}:utils/set_dynamic_time
 ## Téléportation des joueurs
 function {ns}:maps/choose_map_for {{id:"de_a_coudre", maps:["de_a_coudre_1"]}}
 
-execute in {ns}:game run gamerule minecraft:show_death_messages false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:keep_inventory true
 
 
 scoreboard players set #de_a_coudre_seconds {ns}.data -1

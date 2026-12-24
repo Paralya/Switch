@@ -1,7 +1,7 @@
 
 #> switch:modes/race/advancements/inventory_changed_confirm
 #
-# @executed	as @a[tag=switch.next_turn]
+# @executed	at @s & as @a[tag=switch.next_turn]
 #
 # @within	switch:modes/race/turn/take
 #			switch:modes/race/turn/take_over

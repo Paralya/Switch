@@ -14,9 +14,9 @@ effect give @a[tag=!detached] night_vision infinite 255 true
 effect give @a[tag=!detached] glowing infinite 255 true
 function switch:utils/set_dynamic_time
 
-execute in switch:game run gamerule minecraft:keep_inventory true
-execute in switch:game run gamerule minecraft:block_drops false
-execute in switch:game run gamerule minecraft:mob_griefing true
+gamerule minecraft:keep_inventory true
+gamerule minecraft:block_drops false
+gamerule minecraft:mob_griefing true
 
 ## Téléportation des joueurs
 scoreboard players set #do_spreadplayers switch.data 1

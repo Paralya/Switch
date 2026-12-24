@@ -16,12 +16,10 @@ execute if score #next_role switch.data matches 1 run team join switch.rush_the_
 execute if score #next_role switch.data matches 2 run team join switch.rush_the_point.blue @s
 
 # Linked marker for offline players
-setblock 0 8 0 yellow_shulker_box
-loot insert 0 8 0 loot switch:get_username
+function switch:utils/read_profile
 summon marker 0 8 0 {Tags:["switch.temp.player","switch.new"]}
 scoreboard players operation #player_id switch.id = @s switch.id
 execute as @e[tag=switch.new] run function switch:modes/rush_the_point/roles/marker
-setblock 0 8 0 air
 
 tag @s remove switch.temp
 

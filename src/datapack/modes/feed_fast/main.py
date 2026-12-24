@@ -43,10 +43,8 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 
 	# /record_holder (executed as the player whose score set the record, right after it was saved)
 	write_function(f"{path}/record_holder", f"""
-clear @s
-loot replace entity @s hotbar.0 loot {ns}:get_username
-data modify storage {ns}:records feed_fast.player set from entity @s Inventory[0].components."minecraft:profile".name
-clear @s
+function {ns}:utils/read_profile
+data modify storage {ns}:records feed_fast.player set from storage {ns}:temp profile.name
 """)
 
 	# /record_save (#max is the best score of the game, left by winner_by_points)
@@ -95,8 +93,8 @@ scoreboard players set #dont_regenerate {ns}.data 1
 scoreboard players set #do_spreadplayers {ns}.data 1
 function {ns}:maps/choose_map_for {{id:"feed_fast", maps:["mushroom_plains","friends_pvpbox_ice","friends_pvpbox_hills","friends_pvpbox_end","kart_racer_relai","nature_house"]}}
 
-execute in {ns}:game run gamerule minecraft:show_death_messages false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:keep_inventory true
 
 execute if data storage {ns}:records feed_fast run function {translations}/record_tellraw with storage {ns}:records feed_fast
 

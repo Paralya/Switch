@@ -18,8 +18,8 @@ scoreboard players set #do_spreadplayers switch.data 1
 function switch:maps/choose_map_for {id:"thunder_spear", maps:["adraik_big_ball","vilarles_castillo","zonweeb_highschool","stardust_pvp_zone","sudoku_craft"]}
 execute as @a[tag=!detached] run function switch:modes/thunder_spear/give_and_teleport
 
-execute in switch:game run gamerule minecraft:keep_inventory true
-execute in switch:game run gamerule minecraft:fall_damage false
+gamerule minecraft:keep_inventory true
+gamerule minecraft:fall_damage false
 
 scoreboard players set #thunder_spear_seconds switch.data -1
 scoreboard players set #thunder_spear_ticks switch.data 0

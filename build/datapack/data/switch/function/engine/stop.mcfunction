@@ -29,8 +29,7 @@ scoreboard players reset #dont_regenerate switch.data
 scoreboard objectives setdisplay sidebar
 scoreboard players reset #disable switch.data
 scoreboard players reset * switch.alive
-execute in minecraft:overworld run function switch:utils/reset_gamerules
-execute in switch:game run function switch:utils/reset_gamerules
+function switch:utils/reset_gamerules
 
 function switch:engine/signals/stop
 execute as @a[tag=!detached] run function #cinemalya:v1/stop {with:{restore:false}}

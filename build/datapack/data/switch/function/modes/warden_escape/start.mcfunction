@@ -16,9 +16,9 @@ execute if data storage switch:main {map:"cathedrale_liege"} run tp @a[tag=!deta
 execute if data storage switch:main {map:"new_grounds"} run tp @a[tag=!detached] -5953 113 47
 execute if data storage switch:main {map:"warden_escape_statue"} run tp @a[tag=!detached] 56.0 136 8050.0
 
-execute in switch:game run gamerule minecraft:show_death_messages false
-execute in switch:game run gamerule minecraft:natural_health_regeneration false
-execute in switch:game run gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages false
+gamerule minecraft:natural_health_regeneration false
+gamerule minecraft:keep_inventory true
 
 team add switch.temp.mobs
 scoreboard players set #remaining_time switch.data 91

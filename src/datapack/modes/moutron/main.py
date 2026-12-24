@@ -142,7 +142,7 @@ scoreboard players set #do_spreadplayers {ns}.data 1
 function {ns}:maps/choose_map_for {{id:"moutron", maps:["whity_lab","the_four_elements","arti_ancient_city"]}}
 execute if data storage {ns}:main {{map:"whity_lab"}} run function {path}/spread_players/whity_lab
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
+gamerule minecraft:fall_damage false
 
 scoreboard objectives add {ns}.temp.moutron dummy
 scoreboard objectives add {ns}.temp.color dummy

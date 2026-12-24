@@ -104,7 +104,7 @@ function {ns}:competitive/history/refund
 	write_function(f"{path}/fight", f"""
 execute unless entity @a[tag={ns}.coupdetat,tag=!detached] run return run function {ns}:competitive/intermission
 execute as @a[tag={ns}.coupdetat,tag=!detached,limit=1] in {ns}:game run function {ns}:modes/_coupdetat/_force_start
-execute in {ns}:game run gamerule minecraft:send_command_feedback false
+gamerule minecraft:send_command_feedback false
 time of {ns}:game set 6000
 """)
 

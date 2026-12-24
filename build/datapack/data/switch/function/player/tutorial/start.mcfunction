@@ -14,11 +14,10 @@ execute unless score @s switch.stats.wins matches 1.. run scoreboard players set
 execute unless score @s switch.money matches 100.. run scoreboard players set @s switch.money 100
 function switch:player/trigger/reset
 
-# Teleport & Get username
+# Teleport
 execute in minecraft:overworld run tp @s -500 69.69 -500 0 0
 gamemode adventure @s
 clear @s
-loot replace entity @s armor.head loot switch:get_username
 execute at @s run playsound ui.toast.challenge_complete ambient @s
 
 advancement revoke @s only switch:a_switch

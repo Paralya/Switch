@@ -100,9 +100,9 @@ function {translations}/second
 	write_function(f"{path}/start", f"""
 function {ns}:utils/set_dynamic_time
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
-execute in {ns}:game run gamerule minecraft:keep_inventory true
-execute in {ns}:game run gamerule minecraft:show_death_messages true
+gamerule minecraft:fall_damage false
+gamerule minecraft:keep_inventory true
+gamerule minecraft:show_death_messages true
 effect give @a[tag=!detached] regeneration 5 255 true
 effect give @a[tag=!detached] resistance 6 255 true
 effect give @a[tag=!detached] slowness 6 255 true

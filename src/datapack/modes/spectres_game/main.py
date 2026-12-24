@@ -331,12 +331,10 @@ tag @s add {ns}.temp
 scoreboard players add @s {ns}.temp.spectror 0
 
 # Linked marker for offline players
-setblock 0 9 0 yellow_shulker_box
-loot insert 0 9 0 loot {ns}:get_username
+function {ns}:utils/read_profile
 summon marker 0 9 0 {{Tags:["{ns}.temp.player","{ns}.new"]}}
 scoreboard players operation #player_id {ns}.id = @s {ns}.id
 execute as @e[tag={ns}.new] run function {ns}:modes/spectres_game/roles/marker
-setblock 0 9 0 air
 
 tag @s remove {ns}.temp
 """)
@@ -344,7 +342,7 @@ tag @s remove {ns}.temp
 	# /roles/marker
 	write_function(f"{path}/roles/marker", f"""
 scoreboard players operation @s {ns}.id = #player_id {ns}.id
-data modify entity @s data.name set from block 0 9 0 Items[0].components."minecraft:profile".name
+data modify entity @s data.name set from storage {ns}:temp profile.name
 data modify entity @s Tags set from entity @p[tag={ns}.temp] Tags
 execute if entity @p[tag={ns}.temp,team={ns}.temp.spectre] run scoreboard players set @s {ns}.alive 1
 execute if entity @p[tag={ns}.temp,team={ns}.temp.visible] run scoreboard players set @s {ns}.alive 2
@@ -358,7 +356,7 @@ scoreboard players add #spectres_game_seconds {ns}.data 1
 execute if score #remaining_time {ns}.data matches 1.. run scoreboard players remove #remaining_time {ns}.data 1
 
 execute if score #spectres_game_seconds {ns}.data matches 0.. run function {ns}:modes/spectres_game/xp_bar
-execute if score #spectres_game_seconds {ns}.data matches 15 in {ns}:game run gamerule minecraft:fall_damage true
+execute if score #spectres_game_seconds {ns}.data matches 15 run gamerule minecraft:fall_damage true
 execute if score #spectres_game_seconds {ns}.data matches 0.. run effect give @a[tag=!detached,team={ns}.temp.spectre] resistance infinite 0 true
 execute if score #spectres_game_seconds {ns}.data matches 0 run function {ns}:modes/spectres_game/roles/announcement
 
@@ -426,7 +424,7 @@ execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @
 
 scoreboard players set #remaining_time {ns}.data 901
 scoreboard players set #spectres_game_seconds {ns}.data -1
-execute in {ns}:game run gamerule minecraft:fall_damage false
+gamerule minecraft:fall_damage false
 scoreboard players set #spectres_game_ticks {ns}.data 0
 scoreboard players set #process_end {ns}.data 0
 scoreboard players set #cut_clean {ns}.data 1

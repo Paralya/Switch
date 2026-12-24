@@ -830,14 +830,12 @@ execute if score #slot {ns}.data matches 5 run scoreboard players set @s {ns}.te
 place template {ns}:temp
 
 # Add a sign with the player's name
-setblock 0 5 0 yellow_shulker_box destroy
-execute as @p[scores={{{ns}.temp.to_rate=2}}] run loot insert 0 5 0 loot {ns}:get_username
+execute as @p[scores={{{ns}.temp.to_rate=2}}] run function {ns}:utils/read_profile
 setblock ~19 ~29 ~19 barrier
 data modify storage {ns}:main input set value {{theme:"",username:""}}
 data modify storage {ns}:main input.theme set from storage {ns}:main current_theme.en
-data modify storage {ns}:main input.username set from block 0 5 0 Items[0].components."minecraft:profile".name
+data modify storage {ns}:main input.username set from storage {ns}:temp profile.name
 function {path}/rating_time/macro_sign with storage {ns}:main input
-setblock 0 5 0 air
 
 # Check if the current player is the best so far
 scoreboard players set #max {ns}.data 0

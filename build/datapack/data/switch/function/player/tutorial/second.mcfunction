@@ -19,8 +19,9 @@ execute in minecraft:overworld positioned -500 69.69 -500 unless entity @s[dista
 gamemode adventure @s[gamemode=!adventure]
 
 # Init dialog
-execute if score @s switch.tutorial matches 0 run data modify storage switch:temp cutted_username set string entity @s equipment.head.components."minecraft:profile".name 0 4
-execute if score @s switch.tutorial matches 0 run data modify storage switch:temp username set from entity @s equipment.head.components."minecraft:profile".name
+execute if score @s switch.tutorial matches 0 run function switch:utils/read_profile
+execute if score @s switch.tutorial matches 0 run data modify storage switch:temp cutted_username set string storage switch:temp profile.name 0 4
+execute if score @s switch.tutorial matches 0 run data modify storage switch:temp username set from storage switch:temp profile.name
 execute if score @s switch.tutorial matches 0 run scoreboard players operation #dialog_type switch.data = @s switch.id
 execute if score @s switch.tutorial matches 0 run scoreboard players operation #dialog_type switch.data %= #6 switch.data
 

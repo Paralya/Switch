@@ -160,8 +160,8 @@ function {ns}:utils/set_dynamic_time
 scoreboard players set #do_spreadplayers {ns}.data 1
 function {ns}:maps/choose_map_for {{id:"tnt_run", maps:["tnt_run_futuristic","arti_tnt_run_tower","elza_dual_biomes"]}}
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
-execute in {ns}:game run gamerule minecraft:block_drops false
+gamerule minecraft:fall_damage false
+gamerule minecraft:block_drops false
 
 # Dash system objectives and per-player reset
 scoreboard objectives add {ns}.temp.blocks dummy

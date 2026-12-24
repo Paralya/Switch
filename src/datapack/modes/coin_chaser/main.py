@@ -84,7 +84,7 @@ effect give @a[tag=!detached] saturation infinite 255 true
 effect give @a[tag=!detached] resistance infinite 255 true
 function {ns}:utils/set_dynamic_time
 
-execute in {ns}:game run gamerule minecraft:fall_damage false
+gamerule minecraft:fall_damage false
 
 ## Téléportation des joueurs
 scoreboard players set #dont_regenerate {ns}.data 1

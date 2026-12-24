@@ -204,7 +204,7 @@ scoreboard players set #do_spreadplayers {ns}.data 0
 function {ns}:maps/choose_map_for {{id:"pillars_of_fortune", maps:["pillars_of_fortune", "slimy_ground", "eternal_void", "floor_is_lava", "leather_boots", "ocean_waste", "void_desert"]}}
 function {ns}:modes/pillars_of_fortune/translations/start
 
-execute in {ns}:game run gamerule minecraft:mob_griefing true
+gamerule minecraft:mob_griefing true
 
 scoreboard players set #remaining_time {ns}.data 596
 scoreboard players set #pillars_of_fortune_seconds {ns}.data -1
