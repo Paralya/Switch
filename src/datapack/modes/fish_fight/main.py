@@ -5,6 +5,7 @@ from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem
 from ..emit import write_cosmetic, write_modes_calls, write_no_drop
+from .block_disappear import write_block_disappear
 from .shop import FISHES
 from .translations import write_translations
 
@@ -375,7 +376,7 @@ scoreboard objectives add {ns}.temp.placed_white minecraft.used:minecraft.white_
 scoreboard objectives add {ns}.temp.placed_blue minecraft.used:minecraft.blue_concrete
 scoreboard objectives add {ns}.temp.placed_red minecraft.used:minecraft.red_concrete
 
-scoreboard players set @a[team=!detached] {ns}.temp.axolotl_killed 0
+scoreboard players set @a[tag=!detached] {ns}.temp.axolotl_killed 0
 
 scoreboard players set @a[tag=!detached] {ns}.temp.cooldown 120
 
@@ -502,60 +503,7 @@ execute if score #tp_random {ns}.data matches 18 run tp @s -14 156 -12005
 execute if score #tp_random {ns}.data matches 19 run tp @s -11 151 -12013
 """)
 
-	# /block_disappear/detect_color (macro)
-	write_function(f"{path}/block_disappear/detect_color", f"""
-# Replace every concrete to a command block (to spawn a marker)
-$fill ~-10 ~-10 ~-10 ~10 ~10 ~10 command_block{{Command:"function {ns}:modes/fish_fight/block_disappear/replace_$(color)",auto:true}} replace $(color)_concrete
-$scoreboard players reset @s {ns}.temp.placed_$(color)
-""")
-
-	# /block_disappear/global_tick
-	write_function(f"{path}/block_disappear/global_tick", f"""
-# Replace every wool to concrete
-execute as @e[type=item,nbt={{Item:{{id:"minecraft:white_wool"}}}}] run data modify entity @s Item.id set value "minecraft:white_concrete"
-execute as @e[type=item,nbt={{Item:{{id:"minecraft:blue_wool"}}}}] run data modify entity @s Item.id set value "minecraft:blue_concrete"
-execute as @e[type=item,nbt={{Item:{{id:"minecraft:red_wool"}}}}] run data modify entity @s Item.id set value "minecraft:red_concrete"
-
-# Replace every concrete to a command block (to spawn a marker)
-execute as @a[tag=!detached,gamemode=!spectator,scores={{{ns}.temp.placed_white=1..}}] at @s run function {ns}:modes/fish_fight/block_disappear/detect_color {{color:"white"}}
-execute as @a[tag=!detached,gamemode=!spectator,scores={{{ns}.temp.placed_blue=1..}}] at @s run function {ns}:modes/fish_fight/block_disappear/detect_color {{color:"blue"}}
-execute as @a[tag=!detached,gamemode=!spectator,scores={{{ns}.temp.placed_red=1..}}] at @s run function {ns}:modes/fish_fight/block_disappear/detect_color {{color:"red"}}
-
-# Remove blocks
-execute as @e[tag={ns}.fish_fight_block] run function {ns}:modes/fish_fight/block_disappear/marker_tick
-""")
-
-	# /block_disappear/marker_tick
-	write_function(f"{path}/block_disappear/marker_tick", f"""
-scoreboard players remove @s {ns}.data 1
-execute if score @s {ns}.data matches ..0 at @s run setblock ~ ~ ~ air destroy
-execute if score @s {ns}.data matches ..0 at @s run kill @n[type=item,distance=..1]
-execute if score @s {ns}.data matches ..0 run kill @s
-""")
-
-	# /block_disappear/on_new_marker
-	write_function(f"{path}/block_disappear/on_new_marker", f"""
-tag @s add {ns}.fish_fight_block
-scoreboard players set @s {ns}.data 100
-""")
-
-	# /block_disappear/replace_blue
-	write_function(f"{path}/block_disappear/replace_blue", f"""
-setblock ~ ~ ~ minecraft:blue_wool
-execute summon marker run function {path}/block_disappear/on_new_marker
-""")
-
-	# /block_disappear/replace_red
-	write_function(f"{path}/block_disappear/replace_red", f"""
-setblock ~ ~ ~ minecraft:red_wool
-execute summon marker run function {path}/block_disappear/on_new_marker
-""")
-
-	# /block_disappear/replace_white
-	write_function(f"{path}/block_disappear/replace_white", f"""
-setblock ~ ~ ~ minecraft:white_wool
-execute summon marker run function {path}/block_disappear/on_new_marker
-""")
+	write_block_disappear()
 
 	# /teams_tp/only_one_winner (brace-heavy: plain string, translation ref rewritten)
 	write_function(f"{path}/teams_tp/only_one_winner", f"""

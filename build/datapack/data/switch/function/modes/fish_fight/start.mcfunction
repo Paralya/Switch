@@ -55,7 +55,7 @@ scoreboard objectives add switch.temp.placed_white minecraft.used:minecraft.whit
 scoreboard objectives add switch.temp.placed_blue minecraft.used:minecraft.blue_concrete
 scoreboard objectives add switch.temp.placed_red minecraft.used:minecraft.red_concrete
 
-scoreboard players set @a[team=!detached] switch.temp.axolotl_killed 0
+scoreboard players set @a[tag=!detached] switch.temp.axolotl_killed 0
 
 scoreboard players set @a[tag=!detached] switch.temp.cooldown 120
 

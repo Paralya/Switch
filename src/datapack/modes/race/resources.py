@@ -20,18 +20,14 @@ def same_score(objective: str, target: str) -> dict[str, Any]:
 
 
 def write_resources() -> None:
-	""" Datapack resources owned by the race / kart_racer mode. """
+	""" Datapack resources owned by the race mode. """
 	ns: str = Mem.ctx.project_id
 	switch = Mem.ctx.data[ns]
 
-	# Advancements (race + kart_racer share the inventory_changed signal)
+	# Advancements
 	switch.advancements["race/inventory_changed"] = set_json_encoder(Advancement({
 		"criteria": {"requirement": {"trigger": "minecraft:inventory_changed"}},
 		"rewards": {"function": f"{ns}:modes/race/advancements/inventory_changed"},
-	}))
-	switch.advancements["kart_racer/inventory_changed"] = set_json_encoder(Advancement({
-		"criteria": {"requirement": {"trigger": "minecraft:inventory_changed"}},
-		"rewards": {"function": f"{ns}:modes/kart_racer/advancements/inventory_changed"},
 	}))
 
 	# Predicates
