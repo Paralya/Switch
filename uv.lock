@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.14"
 
 [[package]]
@@ -1248,7 +1248,7 @@ wheels = [
 
 [[package]]
 name = "stewbeet"
-version = "3.24.0"
+version = "3.24.1"
 source = { directory = "../StewBeet/python_package" }
 dependencies = [
     { name = "beet" },
