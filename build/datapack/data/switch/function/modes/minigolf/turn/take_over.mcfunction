@@ -1,7 +1,7 @@
 
 #> switch:modes/minigolf/turn/take_over
 #
-# @executed	as @a[tag=!...,scores={switch.alive=1,golf_ball.cooldown=0,golf_ball.shots=1..}]
+# @executed	as @a[tag=!...,scores={switch.alive=1}]
 #
 # @within	switch:competitive/squads/turns/replace
 #

@@ -1,7 +1,7 @@
 
 #> switch:competitive/squads/turns/watch
 #
-# @executed	as @a[tag=!...,scores={switch.alive=1,golf_ball.cooldown=0,golf_ball.shots=1..}]
+# @executed	as @a[tag=!...,scores={switch.alive=1}]
 #
 # @within	switch:modes/minigolf/turn/give
 #			switch:modes/race/turn/give

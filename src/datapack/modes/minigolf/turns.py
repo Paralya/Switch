@@ -1,6 +1,6 @@
 """ The minigolf with a single ball per group, when a competitive session plays it in groups: a new player after every shot. """
 # Imports
-from stewbeet import Mem, write_function
+from stewbeet import Mem, write_advancement, write_function
 
 # Constants
 NOT_PLAYED: int = -1
@@ -9,6 +9,11 @@ NOT_PLAYED: int = -1
 
 # Functions
 def write_turns() -> None:
+	write_passing()
+	write_giving_up()
+
+
+def write_passing() -> None:
 	""" Write turn/tick, which ends the turns, turn/give, run as the one who shot or is absent, and turn/take_over, for one who left the server. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:modes/minigolf/turn"
@@ -17,12 +22,15 @@ def write_turns() -> None:
 	display: str = f"@e[type=item_display,tag={ns}.given_display,limit=1]"
 	last_spot: str = 'item.components."minecraft:custom_data".Pos'
 	welcome: str = f'function {turns}/welcome {{fr:"À vous de jouer !",en:"Your turn to play!"}}'
+	playing: str = f"@a[tag=!detached,tag=!{ns}.watcher,scores={{{ns}.alive=1}}]"
 
 	write_function(f"{path}/tick", f"""
-execute as @a[tag=!detached,tag=!{ns}.watcher,scores={{{ns}.alive=1,golf_ball.cooldown=0,golf_ball.shots=1..}}] run function {path}/give
+execute unless score #remaining_time {ns}.data matches 1.. run return 0
+execute as {playing} if score @s golf_ball.cooldown matches 0 if score @s golf_ball.shots matches 1.. run function {path}/give
+execute as {playing} if items entity @s hotbar.8 barrier[custom_data~{{exit_golf_ball:true}}] run function {path}/offer_give_up
 
 scoreboard players set @a[scores={{golf_ball.right_click=1..}}] {ns}.competitive.idle 0
-execute if score #minigolf_seconds {ns}.data matches 1.. if score #remaining_time {ns}.data matches 1.. as @a[tag=!detached,tag=!{ns}.watcher,scores={{{ns}.alive=1}}] if function {turns}/is_absent run function {path}/give
+execute if score #minigolf_seconds {ns}.data matches 1.. as {playing} if function {turns}/is_absent run function {path}/give
 """)
 	write_function(f"{path}/give", f"""
 scoreboard players set @s golf_ball.cooldown {NOT_PLAYED}
@@ -65,5 +73,35 @@ gamemode adventure @s
 execute at @s run function golf_ball:summon
 scoreboard players set @s golf_ball.cooldown {NOT_PLAYED}
 {welcome}
+""")
+
+
+def write_giving_up() -> None:
+	""" Write turn/offer_give_up, which changes the item that ends the ball while a teammate can play on, and turn/give_up, run as who eats it. """
+	ns: str = Mem.ctx.project_id
+	path: str = f"{ns}:modes/minigolf/turn"
+	alone: str = f"execute unless entity @s[tag={ns}.watcher] run"
+	write_function(f"{path}/offer_give_up", f"""
+scoreboard players operation #group {ns}.competitive = @s {ns}.competitive.group
+execute if entity @a[tag=!detached,tag={ns}.watcher,tag=!{ns}.turns_done,predicate={ns}:competitive/same_group] run function {ns}:modes/minigolf/translations/give_up_item
+""")
+	write_advancement(f"{ns}:minigolf/give_up", {
+		"criteria": {"requirement": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {"item": {"predicates": {"minecraft:custom_data": f"{{{ns}:{{give_up:true}}}}"}}},
+		}},
+		"rewards": {"function": f"{path}/give_up"},
+	})
+	write_function(f"{path}/give_up", f"""
+advancement revoke @s only {ns}:minigolf/give_up
+tag @s add {ns}.turns_done
+scoreboard players set @s {ns}.competitive.idle 0
+function {path}/give
+{alone} tag @a[tag=!detached,predicate={ns}:competitive/same_group] remove {ns}.absent
+{alone} function {path}/give
+{alone} return run function golf_ball:ball/exit_player
+
+gamemode spectator @s
+function {ns}:modes/minigolf/translations/give_up
 """)
 

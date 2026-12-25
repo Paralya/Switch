@@ -172,6 +172,9 @@ function {path}/record_tellraw with storage {ns}:records minigolf
 	write_function(f"{path}/stop", f"""
 scoreboard objectives remove {ns}.temp.respawn
 tag @a remove {ns}.in_hole
+
+# A game cut short still has its balls, which the engine leaves alone
+execute as @e[tag=golf_ball.base] run function {ns}:utils/safe_kill
 """)
 
 	# /teleport_all

@@ -60,7 +60,7 @@ def write_pass() -> None:
 	path: str = f"{ns}:competitive/squads/turns"
 	turns: str = f"{ns}.competitive.turns"
 	candidate: str = f"{ns}.competitive.candidate"
-	mates: str = f"@a[tag=!detached,tag={ns}.watcher,tag=!{ns}.absent,predicate={ns}:competitive/same_group]"
+	mates: str = f"@a[tag=!detached,tag={ns}.watcher,tag=!{ns}.absent,tag=!{ns}.turns_done,predicate={ns}:competitive/same_group]"
 	write_function(f"{path}/pass", f"""
 scoreboard players operation #group {ns}.competitive = @s {ns}.competitive.group
 execute unless entity {mates} run return fail

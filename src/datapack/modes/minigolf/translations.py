@@ -19,6 +19,22 @@ execute if score #finished {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang
 execute if score #finished {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] [{{"selector":"@s","color":"red"}},{{"text":" abandoned!"}}]
 """)
 
+	# /give_up (a player who leaves the ball to their group)
+	write_function(f"{path}/give_up", f"""
+# French
+tellraw @a[scores={{{ns}.lang=0}},tag=!detached] [{{"selector":"@s","color":"red"}},{{"text":" a abandonné, son groupe continue !"}}]
+
+# English
+tellraw @a[scores={{{ns}.lang=1}},tag=!detached] [{{"selector":"@s","color":"red"}},{{"text":" gave up, their group plays on!"}}]
+""")
+
+	# /give_up_item (the item of GolfBall that ends the ball becomes one that leaves it to the group)
+	write_function(f"{path}/give_up_item", "\n".join(
+		f'execute if score @s {ns}.lang matches {lang} run item modify entity @s hotbar.8 {{type:"minecraft:set_components",components:{{'
+		f'custom_data:{{exit_golf_ball:0b,{ns}:{{give_up:1b}}}},lore:[{{text:"{lore}",color:"#D5DCE6",italic:false}}]}}}}'
+		for lang, lore in enumerate(("Votre groupe continue sans vous", "Your group plays on without you"))
+	))
+
 	# /process_end
 	write_function(f"{path}/process_end", f"""
 # French

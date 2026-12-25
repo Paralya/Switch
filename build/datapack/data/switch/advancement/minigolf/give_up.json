@@ -1,0 +1,17 @@
+{
+	"criteria": {
+		"requirement": {
+			"trigger": "minecraft:consume_item",
+			"conditions": {
+				"item": {
+					"predicates": {
+						"minecraft:custom_data": "{switch:{give_up:true}}"
+					}
+				}
+			}
+		}
+	},
+	"rewards": {
+		"function": "switch:modes/minigolf/turn/give_up"
+	}
+}

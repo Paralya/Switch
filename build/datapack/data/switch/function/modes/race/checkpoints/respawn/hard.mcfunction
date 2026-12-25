@@ -1,7 +1,7 @@
 
 #> switch:modes/race/checkpoints/respawn/hard
 #
-# @executed	as @a[tag=!...,scores={switch.alive=1,golf_ball.cooldown=0,golf_ball.shots=1..}]
+# @executed	as @a[tag=!...,scores={switch.alive=1}]
 #
 # @within	switch:modes/race/turn/take_over
 #			switch:modes/race/checkpoints/forced_respawn
