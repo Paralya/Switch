@@ -33,6 +33,7 @@ scoreboard players set #process_end switch.data 0
 
 scoreboard objectives add switch.temp.cooldown dummy
 scoreboard objectives add switch.temp.killed_kings teamkill.dark_purple
+function switch:modes/_common/recap/start/kills
 scoreboard objectives setdisplay list switch.health
 
 # Choix des rôles + give d'items

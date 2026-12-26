@@ -86,6 +86,7 @@ execute unless score #test_mode {ns}.data matches 1 if score #suicide {ns}.data 
 # Kill yourself
 function {ns}:modes/murder_mystery/kill_player
 execute on attacker run scoreboard players add @s {ns}.stats.kills 1
+execute on attacker run scoreboard players add @s {ns}.temp.kills 1
 
 # Kill the attacker if not murderer
 execute if entity @s[scores={{{ns}.temp.role=1..2}}] on attacker if entity @s[gamemode=!spectator,scores={{{ns}.temp.role=1..2}}] at @s run function {ns}:modes/murder_mystery/kill_player
@@ -125,6 +126,7 @@ execute unless score #test_mode {ns}.data matches 1 if score #murderer_killer {n
 # Mise en spectateur
 scoreboard players add #process_end {ns}.data 1
 function {ns}:modes/_common/process_end/grace
+execute if score #process_end {ns}.data matches 1 run function {ns}:modes/_common/recap/show
 execute if score #process_end {ns}.data matches 1 run function {ns}:prestige/team/leave_mode
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run gamemode spectator @s
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
@@ -200,6 +202,7 @@ scoreboard players set #process_end {ns}.data 0
 scoreboard objectives add {ns}.temp.role dummy
 scoreboard objectives add {ns}.temp.nb_arrows_get dummy
 scoreboard objectives add {ns}.temp.throw_reload dummy
+function {ns}:modes/_common/recap/start/kills
 
 # Scoreboard permanents
 scoreboard objectives add {ns}.games_not_being_murderer dummy
@@ -235,6 +238,7 @@ execute as @a[tag=!detached,scores={{{ns}.temp.role=3}}] run waypoint modify @s 
 
 	# /stop
 	write_function(f"{path}/stop", f"""
+function {ns}:modes/_common/recap/stop
 team remove {ns}.temp.murder_mystery
 scoreboard objectives remove {ns}.temp.role
 scoreboard objectives remove {ns}.temp.nb_arrows_get
@@ -498,6 +502,9 @@ execute if score #arrow {ns}.data matches 1 run return 0
 
 # Kill player if on path
 execute unless score #test_mode {ns}.data matches 1 at @s positioned ~ ~-1 ~ if entity @a[tag=!detached,gamemode=adventure,distance=..1] run advancement grant @p[tag=!detached,gamemode=adventure,scores={{{ns}.temp.role=3}}] only {ns}:visible/15
+execute at @s positioned ~ ~-1 ~ store result score #knife_kills {ns}.data if entity @a[tag=!detached,gamemode=adventure,distance=..1]
+scoreboard players operation #player_id {ns}.id = @s {ns}.id
+execute if score #knife_kills {ns}.data matches 1.. run scoreboard players operation @a[tag=!detached,predicate={ns}:has_same_id] {ns}.temp.kills += #knife_kills {ns}.data
 execute at @s positioned ~ ~-1 ~ as @a[tag=!detached,gamemode=adventure,distance=..1] at @s run function {ns}:modes/murder_mystery/kill_player
 
 # Kill the knife if on destination (x10 for 1 digit)
@@ -567,6 +574,7 @@ execute anchored eyes positioned ^ ^ ^ run function #bs.raycast:run {{with:{{blo
 data modify storage {ns}:main Rotation set from entity @s Rotation
 execute rotated ~ 0 run summon armor_stand ^ ^1.5 ^1.5 {{Tags:["{ns}.thrown"],Marker:true,Invisible:true,Passengers:[{{id:"item_display",item:{{id:"golden_sword",count:1}},item_display:"firstperson_righthand",Tags:["{ns}.thrown"]}}]}}
 execute as @e[tag={ns}.thrown,sort=nearest,limit=2] run data modify entity @s Rotation set from storage {ns}:main Rotation
+scoreboard players operation @e[type=armor_stand,tag={ns}.thrown,sort=nearest,limit=1] {ns}.id = @s {ns}.id
 data modify entity @e[type=item_display,tag={ns}.thrown,sort=nearest,limit=1] item.components."minecraft:item_model" set from entity @s SelectedItem.components."minecraft:item_model"
 execute as @e[type=item_display,tag={ns}.thrown,sort=nearest,limit=1] run data modify entity @s item.components."minecraft:custom_data".destination set from storage {ns}:temp destination
 """)

@@ -3,7 +3,9 @@
 #
 # @executed	as @n[tag=switch.coupdetat] & in switch:game
 #
-# @within	switch:modes/cigogne/start
+# @within	switch:modes/beat_the_kings/start
+#			switch:modes/cigogne/start
+#			switch:modes/murder_mystery/start
 #			switch:modes/protect_the_king/start
 #
 

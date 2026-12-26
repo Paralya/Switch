@@ -148,8 +148,9 @@ scoreboard players set #recap_layout {ns}.data {index}
 tag @a remove {ns}.temp.recap_done
 # A player with nothing on any column of the layout tells nothing, so they are left out
 {hidden}
+execute unless entity @a[tag=!detached,tag=!{ns}.temp.recap_done] run return 0
 function {path}/translations/header
-execute if entity @a[tag=!detached] run function {path}/next
+function {path}/next
 """)
 
 	# /next

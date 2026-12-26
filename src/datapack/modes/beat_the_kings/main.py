@@ -49,6 +49,7 @@ scoreboard players set #process_end {ns}.data 0
 
 scoreboard objectives add {ns}.temp.cooldown dummy
 scoreboard objectives add {ns}.temp.killed_kings teamkill.dark_purple
+function {ns}:modes/_common/recap/start/kills
 scoreboard objectives setdisplay list {ns}.health
 
 # Choix des rôles + give d'items
@@ -81,6 +82,7 @@ tp @a[team={ns}.temp.king] @r[team={ns}.temp.king]
 
 	# /stop
 	write_function(f"{path}/stop", f"""
+function {ns}:modes/_common/recap/stop
 team remove {ns}.temp.civil
 team remove {ns}.temp.king
 
@@ -146,6 +148,8 @@ execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,scores={{{n
 	# /process_end
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
+execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data matches 0 run function {translations}/detect_end
+execute if score #process_end {ns}.data matches 1 run function {ns}:modes/_common/recap/show
 function {ns}:modes/_common/process_end/grace
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {path}/death/player

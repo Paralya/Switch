@@ -31,6 +31,9 @@ execute if score #arrow switch.data matches 1 run return 0
 
 # Kill player if on path
 execute unless score #test_mode switch.data matches 1 at @s positioned ~ ~-1 ~ if entity @a[tag=!detached,gamemode=adventure,distance=..1] run advancement grant @p[tag=!detached,gamemode=adventure,scores={switch.temp.role=3}] only switch:visible/15
+execute at @s positioned ~ ~-1 ~ store result score #knife_kills switch.data if entity @a[tag=!detached,gamemode=adventure,distance=..1]
+scoreboard players operation #player_id switch.id = @s switch.id
+execute if score #knife_kills switch.data matches 1.. run scoreboard players operation @a[tag=!detached,predicate=switch:has_same_id] switch.temp.kills += #knife_kills switch.data
 execute at @s positioned ~ ~-1 ~ as @a[tag=!detached,gamemode=adventure,distance=..1] at @s run function switch:modes/murder_mystery/kill_player
 
 # Kill the knife if on destination (x10 for 1 digit)
