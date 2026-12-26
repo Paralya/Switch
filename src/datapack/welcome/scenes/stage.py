@@ -36,7 +36,8 @@ def write_scene(scene: Scene) -> None:
 data modify storage {ns}:welcome frames.{scene.id} set value {json.dumps([frame for places in paths for frame in places], separators=(",", ":"))}
 scoreboard players set #welcome_{scene.id} {ns}.data {longest}
 execute unless score #welcome_actors {ns}.data matches {longest}.. run scoreboard players set #welcome_actors {ns}.data {longest}
-execute in minecraft:overworld run function {path}/summon
+function {ns}:utils/read_profile
+execute in minecraft:overworld run function {path}/summon with storage {ns}:temp
 """)
 	x, y, z = scene.center
 	strike: str = f"positioned {x} {y} {z} run kill @e[tag={ns}.welcome.prop,distance=..{STAGE_RADIUS}]"
@@ -48,9 +49,11 @@ scoreboard players remove #welcome_{scene.id} {ns}.data 1
 execute in minecraft:overworld positioned {x} {y - WINGS} {z} run kill @e[tag={ns}.welcome.actor,distance=..{STAGE_RADIUS}]
 execute in minecraft:overworld positioned {x} {y} {z} as @e[tag={ns}.welcome.actor,distance=..{STAGE_RADIUS}] at @s run function {path}/play
 execute if score #welcome_{scene.id} {ns}.data matches 0 in minecraft:overworld {strike}
+execute if score #welcome_{scene.id} {ns}.data matches 0 in minecraft:overworld positioned {x} {y} {z} run kill @e[tag={ns}.welcome.actor,distance=..{STAGE_RADIUS}]
 """)
 
 	write_function(f"{path}/play", f"""
+execute unless score @s {ns}.data matches 0.. store result score @s {ns}.data run data get entity @s data.start
 execute store result storage {ns}:welcome step.frame int 1 run scoreboard players add @s {ns}.data 1
 function {path}/find with storage {ns}:welcome step
 function {ns}:welcome/scenes/move with storage {ns}:welcome step
@@ -83,30 +86,20 @@ def lay(prop: Prop) -> str:
 
 
 def summon(actor: Actor, start: int) -> str:
-	""" Commands that bring an actor on stage, run as the player.
+	""" The command that brings an actor on stage, a macro line taking `profile` for the one of the viewer.
+
+	Everything is in its data, since no selector finds an entity summoned in a chunk that loads in the same tick.
 
 	Args:
 		start: Place of its first position in the list of the scene.
 	"""
 	ns: str = Mem.ctx.project_id
 	first: Key = actor.path[0]
-	newest: str = f"@e[tag={ns}.welcome.new,limit=1,distance=..1]"
-	here: str = f"execute positioned {first.x} {first.y} {first.z}"
-	tags: str = f'Tags:["global.ignore.kill","{ns}.welcome.actor","{ns}.welcome.new"]'
+	tags: str = f'Tags:["global.ignore.kill","{ns}.welcome.actor"],data:{{start:{start}}}'
 	# A death lasts 20 ticks, and an autosave during it logs an error: this one is at its last tick from the start
 	body: str = "DeathTime:19s,immovable:true,NoGravity:true,Silent:true,hide_description:true," if actor.entity == "mannequin" else ""
-
-	# A player head carries their skin over to the mannequin
-	dress: str = f"""
-{here} run item replace entity {newest} weapon.offhand with player_head
-{here} run item modify entity {newest} weapon.offhand {{type:"minecraft:fill_player_head",entity:"this"}}
-{here} as {newest} run data modify entity @s profile set from entity @s equipment.offhand.components."minecraft:profile"
-{here} run item replace entity {newest} weapon.offhand with air""" if actor.is_viewer else ""
-
-	return f"""
-summon {actor.entity} {first.x} {first.y} {first.z} {{{tags},Rotation:[{first.yaw}f,{first.pitch}f],{body}{actor.nbt}}}
-{here} run scoreboard players set {newest} {ns}.data {start}{dress}
-{here} run tag {newest} remove {ns}.welcome.new"""
+	look: str = f"{tags},Rotation:[{first.yaw}f,{first.pitch}f],{body}{'profile:$(profile),' if actor.is_viewer else ''}{actor.nbt}"
+	return f"{'$' if actor.is_viewer else ''}summon {actor.entity} {first.x} {first.y} {first.z} {{{look}}}"
 
 
 def frames(keys: tuple[Key, ...]) -> list[str]:
