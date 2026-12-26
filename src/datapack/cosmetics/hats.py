@@ -19,7 +19,7 @@ HATS: list[JsonDict] = [
 """ Hat choices, the first one free and wearing nothing. Models and textures come from Survisland, in assets/models/hats and assets/textures/hats. """
 
 HATLESS_MODES: tuple[str, ...] = (
-	"beat_the_kings", "capture_the_flag", "laser_game", "protect_the_king", "rush_the_flag", "rush_the_point", "traitors_game",
+	"beat_the_kings", "capture_the_flag", "laser_game", "pillars_of_fortune", "protect_the_king", "rush_the_flag", "rush_the_point", "traitors_game",
 	"cigogne", "one_shot", "spectres_game",
 )
 """ Modes that give a helmet, then the ones that make players invisible: a hat there would hide a team or give a player away. """

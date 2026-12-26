@@ -7,6 +7,7 @@
 execute if data storage switch:main {current_game:"beat_the_kings"} run return 1
 execute if data storage switch:main {current_game:"capture_the_flag"} run return 1
 execute if data storage switch:main {current_game:"laser_game"} run return 1
+execute if data storage switch:main {current_game:"pillars_of_fortune"} run return 1
 execute if data storage switch:main {current_game:"protect_the_king"} run return 1
 execute if data storage switch:main {current_game:"rush_the_flag"} run return 1
 execute if data storage switch:main {current_game:"rush_the_point"} run return 1

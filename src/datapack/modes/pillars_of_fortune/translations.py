@@ -20,6 +20,7 @@ execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #s
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 53 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] {{"text":"Échange des positions dans 2 secondes !","color":"yellow"}}
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 54 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] {{"text":"Échange des positions dans 1 seconde !","color":"yellow"}}
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 55 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] {{"text":"Échange effectué !","color":"yellow"}}
+execute if score #remaining_time {ns}.data matches 300 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] {{"text":"Plus que 5 minutes, tous les joueurs brillent !","color":"yellow"}}
 
 # English
 title @a[scores={{{ns}.lang=1}},tag=!detached,gamemode=spectator] actionbar [{{"text":"Time remaining: ","color":"gray"}},{{"score":{{"name":"#mins","objective":"{ns}.data"}},"color":"white"}},{{"text":"m"}},{{"score":{{"name":"#secs","objective":"{ns}.data"}},"color":"white"}},{{"text":"s"}}]
@@ -31,6 +32,7 @@ execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #s
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 53 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] {{"text":"Swapping positions in 2 seconds!","color":"yellow"}}
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 54 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] {{"text":"Swapping positions in 1 second!","color":"yellow"}}
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 55 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] {{"text":"Swapping done!","color":"yellow"}}
+execute if score #remaining_time {ns}.data matches 300 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] {{"text":"Only 5 minutes left, every player is glowing!","color":"yellow"}}
 """)
 
 	# /start

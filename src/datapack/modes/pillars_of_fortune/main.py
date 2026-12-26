@@ -178,6 +178,9 @@ execute if score #pillars_of_fortune_seconds {ns}.data matches 1.. if score #tem
 # Forbidden effects
 effect clear @a[tag=!detached] mining_fatigue
 
+# Everyone glows for the last 5 minutes, given every second as the random items hold milk
+execute if score #remaining_time {ns}.data matches ..300 run effect give @a[tag=!detached,gamemode=survival] glowing infinite 0 true
+
 # Swap (grounded) players positions every minute after 3 minutes, and give 16 mangrove planks
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. run scoreboard players operation #swap {ns}.data = #pillars_of_fortune_seconds {ns}.data
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. run scoreboard players operation #swap {ns}.data %= #60 {ns}.data
