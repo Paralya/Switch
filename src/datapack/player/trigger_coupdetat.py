@@ -13,6 +13,7 @@ def write_trigger_coupdetat() -> None:
 execute if score #state {ns}.competitive matches 1.. run return run function {ns}:player/trigger/coupdetat/error
 execute unless score #engine_state {ns}.data matches 3 run return run function {ns}:player/trigger/coupdetat/error
 execute if score #coupdetat {ns}.data matches 1 run return run function {ns}:player/trigger/coupdetat/error
+execute if data storage {ns}:main {{current_game:"_coupdetat"}} run return run function {ns}:player/trigger/coupdetat/error
 
 # Start the vote for coup d'état
 data modify storage {ns}:temp input set value {{index_hundred:0}}
