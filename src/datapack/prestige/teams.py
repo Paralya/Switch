@@ -18,6 +18,7 @@ def write_teams() -> None:
 		write_function(f"{path}/load", f"""
 team add {team} {{"text":"[Lobby]","color":"dark_gray"}}
 team modify {team} friendlyFire false
+team modify {team} collisionRule never
 team modify {team} color gray
 team modify {team} prefix ["",{badges}," "]
 """)
