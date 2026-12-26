@@ -373,10 +373,10 @@ execute if score @s switch.trigger.shop matches 109050 if score @s switch.race.k
 execute if score @s switch.trigger.shop matches 109050 if score #success switch.data matches 1.. run scoreboard players set @s switch.race.kart.turtle 0
 execute if score @s switch.trigger.shop matches 109050 if score #success switch.data matches 1.. if score @s switch.race.kart matches 49 run scoreboard players set @s switch.race.kart 0
 
-execute if score @s switch.trigger.shop matches 9001..9050 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 9001..9050 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 9001..9050 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 9001..9050 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 execute if score @s switch.trigger.shop matches 209001..209050 if score #success switch.data matches 1.. run playsound item.armor.equip_generic ambient @s
-execute if score @s switch.trigger.shop matches 109001..109050 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 109001..109050 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 # Boat
 execute if score @s switch.trigger.shop matches 209051 store success score #success switch.data run scoreboard players set @s switch.race.boat 0
@@ -453,12 +453,12 @@ execute if score @s switch.trigger.shop matches 109060 if score @s switch.race.b
 execute if score @s switch.trigger.shop matches 109060 if score #success switch.data matches 1.. run scoreboard players set @s switch.race.boat.pale_oak 0
 execute if score @s switch.trigger.shop matches 109060 if score #success switch.data matches 1.. if score @s switch.race.boat matches 9 run scoreboard players set @s switch.race.boat 0
 
-execute if score @s switch.trigger.shop matches 9051..9060 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 9051..9060 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 9051..9060 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 9051..9060 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 execute if score @s switch.trigger.shop matches 209051..209060 if score #success switch.data matches 1.. run playsound item.armor.equip_generic ambient @s
-execute if score @s switch.trigger.shop matches 109051..109060 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 109051..109060 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 # Messages
-execute if score @s switch.trigger.shop matches 9000 run playsound block.note_block.bell ambient @s
+execute if score @s switch.trigger.shop matches 9000 run function switch:sounds/shop/page
 function switch:shop/translations/race
 

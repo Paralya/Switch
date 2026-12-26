@@ -3,8 +3,12 @@
 from dataclasses import dataclass
 from itertools import groupby
 
+from stewbeet import write_function
+
 # Constants
-INSTRUMENTS: dict[str, int] = {"didgeridoo": 42, "bass": 42, "harp": 66, "trumpet": 66, "bell": 90, "chime": 90, "basedrum": 66, "snare": 66}
+INSTRUMENTS: dict[str, int] = {
+	"didgeridoo": 42, "bass": 42, "harp": 66, "pling": 66, "iron_xylophone": 66, "trumpet": 66, "bell": 90, "chime": 90, "basedrum": 66, "snare": 66,
+}
 """ Key that each note block sound plays at pitch 1, counted in semitones with C4 at 60. A sound reaches one octave on each side of it. """
 
 KEYS: dict[str, int] = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
@@ -37,6 +41,14 @@ class Part:
 
 
 # Functions
+def write_cues(path: str, listeners: str, cues: list[Cue]) -> None:
+	""" Write `<path>`, which plays the cues of tick 0 and schedules the later ones. No `@s` in the listeners: a scheduled function has no player. """
+	for tick, commands in score_events(listeners, cues):
+		if tick:
+			write_function(f"{path}/{tick}", commands)
+		write_function(path, f"schedule function {path}/{tick} {tick}t" if tick else commands)
+
+
 def score_events(listeners: str, cues: list[Cue]) -> list[tuple[int, str]]:
 	""" Commands of each tick that plays a sound to a selector. """
 	return [

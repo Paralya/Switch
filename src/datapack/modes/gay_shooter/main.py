@@ -49,9 +49,6 @@ function {translations}/detect_end
 execute if score #game_state {ns}.data matches 1 as @a[tag=!detached,gamemode=adventure,team={ns}.temp.gays] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,gamemode=adventure,team={ns}.temp.shooters] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 4 as @a[tag=!detached,gamemode=adventure,team={ns}.temp.shooters] at @s run function {ns}:engine/add_win
-
-# Visuel de fin de partie
-execute if score #gay_shooter_seconds {ns}.data matches 300.. as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 """)
 
 	# /gay_finished

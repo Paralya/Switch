@@ -82,6 +82,10 @@ execute if score #end_staged {ns}.data matches 1 run return 1
 data modify storage {ns}:main input set value {{id:""}}
 data modify storage {ns}:main input.id set from storage {ns}:main current_game
 function {ns}:engine/signals/macro_second with storage {ns}:main input
+
+# The last ten seconds, in the modes whose clock runs
+execute if score #remaining_time {ns}.data matches 1..10 unless score #remaining_time {ns}.data = #last_time {ns}.data run function {ns}:sounds/time_up/second
+scoreboard players operation #last_time {ns}.data = #remaining_time {ns}.data
 """)
 
 	# /signals/start

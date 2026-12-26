@@ -26,7 +26,9 @@ $scoreboard players operation $(username) switch.stats.kills = $(old_username) s
 $scoreboard players operation $(username) switch.stats.deaths = $(old_username) switch.stats.deaths
 $scoreboard players operation $(username) switch.stats.played = $(old_username) switch.stats.played
 $scoreboard players operation $(username) switch.stats.wins = $(old_username) switch.stats.wins
-$scoreboard players operation $(username) switch.stats.win_streak = $(old_username) switch.stats.win_streak
+$scoreboard players operation $(username) switch.win_streak = $(old_username) switch.win_streak
+$scoreboard players operation $(username) switch.rates_given = $(old_username) switch.rates_given
+$execute if score $(old_username) switch.lang matches 0.. run scoreboard players operation $(username) switch.lang = $(old_username) switch.lang
 
 # Stats {player:{total_played:[],total_wins:[],total_kills:[],total_deaths:[],total_money:[],played_win_ratio:[],advancement_count:[]},modes:{}}
 data modify storage switch:temp copy set from storage switch:main minigames

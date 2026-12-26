@@ -6,7 +6,7 @@
 # @within	switch:shop/trigger
 #
 
-playsound block.note_block.bell ambient @s
+function switch:sounds/shop/page
 function switch:shop/translations/global
 function switch:prestige/shop_line
 

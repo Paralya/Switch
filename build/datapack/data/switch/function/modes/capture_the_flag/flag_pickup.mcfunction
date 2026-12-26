@@ -17,6 +17,5 @@ execute if entity @s[tag=switch.blue_flag] run scoreboard players add #red_flag_
 execute if entity @s[tag=switch.red_flag] run scoreboard players add #blue_flag_pickups switch.data 1
 function switch:modes/capture_the_flag/translations/flag_pickup
 
-# Translation & Playsound
-execute as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+function switch:sounds/flag/stolen
 

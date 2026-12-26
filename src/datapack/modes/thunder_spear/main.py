@@ -92,7 +92,7 @@ scoreboard players remove #remaining_time {ns}.data 1
 # XP bar
 execute if score #thunder_spear_seconds {ns}.data matches 0.. run function {path}/xp_bar
 function {translations}/second
-execute if score #thunder_spear_seconds {ns}.data matches 0 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+execute if score #thunder_spear_seconds {ns}.data matches 0 run function {ns}:sounds/countdown/go
 """)
 
 	# /start

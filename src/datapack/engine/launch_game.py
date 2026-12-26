@@ -7,6 +7,7 @@ from ...resource_pack.intro.card import intro_effect_path
 from ...resource_pack.intro.shader import INTRO_TICKS, LAUNCH_TICK, REVEAL_TICK, RULE_TICKS, TITLE_TICK
 from ..modes.catalogue import DISABLED_MODES, MODES
 from ..modes.definitions import LANG_PRETEXT
+from ..sounds.countdown import write_countdown_sounds
 from ..utils.timeline import timeline_start, write_timeline
 
 
@@ -14,6 +15,7 @@ def write_launch_game() -> None:
 	""" Write the functions that pick, announce and launch the voted game. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:engine"
+	write_countdown_sounds()
 
 	# /launch_game/add_played_stat
 	write_function(f"{path}/launch_game/add_played_stat", f"""

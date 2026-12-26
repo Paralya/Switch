@@ -56,9 +56,6 @@ execute unless score #test_mode {ns}.data matches 1 if score #game_state {ns}.da
 execute unless score #test_mode {ns}.data matches 1 if score #game_state {ns}.data matches 2 unless entity @a[tag=!detached,gamemode=!spectator,team={ns}.temp.red] unless entity @a[tag=!detached,gamemode=!spectator,team={ns}.temp.blue] run advancement grant @a[tag=!detached,gamemode=!spectator,team={ns}.temp.blue_king] only {ns}:visible/14
 execute unless score #test_mode {ns}.data matches 1 if score #game_state {ns}.data matches 1 unless entity @a[tag=!detached,gamemode=spectator,team={ns}.temp.red] run advancement grant @a[tag=!detached,gamemode=!spectator,team=!{ns}.temp.blue,team=!{ns}.temp.blue_king,team=!] only {ns}:visible/65
 execute unless score #test_mode {ns}.data matches 1 if score #game_state {ns}.data matches 2 unless entity @a[tag=!detached,gamemode=spectator,team={ns}.temp.blue] run advancement grant @a[tag=!detached,gamemode=!spectator,team=!{ns}.temp.red,team=!{ns}.temp.red_king,team=!] only {ns}:visible/65
-
-# Visuel de fin de partie
-execute if score #protect_the_king_seconds {ns}.data matches 900.. as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 """)
 
 	# /give_items: the 100 planks are split 64 + 36, since one `item replace` over 64 fails the whole macro instantiation (no kit item at all)

@@ -10,6 +10,7 @@ team remove switch.temp.sidebar.4
 team remove switch.temp.sidebar.3
 team remove switch.temp.sidebar.2
 team remove switch.temp.sidebar.1
+team remove switch.temp.sidebar.0
 
 scoreboard objectives remove switch.temp.role
 scoreboard objectives remove switch.temp.cooldown

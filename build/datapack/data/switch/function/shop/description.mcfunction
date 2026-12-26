@@ -7,5 +7,5 @@
 #
 
 $function switch:shop/translations/description {id:"$(id)"}
-playsound block.note_block.bell ambient @s
+function switch:sounds/shop/page
 

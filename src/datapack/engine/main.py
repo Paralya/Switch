@@ -3,6 +3,7 @@
 from stewbeet import Mem, write_function
 
 from ..prestige.definitions import BONUS_PERCENT
+from ..sounds.time_up import write_time_up_sounds
 from .launch_game import write_launch_game
 from .log_message import write_log_message
 from .role_card import write_role_cards
@@ -260,6 +261,7 @@ function {ns}:stats/sort_minigames_stats/update_minigame with storage {ns}:main 
 """)
 
 	write_voting_time()
+	write_time_up_sounds()
 
 	# /who_voted (admin command: list which players voted for each game)
 	write_function(f"{ns}:engine/who_voted", f"""

@@ -13,17 +13,8 @@ function switch:utils/on_death_run_function {function:"switch:utils/classic_deat
 execute at @a[tag=!detached,gamemode=!spectator,team=!switch.temp.red,team=!switch.temp.blue] run particle glow ~ ~ ~ 0.2 0 0.2 0 5
 
 ## Actualisation des bossbars
-# Red king
-execute store result score #health switch.data run data get entity @p[gamemode=!spectator,team=switch.temp.red_king] Health
-execute store result score #total switch.data run data get entity @p[gamemode=!spectator,team=switch.temp.red_king] AbsorptionAmount
-scoreboard players operation #total switch.data += #health switch.data
-execute store result bossbar switch.temp.red_king value run scoreboard players get #total switch.data
-
-# Blue king
-execute store result score #health switch.data run data get entity @p[gamemode=!spectator,team=switch.temp.blue_king] Health
-execute store result score #total switch.data run data get entity @p[gamemode=!spectator,team=switch.temp.blue_king] AbsorptionAmount
-scoreboard players operation #total switch.data += #health switch.data
-execute store result bossbar switch.temp.blue_king value run scoreboard players get #total switch.data
+execute store result bossbar switch.temp.red_king value run scoreboard players get @p[gamemode=!spectator,team=switch.temp.red_king] switch.health
+execute store result bossbar switch.temp.blue_king value run scoreboard players get @p[gamemode=!spectator,team=switch.temp.blue_king] switch.health
 
 # Affichage des bossbars
 bossbar set switch.temp.red_king players @a[tag=!detached]

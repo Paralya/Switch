@@ -8,11 +8,11 @@
 
 # Get new vote
 scoreboard players set #new_vote switch.data 0
-execute if score #new_vote switch.data matches 0 unless data entity @s Inventory[{Slot:20b}] run scoreboard players set #new_vote switch.data 1
-execute if score #new_vote switch.data matches 0 unless data entity @s Inventory[{Slot:21b}] run scoreboard players set #new_vote switch.data 2
-execute if score #new_vote switch.data matches 0 unless data entity @s Inventory[{Slot:22b}] run scoreboard players set #new_vote switch.data 3
-execute if score #new_vote switch.data matches 0 unless data entity @s Inventory[{Slot:23b}] run scoreboard players set #new_vote switch.data 4
-execute if score #new_vote switch.data matches 0 unless data entity @s Inventory[{Slot:24b}] run scoreboard players set #new_vote switch.data 5
+execute if score #new_vote switch.data matches 0 unless items entity @s inventory.11 * run scoreboard players set #new_vote switch.data 1
+execute if score #new_vote switch.data matches 0 unless items entity @s inventory.12 * run scoreboard players set #new_vote switch.data 2
+execute if score #new_vote switch.data matches 0 unless items entity @s inventory.13 * run scoreboard players set #new_vote switch.data 3
+execute if score #new_vote switch.data matches 0 unless items entity @s inventory.14 * run scoreboard players set #new_vote switch.data 4
+execute if score #new_vote switch.data matches 0 unless items entity @s inventory.15 * run scoreboard players set #new_vote switch.data 5
 
 # Remove one vote from the old vote
 execute if score @s switch.temp.theme_vote matches 1 run scoreboard players remove #vote_theme_1 switch.data 1

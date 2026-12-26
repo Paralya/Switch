@@ -15,8 +15,8 @@ execute if score @s switch.trigger.shop matches 3001 if score @s switch.spleef.s
 execute if score @s switch.trigger.shop matches 3001 if score @s switch.spleef.snow_block matches 5 if score @s switch.money matches 300.. store success score #success switch.data run function switch:engine/spend_money {amount:300}
 
 execute if score @s switch.trigger.shop matches 3001 if score #success switch.data matches 1.. run scoreboard players add @s switch.spleef.snow_block 1
-execute if score @s switch.trigger.shop matches 3001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 3001 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 3001 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 3001 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Snow blocks
@@ -28,7 +28,7 @@ execute if score @s switch.trigger.shop matches 103001 if score @s switch.spleef
 execute if score @s switch.trigger.shop matches 103001 if score @s switch.spleef.snow_block matches 6.. store success score #success switch.data run function switch:engine/refund_money {amount:240}
 
 execute if score @s switch.trigger.shop matches 103001 if score #success switch.data matches 1.. run scoreboard players remove @s switch.spleef.snow_block 1
-execute if score @s switch.trigger.shop matches 103001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 103001 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Powder snow
@@ -38,8 +38,8 @@ execute if score @s switch.trigger.shop matches 3002 if score @s switch.spleef.p
 execute if score @s switch.trigger.shop matches 3002 if score @s switch.spleef.powder_snow matches 3 if score @s switch.money matches 200.. store success score #success switch.data run function switch:engine/spend_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 3002 if score #success switch.data matches 1.. run scoreboard players add @s switch.spleef.powder_snow 1
-execute if score @s switch.trigger.shop matches 3002 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 3002 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 3002 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 3002 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Powder snow
@@ -49,7 +49,7 @@ execute if score @s switch.trigger.shop matches 103002 if score @s switch.spleef
 execute if score @s switch.trigger.shop matches 103002 if score @s switch.spleef.powder_snow matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:160}
 
 execute if score @s switch.trigger.shop matches 103002 if score #success switch.data matches 1.. run scoreboard players remove @s switch.spleef.powder_snow 1
-execute if score @s switch.trigger.shop matches 103002 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 103002 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Shovel
@@ -65,8 +65,8 @@ execute if score @s switch.trigger.shop matches 3003 if score @s switch.spleef.s
 execute if score @s switch.trigger.shop matches 3003 if score @s switch.spleef.shovel matches 9 if score @s switch.money matches 500.. store success score #success switch.data run function switch:engine/spend_money {amount:500}
 
 execute if score @s switch.trigger.shop matches 3003 if score #success switch.data matches 1.. run scoreboard players add @s switch.spleef.shovel 1
-execute if score @s switch.trigger.shop matches 3003 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 3003 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 3003 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 3003 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Shovel
@@ -82,10 +82,10 @@ execute if score @s switch.trigger.shop matches 103003 if score @s switch.spleef
 execute if score @s switch.trigger.shop matches 103003 if score @s switch.spleef.shovel matches 10.. store success score #success switch.data run function switch:engine/refund_money {amount:400}
 
 execute if score @s switch.trigger.shop matches 103003 if score #success switch.data matches 1.. run scoreboard players remove @s switch.spleef.shovel 1
-execute if score @s switch.trigger.shop matches 103003 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 103003 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Messages
-execute if score @s switch.trigger.shop matches 3000 run playsound block.note_block.bell ambient @s
+execute if score @s switch.trigger.shop matches 3000 run function switch:sounds/shop/page
 function switch:shop/translations/spleef
 

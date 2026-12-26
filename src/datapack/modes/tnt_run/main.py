@@ -145,7 +145,8 @@ scoreboard players add #tnt_run_seconds {ns}.data 1
 function {path}/xp_bar
 
 # Start countdown
-execute if score #tnt_run_seconds {ns}.data matches -5..0 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+execute if score #tnt_run_seconds {ns}.data matches -5..-1 run function {ns}:sounds/countdown/second
+execute if score #tnt_run_seconds {ns}.data matches 0 run function {ns}:sounds/countdown/go
 function {translations}/second
 """)
 

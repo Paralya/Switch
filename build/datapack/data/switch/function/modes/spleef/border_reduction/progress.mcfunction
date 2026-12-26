@@ -20,8 +20,7 @@ execute if score #border_progress switch.data >= #border_remaining_side switch.d
 execute if score #border_progress switch.data >= #border_remaining_side switch.data if score #border_side switch.data matches 1 run scoreboard players remove #border_remaining_side switch.data 1
 execute if score #border_progress switch.data >= #border_remaining_side switch.data run scoreboard players reset #border_progress switch.data
 
-# First side and add a lap
-execute if score #border_side switch.data matches 4 run scoreboard players add #border_laps switch.data 1
+# First side
 scoreboard players operation #border_side switch.data %= #4 switch.data
 
 # Depending on current side, move on

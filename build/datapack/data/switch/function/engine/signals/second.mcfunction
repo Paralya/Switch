@@ -20,3 +20,7 @@ data modify storage switch:main input set value {id:""}
 data modify storage switch:main input.id set from storage switch:main current_game
 function switch:engine/signals/macro_second with storage switch:main input
 
+# The last ten seconds, in the modes whose clock runs
+execute if score #remaining_time switch.data matches 1..10 unless score #remaining_time switch.data = #last_time switch.data run function switch:sounds/time_up/second
+scoreboard players operation #last_time switch.data = #remaining_time switch.data
+

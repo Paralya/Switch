@@ -74,10 +74,9 @@ execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data
 execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data matches 0 store result score #nb_players {ns}.data if entity @a[tag=!detached]
 execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data matches 0 unless score #test_mode {ns}.data matches 1 if score #nb_humans {ns}.data matches 1 if score #nb_players {ns}.data matches 10.. run advancement grant @s only {ns}:visible/74
 
-# Give money + son de fin
+# Give money
 execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data matches 0 as @a[tag=!detached,team={ns}.temp.human] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data matches 1 as @a[tag=!detached,team={ns}.temp.zombie,scores={{{ns}.temp.original_zombie=1}}] at @s run function {ns}:engine/add_win
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 # Obligatoire
@@ -172,7 +171,8 @@ execute if score #infected_seconds {ns}.data matches 1..10 as @a[tag=!detached] 
 # Countdown for starting the game
 execute if score #infected_seconds {ns}.data matches -10..-2 run scoreboard players operation #temp {ns}.data = #infected_seconds {ns}.data
 execute if score #infected_seconds {ns}.data matches -10..-2 run scoreboard players operation #temp {ns}.data *= #-1 {ns}.data
-execute if score #infected_seconds {ns}.data matches -3..-1 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+execute if score #infected_seconds {ns}.data matches -3..-1 run function {ns}:sounds/countdown/second
+execute if score #infected_seconds {ns}.data matches 0 run function {ns}:sounds/countdown/go
 execute if score #infected_seconds {ns}.data matches 0 run function {ns}:modes/infected/secrets/load
 execute if score #infected_seconds {ns}.data matches 0 as @a[tag=!detached] at @s run function {ns}:modes/infected/death/human_spawn
 

@@ -24,7 +24,6 @@ scoreboard players set #remaining_time switch.data 236
 scoreboard players set #murder_mystery_seconds switch.data -6
 scoreboard players set #murder_mystery_ticks switch.data 0
 scoreboard players set #detective_reload switch.data 0
-scoreboard players set #murderer_reload switch.data 0
 scoreboard players set #process_end switch.data 0
 scoreboard objectives add switch.temp.role dummy
 scoreboard objectives add switch.temp.nb_arrows_get dummy

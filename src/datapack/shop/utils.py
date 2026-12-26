@@ -83,7 +83,7 @@ scoreboard players add @s {ns}.sheepwars.chosen_kit 0
 	# Call messages
 	write_function(path, f"""
 # Messages
-execute if score @s {ns}.trigger.shop matches {mini} run playsound block.note_block.bell ambient @s
+execute if score @s {ns}.trigger.shop matches {mini} run function {ns}:sounds/shop/page
 function {ns}:shop/translations/{shop_name}
 """)
 
@@ -111,8 +111,8 @@ def write_upgrade_trade(path: str, shop_name: str, upgrade_id: str, data: JsonDi
 		write_function(path, f"execute if score @s {ns}.trigger.shop matches {counter} if score @s {score} matches {level} if score @s {ns}.money matches {price}.. store success score #success {ns}.data run function {ns}:engine/spend_money {{amount:{price}}}")
 	write_function(path, f"""
 execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run scoreboard players add @s {score} 1
-execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run function {ns}:sounds/shop/buy
+execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 0 run function {ns}:sounds/shop/refused
 {f"execute if score @s {ns}.trigger.shop matches {counter} {human_give}" if refreshes else ""}
 """)
 
@@ -123,7 +123,7 @@ execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.d
 		write_function(path, f"execute if score @s {ns}.trigger.shop matches {sell_counter} if score @s {score} matches {matches} store success score #success {ns}.data run function {ns}:engine/refund_money {{amount:{int(price * REFUND_PERCENTAGE)}}}")
 	write_function(path, f"""
 execute if score @s {ns}.trigger.shop matches {sell_counter} if score #success {ns}.data matches 1.. run scoreboard players remove @s {score} 1
-execute if score @s {ns}.trigger.shop matches {sell_counter} if score #success {ns}.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s {ns}.trigger.shop matches {sell_counter} if score #success {ns}.data matches 1.. run function {ns}:sounds/shop/sell
 {f"execute if score @s {ns}.trigger.shop matches {sell_counter} {human_give}" if refreshes else ""}
 """)
 
@@ -217,13 +217,13 @@ def write_raw_functions() -> None:
 	""" Migrate the 3 hand-authored shop functions and the macro description translation. """
 	ns: str = Mem.ctx.project_id
 	write_function(f"{ns}:shop/global", f"""
-playsound block.note_block.bell ambient @s
+function {ns}:sounds/shop/page
 function {ns}:shop/translations/global
 function {ns}:prestige/shop_line
 """)
 	write_function(f"{ns}:shop/description", f"""
 $function {ns}:shop/translations/description {{id:"$(id)"}}
-playsound block.note_block.bell ambient @s
+function {ns}:sounds/shop/page
 """)
 	write_function(f"{ns}:shop/pitchout", f"""
 # Tutorial stuff

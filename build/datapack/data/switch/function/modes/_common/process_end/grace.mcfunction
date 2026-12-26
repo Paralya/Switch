@@ -45,4 +45,5 @@
 execute if score #process_end switch.data matches 1 run scoreboard players set #end_staged switch.data 1
 execute if score #process_end switch.data matches 1 run scoreboard players set #end_at switch.data 1
 execute if score #process_end switch.data matches 1 if score #remaining_players switch.data matches 1 run scoreboard players set #end_at switch.data 100
+execute if score #process_end switch.data matches 1 if score #end_at switch.data matches 1 run function switch:sounds/time_up/bell
 

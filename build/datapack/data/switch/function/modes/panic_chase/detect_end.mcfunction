@@ -26,8 +26,5 @@ execute if score #game_state switch.data matches 2 as @a[tag=!detached,gamemode=
 
 # Advancement
 execute if score #remaining_time switch.data matches 0 if score #game_state switch.data matches 0 unless score #test_mode switch.data matches 1 run advancement grant @a[tag=!detached,gamemode=!spectator,team=switch.temp.mouse,scores={switch.health=..6}] only switch:visible/62
-
-# Visuel de fin de partie
-execute if score #remaining_time switch.data matches ..0 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 execute if score #remaining_time switch.data matches 0 run scoreboard players set #remaining_time switch.data -1
 

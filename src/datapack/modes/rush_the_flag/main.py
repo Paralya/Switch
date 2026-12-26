@@ -64,6 +64,7 @@ function {ns}:modes/rush_the_flag/translations/advancements_break_obsidian_confi
 	write_function(f"{path}/flag_drop", f"""
 # Drop the flag
 function {ns}:modes/rush_the_flag/translations/flag_drop
+function {ns}:sounds/flag/dropped
 function {ns}:modes/_common/flag/release_holders
 data modify entity @s[tag={ns}.blue_flag] item set value {{id:"blue_banner",count:1}}
 data modify entity @s[tag={ns}.red_flag] item set value {{id:"red_banner",count:1}}
@@ -114,7 +115,7 @@ data remove entity @s item
 
 # Translation & Playsound
 data modify entity @s transformation.translation[1] set value 0.69f
-execute as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+function {ns}:sounds/flag/stolen
 """)
 
 	# /flag_reset (brace-heavy: plain string, translation ref rewritten)
@@ -133,6 +134,7 @@ execute if entity @s[tag={ns}.red_flag] on vehicle run tp @s -1977 99 4100 90 0
 execute if entity @s[tag={ns}.red_flag] run data modify entity @s Rotation[0] set value 90.0f
 execute if entity @s[tag={ns}.red_flag] run tag @a[tag={ns}.has_red_flag] remove {ns}.has_red_flag
 function {ns}:modes/rush_the_flag/translations/flag_reset
+execute if entity @s[tag={ns}.free] run function {ns}:sounds/flag/returned
 
 # Reset Banner
 data modify entity @s[tag={ns}.blue_flag] item set value {{id:"blue_banner",count:1}}
@@ -192,7 +194,6 @@ execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data < #blue_points {ns}.data as @a[tag=!detached,team={ns}.rush_the_point.blue] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data = #blue_points {ns}.data if score #red_flag_pickups {ns}.data > #blue_flag_pickups {ns}.data as @a[tag=!detached,team={ns}.rush_the_point.red] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data = #blue_points {ns}.data if score #red_flag_pickups {ns}.data < #blue_flag_pickups {ns}.data as @a[tag=!detached,team={ns}.rush_the_point.blue] at @s run function {ns}:engine/add_win
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.to_tp
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 

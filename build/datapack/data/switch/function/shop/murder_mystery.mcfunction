@@ -18,8 +18,8 @@ execute if score @s switch.trigger.shop matches 8001 if score @s switch.murder_m
 execute if score @s switch.trigger.shop matches 8001 if score @s switch.murder_mystery.knife matches 8 if score @s switch.money matches 450.. store success score #success switch.data run function switch:engine/spend_money {amount:450}
 
 execute if score @s switch.trigger.shop matches 8001 if score #success switch.data matches 1.. run scoreboard players add @s switch.murder_mystery.knife 1
-execute if score @s switch.trigger.shop matches 8001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 8001 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 8001 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 8001 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Knife
@@ -34,7 +34,7 @@ execute if score @s switch.trigger.shop matches 108001 if score @s switch.murder
 execute if score @s switch.trigger.shop matches 108001 if score @s switch.murder_mystery.knife matches 9.. store success score #success switch.data run function switch:engine/refund_money {amount:360}
 
 execute if score @s switch.trigger.shop matches 108001 if score #success switch.data matches 1.. run scoreboard players remove @s switch.murder_mystery.knife 1
-execute if score @s switch.trigger.shop matches 108001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 108001 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Bow
@@ -64,12 +64,12 @@ execute if score @s switch.trigger.shop matches 108005 if score @s switch.murder
 execute if score @s switch.trigger.shop matches 108005 if score #success switch.data matches 1.. run scoreboard players set @s switch.murder_mystery.bow.ultimate 0
 execute if score @s switch.trigger.shop matches 108005 if score #success switch.data matches 1.. if score @s switch.murder_mystery.bow matches 3 run scoreboard players set @s switch.murder_mystery.bow 0
 
-execute if score @s switch.trigger.shop matches 8002..8005 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 8002..8005 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 8002..8005 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 8002..8005 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 execute if score @s switch.trigger.shop matches 208002..208005 if score #success switch.data matches 1.. run playsound item.armor.equip_generic ambient @s
-execute if score @s switch.trigger.shop matches 108002..108005 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 108002..108005 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 # Messages
-execute if score @s switch.trigger.shop matches 8000 run playsound block.note_block.bell ambient @s
+execute if score @s switch.trigger.shop matches 8000 run function switch:sounds/shop/page
 function switch:shop/translations/murder_mystery
 

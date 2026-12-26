@@ -81,10 +81,10 @@ execute if score @s switch.trigger.shop matches 110010 if score @s switch.cosmet
 execute if score @s switch.trigger.shop matches 110010 if score #success switch.data matches 1.. run scoreboard players set @s switch.cosmetics.hat.rat_chef 0
 execute if score @s switch.trigger.shop matches 110010 if score #success switch.data matches 1.. if score @s switch.cosmetics.hat matches 9 run scoreboard players set @s switch.cosmetics.hat 0
 
-execute if score @s switch.trigger.shop matches 10001..10010 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 10001..10010 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 10001..10010 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 10001..10010 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 execute if score @s switch.trigger.shop matches 210001..210010 if score #success switch.data matches 1.. run playsound item.armor.equip_generic ambient @s
-execute if score @s switch.trigger.shop matches 110001..110010 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 110001..110010 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 # Victory firework colour
 execute if score @s switch.trigger.shop matches 210011 store success score #success switch.data run scoreboard players set @s switch.cosmetics.victory_color 0
@@ -185,10 +185,10 @@ execute if score @s switch.trigger.shop matches 110023 if score @s switch.cosmet
 execute if score @s switch.trigger.shop matches 110023 if score #success switch.data matches 1.. run scoreboard players set @s switch.cosmetics.victory_color.rainbow 0
 execute if score @s switch.trigger.shop matches 110023 if score #success switch.data matches 1.. if score @s switch.cosmetics.victory_color matches 12 run scoreboard players set @s switch.cosmetics.victory_color 0
 
-execute if score @s switch.trigger.shop matches 10011..10023 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 10011..10023 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 10011..10023 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 10011..10023 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 execute if score @s switch.trigger.shop matches 210011..210023 if score #success switch.data matches 1.. run playsound item.armor.equip_generic ambient @s
-execute if score @s switch.trigger.shop matches 110011..110023 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 110011..110023 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 # Victory firework shape
 execute if score @s switch.trigger.shop matches 10024 if score @s switch.cosmetics.victory_shape matches 0 if score @s switch.money matches 100.. store success score #success switch.data run function switch:engine/spend_money {amount:100}
@@ -197,8 +197,8 @@ execute if score @s switch.trigger.shop matches 10024 if score @s switch.cosmeti
 execute if score @s switch.trigger.shop matches 10024 if score @s switch.cosmetics.victory_shape matches 3 if score @s switch.money matches 400.. store success score #success switch.data run function switch:engine/spend_money {amount:400}
 
 execute if score @s switch.trigger.shop matches 10024 if score #success switch.data matches 1.. run scoreboard players add @s switch.cosmetics.victory_shape 1
-execute if score @s switch.trigger.shop matches 10024 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 10024 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 10024 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 10024 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Victory firework shape
@@ -208,10 +208,10 @@ execute if score @s switch.trigger.shop matches 110024 if score @s switch.cosmet
 execute if score @s switch.trigger.shop matches 110024 if score @s switch.cosmetics.victory_shape matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:320}
 
 execute if score @s switch.trigger.shop matches 110024 if score #success switch.data matches 1.. run scoreboard players remove @s switch.cosmetics.victory_shape 1
-execute if score @s switch.trigger.shop matches 110024 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 110024 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Messages
-execute if score @s switch.trigger.shop matches 10000 run playsound block.note_block.bell ambient @s
+execute if score @s switch.trigger.shop matches 10000 run function switch:sounds/shop/page
 function switch:shop/translations/cosmetics
 

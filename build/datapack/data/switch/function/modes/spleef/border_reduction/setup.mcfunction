@@ -15,5 +15,4 @@ execute if data storage switch:main {map:"spleef_1"} run summon marker 2060 82 -
 execute store result score #border_remaining_side switch.data run data get entity @e[type=marker,tag=switch.spleef_border,limit=1] data.border_size
 scoreboard players set #border_progress switch.data 0
 scoreboard players set #border_side switch.data 0
-scoreboard players set #border_laps switch.data 0
 

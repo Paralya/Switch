@@ -26,8 +26,8 @@ execute if score #sc_floupy switch.data matches 1 if entity @a[scores={switch.al
 # 9 = solitaire seulement
 # 10 = floupy (non volé) et autre restant
 
-# Cas de fin de partie
-execute if score #game_state switch.data matches 1 run scoreboard players set #traitors_game_seconds switch.data 100000
+# Cas de fin de partie (0 = plus personne)
+execute if score #game_state switch.data matches 0..1 run scoreboard players set #traitors_game_seconds switch.data 100000
 execute if score #game_state switch.data matches 2 run scoreboard players set #traitors_game_seconds switch.data 100000
 execute if score #game_state switch.data matches 4 run scoreboard players set #traitors_game_seconds switch.data 100000
 execute if score #game_state switch.data matches 9 run scoreboard players set #traitors_game_seconds switch.data 100000
@@ -35,15 +35,11 @@ execute if score #traitors_game_seconds switch.data matches 100000 as @e[type=ma
 
 # Cas des vainqueurs
 execute if score #game_state switch.data matches 1 as @a[tag=!detached,scores={switch.alive=1..,switch.temp.role=..4}] at @s run function switch:engine/add_win
-execute if score #game_state switch.data matches 2 as @a[tag=!detached,scores={switch.alive=1..,switch.temp.role=5},tag=!switch.traitors_game.big_traitor] at @s run function switch:engine/add_win
+execute if score #game_state switch.data matches 2 as @a[tag=!detached,scores={switch.alive=1..,switch.temp.role=5}] at @s run function switch:engine/add_win
 execute if score #game_state switch.data matches 4 as @a[tag=!detached,scores={switch.alive=1..,switch.temp.role=6}] at @s run function switch:engine/add_win
 execute if score #game_state switch.data matches 9 as @a[tag=!detached,scores={switch.alive=1..},tag=switch.solitaire] at @s run function switch:engine/add_win
 execute if score #game_state switch.data matches 4 unless score #test_mode switch.data matches 1 run advancement grant @a[tag=!detached,scores={switch.alive=1..,switch.temp.role=6}] only switch:visible/5
-execute if score #traitors_game_seconds switch.data matches 1200 if score #game_state switch.data matches 1 as @a[scores={switch.alive=1..,switch.temp.role=..4}] at @s run function switch:engine/add_win
 
 # Cas des égalités
 function switch:modes/traitors_game/translations/detect_end
-
-# Visuel de fin de partie
-execute if score #traitors_game_seconds switch.data matches 1200.. as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 

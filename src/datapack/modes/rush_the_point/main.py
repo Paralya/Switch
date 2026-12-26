@@ -287,7 +287,6 @@ execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data < #blue_points {ns}.data as @a[tag=!detached,team={ns}.rush_the_point.blue] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 unless score #test_mode {ns}.data matches 1 if score #red_points {ns}.data matches 7500.. run advancement grant @a[tag=!detached,team={ns}.rush_the_point.red] only {ns}:visible/55
 execute if score #process_end {ns}.data matches 1 unless score #test_mode {ns}.data matches 1 if score #blue_points {ns}.data matches 7500.. run advancement grant @a[tag=!detached,team={ns}.rush_the_point.blue] only {ns}:visible/55
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.to_tp
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 

@@ -1,6 +1,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from ..sounds.vote import write_vote_sounds
 from .vote_options import write_vote_options
 
 
@@ -8,6 +9,7 @@ def write_voting_time() -> None:
 	""" Write the game vote, its weights and its messages. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:engine"
+	write_vote_sounds()
 
 	# /voting_time/add_option
 	write_function(f"{path}/voting_time/add_option", f"""
@@ -83,6 +85,7 @@ function {ns}:engine/voting_time/get/information
 
 {vote_game_reset}
 scoreboard players set @a {ns}.trigger.game_vote 0
+function {ns}:sounds/vote/round_1
 execute as @a[tag=!detached] run function {ns}:engine/voting_time/message
 
 schedule function {ns}:engine/voting_time/tick 1t
@@ -107,7 +110,7 @@ scoreboard players add #vote_slots {ns}.data 1
 schedule clear {ns}:engine/voting_time/schedule_message
 {vote_game_reset}
 scoreboard players set @a {ns}.trigger.game_vote 0
-execute as @a[tag=!detached] at @s run playsound block.note_block.pling ambient @s
+function {ns}:sounds/vote/round_2
 execute as @a[tag=!detached] run function {ns}:engine/voting_time/message
 
 schedule function {ns}:engine/voting_time/tick 1t
@@ -229,6 +232,7 @@ execute if score #voting_timer {ns}.data matches 100.. if score #player_count {n
 
 # Decrease timer if at least one vote exists
 execute if entity @a[tag=!detached,scores={{{ns}.trigger.game_vote=..-1}}] run scoreboard players remove #voting_timer {ns}.data 1
+execute if score #vote_count {ns}.data matches 1.. if score #voting_timer {ns}.data matches ..98 run function {ns}:sounds/vote/last_seconds
 
 # Calculate and display remaining time in seconds
 scoreboard players set #remaining {ns}.data 0
@@ -260,7 +264,7 @@ execute unless score #vote_slots {ns}.data matches 1.. run scoreboard players se
 execute as @a[tag=!detached,scores={{{ns}.trigger.game_vote=1..}}] unless score @s {ns}.trigger.game_vote <= #vote_slots {ns}.data run scoreboard players set @s {ns}.trigger.game_vote 0
 
 tag @a[tag=!detached,scores={{{ns}.trigger.game_vote=1..}}] add {ns}.temp
-execute as @a[tag={ns}.temp] at @s run playsound ui.button.click ambient @s
+execute as @a[tag={ns}.temp] at @s run function {ns}:sounds/vote/cast
 scoreboard players operation @a[tag={ns}.temp] {ns}.trigger.game_vote *= #-1 {ns}.data
 {vote_count}
 

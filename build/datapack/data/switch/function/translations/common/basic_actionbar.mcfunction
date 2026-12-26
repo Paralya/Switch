@@ -5,7 +5,7 @@
 #			switch:modes/capture_the_flag/second
 #			switch:modes/layers_2_teams/translations/second
 #			switch:modes/layers_4_teams/translations/second
-#			switch:modes/one_shot/translations/second
+#			switch:modes/one_shot/second
 #			switch:modes/rush_the_point/second_common
 #			switch:modes/sheepwars/second
 #			switch:modes/spectres_game/translations/second

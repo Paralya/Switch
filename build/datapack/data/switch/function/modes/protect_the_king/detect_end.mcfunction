@@ -32,6 +32,3 @@ execute unless score #test_mode switch.data matches 1 if score #game_state switc
 execute unless score #test_mode switch.data matches 1 if score #game_state switch.data matches 1 unless entity @a[tag=!detached,gamemode=spectator,team=switch.temp.red] run advancement grant @a[tag=!detached,gamemode=!spectator,team=!switch.temp.blue,team=!switch.temp.blue_king,team=!] only switch:visible/65
 execute unless score #test_mode switch.data matches 1 if score #game_state switch.data matches 2 unless entity @a[tag=!detached,gamemode=spectator,team=switch.temp.blue] run advancement grant @a[tag=!detached,gamemode=!spectator,team=!switch.temp.red,team=!switch.temp.red_king,team=!] only switch:visible/65
 
-# Visuel de fin de partie
-execute if score #protect_the_king_seconds switch.data matches 900.. as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
-

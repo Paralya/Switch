@@ -10,7 +10,7 @@ execute if score #remaining_time switch.data matches 0.. run scoreboard players 
 function switch:modes/panic_chase/xp_bar
 
 # Release the hunters
-execute if score #panic_chase_seconds switch.data matches 0 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+execute if score #panic_chase_seconds switch.data matches 0 run function switch:sounds/countdown/go
 execute if score #panic_chase_seconds switch.data matches 0 run effect clear @a[team=switch.temp.hunter] darkness
 execute if score #panic_chase_seconds switch.data matches 0 run effect clear @a[team=switch.temp.hunter] blindness
 execute if score #panic_chase_seconds switch.data matches 0 if data storage switch:main {map:"arti_box"} run fill 10021 106 -3975 10026 104 -3979 air replace tinted_glass

@@ -20,4 +20,5 @@ $data modify storage switch:ratings all[{id:"$(id)"}].name_fr set value "$(name_
 $data modify storage switch:ratings all[{id:"$(id)"}].name_en set value "$(name_en)"
 $data modify storage switch:ratings all[{id:"$(id)"}].index set value $(index)
 $data modify storage switch:ratings all[{id:"$(id)"}].index_hundred set value $(index)00
+$function switch:player/trigger/rating/average {index:$(index)}
 

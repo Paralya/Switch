@@ -2,7 +2,7 @@
 	"display": {
 		"icon": {"id": "minecraft:command_block"},
 		"title": {"text": "Switch","color": "#FFE60A"},
-		"description": {"text": "Compléter le tutoriel du Switch","color": "#00E5FF"},
+		"description": {"text": "Complete the tutorial of the Switch","color": "#00E5FF"},
 		"background": "minecraft:gui/advancements/backgrounds/stone",
 		"frame": "challenge",
 		"show_toast": true,

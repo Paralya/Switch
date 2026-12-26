@@ -30,15 +30,7 @@ scoreboard players operation #points switch.data -= #previous switch.data
 $scoreboard players add #points switch.data $(digits)
 $execute store result storage switch:ratings all[{index:$(index)}].points int 1 run scoreboard players get #points switch.data
 
-# Calculate int and digits rating
-$execute store result score #count switch.data run data get storage switch:ratings all[{index:$(index)}].players
-scoreboard players operation #points switch.data *= #1000 switch.data
-scoreboard players operation #digits switch.data = #points switch.data
-scoreboard players operation #points switch.data /= #count switch.data
-scoreboard players operation #points switch.data /= #1000 switch.data
-scoreboard players operation #digits switch.data %= #count switch.data
-$execute store result storage switch:ratings all[{index:$(index)}].int int 1 run scoreboard players get #points switch.data
-$execute store result storage switch:ratings all[{index:$(index)}].digits int 1 run scoreboard players get #digits switch.data
+$function switch:player/trigger/rating/average {index:$(index)}
 
 # Verbose
 $scoreboard players set #temp switch.data $(digits)

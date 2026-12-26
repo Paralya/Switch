@@ -154,10 +154,6 @@ execute if score #game_state {ns}.data matches 4 unless score #test_mode {ns}.da
 
 # Cas des égalités
 function {ns}:modes/traitors_game/translations/detect_end
-
-
-# Visuel de fin de partie
-execute if score #traitors_game_seconds {ns}.data matches 1200.. as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 """)
 
 	# /give_items The armour and the sword each come in two flavours, drawn by a coin flip.

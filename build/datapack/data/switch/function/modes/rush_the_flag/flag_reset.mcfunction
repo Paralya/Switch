@@ -21,6 +21,7 @@ execute if entity @s[tag=switch.red_flag] on vehicle run tp @s -1977 99 4100 90 
 execute if entity @s[tag=switch.red_flag] run data modify entity @s Rotation[0] set value 90.0f
 execute if entity @s[tag=switch.red_flag] run tag @a[tag=switch.has_red_flag] remove switch.has_red_flag
 function switch:modes/rush_the_flag/translations/flag_reset
+execute if entity @s[tag=switch.free] run function switch:sounds/flag/returned
 
 # Reset Banner
 data modify entity @s[tag=switch.blue_flag] item set value {id:"blue_banner",count:1}

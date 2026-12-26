@@ -16,6 +16,7 @@ tag @s remove switch.to_swap
 # Execute function for player 2
 execute as @r[tag=switch.to_swap] at @s run function switch:modes/pillars_of_fortune/swap/player_2
 
-# Remove temporary tag since players have been swapped
+# Clean up, the last player of an odd number having found nobody to swap with
+kill @e[type=marker,tag=switch.swap_marker]
 tag @s remove switch.player_1
 

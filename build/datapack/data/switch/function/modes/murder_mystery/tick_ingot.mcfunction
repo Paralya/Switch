@@ -1,9 +1,9 @@
 
 #> switch:modes/murder_mystery/tick_ingot
 #
-# @executed	as @a[tag=!detached,gamemode=!spectator,nbt={Inventory:[{id:"minecraft:gold_ingot"}]}]
+# @executed	as @a[tag=!detached,gamemode=!spectator]
 #
-# @within	switch:modes/murder_mystery/tick [ as @a[tag=!detached,gamemode=!spectator,nbt={Inventory:[{id:"minecraft:gold_ingot"}]}] ]
+# @within	switch:modes/murder_mystery/tick [ as @a[tag=!detached,gamemode=!spectator] ]
 #
 
 scoreboard players set #count switch.data 0

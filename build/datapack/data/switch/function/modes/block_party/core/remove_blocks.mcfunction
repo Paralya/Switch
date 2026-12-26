@@ -4,6 +4,8 @@
 # @within	switch:modes/block_party/tick
 #
 
+function switch:sounds/floor/fall
+
 # Schedule a new round
 scoreboard players set #block_party_ticks switch.data -160
 scoreboard players add #block_party_round switch.data 1

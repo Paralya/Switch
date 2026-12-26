@@ -3,6 +3,7 @@
 from stewbeet import Mem, write_function
 
 from ...resource_pack.lobby_gui import PARTS as OVERLAY_PARTS
+from ..sounds.kill import write_kill_sound
 from .jump_timer import write_jump_timer_functions
 from .jumps import LOBBY_ITEMS
 from .layout import write_layout_functions
@@ -37,6 +38,7 @@ def main() -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:player"
 	write_translations()
+	write_kill_sound()
 	write_practice_functions()
 	write_jump_timer_functions()
 	write_layout_functions()
@@ -229,6 +231,7 @@ scoreboard players operation @s {ns}.last_total_games = total_games {ns}.last_to
 # 1 money per kill
 execute if score @s {ns}.kill matches 1.. run scoreboard players operation #add {ns}.money = @s {ns}.kill
 execute if score @s {ns}.kill matches 1.. run function {ns}:engine/gain_money
+execute if score @s {ns}.kill matches 1.. at @s run function {ns}:sounds/kill
 execute if score @s {ns}.kill matches 1.. run scoreboard players operation #kills {ns}.community += @s {ns}.kill
 execute if score @s {ns}.kill matches 1.. run scoreboard players reset @s {ns}.kill
 

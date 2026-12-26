@@ -93,7 +93,7 @@ data modify storage switch:main ParalyaHelp set value [{"text":"[","color":"#12A
 data modify storage switch:main Paralya set value [{"text":"[","color":"#12A4B8"},{"text":"Paralya","color":"#00E5FF"},{"text":"]","color":"#12A4B8"}]
 
 data modify storage switch:main ParalyaSapphiresFR set value [{"text":"","color":"#2E9BFF"},{"text":"[","color":"#1b1796"},{"text":"Saphirs","color":"#2E9BFF"},{"text":"]","color":"#1b1796"}]
-data modify storage switch:main ParalyaAstuceFR set value [{"text":"[","color":"#1FA83C"},{"text":"ParalyaAstuceFR","color":"#2EFF8B"},{"text":"]","color":"#1FA83C"}]
+data modify storage switch:main ParalyaAstuceFR set value [{"text":"[","color":"#1FA83C"},{"text":"ParalyaAstuce","color":"#2EFF8B"},{"text":"]","color":"#1FA83C"}]
 data modify storage switch:main ParalyaPvPOldFR set value {"text":"[PvP 1.8 : Vitesse d'attaque infinie]","color":"#12A4B8"}
 data modify storage switch:main ParalyaPvPNewFR set value {"text":"[PvP 1.9+ : Nouveau PvP]","color":"#1FA83C"}
 
@@ -147,11 +147,7 @@ execute if data storage switch:temp copy[0] run function switch:build_groups_gam
 function switch:modes/load_variants
 
 ## States
-execute if score #engine_state switch.data matches -1 run tell none désactivé
-execute if score #engine_state switch.data matches 0 run tell none à l arrêt
-execute if score #engine_state switch.data matches 1 run tell none engine start
-execute if score #engine_state switch.data matches 2 run tell none temps de vote
-execute if score #engine_state switch.data matches 3 run tell none game en cours
+# #engine_state: -1 disabled, 0 stopped, 1 starting, 2 vote, 3 game in progress
 
 # Games and maps picks history
 execute unless data storage switch:main history run data modify storage switch:main history set value {games:[],maps:[],time_since_last_play:{}}

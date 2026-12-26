@@ -26,9 +26,6 @@ function {translations}/detect_end
 
 execute if score #game_state {ns}.data matches 1 as @a[tag=!detached,gamemode=!spectator,team={ns}.temp.red] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,gamemode=!spectator,team={ns}.temp.blue] at @s run function {ns}:engine/add_win
-
-# Visuel de fin de partie
-execute if score #remaining_time {ns}.data matches 1 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 """)
 
 	# /joined

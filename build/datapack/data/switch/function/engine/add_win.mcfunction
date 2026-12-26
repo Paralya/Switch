@@ -58,10 +58,9 @@
 #			switch:modes/spleef/process_end [ as @a[tag=!detached,gamemode=survival] & at @s ]
 #			switch:modes/thunder_spear/process_end [ as @a[tag=!...] & at @s ]
 #			switch:modes/traitors_game/detect_end [ as @a[tag=!detached,scores={switch.alive=1..,switch.temp.role=..4}] & at @s ]
-#			switch:modes/traitors_game/detect_end [ as @a[tag=!...,scores={switch.alive=1..,switch.temp.role=5}] & at @s ]
+#			switch:modes/traitors_game/detect_end [ as @a[tag=!detached,scores={switch.alive=1..,switch.temp.role=5}] & at @s ]
 #			switch:modes/traitors_game/detect_end [ as @a[tag=!detached,scores={switch.alive=1..,switch.temp.role=6}] & at @s ]
 #			switch:modes/traitors_game/detect_end [ as @a[tag=!...,scores={switch.alive=1..}] & at @s ]
-#			switch:modes/traitors_game/detect_end [ as @a[scores={switch.alive=1..,switch.temp.role=..4}] & at @s ]
 #			switch:modes/warden_escape/process_end [ as @a[tag=!detached,scores={switch.alive=1..}] & at @s ]
 #			switch:competitive/squads/winners/bring_mates [ as @a[tag=!...,predicate=switch:competitive/same_group] & at @s ]
 #

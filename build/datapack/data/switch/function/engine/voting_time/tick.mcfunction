@@ -24,6 +24,7 @@ execute if score #voting_timer switch.data matches 100.. if score #player_count 
 
 # Decrease timer if at least one vote exists
 execute if entity @a[tag=!detached,scores={switch.trigger.game_vote=..-1}] run scoreboard players remove #voting_timer switch.data 1
+execute if score #vote_count switch.data matches 1.. if score #voting_timer switch.data matches ..98 run function switch:sounds/vote/last_seconds
 
 # Calculate and display remaining time in seconds
 scoreboard players set #remaining switch.data 0

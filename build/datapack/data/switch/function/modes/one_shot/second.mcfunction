@@ -21,5 +21,5 @@ execute if score #temp switch.data matches 0 run effect give @a[tag=!detached,ga
 
 # PVP Warning & Remaining time
 function switch:modes/_common/compute_mins_secs
-function switch:modes/one_shot/translations/second
+function switch:translations/common/basic_actionbar
 

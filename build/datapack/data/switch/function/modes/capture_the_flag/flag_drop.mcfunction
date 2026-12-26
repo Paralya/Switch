@@ -8,6 +8,7 @@
 
 # Drop the flag
 function switch:modes/capture_the_flag/translations/flag_drop
+function switch:sounds/flag/dropped
 function switch:modes/_common/flag/release_holders
 execute on vehicle run tp @s ~ ~-2 ~
 

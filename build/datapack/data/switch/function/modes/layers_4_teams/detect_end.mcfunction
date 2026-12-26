@@ -19,7 +19,7 @@ execute unless entity @a[tag=!detached,gamemode=!spectator] run scoreboard playe
 # 5 = Plus personne
 
 # Cas de fin de partie
-execute if score #game_state switch.data matches 1..4 run scoreboard players set #remaining_time switch.data 0
+execute if score #game_state switch.data matches 1..5 run scoreboard players set #remaining_time switch.data 0
 
 # Cas des vainqueurs
 function switch:modes/layers_4_teams/translations/detect_end
@@ -28,7 +28,4 @@ execute if score #game_state switch.data matches 1 as @a[tag=!detached,gamemode=
 execute if score #game_state switch.data matches 2 as @a[tag=!detached,gamemode=!spectator,team=switch.temp.blue] at @s run function switch:engine/add_win
 execute if score #game_state switch.data matches 3 as @a[tag=!detached,gamemode=!spectator,team=switch.temp.green] at @s run function switch:engine/add_win
 execute if score #game_state switch.data matches 4 as @a[tag=!detached,gamemode=!spectator,team=switch.temp.yellow] at @s run function switch:engine/add_win
-
-# Visuel de fin de partie
-execute if score #remaining_time switch.data matches 0 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 

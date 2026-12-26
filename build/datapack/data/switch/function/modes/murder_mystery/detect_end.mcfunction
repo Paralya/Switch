@@ -27,6 +27,3 @@ execute if score #remaining_time switch.data matches ..1 if score #game_state sw
 function switch:modes/murder_mystery/translations/detect_end
 execute if score #remaining_time switch.data matches ..1 unless score #test_mode switch.data matches 1 as @a[scores={switch.temp.role=3}] on attacker run advancement grant @s[scores={switch.temp.role=1}] only switch:visible/61
 
-# Visuel de fin de partie
-execute if score #remaining_time switch.data matches ..1 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
-

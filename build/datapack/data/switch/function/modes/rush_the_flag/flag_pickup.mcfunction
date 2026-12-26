@@ -20,5 +20,5 @@ data remove entity @s item
 
 # Translation & Playsound
 data modify entity @s transformation.translation[1] set value 0.69f
-execute as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+function switch:sounds/flag/stolen
 

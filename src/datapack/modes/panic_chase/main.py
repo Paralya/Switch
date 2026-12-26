@@ -41,9 +41,6 @@ execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,gamemode=!s
 
 # Advancement
 execute if score #remaining_time {ns}.data matches 0 if score #game_state {ns}.data matches 0 unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,gamemode=!spectator,team={ns}.temp.mouse,scores={{{ns}.health=..6}}] only {ns}:visible/62
-
-# Visuel de fin de partie
-execute if score #remaining_time {ns}.data matches ..0 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 execute if score #remaining_time {ns}.data matches 0 run scoreboard players set #remaining_time {ns}.data -1
 """)
 
@@ -111,7 +108,7 @@ execute if score #remaining_time {ns}.data matches 0.. run scoreboard players re
 function {path}/xp_bar
 
 # Release the hunters
-execute if score #panic_chase_seconds {ns}.data matches 0 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+execute if score #panic_chase_seconds {ns}.data matches 0 run function {ns}:sounds/countdown/go
 execute if score #panic_chase_seconds {ns}.data matches 0 run effect clear @a[team={ns}.temp.hunter] darkness
 execute if score #panic_chase_seconds {ns}.data matches 0 run effect clear @a[team={ns}.temp.hunter] blindness
 execute if score #panic_chase_seconds {ns}.data matches 0 if data storage {ns}:main {{map:"arti_box"}} run fill 10021 106 -3975 10026 104 -3979 air replace tinted_glass

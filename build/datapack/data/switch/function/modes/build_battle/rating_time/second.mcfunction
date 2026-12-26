@@ -14,8 +14,7 @@ execute at @e[tag=switch.marker_temp,limit=1] run place template switch:temp ~5 
 
 ## Rating
 # Equipment
-execute as @a[tag=!detached] if data entity @s Inventory[7] run function switch:modes/build_battle/rating_time/set_inventory
-execute as @a[tag=!detached] unless data entity @s Inventory[6] run function switch:modes/build_battle/rating_time/set_inventory
+execute as @a[tag=!detached] run function switch:modes/build_battle/rating_time/check_inventory
 
 ## Timer
 # Decrease remaining time

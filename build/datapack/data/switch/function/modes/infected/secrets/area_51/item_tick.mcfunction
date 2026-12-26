@@ -6,8 +6,9 @@
 # @within	switch:modes/infected/secrets/area_51/_tick [ at @s ]
 #
 
-function switch:modes/infected/secrets/item_set_owner
-execute if entity @s[tag=switch.infected.bottle] run data modify entity @s Owner set from entity @p[team=switch.temp.human,nbt=!{Inventory:[{id:"minecraft:glass_bottle"}]}] UUID
+execute if entity @s[tag=switch.infected.stick] run function switch:modes/infected/secrets/item_set_owner {item:"stick"}
+execute if entity @s[tag=switch.infected.redstone] run function switch:modes/infected/secrets/item_set_owner {item:"redstone"}
+execute if entity @s[tag=switch.infected.bottle] run function switch:modes/infected/secrets/item_set_owner {item:"glass_bottle"}
 
 # Add switch.checked tag
 tag @s add switch.checked

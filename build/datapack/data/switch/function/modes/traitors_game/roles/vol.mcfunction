@@ -24,7 +24,7 @@ function switch:modes/traitors_game/translations/roles_vol
 execute if score #role switch.data matches 1 run attribute @p[tag=switch.temp.floupy] max_health base set 16
 execute if score #role switch.data matches 1 run team join switch.temp.inspector @p[tag=switch.temp.floupy]
 execute if score #role switch.data matches 3..4 run attribute @p[tag=switch.temp.floupy] movement_speed base set 0.115
-execute if score #role switch.data matches 7 run attribute @p[tag=switch.temp.floupy] max_health base set 30
+execute if score #role switch.data matches 6 run attribute @p[tag=switch.temp.floupy] max_health base set 30
 
 # Remove tag
 scoreboard players reset @a[tag=switch.temp.floupy] switch.temp.kills

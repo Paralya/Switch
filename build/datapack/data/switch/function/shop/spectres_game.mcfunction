@@ -18,8 +18,8 @@ execute if score @s switch.trigger.shop matches 5001 if score @s switch.spectres
 execute if score @s switch.trigger.shop matches 5001 if score @s switch.spectres_game.sp_arrows matches 8 if score @s switch.money matches 450.. store success score #success switch.data run function switch:engine/spend_money {amount:450}
 
 execute if score @s switch.trigger.shop matches 5001 if score #success switch.data matches 1.. run scoreboard players add @s switch.spectres_game.sp_arrows 1
-execute if score @s switch.trigger.shop matches 5001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 5001 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 5001 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 5001 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Number of arrows (spectre)
@@ -34,7 +34,7 @@ execute if score @s switch.trigger.shop matches 105001 if score @s switch.spectr
 execute if score @s switch.trigger.shop matches 105001 if score @s switch.spectres_game.sp_arrows matches 9.. store success score #success switch.data run function switch:engine/refund_money {amount:360}
 
 execute if score @s switch.trigger.shop matches 105001 if score #success switch.data matches 1.. run scoreboard players remove @s switch.spectres_game.sp_arrows 1
-execute if score @s switch.trigger.shop matches 105001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 105001 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Number of TNT (spectre)
@@ -43,8 +43,8 @@ execute if score @s switch.trigger.shop matches 5002 if score @s switch.spectres
 execute if score @s switch.trigger.shop matches 5002 if score @s switch.spectres_game.sp_tnt matches 2 if score @s switch.money matches 150.. store success score #success switch.data run function switch:engine/spend_money {amount:150}
 
 execute if score @s switch.trigger.shop matches 5002 if score #success switch.data matches 1.. run scoreboard players add @s switch.spectres_game.sp_tnt 1
-execute if score @s switch.trigger.shop matches 5002 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 5002 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 5002 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 5002 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Number of TNT (spectre)
@@ -53,7 +53,7 @@ execute if score @s switch.trigger.shop matches 105002 if score @s switch.spectr
 execute if score @s switch.trigger.shop matches 105002 if score @s switch.spectres_game.sp_tnt matches 3.. store success score #success switch.data run function switch:engine/refund_money {amount:120}
 
 execute if score @s switch.trigger.shop matches 105002 if score #success switch.data matches 1.. run scoreboard players remove @s switch.spectres_game.sp_tnt 1
-execute if score @s switch.trigger.shop matches 105002 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 105002 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Number of arrows (visible)
@@ -67,8 +67,8 @@ execute if score @s switch.trigger.shop matches 5003 if score @s switch.spectres
 execute if score @s switch.trigger.shop matches 5003 if score @s switch.spectres_game.vi_arrows matches 7 if score @s switch.money matches 400.. store success score #success switch.data run function switch:engine/spend_money {amount:400}
 
 execute if score @s switch.trigger.shop matches 5003 if score #success switch.data matches 1.. run scoreboard players add @s switch.spectres_game.vi_arrows 1
-execute if score @s switch.trigger.shop matches 5003 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 5003 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 5003 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 5003 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Number of arrows (visible)
@@ -82,7 +82,7 @@ execute if score @s switch.trigger.shop matches 105003 if score @s switch.spectr
 execute if score @s switch.trigger.shop matches 105003 if score @s switch.spectres_game.vi_arrows matches 8.. store success score #success switch.data run function switch:engine/refund_money {amount:320}
 
 execute if score @s switch.trigger.shop matches 105003 if score #success switch.data matches 1.. run scoreboard players remove @s switch.spectres_game.vi_arrows 1
-execute if score @s switch.trigger.shop matches 105003 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 105003 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Number of TNT (visible)
@@ -91,8 +91,8 @@ execute if score @s switch.trigger.shop matches 5004 if score @s switch.spectres
 execute if score @s switch.trigger.shop matches 5004 if score @s switch.spectres_game.vi_tnt matches 2 if score @s switch.money matches 150.. store success score #success switch.data run function switch:engine/spend_money {amount:150}
 
 execute if score @s switch.trigger.shop matches 5004 if score #success switch.data matches 1.. run scoreboard players add @s switch.spectres_game.vi_tnt 1
-execute if score @s switch.trigger.shop matches 5004 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 5004 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 5004 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 5004 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Number of TNT (visible)
@@ -101,10 +101,10 @@ execute if score @s switch.trigger.shop matches 105004 if score @s switch.spectr
 execute if score @s switch.trigger.shop matches 105004 if score @s switch.spectres_game.vi_tnt matches 3.. store success score #success switch.data run function switch:engine/refund_money {amount:120}
 
 execute if score @s switch.trigger.shop matches 105004 if score #success switch.data matches 1.. run scoreboard players remove @s switch.spectres_game.vi_tnt 1
-execute if score @s switch.trigger.shop matches 105004 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 105004 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Messages
-execute if score @s switch.trigger.shop matches 5000 run playsound block.note_block.bell ambient @s
+execute if score @s switch.trigger.shop matches 5000 run function switch:sounds/shop/page
 function switch:shop/translations/spectres_game
 

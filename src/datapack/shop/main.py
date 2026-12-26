@@ -1,5 +1,6 @@
 
 # Imports
+from ..sounds.shop import write_shop_sounds
 from .shared_memory import ordered_shops
 from .utils import (
 	general_translations,
@@ -11,6 +12,7 @@ from .utils import (
 
 # Main function
 def main() -> None:
+	write_shop_sounds()
 
 	# Write the hand-authored shop functions first (global / description / pitchout): pitchout's tutorial body shares
 	# the switch:shop/pitchout path with the generated upgrade logic, and write_function appends, so it must come before generate_shop()

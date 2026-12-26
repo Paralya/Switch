@@ -24,8 +24,8 @@ execute if score @s switch.trigger.shop matches 4001 if score @s switch.sheepwar
 execute if score @s switch.trigger.shop matches 4001 if score @s switch.sheepwars.kit_health matches 3 if score @s switch.money matches 250.. store success score #success switch.data run function switch:engine/spend_money {amount:250}
 
 execute if score @s switch.trigger.shop matches 4001 if score #success switch.data matches 1.. run scoreboard players add @s switch.sheepwars.kit_health 1
-execute if score @s switch.trigger.shop matches 4001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 4001 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 4001 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 4001 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Kit 'More health'
@@ -35,7 +35,7 @@ execute if score @s switch.trigger.shop matches 104001 if score @s switch.sheepw
 execute if score @s switch.trigger.shop matches 104001 if score @s switch.sheepwars.kit_health matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 104001 if score #success switch.data matches 1.. run scoreboard players remove @s switch.sheepwars.kit_health 1
-execute if score @s switch.trigger.shop matches 104001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 104001 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Kit 'Better Bow'
@@ -45,8 +45,8 @@ execute if score @s switch.trigger.shop matches 4002 if score @s switch.sheepwar
 execute if score @s switch.trigger.shop matches 4002 if score @s switch.sheepwars.kit_bow matches 3 if score @s switch.money matches 250.. store success score #success switch.data run function switch:engine/spend_money {amount:250}
 
 execute if score @s switch.trigger.shop matches 4002 if score #success switch.data matches 1.. run scoreboard players add @s switch.sheepwars.kit_bow 1
-execute if score @s switch.trigger.shop matches 4002 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 4002 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 4002 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 4002 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Kit 'Better Bow'
@@ -56,7 +56,7 @@ execute if score @s switch.trigger.shop matches 104002 if score @s switch.sheepw
 execute if score @s switch.trigger.shop matches 104002 if score @s switch.sheepwars.kit_bow matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 104002 if score #success switch.data matches 1.. run scoreboard players remove @s switch.sheepwars.kit_bow 1
-execute if score @s switch.trigger.shop matches 104002 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 104002 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Kit 'Better Sword'
@@ -66,8 +66,8 @@ execute if score @s switch.trigger.shop matches 4003 if score @s switch.sheepwar
 execute if score @s switch.trigger.shop matches 4003 if score @s switch.sheepwars.kit_sword matches 3 if score @s switch.money matches 250.. store success score #success switch.data run function switch:engine/spend_money {amount:250}
 
 execute if score @s switch.trigger.shop matches 4003 if score #success switch.data matches 1.. run scoreboard players add @s switch.sheepwars.kit_sword 1
-execute if score @s switch.trigger.shop matches 4003 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 4003 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 4003 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 4003 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Kit 'Better Sword'
@@ -77,7 +77,7 @@ execute if score @s switch.trigger.shop matches 104003 if score @s switch.sheepw
 execute if score @s switch.trigger.shop matches 104003 if score @s switch.sheepwars.kit_sword matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 104003 if score #success switch.data matches 1.. run scoreboard players remove @s switch.sheepwars.kit_sword 1
-execute if score @s switch.trigger.shop matches 104003 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 104003 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Kit 'More sheep'
@@ -87,8 +87,8 @@ execute if score @s switch.trigger.shop matches 4004 if score @s switch.sheepwar
 execute if score @s switch.trigger.shop matches 4004 if score @s switch.sheepwars.kit_more_sheep matches 3 if score @s switch.money matches 250.. store success score #success switch.data run function switch:engine/spend_money {amount:250}
 
 execute if score @s switch.trigger.shop matches 4004 if score #success switch.data matches 1.. run scoreboard players add @s switch.sheepwars.kit_more_sheep 1
-execute if score @s switch.trigger.shop matches 4004 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 4004 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 4004 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 4004 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Kit 'More sheep'
@@ -98,7 +98,7 @@ execute if score @s switch.trigger.shop matches 104004 if score @s switch.sheepw
 execute if score @s switch.trigger.shop matches 104004 if score @s switch.sheepwars.kit_more_sheep matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 104004 if score #success switch.data matches 1.. run scoreboard players remove @s switch.sheepwars.kit_more_sheep 1
-execute if score @s switch.trigger.shop matches 104004 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 104004 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Kit 'Builder'
@@ -108,8 +108,8 @@ execute if score @s switch.trigger.shop matches 4005 if score @s switch.sheepwar
 execute if score @s switch.trigger.shop matches 4005 if score @s switch.sheepwars.kit_builder matches 3 if score @s switch.money matches 250.. store success score #success switch.data run function switch:engine/spend_money {amount:250}
 
 execute if score @s switch.trigger.shop matches 4005 if score #success switch.data matches 1.. run scoreboard players add @s switch.sheepwars.kit_builder 1
-execute if score @s switch.trigger.shop matches 4005 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 4005 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 4005 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 4005 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Kit 'Builder'
@@ -119,7 +119,7 @@ execute if score @s switch.trigger.shop matches 104005 if score @s switch.sheepw
 execute if score @s switch.trigger.shop matches 104005 if score @s switch.sheepwars.kit_builder matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 104005 if score #success switch.data matches 1.. run scoreboard players remove @s switch.sheepwars.kit_builder 1
-execute if score @s switch.trigger.shop matches 104005 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 104005 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Kit 'Mobility'
@@ -129,8 +129,8 @@ execute if score @s switch.trigger.shop matches 4006 if score @s switch.sheepwar
 execute if score @s switch.trigger.shop matches 4006 if score @s switch.sheepwars.kit_mobility matches 3 if score @s switch.money matches 250.. store success score #success switch.data run function switch:engine/spend_money {amount:250}
 
 execute if score @s switch.trigger.shop matches 4006 if score #success switch.data matches 1.. run scoreboard players add @s switch.sheepwars.kit_mobility 1
-execute if score @s switch.trigger.shop matches 4006 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 4006 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 4006 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 4006 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Kit 'Mobility'
@@ -140,7 +140,7 @@ execute if score @s switch.trigger.shop matches 104006 if score @s switch.sheepw
 execute if score @s switch.trigger.shop matches 104006 if score @s switch.sheepwars.kit_mobility matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 104006 if score #success switch.data matches 1.. run scoreboard players remove @s switch.sheepwars.kit_mobility 1
-execute if score @s switch.trigger.shop matches 104006 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 104006 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Kit 'Armored sheep'
@@ -150,8 +150,8 @@ execute if score @s switch.trigger.shop matches 4007 if score @s switch.sheepwar
 execute if score @s switch.trigger.shop matches 4007 if score @s switch.sheepwars.kit_armored_sheep matches 3 if score @s switch.money matches 250.. store success score #success switch.data run function switch:engine/spend_money {amount:250}
 
 execute if score @s switch.trigger.shop matches 4007 if score #success switch.data matches 1.. run scoreboard players add @s switch.sheepwars.kit_armored_sheep 1
-execute if score @s switch.trigger.shop matches 4007 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 4007 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 4007 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 4007 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Kit 'Armored sheep'
@@ -161,10 +161,10 @@ execute if score @s switch.trigger.shop matches 104007 if score @s switch.sheepw
 execute if score @s switch.trigger.shop matches 104007 if score @s switch.sheepwars.kit_armored_sheep matches 4.. store success score #success switch.data run function switch:engine/refund_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 104007 if score #success switch.data matches 1.. run scoreboard players remove @s switch.sheepwars.kit_armored_sheep 1
-execute if score @s switch.trigger.shop matches 104007 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 104007 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Messages
-execute if score @s switch.trigger.shop matches 4000 run playsound block.note_block.bell ambient @s
+execute if score @s switch.trigger.shop matches 4000 run function switch:sounds/shop/page
 function switch:shop/translations/sheepwars
 

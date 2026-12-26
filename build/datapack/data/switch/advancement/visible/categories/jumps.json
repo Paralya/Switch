@@ -2,7 +2,7 @@
 	"display": {
 		"icon": {"id": "minecraft:slime_block"},
 		"title": {"text": "Jumps","color": "#FFE60A"},
-		"description": {"text": "Catégorie des jumps","color": "#00E5FF"},
+		"description": {"text": "The jumps of the lobby","color": "#00E5FF"},
 		"frame": "goal",
 		"show_toast": false,
 		"announce_to_chat": false,

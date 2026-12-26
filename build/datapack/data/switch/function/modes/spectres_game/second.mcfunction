@@ -20,7 +20,6 @@ execute if score #spectres_game_seconds switch.data matches 6 if score #SPECTROR
 execute if score #spectres_game_seconds switch.data matches 30 as @a[tag=!detached,team=switch.temp.spectre] at @s run playsound entity.experience_orb.pickup ambient @s
 
 ## Message Si TASKS_GAME
-execute if score #spectres_game_seconds switch.data matches 15 if score #TASKS_GAME switch.data matches 1 run scoreboard players set @a[scores={switch.temp.tasks=1}] switch.alive 3
 execute if score #spectres_game_seconds switch.data matches 15 if score #TASKS_GAME switch.data matches 1 as @a[tag=!detached] at @s run playsound block.anvil.use ambient @s
 
 # Vagues d'obsidiennes

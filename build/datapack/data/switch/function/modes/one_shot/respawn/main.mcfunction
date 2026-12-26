@@ -17,6 +17,7 @@ execute as @e[tag=switch.respawn] if score @s switch.data = #max switch.data run
 tp @s @n[tag=switch.respawn_max]
 execute at @s facing entity @p[distance=0.01..] feet run tp @s ~ ~ ~ ~ ~
 execute as @n[tag=switch.respawn_max] run function switch:modes/one_shot/respawn/kill_marker
+tag @e[tag=switch.respawn_max] remove switch.respawn_max
 
 # Spawn a new marker
 execute summon marker run function switch:modes/one_shot/respawn/spawn_marker

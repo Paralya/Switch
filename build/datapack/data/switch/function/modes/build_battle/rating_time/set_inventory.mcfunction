@@ -3,7 +3,7 @@
 #
 # @executed	as @a[tag=!detached]
 #
-# @within	switch:modes/build_battle/rating_time/second [ as @a[tag=!detached] ]
+# @within	switch:modes/build_battle/rating_time/check_inventory
 #
 
 clear @s

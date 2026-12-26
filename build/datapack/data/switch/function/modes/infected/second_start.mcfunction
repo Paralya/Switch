@@ -13,7 +13,8 @@ execute if score #infected_seconds switch.data matches 1..10 as @a[tag=!detached
 # Countdown for starting the game
 execute if score #infected_seconds switch.data matches -10..-2 run scoreboard players operation #temp switch.data = #infected_seconds switch.data
 execute if score #infected_seconds switch.data matches -10..-2 run scoreboard players operation #temp switch.data *= #-1 switch.data
-execute if score #infected_seconds switch.data matches -3..-1 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+execute if score #infected_seconds switch.data matches -3..-1 run function switch:sounds/countdown/second
+execute if score #infected_seconds switch.data matches 0 run function switch:sounds/countdown/go
 execute if score #infected_seconds switch.data matches 0 run function switch:modes/infected/secrets/load
 execute if score #infected_seconds switch.data matches 0 as @a[tag=!detached] at @s run function switch:modes/infected/death/human_spawn
 

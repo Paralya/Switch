@@ -141,9 +141,6 @@ function {translations}/detect_end
 
 execute if score #game_state {ns}.data matches 1 as @a[tag=!detached,scores={{{ns}.alive=1..}},team={ns}.temp.civil] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,scores={{{ns}.alive=1..}},team={ns}.temp.king] at @s run function {ns}:engine/add_win
-
-# Visuel de fin de partie
-execute if score #beat_the_kings_seconds {ns}.data matches 900.. as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 """)
 
 	# /process_end

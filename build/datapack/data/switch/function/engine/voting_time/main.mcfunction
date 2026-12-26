@@ -56,6 +56,7 @@ scoreboard players set #vote_game_6 switch.data 0
 scoreboard players set #vote_game_7 switch.data 0
 scoreboard players set #vote_game_8 switch.data 0
 scoreboard players set @a switch.trigger.game_vote 0
+function switch:sounds/vote/round_1
 execute as @a[tag=!detached] run function switch:engine/voting_time/message
 
 schedule function switch:engine/voting_time/tick 1t

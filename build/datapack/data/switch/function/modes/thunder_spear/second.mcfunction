@@ -11,5 +11,5 @@ scoreboard players remove #remaining_time switch.data 1
 # XP bar
 execute if score #thunder_spear_seconds switch.data matches 0.. run function switch:modes/thunder_spear/xp_bar
 function switch:modes/thunder_spear/translations/second
-execute if score #thunder_spear_seconds switch.data matches 0 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+execute if score #thunder_spear_seconds switch.data matches 0 run function switch:sounds/countdown/go
 

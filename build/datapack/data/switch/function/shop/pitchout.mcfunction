@@ -18,8 +18,8 @@ execute if score @s switch.trigger.shop matches 1001 if score @s switch.pitchout
 execute if score @s switch.trigger.shop matches 1001 if score @s switch.pitchout.boots matches 4 if score @s switch.money matches 250.. store success score #success switch.data run function switch:engine/spend_money {amount:250}
 
 execute if score @s switch.trigger.shop matches 1001 if score #success switch.data matches 1.. run scoreboard players add @s switch.pitchout.boots 1
-execute if score @s switch.trigger.shop matches 1001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 1001 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 1001 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 1001 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Leather boots
@@ -30,7 +30,7 @@ execute if score @s switch.trigger.shop matches 101001 if score @s switch.pitcho
 execute if score @s switch.trigger.shop matches 101001 if score @s switch.pitchout.boots matches 5.. store success score #success switch.data run function switch:engine/refund_money {amount:200}
 
 execute if score @s switch.trigger.shop matches 101001 if score #success switch.data matches 1.. run scoreboard players remove @s switch.pitchout.boots 1
-execute if score @s switch.trigger.shop matches 101001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 101001 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Ender pearls
@@ -38,8 +38,8 @@ execute if score @s switch.trigger.shop matches 1002 if score @s switch.pitchout
 execute if score @s switch.trigger.shop matches 1002 if score @s switch.pitchout.ender_pearl matches 1 if score @s switch.money matches 160.. store success score #success switch.data run function switch:engine/spend_money {amount:160}
 
 execute if score @s switch.trigger.shop matches 1002 if score #success switch.data matches 1.. run scoreboard players add @s switch.pitchout.ender_pearl 1
-execute if score @s switch.trigger.shop matches 1002 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 1002 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 1002 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 1002 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Ender pearls
@@ -47,10 +47,10 @@ execute if score @s switch.trigger.shop matches 101002 if score @s switch.pitcho
 execute if score @s switch.trigger.shop matches 101002 if score @s switch.pitchout.ender_pearl matches 2.. store success score #success switch.data run function switch:engine/refund_money {amount:128}
 
 execute if score @s switch.trigger.shop matches 101002 if score #success switch.data matches 1.. run scoreboard players remove @s switch.pitchout.ender_pearl 1
-execute if score @s switch.trigger.shop matches 101002 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 101002 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Messages
-execute if score @s switch.trigger.shop matches 1000 run playsound block.note_block.bell ambient @s
+execute if score @s switch.trigger.shop matches 1000 run function switch:sounds/shop/page
 function switch:shop/translations/pitchout
 

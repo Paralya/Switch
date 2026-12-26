@@ -1,9 +1,9 @@
 
 #> switch:modes/infected/secrets/drop_element_115
 #
-# @executed	as @a[tag=!detached,team=switch.temp.zombie,nbt={...}] & at @s
+# @executed	as @a[tag=!detached,team=switch.temp.zombie] & at @s
 #
-# @within	switch:modes/infected/secrets/tick [ as @a[tag=!detached,team=switch.temp.zombie,nbt={...}] & at @s ]
+# @within	switch:modes/infected/secrets/tick [ as @a[tag=!detached,team=switch.temp.zombie] & at @s ]
 #			switch:modes/infected/secrets/lost_graveyard/next_state
 #
 

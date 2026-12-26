@@ -78,10 +78,10 @@ execute {trigger} {counter + SELL_OFFSET} if score #success {ns}.data matches 1.
 execute {trigger} {counter + SELL_OFFSET} if score #success {ns}.data matches 1.. if score @s {worn} matches {k} run scoreboard players set @s {worn} 0""")
 
 	write_function(path, f"""
-execute {trigger} {first_counter}..{last_counter} if score #success {ns}.data matches 1.. run playsound entity.player.levelup ambient @s
-execute {trigger} {first_counter}..{last_counter} if score #success {ns}.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute {trigger} {first_counter}..{last_counter} if score #success {ns}.data matches 1.. run function {ns}:sounds/shop/buy
+execute {trigger} {first_counter}..{last_counter} if score #success {ns}.data matches 0 run function {ns}:sounds/shop/refused
 execute {trigger} {first_counter + WEAR_OFFSET}..{last_counter + WEAR_OFFSET} if score #success {ns}.data matches 1.. run playsound item.armor.equip_generic ambient @s
-execute {trigger} {first_counter + SELL_OFFSET}..{last_counter + SELL_OFFSET} if score #success {ns}.data matches 1.. run playsound entity.player.levelup ambient @s
+execute {trigger} {first_counter + SELL_OFFSET}..{last_counter + SELL_OFFSET} if score #success {ns}.data matches 1.. run function {ns}:sounds/shop/sell
 """)
 
 
@@ -102,7 +102,7 @@ execute {trigger} {first + WEAR_OFFSET}..{last + WEAR_OFFSET} run return run fun
 		pages: int = -(-len(data["choices"]) // PAGE_SIZE)
 		for lang_id in LANGUAGE_SCORES:
 			write_page(function, shop_name, upgrade_id, data, first_counter, page, pages, mini, view, lang_id)
-		write_function(function, "playsound block.note_block.bell ambient @s")
+		write_function(function, f"function {ns}:sounds/shop/page")
 
 
 def write_page(path: str, shop_name: str, upgrade_id: str, data: JsonDict, first_counter: int, page: int, pages: int, mini: int, view: int, lang_id: str) -> None:

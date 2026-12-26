@@ -25,6 +25,3 @@ execute if score #game_state switch.data matches 1 as @a[tag=!detached,gamemode=
 execute if score #game_state switch.data matches 2 as @a[tag=!detached,gamemode=adventure,team=switch.temp.shooters] at @s run function switch:engine/add_win
 execute if score #game_state switch.data matches 4 as @a[tag=!detached,gamemode=adventure,team=switch.temp.shooters] at @s run function switch:engine/add_win
 
-# Visuel de fin de partie
-execute if score #gay_shooter_seconds switch.data matches 300.. as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
-

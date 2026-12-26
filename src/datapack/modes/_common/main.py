@@ -3,6 +3,7 @@
 from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem
+from ...sounds.victory import write_victory_sounds
 from ..emit import badge, firework_style
 from .camps import write_camps
 from .recap import write_recap
@@ -62,6 +63,7 @@ def write_mode():
 
 	write_recap()
 	write_camps()
+	write_victory_sounds()
 
 	# /creeper_boom (at the explosion): the sound of the game carries 64 blocks and is muted, too many explode at once. This one stays close, three a second at most for each player
 	write_function(f"{path}/creeper_boom", f"""
@@ -455,6 +457,7 @@ execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached]
 execute if score #process_end {ns}.data matches 1 run scoreboard players set #end_staged {ns}.data 1
 execute if score #process_end {ns}.data matches 1 run scoreboard players set #end_at {ns}.data 1
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 run scoreboard players set #end_at {ns}.data 100
+execute if score #process_end {ns}.data matches 1 if score #end_at {ns}.data matches 1 run function {ns}:sounds/time_up/bell
 """)
 
 	# /process_end/stage (run by the engine every tick once the game is over, with the mode id in the macro: only the mode's process_end runs, so nothing else of the mode disturbs the winner)
@@ -464,6 +467,7 @@ $execute in {ns}:game run function {ns}:modes/$(id)/process_end
 execute if score #process_end {ns}.data matches 2 if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/winners/main
 execute if score #process_end {ns}.data matches 2 unless score #squads {ns}.competitive matches 1 if score #end_winners {ns}.data matches 1 as @a[tag={ns}.end_winner] run function {ns}:modes/_common/process_end/winner_title
 execute if score #process_end {ns}.data matches 2 as @a[tag={ns}.end_winner] at @s run function {ns}:cosmetics/victory
+execute if score #process_end {ns}.data matches 2 run function {ns}:sounds/victory/main
 execute if score #process_end {ns}.data matches 2..99 run effect give @a[tag=!detached,gamemode=!spectator] resistance 1 255 true
 """)
 
@@ -489,6 +493,7 @@ execute if entity @s[tag={ns}.red_flag] run tag @a[tag={ns}.has_red_flag] remove
 execute unless score #test_mode {ns}.data matches 1 if entity @s[tag={ns}.blue_flag] run advancement grant @p[tag={ns}.has_blue_flag] only {ns}:visible/33
 execute unless score #test_mode {ns}.data matches 1 if entity @s[tag={ns}.red_flag] run advancement grant @p[tag={ns}.has_red_flag] only {ns}:visible/33
 execute as @a[tag=!detached] at @s run playsound entity.firework_rocket.blast ambient @s
+function {ns}:sounds/flag/captured
 
 execute if entity @s[tag={ns}.blue_flag] run summon firework_rocket ~ ~ ~ {{LifeTime:0,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:fireworks":{{explosions:[{{shape:"burst",has_trail:true,has_twinkle:true,colors:[I;16711680],fade_colors:[I;16711680]}}]}}}}}}}}
 execute if entity @s[tag={ns}.red_flag] run summon firework_rocket ~ ~ ~ {{LifeTime:0,FireworksItem:{{id:"minecraft:firework_rocket",count:1,components:{{"minecraft:fireworks":{{explosions:[{{shape:"burst",has_trail:true,has_twinkle:true,colors:[I;255],fade_colors:[I;255]}}]}}}}}}}}

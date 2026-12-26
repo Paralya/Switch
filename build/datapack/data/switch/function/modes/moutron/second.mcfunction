@@ -13,7 +13,8 @@ execute if score #moutron_seconds switch.data matches -7 as @a[tag=!detached] at
 execute if score #moutron_seconds switch.data matches ..-1 run scoreboard players operation @e[tag=shopping_kart.kart] shopping_kart.engine = #default_max_engine shopping_kart.data
 
 # Start countdown
-execute if score #moutron_seconds switch.data matches -5..0 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+execute if score #moutron_seconds switch.data matches -5..-1 run function switch:sounds/countdown/second
+execute if score #moutron_seconds switch.data matches 0 run function switch:sounds/countdown/go
 function switch:modes/moutron/translations/second
 
 # Increase markers life_time

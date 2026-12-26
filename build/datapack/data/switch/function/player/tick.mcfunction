@@ -27,6 +27,7 @@ scoreboard players operation @s switch.last_total_games = total_games switch.las
 # 1 money per kill
 execute if score @s switch.kill matches 1.. run scoreboard players operation #add switch.money = @s switch.kill
 execute if score @s switch.kill matches 1.. run function switch:engine/gain_money
+execute if score @s switch.kill matches 1.. at @s run function switch:sounds/kill
 execute if score @s switch.kill matches 1.. run scoreboard players operation #kills switch.community += @s switch.kill
 execute if score @s switch.kill matches 1.. run scoreboard players reset @s switch.kill
 

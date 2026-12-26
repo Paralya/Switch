@@ -20,7 +20,7 @@ execute unless score #vote_slots switch.data matches 1.. run scoreboard players 
 execute as @a[tag=!detached,scores={switch.trigger.game_vote=1..}] unless score @s switch.trigger.game_vote <= #vote_slots switch.data run scoreboard players set @s switch.trigger.game_vote 0
 
 tag @a[tag=!detached,scores={switch.trigger.game_vote=1..}] add switch.temp
-execute as @a[tag=switch.temp] at @s run playsound ui.button.click ambient @s
+execute as @a[tag=switch.temp] at @s run function switch:sounds/vote/cast
 scoreboard players operation @a[tag=switch.temp] switch.trigger.game_vote *= #-1 switch.data
 execute store result score #vote_game_1 switch.data if entity @a[tag=!detached,scores={switch.trigger.game_vote=-1}]
 execute store result score #vote_game_2 switch.data if entity @a[tag=!detached,scores={switch.trigger.game_vote=-2}]

@@ -14,8 +14,8 @@ execute if score @s switch.trigger.shop matches 7001 if score @s switch.fish_fig
 execute if score @s switch.trigger.shop matches 7001 if score @s switch.fish_fight.fish matches 4 if score @s switch.money matches 500.. store success score #success switch.data run function switch:engine/spend_money {amount:500}
 
 execute if score @s switch.trigger.shop matches 7001 if score #success switch.data matches 1.. run scoreboard players add @s switch.fish_fight.fish 1
-execute if score @s switch.trigger.shop matches 7001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
-execute if score @s switch.trigger.shop matches 7001 if score #success switch.data matches 0 run playsound entity.zombie.attack_iron_door ambient @s
+execute if score @s switch.trigger.shop matches 7001 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
+execute if score @s switch.trigger.shop matches 7001 if score #success switch.data matches 0 run function switch:sounds/shop/refused
 
 
 # Selling Fish
@@ -26,10 +26,10 @@ execute if score @s switch.trigger.shop matches 107001 if score @s switch.fish_f
 execute if score @s switch.trigger.shop matches 107001 if score @s switch.fish_fight.fish matches 5.. store success score #success switch.data run function switch:engine/refund_money {amount:400}
 
 execute if score @s switch.trigger.shop matches 107001 if score #success switch.data matches 1.. run scoreboard players remove @s switch.fish_fight.fish 1
-execute if score @s switch.trigger.shop matches 107001 if score #success switch.data matches 1.. run playsound entity.player.levelup ambient @s
+execute if score @s switch.trigger.shop matches 107001 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
 
 
 # Messages
-execute if score @s switch.trigger.shop matches 7000 run playsound block.note_block.bell ambient @s
+execute if score @s switch.trigger.shop matches 7000 run function switch:sounds/shop/page
 function switch:shop/translations/fish_fight
 

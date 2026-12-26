@@ -3,6 +3,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from ...sounds.race import write_race_sounds
 from .._common.main import RANKING_TEAMS
 from ..emit import write_modes_calls, write_time_xp_bar
 from .relay import write_relay
@@ -26,6 +27,7 @@ def write_mode():
 	# Write /calls/ and /translations/ functions
 	write_modes_calls(mode)
 	write_translations()
+	write_race_sounds()
 	write_relay()
 
 
@@ -91,9 +93,9 @@ execute if score @s {ns}.checkpoint matches 0 run scoreboard players add @s {ns}
 execute if score @s {ns}.checkpoint matches 0 unless score @s {ns}.lap > #total_laps {ns}.data run scoreboard players operation @s {ns}.temp.pos_on_last_lap = @s {ns}.temp.pv_classement
 
 # Playsounds & messages
-execute if score @s {ns}.checkpoint matches 0 at @e[limit=2] at @s run playsound item.goat_horn.sound.1 ambient @s ^ ^ ^10 100 1 1
+execute if score @s {ns}.checkpoint matches 0 at @s run function {ns}:sounds/race/lap
 function {ns}:modes/race/translations/checkpoints_player_in
-execute unless score @s {ns}.checkpoint matches 0 at @s run playsound entity.player.levelup ambient @s ^ ^ ^10 100 2 1
+execute unless score @s {ns}.checkpoint matches 0 at @s run function {ns}:sounds/race/checkpoint
 execute if score @s {ns}.checkpoint matches 0 if score @s {ns}.lap > #total_laps {ns}.data run function {ns}:modes/race/complete
 
 # Checkpoint remember
@@ -954,7 +956,7 @@ execute if score #remaining_time {ns}.data matches 1.. if entity @a[tag=!detache
 function {ns}:modes/race/translations/second
 
 # Start sounds
-execute if score #race_seconds {ns}.data matches -5..-1 as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s ~ ~ ~ 100
+execute if score #race_seconds {ns}.data matches -5..-1 run function {ns}:sounds/countdown/second
 execute if score #race_seconds {ns}.data matches 0 at @e[limit=2] as @a[tag=!detached] at @s run playsound item.goat_horn.sound.0 ambient @s ^ ^ ^5 100 1 1
 execute if score #race_seconds {ns}.data matches 0 at @r[tag=!detached] run scoreboard players operation #default {ns}.hard_respawn_cp_id = @n[tag={ns}.checkpoint] {ns}.temp.id
 

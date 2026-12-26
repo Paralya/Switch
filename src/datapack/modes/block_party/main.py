@@ -2,6 +2,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from ...sounds.floor import write_floor_sounds
 from ..emit import write_modes_calls
 from .resources import ALL
 from .translations import write_translations
@@ -16,6 +17,7 @@ def write_mode():
 	# Write /calls/ and /translations/ functions
 	write_modes_calls(mode)
 	write_translations()
+	write_floor_sounds()
 
 	# /start
 	write_function(f"{path}/start", f"""
@@ -414,6 +416,8 @@ function {ns}:engine/restart
 
 	# /core/remove_blocks
 	write_function(f"{path}/core/remove_blocks", f"""
+function {ns}:sounds/floor/fall
+
 # Schedule a new round
 scoreboard players set #block_party_ticks {ns}.data -160
 scoreboard players add #block_party_round {ns}.data 1

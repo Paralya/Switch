@@ -74,9 +74,6 @@ execute if score #remaining_time {ns}.data matches ..1 if score #game_state {ns}
 
 function {ns}:modes/murder_mystery/translations/detect_end
 execute if score #remaining_time {ns}.data matches ..1 unless score #test_mode {ns}.data matches 1 as @a[scores={{{ns}.temp.role=3}}] on attacker run advancement grant @s[scores={{{ns}.temp.role=1}}] only {ns}:visible/61
-
-# Visuel de fin de partie
-execute if score #remaining_time {ns}.data matches ..1 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 """)
 
 	# /entity_hurt_player (brace-heavy: plain string)

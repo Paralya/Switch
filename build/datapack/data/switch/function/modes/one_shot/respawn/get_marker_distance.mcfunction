@@ -7,7 +7,7 @@
 #
 
 # Calculate the distance to the closest marker (sum of the absolute values of the coordinates difference)
-scoreboard players operation #min switch.data = #positive_max switch.data
+scoreboard players set #min switch.data 2147483647
 execute store result score #resp_x switch.data run data get entity @s Pos[0]
 execute store result score #resp_y switch.data run data get entity @s Pos[1]
 execute store result score #resp_z switch.data run data get entity @s Pos[2]

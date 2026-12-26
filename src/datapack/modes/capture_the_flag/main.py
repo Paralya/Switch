@@ -2,6 +2,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from ...sounds.flag import write_flag_sounds
 from ..emit import write_modes_calls
 from .kits import classes
 from .translations import write_translations
@@ -16,6 +17,7 @@ def write_mode():
 	# Write /calls/ and /translations/ functions
 	write_modes_calls(mode)
 	write_translations()
+	write_flag_sounds()
 
 	# /calls/inventory_changed (non-standard call)
 	write_function(f"{path}/calls/inventory_changed", f"""
@@ -37,6 +39,7 @@ execute if score #count {ns}.data matches ..14 if data storage {ns}:main {{map:"
 	write_function(f"{path}/flag_drop", f"""
 # Drop the flag
 function {translations}/flag_drop
+function {ns}:sounds/flag/dropped
 function {ns}:modes/_common/flag/release_holders
 execute on vehicle run tp @s ~ ~-2 ~
 
@@ -57,8 +60,7 @@ execute if entity @s[tag={ns}.blue_flag] run scoreboard players add #red_flag_pi
 execute if entity @s[tag={ns}.red_flag] run scoreboard players add #blue_flag_pickups {ns}.data 1
 function {translations}/flag_pickup
 
-# Translation & Playsound
-execute as @a[tag=!detached] at @s run playsound entity.experience_orb.pickup ambient @s
+function {ns}:sounds/flag/stolen
 """)
 
 	# /flag_reset
@@ -80,6 +82,7 @@ execute if entity @s[tag={ns}.blue_flag] run tag @a[tag={ns}.has_blue_flag] remo
 # Flag Reset Red
 execute if entity @s[tag={ns}.red_flag] run tag @a[tag={ns}.has_red_flag] remove {ns}.has_red_flag
 function {translations}/flag_reset
+execute if entity @s[tag={ns}.free] run function {ns}:sounds/flag/returned
 
 # Reset Banner
 tag @s add {ns}.original_pos
@@ -173,7 +176,6 @@ execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data < #blue_points {ns}.data as @a[tag=!detached,team={ns}.temp.blue] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data = #blue_points {ns}.data if score #red_flag_pickups {ns}.data > #blue_flag_pickups {ns}.data as @a[tag=!detached,team={ns}.temp.red] at @s run function {ns}:engine/add_win
 execute if score #process_end {ns}.data matches 1 if score #red_points {ns}.data = #blue_points {ns}.data if score #red_flag_pickups {ns}.data < #blue_flag_pickups {ns}.data as @a[tag=!detached,team={ns}.temp.blue] at @s run function {ns}:engine/add_win
-execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
 execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.to_tp
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 

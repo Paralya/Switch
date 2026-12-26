@@ -22,6 +22,3 @@ function switch:modes/beat_the_kings/translations/detect_end
 execute if score #game_state switch.data matches 1 as @a[tag=!detached,scores={switch.alive=1..},team=switch.temp.civil] at @s run function switch:engine/add_win
 execute if score #game_state switch.data matches 2 as @a[tag=!detached,scores={switch.alive=1..},team=switch.temp.king] at @s run function switch:engine/add_win
 
-# Visuel de fin de partie
-execute if score #beat_the_kings_seconds switch.data matches 900.. as @a[tag=!detached] at @s run playsound item.totem.use ambient @s
-
