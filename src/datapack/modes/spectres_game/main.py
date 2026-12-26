@@ -90,15 +90,18 @@ execute if entity @a[scores={{{ns}.alive=1..}},team={ns}.temp.spectre] unless en
 execute if score #game_state {ns}.data matches 2 unless entity @a[scores={{{ns}.alive=1..,{ns}.temp.spectror=0}}] run scoreboard players set #game_state {ns}.data 4
 execute unless entity @a[scores={{{ns}.alive=1..}}] run scoreboard players set #game_state {ns}.data 3
 
-# 1 = que des visibles
-# 2 = que des spectres
+execute if score #spectres_game_seconds {ns}.data matches 900 if score #game_state {ns}.data matches 0 run function {path}/time_up
+
+# 1 = Victoire des visibles
+# 2 = Victoire des spectres
 # 3 = Plus personne
+# 4 = Victoire du spectror
+# 5 = Temps écoulé, égalité
 
 # Cas de fin de partie
-execute if score #game_state {ns}.data matches 1..4 run scoreboard players set #spectres_game_seconds {ns}.data 100000
+execute if score #game_state {ns}.data matches 1..5 run scoreboard players set #spectres_game_seconds {ns}.data 100000
 
-execute if score #game_state {ns}.data matches 1..4 run function {ns}:modes/_common/recap/show
-execute if score #spectres_game_seconds {ns}.data matches 900 if score #game_state {ns}.data matches 0 run function {ns}:modes/_common/recap/show
+execute if score #game_state {ns}.data matches 1..5 run function {ns}:modes/_common/recap/show
 # Cas des vainqueurs
 function {ns}:modes/spectres_game/translations/detect_end
 
@@ -107,6 +110,17 @@ execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,scores={{{n
 execute if score #game_state {ns}.data matches 4 as @a[tag=!detached,scores={{{ns}.temp.spectror=1}},team={ns}.temp.spectre] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 1 unless score #test_mode {ns}.data matches 1 if score #nb_dead_visibles {ns}.data matches 0 as @a[tag=!detached,scores={{{ns}.alive=1..}},team={ns}.temp.visible] run advancement grant @s only {ns}:visible/12
 execute if score #game_state {ns}.data matches 2 unless score #test_mode {ns}.data matches 1 if score #nb_dead_spectres {ns}.data matches 0 as @a[tag=!detached,scores={{{ns}.alive=1..}},team={ns}.temp.spectre] run advancement grant @s only {ns}:visible/12
+""")
+
+	# /time_up
+	write_function(f"{path}/time_up", f"""
+# The side with the most survivors wins, the spectror counting for neither
+execute store result score #visibles_alive {ns}.data if entity @a[scores={{{ns}.alive=1..}},team={ns}.temp.visible]
+execute store result score #spectres_alive {ns}.data if entity @a[scores={{{ns}.alive=1..,{ns}.temp.spectror=0}},team={ns}.temp.spectre]
+scoreboard players set #game_state {ns}.data 5
+execute if score #visibles_alive {ns}.data > #spectres_alive {ns}.data run scoreboard players set #game_state {ns}.data 1
+execute if score #visibles_alive {ns}.data < #spectres_alive {ns}.data run scoreboard players set #game_state {ns}.data 2
+function {path}/translations/time_up
 """)
 
 	# /give_items/spectre, /give_items/visible and /death/revive_visible (declared in kits.py, the visible kit first since the revive learns into it)

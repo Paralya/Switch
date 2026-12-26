@@ -10,15 +10,18 @@ execute if entity @a[scores={switch.alive=1..},team=switch.temp.spectre] unless 
 execute if score #game_state switch.data matches 2 unless entity @a[scores={switch.alive=1..,switch.temp.spectror=0}] run scoreboard players set #game_state switch.data 4
 execute unless entity @a[scores={switch.alive=1..}] run scoreboard players set #game_state switch.data 3
 
-# 1 = que des visibles
-# 2 = que des spectres
+execute if score #spectres_game_seconds switch.data matches 900 if score #game_state switch.data matches 0 run function switch:modes/spectres_game/time_up
+
+# 1 = Victoire des visibles
+# 2 = Victoire des spectres
 # 3 = Plus personne
+# 4 = Victoire du spectror
+# 5 = Temps écoulé, égalité
 
 # Cas de fin de partie
-execute if score #game_state switch.data matches 1..4 run scoreboard players set #spectres_game_seconds switch.data 100000
+execute if score #game_state switch.data matches 1..5 run scoreboard players set #spectres_game_seconds switch.data 100000
 
-execute if score #game_state switch.data matches 1..4 run function switch:modes/_common/recap/show
-execute if score #spectres_game_seconds switch.data matches 900 if score #game_state switch.data matches 0 run function switch:modes/_common/recap/show
+execute if score #game_state switch.data matches 1..5 run function switch:modes/_common/recap/show
 # Cas des vainqueurs
 function switch:modes/spectres_game/translations/detect_end
 

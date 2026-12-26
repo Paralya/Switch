@@ -30,18 +30,27 @@ execute if score #success {ns}.data matches 1 if entity @s[scores={{{ns}.alive=3
 	# /detect_end
 	write_function(f"{path}/detect_end", rf"""
 # French
-execute if score #spectres_game_seconds {ns}.data matches 900 if score #game_state {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, temps écoulé ! Aucun des camps n'est sorti vainqueur au bout de 10 minutes !"}}]
+execute if score #game_state {ns}.data matches 5 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, égalité ! Aucun des camps n'est sorti vainqueur !"}}]
 execute if score #game_state {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, victoire des "}},{{"text":"visibles","color":"green"}},{{"text":" ! GG à "}},{{"selector":"@a[scores={{{ns}.alive=1..}},team={ns}.temp.visible]"}}]
 execute if score #game_state {ns}.data matches 2 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, victoire des "}},{{"text":"spectres","color":"yellow"}},{{"text":" ! GG à "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.spectror=0}},team={ns}.temp.spectre]"}}]
 execute if score #game_state {ns}.data matches 3 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, aucun des camps n'est sorti vainqueur car il n'y a plus aucun joueur en vie !"}}]
 execute if score #game_state {ns}.data matches 4 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Victoire du "}},{{"text":"spectror","color":"red"}},{{"text":" ! GG à "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.spectror=1}}]"}}]
 
 # English
-execute if score #spectres_game_seconds {ns}.data matches 900 if score #game_state {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, time up! Neither side is the winner after 10 minutes!"}}]
+execute if score #game_state {ns}.data matches 5 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, it's a tie! Neither side is the winner!"}}]
 execute if score #game_state {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, victory for "}},{{"text":"visibles","color":"green"}},{{"text":"! GG to "}},{{"selector":"@a[scores={{{ns}.alive=1..}},team={ns}.temp.visible]"}}]
 execute if score #game_state {ns}.data matches 2 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, victory for "}},{{"text":"spectres","color":"yellow"}},{{"text":"! GG to "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.spectror=0}},team={ns}.temp.spectre]"}}]
 execute if score #game_state {ns}.data matches 3 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, neither side has won because there are no players left alive!"}}]
 execute if score #game_state {ns}.data matches 4 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Victory of the "}},{{"text":"spectror","color":"red"}},{{"text":"! GG to "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.spectror=1}}]"}}]
+""")
+
+	# /time_up
+	write_function(f"{path}/time_up", rf"""
+# French
+tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Temps écoulé ! Survivants : "}},{{"score":{{"name":"#visibles_alive","objective":"{ns}.data"}},"color":"green"}},{{"text":" visibles","color":"green"}},{{"text":" contre "}},{{"score":{{"name":"#spectres_alive","objective":"{ns}.data"}},"color":"yellow"}},{{"text":" spectres","color":"yellow"}}]
+
+# English
+tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Time up! Survivors: "}},{{"score":{{"name":"#visibles_alive","objective":"{ns}.data"}},"color":"green"}},{{"text":" visibles","color":"green"}},{{"text":" against "}},{{"score":{{"name":"#spectres_alive","objective":"{ns}.data"}},"color":"yellow"}},{{"text":" spectres","color":"yellow"}}]
 """)
 
 	# /obsidian_effect
