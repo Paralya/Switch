@@ -21,6 +21,7 @@ def write_mode():
 	write_function(f"{path}/death", f"""
 execute unless score #process_end {ns}.data matches 1.. run tp @s 10057 119 -9956
 gamemode spectator @s[team=!{ns}.temp.gays]
+scoreboard players set @s[team=!{ns}.temp.gays] {ns}.alive 0
 effect clear @s
 clear @s
 
@@ -77,8 +78,12 @@ item replace entity @s[team={ns}.temp.shooters] hotbar.1 with arrow 42
 
 	# /joined
 	write_function(f"{path}/joined", f"""
-# Ici : dans tous les cas, tuer la personne qui join et la faire join les gays
+# Un shooter déjà mort reste spectateur
+execute if entity @s[team={ns}.temp.shooters,scores={{{ns}.alive=0}}] run return run gamemode spectator @s
+
+# Toute autre personne qui join devient un gay, même partie en spectateur pendant le vote ou la cinématique
 team join {ns}.temp.gays @s
+execute if score #process_end {ns}.data matches 0 run gamemode adventure @s
 function {path}/death
 """)
 

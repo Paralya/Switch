@@ -10,6 +10,7 @@
 
 execute unless score #process_end switch.data matches 1.. run tp @s 10057 119 -9956
 gamemode spectator @s[team=!switch.temp.gays]
+scoreboard players set @s[team=!switch.temp.gays] switch.alive 0
 effect clear @s
 clear @s
 
