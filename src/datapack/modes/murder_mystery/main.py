@@ -163,8 +163,8 @@ scoreboard players operation #gold_count {ns}.data /= #player_count {ns}.data
 execute if score #murder_mystery_seconds {ns}.data matches 0.. if score #gold_count {ns}.data matches ..300 run function {ns}:modes/murder_mystery/summon_gold
 
 # Reload detective bow
-execute as @a[tag=!detached,gamemode=!spectator,nbt={{Inventory:[{{components:{{"minecraft:custom_data":{{{ns}:{{detective_bow:true}}}}}}}}]}}] unless data entity @s Inventory[{{id:"minecraft:arrow"}}] run scoreboard players add #detective_reload {ns}.data 1
-execute if score #detective_reload {ns}.data matches 5.. run give @a[tag=!detached,gamemode=!spectator,nbt={{Inventory:[{{components:{{"minecraft:custom_data":{{{ns}:{{detective_bow:true}}}}}}}}]}}] arrow
+execute as @a[tag=!detached,gamemode=!spectator] if items entity @s container.* bow[custom_data~{{{ns}:{{detective_bow:true}}}}] unless items entity @s container.* arrow run scoreboard players add #detective_reload {ns}.data 1
+execute if score #detective_reload {ns}.data matches 5.. as @a[tag=!detached,gamemode=!spectator] if items entity @s container.* bow[custom_data~{{{ns}:{{detective_bow:true}}}}] run give @s arrow
 execute if score #detective_reload {ns}.data matches 5.. run scoreboard players set #detective_reload {ns}.data 0
 
 # Title actionbar
@@ -199,7 +199,6 @@ scoreboard players set #remaining_time {ns}.data 236
 scoreboard players set #murder_mystery_seconds {ns}.data -6
 scoreboard players set #murder_mystery_ticks {ns}.data 0
 scoreboard players set #detective_reload {ns}.data 0
-scoreboard players set #murderer_reload {ns}.data 0
 scoreboard players set #process_end {ns}.data 0
 scoreboard objectives add {ns}.temp.role dummy
 scoreboard objectives add {ns}.temp.nb_arrows_get dummy
@@ -266,7 +265,7 @@ scoreboard players add #murder_mystery_ticks {ns}.data 1
 function {ns}:utils/on_death_run_function {{function:"{ns}:utils/classic_death"}}
 
 # Give a bow with an arrow for players that have at least 10 golds
-execute as @a[tag=!detached,gamemode=!spectator,nbt={{Inventory:[{{id:"minecraft:gold_ingot"}}]}}] run function {ns}:modes/murder_mystery/tick_ingot
+execute as @a[tag=!detached,gamemode=!spectator] if items entity @s container.* gold_ingot run function {ns}:modes/murder_mystery/tick_ingot
 
 # Prevent drops
 execute as @e[type=item,tag=!{ns}.checked] run function {ns}:modes/murder_mystery/no_drop

@@ -22,6 +22,19 @@ execute unless score #engine_state {ns}.data matches 3 run title @a[tag=detached
 execute if score #engine_state {ns}.data matches 3 run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=1}}] actionbar [{{"nbt":"current_game_name","storage":"{ns}:main","interpret":true,"color":"yellow"}},{{"text":" in progress","color":"aqua"}},{{"text":" | ","color":"gray"}},{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}}}},{{"text":" players in game","color":"aqua"}}]
 """)
 
+	# /easter_egg
+	write_function(f"{path}/easter_egg", f"""
+# French
+execute if score #new_egg {ns}.data matches 0 run tellraw @s[scores={{{ns}.lang=0}}] {{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}
+tellraw @s[scores={{{ns}.lang=0,{ns}.lobby_easter_egg_counter=1}}] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Tu as trouvé un easter egg sur 8 !","color":"green"}}]
+tellraw @s[scores={{{ns}.lang=0,{ns}.lobby_easter_egg_counter=2..}}] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Tu as trouvé ","color":"green"}},{{"score":{{"name":"@s","objective":"{ns}.lobby_easter_egg_counter"}},"color":"gold"}},{{"text":" easter eggs sur 8 !","color":"green"}}]
+
+# English
+execute if score #new_egg {ns}.data matches 0 run tellraw @s[scores={{{ns}.lang=1}}] {{"text":"You have already found this easter egg!","color":"red"}}
+tellraw @s[scores={{{ns}.lang=1,{ns}.lobby_easter_egg_counter=1}}] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" You have found one easter egg out of 8!","color":"green"}}]
+tellraw @s[scores={{{ns}.lang=1,{ns}.lobby_easter_egg_counter=2..}}] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" You have found ","color":"green"}},{{"score":{{"name":"@s","objective":"{ns}.lobby_easter_egg_counter"}},"color":"gold"}},{{"text":" easter eggs out of 8!","color":"green"}}]
+""")
+
 	# /joined
 	write_function(f"{path}/joined", rf"""
 # French

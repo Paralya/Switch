@@ -101,10 +101,10 @@ tp @s ~ ~-0.25 ~
 execute unless block ~ ~-1 ~ air run function {ns}:utils/safe_kill
 
 # If the sheep is hurt, kill it and call the reward function to the player
-execute unless data entity @s {{HurtTime:0s}} store result score #color {ns}.data run data get entity @s Color
-execute unless data entity @s {{HurtTime:0s}} on attacker run function {path}/reward
-execute unless data entity @s {{HurtTime:0s}} run function {ns}:utils/safe_kill
-
+execute if data entity @s {{HurtTime:0s}} run return 0
+execute store result score #color {ns}.data run data get entity @s Color
+execute on attacker run function {path}/reward
+function {ns}:utils/safe_kill
 """)
 
 	# /start (translation ref rewritten)

@@ -89,7 +89,9 @@ $scoreboard players operation $(username) {ns}.stats.kills = $(old_username) {ns
 $scoreboard players operation $(username) {ns}.stats.deaths = $(old_username) {ns}.stats.deaths
 $scoreboard players operation $(username) {ns}.stats.played = $(old_username) {ns}.stats.played
 $scoreboard players operation $(username) {ns}.stats.wins = $(old_username) {ns}.stats.wins
-$scoreboard players operation $(username) {ns}.stats.win_streak = $(old_username) {ns}.stats.win_streak
+$scoreboard players operation $(username) {ns}.win_streak = $(old_username) {ns}.win_streak
+$scoreboard players operation $(username) {ns}.rates_given = $(old_username) {ns}.rates_given
+$execute if score $(old_username) {ns}.lang matches 0.. run scoreboard players operation $(username) {ns}.lang = $(old_username) {ns}.lang
 
 # Stats {{player:{{total_played:[],total_wins:[],total_kills:[],total_deaths:[],total_money:[],played_win_ratio:[],advancement_count:[]}},modes:{{}}}}
 data modify storage {ns}:temp copy set from storage {ns}:main minigames

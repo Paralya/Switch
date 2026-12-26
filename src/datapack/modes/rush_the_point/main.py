@@ -586,7 +586,6 @@ execute if score @s {ns}.temp.zone_capture matches 60.. if entity @s[tag={ns}.ru
 execute if score @s {ns}.temp.zone_capture matches 60.. if entity @s[tag={ns}.rush_the_point.center] run fill ~-10 ~-1 ~-10 ~10 ~ ~10 blue_wool replace #minecraft:wool
 execute if score @s {ns}.temp.zone_capture matches 60.. if entity @s[tag={ns}.rush_the_point.side] if predicate {ns}:chance/0.2 run scoreboard players add #blue_points {ns}.data 1
 execute if score @s {ns}.temp.zone_capture matches 60.. if entity @s[tag={ns}.rush_the_point.center] if predicate {ns}:chance/0.2 run scoreboard players add #blue_points {ns}.data 1
-execute if score @s {ns}.temp.zone_capture matches 60 if score #state {ns}.data matches 2 run scoreboard players add #blue_points {ns}.data 1
 
 # Event when capturing
 execute if score @s {ns}.temp.zone_capture matches -60 if score #state {ns}.data matches 1 run playsound entity.player.levelup ambient @a[tag=!detached,distance=..5]

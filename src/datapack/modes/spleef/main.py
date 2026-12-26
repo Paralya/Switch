@@ -37,8 +37,7 @@ execute if score #border_progress {ns}.data >= #border_remaining_side {ns}.data 
 execute if score #border_progress {ns}.data >= #border_remaining_side {ns}.data run scoreboard players reset #border_progress {ns}.data
 
 
-# First side and add a lap
-execute if score #border_side {ns}.data matches 4 run scoreboard players add #border_laps {ns}.data 1
+# First side
 scoreboard players operation #border_side {ns}.data %= #4 {ns}.data
 
 
@@ -66,7 +65,6 @@ execute if data storage {ns}:main {{map:"spleef_1"}} run summon marker 2060 82 -
 execute store result score #border_remaining_side {ns}.data run data get entity @e[type=marker,tag={ns}.spleef_border,limit=1] data.border_size
 scoreboard players set #border_progress {ns}.data 0
 scoreboard players set #border_side {ns}.data 0
-scoreboard players set #border_laps {ns}.data 0
 """)
 
 	# /death

@@ -173,11 +173,9 @@ scoreboard players set @s {ns}.trigger.music 0
 
 	# /trigger/night_vision/main
 	write_function(f"{path}/trigger/night_vision/main", f"""
-# Toggle night vision
-scoreboard players set #success {ns}.data 0
-execute if data entity @s active_effects[{{id:"night_vision"}}] run scoreboard players set #success {ns}.data 1
+# Toggle night vision, whose removal fails when the player has none
+execute store success score #success {ns}.data run effect clear @s night_vision
 execute if score #success {ns}.data matches 0 run effect give @s night_vision infinite 255 true
-execute if score #success {ns}.data matches 1 run effect clear @s night_vision
 scoreboard players set @s {ns}.trigger.night_vision 0
 """)
 

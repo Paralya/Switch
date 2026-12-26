@@ -138,8 +138,8 @@ execute if score #sc_floupy {ns}.data matches 1 if entity @a[scores={{{ns}.alive
 # 9 = solitaire seulement
 # 10 = floupy (non volé) et autre restant
 
-# Cas de fin de partie
-execute if score #game_state {ns}.data matches 1 run scoreboard players set #traitors_game_seconds {ns}.data 100000
+# Cas de fin de partie (0 = plus personne)
+execute if score #game_state {ns}.data matches 0..1 run scoreboard players set #traitors_game_seconds {ns}.data 100000
 execute if score #game_state {ns}.data matches 2 run scoreboard players set #traitors_game_seconds {ns}.data 100000
 execute if score #game_state {ns}.data matches 4 run scoreboard players set #traitors_game_seconds {ns}.data 100000
 execute if score #game_state {ns}.data matches 9 run scoreboard players set #traitors_game_seconds {ns}.data 100000
@@ -147,11 +147,10 @@ execute if score #traitors_game_seconds {ns}.data matches 100000 as @e[type=mark
 
 # Cas des vainqueurs
 execute if score #game_state {ns}.data matches 1 as @a[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=..4}}] at @s run function {ns}:engine/add_win
-execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=5}},tag=!{ns}.traitors_game.big_traitor] at @s run function {ns}:engine/add_win
+execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=5}}] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 4 as @a[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=6}}] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 9 as @a[tag=!detached,scores={{{ns}.alive=1..}},tag={ns}.solitaire] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 4 unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=6}}] only {ns}:visible/5
-execute if score #traitors_game_seconds {ns}.data matches 1200 if score #game_state {ns}.data matches 1 as @a[scores={{{ns}.alive=1..,{ns}.temp.role=..4}}] at @s run function {ns}:engine/add_win
 
 # Cas des égalités
 function {ns}:modes/traitors_game/translations/detect_end
@@ -162,7 +161,6 @@ execute if score #traitors_game_seconds {ns}.data matches 1200.. as @a[tag=!deta
 """)
 
 	# /give_items The armour and the sword each come in two flavours, drawn by a coin flip.
-	# The three slotless gives at the end used to fill the last free slots in order (the pickaxe in hotbar.2, the planks in hotbar.5, and the anvil overflowing into inventory.0); they now say so.
 	Kit("traitors_game", pre=f"""
 function {ns}:utils/reset_attributes
 attribute @s attack_speed base set 1024
@@ -388,7 +386,7 @@ function {ns}:modes/traitors_game/translations/roles_vol
 execute if score #role {ns}.data matches 1 run attribute @p[tag={ns}.temp.floupy] max_health base set 16
 execute if score #role {ns}.data matches 1 run team join {ns}.temp.inspector @p[tag={ns}.temp.floupy]
 execute if score #role {ns}.data matches 3..4 run attribute @p[tag={ns}.temp.floupy] movement_speed base set 0.115
-execute if score #role {ns}.data matches 7 run attribute @p[tag={ns}.temp.floupy] max_health base set 30
+execute if score #role {ns}.data matches 6 run attribute @p[tag={ns}.temp.floupy] max_health base set 30
 
 # Remove tag
 scoreboard players reset @a[tag={ns}.temp.floupy] {ns}.temp.kills
@@ -413,7 +411,6 @@ execute if score #traitors_game_seconds {ns}.data matches 150 run function {ns}:
 
 # Glowing
 execute as @a[tag=!detached,gamemode=survival] at @s unless entity @a[tag=!detached,gamemode=survival,distance=0.1..48] run effect give @s glowing 2 0 true
-execute as @e[type=chest_minecart] if data entity @s Items[0] run data modify entity @s Glowing set value 0b
 execute as @e[type=chest_minecart] run data modify entity @s Glowing set value 1b
 
 # Innocent solitaire
@@ -533,6 +530,7 @@ team remove {ns}.temp.sidebar.4
 team remove {ns}.temp.sidebar.3
 team remove {ns}.temp.sidebar.2
 team remove {ns}.temp.sidebar.1
+team remove {ns}.temp.sidebar.0
 
 scoreboard objectives remove {ns}.temp.role
 scoreboard objectives remove {ns}.temp.cooldown
@@ -626,5 +624,5 @@ $team modify {ns}.temp.sidebar.0 suffix [{{"text":"Floupy: ","color":"gold"}},{{
 """)
 
 	# /xp_bar
-	write_time_xp_bar(f"{path}/xp_bar", 900)
+	write_time_xp_bar(f"{path}/xp_bar", 1200)
 

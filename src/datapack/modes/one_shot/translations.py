@@ -19,18 +19,6 @@ execute if score #process_end {ns}.data matches 1 if score #max_kills {ns}.data 
 execute if score #process_end {ns}.data matches 1 unless score #max_kills {ns}.data matches 1.. run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" There were no winners ;("}}]
 """)
 
-	# /second
-	write_function(f"{path}/second", rf"""
-# French
-execute if score #one_shot_seconds {ns}.data matches 4 if score #TEAM_ONESHOT {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["",{{"text":"One Shot","bold":true,"color":"#FAB7FA"}},{{"text":" \u2022 ","bold":true,"color":"gray"}},{{"text":"(1 partie sur 2)","italic":true,"color":"gray"}},{{"text":" Le jeu se déroulera en ","color":"white"}},{{"text":"équipes","underlined":true,"color":"white"}},{{"text":" !\n","color":"white"}}]
-execute if score #one_shot_seconds {ns}.data matches 8 if score #TEAM_ONESHOT {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["",{{"text":"One Shot","bold":true,"color":"#FAB7FA"}},{{"text":" \u2022 ","bold":true,"color":"gray"}},{{"text":"(1 partie sur 2)","italic":true,"color":"gray"}},{{"text":" Le jeu se déroulera en ","color":"white"}},{{"text":"équipes","underlined":true,"color":"white"}},{{"text":" !\n","color":"white"}}]
-
-# English
-execute if score #one_shot_seconds {ns}.data matches 4 if score #TEAM_ONESHOT {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["",{{"text":"One Shot","bold":true,"color":"#FAB7FA"}},{{"text":" \u2022 ","bold":true,"color":"gray"}},{{"text":"(1 of 2 games)","italic":true,"color":"gray"}},{{"text":" The game will be played in ","color":"white"}},{{"text":"teams","underlined":true,"color":"white"}},{{"text":"!\n","color":"white"}}]
-execute if score #one_shot_seconds {ns}.data matches 8 if score #TEAM_ONESHOT {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["",{{"text":"One Shot","bold":true,"color":"#FAB7FA"}},{{"text":" \u2022 ","bold":true,"color":"gray"}},{{"text":"(1 of 2 games)","italic":true,"color":"gray"}},{{"text":" The game will be played in ","color":"white"}},{{"text":"teams","underlined":true,"color":"white"}},{{"text":"!\n","color":"white"}}]
-function {ns}:translations/common/basic_actionbar
-""")
-
 	# /start
 	write_function(f"{path}/start", f"""
 # French

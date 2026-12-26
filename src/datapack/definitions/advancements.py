@@ -15,7 +15,7 @@ def write_advancements() -> None:
 		"display": {
 			"icon": {"id": "minecraft:command_block"},
 			"title": {"text": "Switch", "color": "yellow"},
-			"description": {"text": "Compléter le tutoriel du Switch", "color": "aqua"},
+			"description": {"text": "Complete the tutorial of the Switch", "color": "aqua"},
 			"background": "minecraft:gui/advancements/backgrounds/stone",
 			"frame": "challenge",
 			"show_toast": True,

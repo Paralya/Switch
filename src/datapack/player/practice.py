@@ -38,15 +38,15 @@ execute if score #inventory {ns}.data matches {len(JUMPS)} run function {ns}:pla
 execute unless entity @s[tag={ns}.practice] run return 1
 
 # Right click actions on the practice items
-execute if score @s {ns}.right_click matches 1.. if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.practice_place run function {ns}:player/practice/place_checkpoint
-execute if score @s {ns}.right_click matches 1.. if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.practice_respawn run function {ns}:player/practice/respawn_click
-execute if score @s {ns}.right_click matches 1.. if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.practice_remove run function {ns}:player/practice/remove_checkpoint
+execute if score @s {ns}.right_click matches 1.. if items entity @s weapon.mainhand *[custom_data~{{{ns}:{{practice_place:true}}}}] run function {ns}:player/practice/place_checkpoint
+execute if score @s {ns}.right_click matches 1.. if items entity @s weapon.mainhand *[custom_data~{{{ns}:{{practice_respawn:true}}}}] run function {ns}:player/practice/respawn_click
+execute if score @s {ns}.right_click matches 1.. if items entity @s weapon.mainhand *[custom_data~{{{ns}:{{practice_remove:true}}}}] run function {ns}:player/practice/remove_checkpoint
 
 # Respawn to the last checkpoint when falling (runs before the default lobby respawn detection)
 execute if entity @s[gamemode=!creative,gamemode=!spectator,y=-64,dy=127] run function {ns}:player/practice/respawn_fall
 
 # Show own checkpoints particles when holding the place/remove items
-execute if data entity @s SelectedItem.components."minecraft:custom_data".{ns}.practice_viewer run function {ns}:player/practice/show_particles
+execute if items entity @s weapon.mainhand *[custom_data~{{{ns}:{{practice_viewer:true}}}}] run function {ns}:player/practice/show_particles
 """)
 
 	# /check_inventory

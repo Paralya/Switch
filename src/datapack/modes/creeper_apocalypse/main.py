@@ -157,7 +157,7 @@ function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
 # Creeper stuff
 effect give @e[type=creeper] resistance infinite 0 true
 execute as @e[type=area_effect_cloud] at @s run function {path}/creeper_exploded
-execute as @e[type=creeper] run scoreboard players add @e[type=creeper,sort=random,limit=1] {ns}.temp.duplication 1
+execute as @e[type=creeper] if predicate {ns}:chance/0.5 run scoreboard players add @s {ns}.temp.duplication 2
 execute as @e[type=creeper,scores={{{ns}.temp.duplication=200..}}] run data modify entity @s ignited set value 1b
 execute as @e[type=creeper] at @s if block ~ ~-1 ~ barrier run tp @s 0 -10000 0
 kill @e[type=item,distance=0..]

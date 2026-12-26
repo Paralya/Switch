@@ -155,8 +155,8 @@ scoreboard players reset #for_tutorial {ns}.data
 clear @s
 effect clear @s
 gamemode spectator @s
-execute in switch:game run tp @s 0 69 0
-execute in switch:game run tp @s @r[tag=!detached,distance=0.1..]
+execute in {ns}:game run tp @s 0 69 0
+execute in {ns}:game run tp @s @r[tag=!detached,distance=0.1..]
 
 function {ns}:engine/voting_time/message
 """)

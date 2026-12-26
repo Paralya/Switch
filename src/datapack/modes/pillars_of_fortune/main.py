@@ -297,7 +297,8 @@ tag @s remove {ns}.to_swap
 # Execute function for player 2
 execute as @r[tag={ns}.to_swap] at @s run function {path}/swap/player_2
 
-# Remove temporary tag since players have been swapped
+# Clean up, the last player of an odd number having found nobody to swap with
+kill @e[type=marker,tag={ns}.swap_marker]
 tag @s remove {ns}.player_1
 """)
 
@@ -306,9 +307,8 @@ tag @s remove {ns}.player_1
 # Teleport player 1 to self
 tp @p[tag={ns}.player_1] ~ ~ ~ ~ ~
 
-# Teleport self to marker and kill it
-tp @s @e[tag={ns}.swap_marker,limit=1]
-kill @e[tag={ns}.swap_marker,limit=1]
+# Teleport self to marker
+tp @s @e[type=marker,tag={ns}.swap_marker,limit=1]
 
 # Remove to_swap
 tag @s remove {ns}.to_swap

@@ -89,7 +89,7 @@ execute as @e[type=marker,tag={ns}.build_battle_marker,sort=random,limit=5] at @
 
 # While people are voting, display the themes in inventory and check their votes
 execute if score #build_battle_state {ns}.data matches 0 run kill @e[type=item,distance=0..]
-execute if score #build_battle_state {ns}.data matches 0 as @a[tag=!detached] if data entity @s Inventory[0] run function {path}/preparation/check_player_vote
+execute if score #build_battle_state {ns}.data matches 0 as @a[tag=!detached] if items entity @s inventory.* * run function {path}/preparation/check_player_vote
 execute if score #build_battle_state {ns}.data matches 0 as @a[tag=!detached] in {ns}:build_battle run function {path}/preparation/display_themes
 
 # Check players that voted during rating time
@@ -362,11 +362,11 @@ execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @
 	write_function(f"{path}/preparation/check_player_vote", f"""
 # Get new vote
 scoreboard players set #new_vote {ns}.data 0
-execute if score #new_vote {ns}.data matches 0 unless data entity @s Inventory[{{Slot:20b}}] run scoreboard players set #new_vote {ns}.data 1
-execute if score #new_vote {ns}.data matches 0 unless data entity @s Inventory[{{Slot:21b}}] run scoreboard players set #new_vote {ns}.data 2
-execute if score #new_vote {ns}.data matches 0 unless data entity @s Inventory[{{Slot:22b}}] run scoreboard players set #new_vote {ns}.data 3
-execute if score #new_vote {ns}.data matches 0 unless data entity @s Inventory[{{Slot:23b}}] run scoreboard players set #new_vote {ns}.data 4
-execute if score #new_vote {ns}.data matches 0 unless data entity @s Inventory[{{Slot:24b}}] run scoreboard players set #new_vote {ns}.data 5
+execute if score #new_vote {ns}.data matches 0 unless items entity @s inventory.11 * run scoreboard players set #new_vote {ns}.data 1
+execute if score #new_vote {ns}.data matches 0 unless items entity @s inventory.12 * run scoreboard players set #new_vote {ns}.data 2
+execute if score #new_vote {ns}.data matches 0 unless items entity @s inventory.13 * run scoreboard players set #new_vote {ns}.data 3
+execute if score #new_vote {ns}.data matches 0 unless items entity @s inventory.14 * run scoreboard players set #new_vote {ns}.data 4
+execute if score #new_vote {ns}.data matches 0 unless items entity @s inventory.15 * run scoreboard players set #new_vote {ns}.data 5
 
 # Remove one vote from the old vote
 execute if score @s {ns}.temp.theme_vote matches 1 run scoreboard players remove #vote_theme_1 {ns}.data 1
@@ -457,11 +457,11 @@ execute if score @s {ns}.temp.theme_vote matches 5 run data modify block 0 5 0 I
 
 # Place the papers in the inventory
 execute if data entity @s Inventory[5] run clear @s
-item replace entity @s[nbt=!{{Inventory:[{{Slot:20b}}]}}] inventory.11 from block 0 5 0 container.0
-item replace entity @s[nbt=!{{Inventory:[{{Slot:21b}}]}}] inventory.12 from block 0 5 0 container.1
-item replace entity @s[nbt=!{{Inventory:[{{Slot:22b}}]}}] inventory.13 from block 0 5 0 container.2
-item replace entity @s[nbt=!{{Inventory:[{{Slot:23b}}]}}] inventory.14 from block 0 5 0 container.3
-item replace entity @s[nbt=!{{Inventory:[{{Slot:24b}}]}}] inventory.15 from block 0 5 0 container.4
+execute unless items entity @s inventory.11 * run item replace entity @s inventory.11 from block 0 5 0 container.0
+execute unless items entity @s inventory.12 * run item replace entity @s inventory.12 from block 0 5 0 container.1
+execute unless items entity @s inventory.13 * run item replace entity @s inventory.13 from block 0 5 0 container.2
+execute unless items entity @s inventory.14 * run item replace entity @s inventory.14 from block 0 5 0 container.3
+execute unless items entity @s inventory.15 * run item replace entity @s inventory.15 from block 0 5 0 container.4
 
 # Remove blocks
 setblock 0 5 0 air
@@ -862,8 +862,7 @@ execute at @e[tag={ns}.marker_temp,limit=1] run place template {ns}:temp ~5 ~ ~5
 
 ## Rating
 # Equipment
-execute as @a[tag=!detached] if data entity @s Inventory[7] run function {path}/rating_time/set_inventory
-execute as @a[tag=!detached] unless data entity @s Inventory[6] run function {path}/rating_time/set_inventory
+execute as @a[tag=!detached] run function {path}/rating_time/check_inventory
 
 ## Timer
 # Decrease remaining time
@@ -874,6 +873,13 @@ function {path}/xp_bar_rating
 
 # If the timer is equal to 0,
 execute if score #remaining_time {ns}.data matches 0 run function {path}/rating_time/time_up
+""")
+
+	# /rating_time/check_inventory
+	write_function(f"{path}/rating_time/check_inventory", f"""
+execute store result score #count {ns}.data if items entity @s hotbar.* *
+execute if score #count {ns}.data matches 6 unless items entity @s inventory.* * run return 0
+function {path}/rating_time/set_inventory
 """)
 
 	# /rating_time/set_inventory

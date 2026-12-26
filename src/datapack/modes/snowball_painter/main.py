@@ -3,6 +3,7 @@
 from stewbeet import Mem, write_function
 
 from ..emit import write_modes_calls, write_time_xp_bar
+from .resources import COLORS
 
 
 def write_mode():
@@ -13,75 +14,36 @@ def write_mode():
 	write_modes_calls(mode, targets={"joined": f"{ns}:modes/snowball_painter/death"})
 
 
+	# Color ids follow the order of these blocks
+	blocks: list[tuple[str, str]] = [
+		(f"{name}_{suffix}", text_color) for suffix in ("wool", "concrete_powder", "terracotta") for name, text_color in COLORS.items()
+	]
+
 	# /color/actionbar
-	write_function(f"{path}/color/actionbar", f"""
-title @s[scores={{{ns}.temp.color=0}}] actionbar {{"translate":"block.minecraft.orange_wool","color":"#ff8000"}}
-title @s[scores={{{ns}.temp.color=1}}] actionbar {{"translate":"block.minecraft.magenta_wool","color":"#ff8000"}}
-title @s[scores={{{ns}.temp.color=2}}] actionbar {{"translate":"block.minecraft.light_blue_wool","color":"#00ffff"}}
-title @s[scores={{{ns}.temp.color=3}}] actionbar {{"translate":"block.minecraft.yellow_wool","color":"#ffff00"}}
-title @s[scores={{{ns}.temp.color=4}}] actionbar {{"translate":"block.minecraft.lime_wool","color":"#00ff00"}}
-title @s[scores={{{ns}.temp.color=5}}] actionbar {{"translate":"block.minecraft.pink_wool","color":"#ff00ff"}}
-title @s[scores={{{ns}.temp.color=6}}] actionbar {{"translate":"block.minecraft.gray_wool","color":"#808080"}}
-title @s[scores={{{ns}.temp.color=7}}] actionbar {{"translate":"block.minecraft.light_gray","color":"#c0c0c0"}}
-title @s[scores={{{ns}.temp.color=8}}] actionbar {{"translate":"block.minecraft.cyan_wool","color":"#0080ff"}}
-title @s[scores={{{ns}.temp.color=9}}] actionbar {{"translate":"block.minecraft.purple_wool","color":"#8000ff"}}
-title @s[scores={{{ns}.temp.color=10}}] actionbar {{"translate":"block.minecraft.blue_wool","color":"#0000ff"}}
-title @s[scores={{{ns}.temp.color=11}}] actionbar {{"translate":"block.minecraft.brown_wool","color":"#804000"}}
-title @s[scores={{{ns}.temp.color=12}}] actionbar {{"translate":"block.minecraft.green_wool","color":"#008000"}}
-title @s[scores={{{ns}.temp.color=13}}] actionbar {{"translate":"block.minecraft.red_wool","color":"#ff0000"}}
-title @s[scores={{{ns}.temp.color=14}}] actionbar {{"translate":"block.minecraft.black_wool","color":"#000000"}}
-title @s[scores={{{ns}.temp.color=15}}] actionbar {{"translate":"block.minecraft.orange_concrete_powder","color":"#ff8000"}}
-title @s[scores={{{ns}.temp.color=16}}] actionbar {{"translate":"block.minecraft.magenta_concrete_powder","color":"#ff8000"}}
-title @s[scores={{{ns}.temp.color=17}}] actionbar {{"translate":"block.minecraft.light_blue_concrete_powder","color":"#00ffff"}}
-title @s[scores={{{ns}.temp.color=18}}] actionbar {{"translate":"block.minecraft.yellow_concrete_powder","color":"#ffff00"}}
-title @s[scores={{{ns}.temp.color=19}}] actionbar {{"translate":"block.minecraft.lime_concrete_powder","color":"#00ff00"}}
-title @s[scores={{{ns}.temp.color=20}}] actionbar {{"translate":"block.minecraft.pink_concrete_powder","color":"#ff00ff"}}
-title @s[scores={{{ns}.temp.color=21}}] actionbar {{"translate":"block.minecraft.gray_concrete_powder","color":"#808080"}}
-title @s[scores={{{ns}.temp.color=22}}] actionbar {{"translate":"block.minecraft.light_gray","color":"#c0c0c0"}}
-title @s[scores={{{ns}.temp.color=23}}] actionbar {{"translate":"block.minecraft.cyan_concrete_powder","color":"#0080ff"}}
-title @s[scores={{{ns}.temp.color=24}}] actionbar {{"translate":"block.minecraft.purple_concrete_powder","color":"#8000ff"}}
-title @s[scores={{{ns}.temp.color=25}}] actionbar {{"translate":"block.minecraft.blue_concrete_powder","color":"#0000ff"}}
-title @s[scores={{{ns}.temp.color=26}}] actionbar {{"translate":"block.minecraft.brown_concrete_powder","color":"#804000"}}
-title @s[scores={{{ns}.temp.color=27}}] actionbar {{"translate":"block.minecraft.green_concrete_powder","color":"#008000"}}
-title @s[scores={{{ns}.temp.color=28}}] actionbar {{"translate":"block.minecraft.red_concrete_powder","color":"#ff0000"}}
-title @s[scores={{{ns}.temp.color=29}}] actionbar {{"translate":"block.minecraft.black_concrete_powder","color":"#000000"}}
-title @s[scores={{{ns}.temp.color=30}}] actionbar {{"translate":"block.minecraft.orange_terracotta","color":"#ff8000"}}
-title @s[scores={{{ns}.temp.color=31}}] actionbar {{"translate":"block.minecraft.magenta_terracotta","color":"#ff8000"}}
-title @s[scores={{{ns}.temp.color=32}}] actionbar {{"translate":"block.minecraft.light_blue_terracotta","color":"#00ffff"}}
-title @s[scores={{{ns}.temp.color=33}}] actionbar {{"translate":"block.minecraft.yellow_terracotta","color":"#ffff00"}}
-title @s[scores={{{ns}.temp.color=34}}] actionbar {{"translate":"block.minecraft.lime_terracotta","color":"#00ff00"}}
-title @s[scores={{{ns}.temp.color=35}}] actionbar {{"translate":"block.minecraft.pink_terracotta","color":"#ff00ff"}}
-title @s[scores={{{ns}.temp.color=36}}] actionbar {{"translate":"block.minecraft.gray_terracotta","color":"#808080"}}
-title @s[scores={{{ns}.temp.color=37}}] actionbar {{"translate":"block.minecraft.light_gray","color":"#c0c0c0"}}
-title @s[scores={{{ns}.temp.color=38}}] actionbar {{"translate":"block.minecraft.cyan_terracotta","color":"#0080ff"}}
-title @s[scores={{{ns}.temp.color=39}}] actionbar {{"translate":"block.minecraft.purple_terracotta","color":"#8000ff"}}
-title @s[scores={{{ns}.temp.color=40}}] actionbar {{"translate":"block.minecraft.blue_terracotta","color":"#0000ff"}}
-title @s[scores={{{ns}.temp.color=41}}] actionbar {{"translate":"block.minecraft.brown_terracotta","color":"#804000"}}
-title @s[scores={{{ns}.temp.color=42}}] actionbar {{"translate":"block.minecraft.green_terracotta","color":"#008000"}}
-title @s[scores={{{ns}.temp.color=43}}] actionbar {{"translate":"block.minecraft.red_terracotta","color":"#ff0000"}}
-title @s[scores={{{ns}.temp.color=44}}] actionbar {{"translate":"block.minecraft.black_terracotta","color":"#000000"}}
+	write_function(f"{path}/color/actionbar", "\n".join(
+		f'title @s[scores={{{ns}.temp.color={color_id}}}] actionbar {{"translate":"block.minecraft.{block}","color":"{text_color}"}}'
+		for color_id, (block, text_color) in enumerate(blocks)
+	) + "\n")
+
+	# /color/find_block
+	write_function(f"{path}/color/find_block", "\n".join(
+		f'execute if score #new_color {ns}.data matches {color_id} run return run data modify storage {ns}:temp painter.block set value "{block}"'
+		for color_id, (block, _) in enumerate(blocks)
+	) + "\n")
+
+	# /color/place (macro: block)
+	write_function(f"{path}/color/place", f"""
+$execute if block ~ ~ ~ $(block) run return 0
+scoreboard players add @p[tag={ns}.temp] {ns}.temp.points 1
+function {path}/color/remove_point_to_old_color
+$setblock ~ ~ ~ $(block)
 """)
 
-	# /color/place and /color/remove_point_to_old_color, where color id = group * 15 + index in colors
-	colors: list[str] = ["orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"]
-	place_lines: list[str] = ["", "# Depending on the color, place the corresponding block"]
-	remove_lines: list[str] = ["", "# Depending on the block, remove a point to the corresponding player"]
-	for group, suffix in enumerate(("wool", "concrete_powder", "terracotta")):
-		if group:
-			place_lines.append("")
-			remove_lines.append("")
-		for i, color in enumerate(colors):
-			color_id: int = group * len(colors) + i
-			block: str = f"{color}_{suffix}"
-			place: str = f"execute if score #new_color {ns}.data matches {color_id} unless block ~ ~ ~ {block} run"
-			place_lines += [
-				f"{place} scoreboard players add @p[tag={ns}.temp] {ns}.temp.points 1",
-				f"{place} function {path}/color/remove_point_to_old_color",
-				f"{place} setblock ~ ~ ~ {block}",
-			]
-			remove_lines.append(f"execute unless score #new_color {ns}.data matches {color_id} if block ~ ~ ~ {block} run scoreboard players remove @p[scores={{{ns}.temp.color={color_id}}}] {ns}.temp.points 1")
-	write_function(f"{path}/color/place", "\n".join(place_lines) + "\n")
-	write_function(f"{path}/color/remove_point_to_old_color", "\n".join(remove_lines) + "\n")
+	# /color/remove_point_to_old_color
+	write_function(f"{path}/color/remove_point_to_old_color", "\n".join(
+		f"execute if block ~ ~ ~ {block} run return run scoreboard players remove @p[scores={{{ns}.temp.color={color_id}}}] {ns}.temp.points 1"
+		for color_id, (block, _) in enumerate(blocks)
+	) + "\n")
 
 	# /death
 	write_function(f"{path}/death", f"""
@@ -103,10 +65,10 @@ execute if score #squads {ns}.competitive matches 1 run function {ns}:competitiv
 	explode = ["", "# Search the player corresponding with the score",
 		f"execute at @a[tag=!detached] if score @s {ns}.temp.color = @p {ns}.temp.color run tag @p add {ns}.temp",
 		"", "# Fill the area with the color (3x3x3)",
-		f"scoreboard players operation #new_color {ns}.data = @s {ns}.temp.color"]
+		f"scoreboard players operation #new_color {ns}.data = @s {ns}.temp.color", f"function {path}/color/find_block"]
 	offsets: tuple[int, ...] = (1, 0, -1)
 	explode += [
-		f"execute positioned ~{dx} ~{dy} ~{dz} if block ~ ~ ~ #{ns}:snowball_painter run function {path}/color/place"
+		f"execute positioned ~{dx} ~{dy} ~{dz} if block ~ ~ ~ #{ns}:snowball_painter run function {path}/color/place with storage {ns}:temp painter"
 		for dx in offsets for dy in offsets for dz in offsets
 	]
 	explode += ["", "# Remove the temp tag", f"tag @a[tag=!detached,tag={ns}.temp] remove {ns}.temp", "", "# Kill marker", "kill @s"]

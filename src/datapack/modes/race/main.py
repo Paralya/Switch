@@ -1284,5 +1284,5 @@ execute if score #votes {ns}.data >= #votes_max {ns}.data run function {ns}:mode
 """)
 
 	# /xp_bar
-	write_time_xp_bar(f"{path}/xp_bar", 300)
+	write_time_xp_bar(f"{path}/xp_bar", 600)
 

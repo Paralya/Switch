@@ -234,15 +234,12 @@ execute if score @s {ns}.glassrunner.use_snowball matches 1.. run function {ns}:
 execute if predicate {ns}:holding_destroying_crossbow run item modify entity @s weapon.mainhand {ns}:charged
 execute if predicate {ns}:holding_destroying_crossbow run effect give @s slowness 1 3 true
 
-data remove storage {ns}:glassrunner temp.Inventory
-data modify storage {ns}:glassrunner temp.Inventory set from entity @s Inventory
-
-execute unless data storage {ns}:glassrunner temp.Inventory[{{Slot:13b}}] run function {ns}:modes/glassrunner/shop/turtle
-execute unless data storage {ns}:glassrunner temp.Inventory[{{Slot:19b}}] run function {ns}:modes/glassrunner/shop/snowball
-execute unless data storage {ns}:glassrunner temp.Inventory[{{Slot:21b}}] run function {ns}:modes/glassrunner/shop/arrow
-execute unless data storage {ns}:glassrunner temp.Inventory[{{Slot:23b}}] run function {ns}:modes/glassrunner/shop/igloo
-execute unless data storage {ns}:glassrunner temp.Inventory[{{Slot:25b}}] run function {ns}:modes/glassrunner/shop/apocalypse
-execute unless data storage {ns}:glassrunner temp.Inventory[{{Slot:31b}}] run function {ns}:modes/glassrunner/shop/elytra
+execute unless items entity @s inventory.4 * run function {ns}:modes/glassrunner/shop/turtle
+execute unless items entity @s inventory.10 * run function {ns}:modes/glassrunner/shop/snowball
+execute unless items entity @s inventory.12 * run function {ns}:modes/glassrunner/shop/arrow
+execute unless items entity @s inventory.14 * run function {ns}:modes/glassrunner/shop/igloo
+execute unless items entity @s inventory.16 * run function {ns}:modes/glassrunner/shop/apocalypse
+execute unless items entity @s inventory.22 * run function {ns}:modes/glassrunner/shop/elytra
 
 execute if score @s {ns}.glassrunner.apocalypse matches 1.. run function {ns}:modes/glassrunner/shop/apocalypse_player
 
@@ -251,8 +248,8 @@ item replace entity @s[scores={{{ns}.glassrunner.turtle_helmet=..1}}] armor.head
 
 scoreboard players remove @s[scores={{{ns}.glassrunner.turtle_helmet=1..}}] {ns}.glassrunner.turtle_helmet 1
 
-execute if data entity @s {{OnGround:true}} if predicate {ns}:glassrunner/in_elytra if entity @s[team={ns}.glassrunner.blue] run item replace entity @s armor.chest with leather_chestplate[unbreakable={{}},enchantments={{binding_curse:1,vanishing_curse:1}},tooltip_display={{"hidden_components":["minecraft:enchantments"]}},dyed_color=255]
-execute if data entity @s {{OnGround:true}} if predicate {ns}:glassrunner/in_elytra if entity @s[team={ns}.glassrunner.red] run item replace entity @s armor.chest with leather_chestplate[unbreakable={{}},enchantments={{binding_curse:1,vanishing_curse:1}},tooltip_display={{"hidden_components":["minecraft:enchantments"]}},dyed_color=16711680]
+execute if entity @s[team={ns}.glassrunner.blue,predicate={ns}:glassrunner/in_elytra,nbt={{OnGround:true}}] run item replace entity @s armor.chest with leather_chestplate[unbreakable={{}},enchantments={{binding_curse:1,vanishing_curse:1}},tooltip_display={{"hidden_components":["minecraft:enchantments"]}},dyed_color=255]
+execute if entity @s[team={ns}.glassrunner.red,predicate={ns}:glassrunner/in_elytra,nbt={{OnGround:true}}] run item replace entity @s armor.chest with leather_chestplate[unbreakable={{}},enchantments={{binding_curse:1,vanishing_curse:1}},tooltip_display={{"hidden_components":["minecraft:enchantments"]}},dyed_color=16711680]
 
 execute if score @s {ns}.glassrunner.elytra matches 2 run item replace entity @s armor.chest with elytra[unbreakable={{}}]
 scoreboard players remove @s[scores={{{ns}.glassrunner.elytra=1..}}] {ns}.glassrunner.elytra 1

@@ -34,7 +34,7 @@ execute unless entity @a[tag=!detached,gamemode=!spectator] run scoreboard playe
 # 5 = Plus personne
 
 # Cas de fin de partie
-execute if score #game_state {ns}.data matches 1..4 run scoreboard players set #remaining_time {ns}.data 0
+execute if score #game_state {ns}.data matches 1..5 run scoreboard players set #remaining_time {ns}.data 0
 
 # Cas des vainqueurs
 function {translations}/detect_end

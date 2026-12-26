@@ -119,7 +119,7 @@ function {ns}:utils/on_death_run_function {{function:"{ns}:utils/classic_death"}
 execute at @a[tag=!detached,gamemode=!spectator,predicate=!{ns}:is_sneaking,predicate=!{ns}:in_air] run particle dolphin ~ ~ ~ 0.2 0 0.2 0 2 normal
 
 # On enlève les particules d'absorption
-execute as @a[tag=!detached,nbt={{active_effects:[{{id:"minecraft:absorption"}}]}}] unless data entity @s active_effects[{{id:"minecraft:absorption"}}].show_particles run function {path}/absorption
+execute as @a[tag=!detached,predicate={ns}:has_visible_absorption] run function {path}/absorption
 
 # Glowing time
 execute as @a[tag=!detached,gamemode=!spectator,predicate={ns}:is_sneaking] run scoreboard players add @s {ns}.temp.sneak 1

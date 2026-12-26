@@ -109,14 +109,6 @@ execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached]
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)
 
-	# /random_tp
-	write_function(f"{path}/random_tp", f"""
-execute if data storage {ns}:main {{map:"traitor_original"}} run spreadplayers 2000 2000 1 100 under 160 false @s
-execute if data storage {ns}:main {{map:"mushroom_plains"}} run spreadplayers -2000 -4000 1 50 under 150 false @s
-execute if data storage {ns}:main {{map:"jayl_dark_forest"}} run spreadplayers 5931 3923 1 30 under 180 false @s
-execute if data storage {ns}:main {{map:"dark_forest_hills"}} run spreadplayers 69 6111 1 50 under 160 false @s
-""")
-
 	# /roles
 	write_function(f"{path}/roles", f"""
 # Role selection: the first player of a camp is its king
@@ -226,17 +218,8 @@ function {ns}:utils/on_death_run_function {{function:"{ns}:utils/classic_death"}
 execute at @a[tag=!detached,gamemode=!spectator,team=!{ns}.temp.red,team=!{ns}.temp.blue] run particle glow ~ ~ ~ 0.2 0 0.2 0 5
 
 ## Actualisation des bossbars
-# Red king
-execute store result score #health {ns}.data run data get entity @p[gamemode=!spectator,team={ns}.temp.red_king] Health
-execute store result score #total {ns}.data run data get entity @p[gamemode=!spectator,team={ns}.temp.red_king] AbsorptionAmount
-scoreboard players operation #total {ns}.data += #health {ns}.data
-execute store result bossbar {ns}.temp.red_king value run scoreboard players get #total {ns}.data
-
-# Blue king
-execute store result score #health {ns}.data run data get entity @p[gamemode=!spectator,team={ns}.temp.blue_king] Health
-execute store result score #total {ns}.data run data get entity @p[gamemode=!spectator,team={ns}.temp.blue_king] AbsorptionAmount
-scoreboard players operation #total {ns}.data += #health {ns}.data
-execute store result bossbar {ns}.temp.blue_king value run scoreboard players get #total {ns}.data
+execute store result bossbar {ns}.temp.red_king value run scoreboard players get @p[gamemode=!spectator,team={ns}.temp.red_king] {ns}.health
+execute store result bossbar {ns}.temp.blue_king value run scoreboard players get @p[gamemode=!spectator,team={ns}.temp.blue_king] {ns}.health
 
 # Affichage des bossbars
 bossbar set {ns}.temp.red_king players @a[tag=!detached]

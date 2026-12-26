@@ -51,13 +51,13 @@ execute if data entity @s Item.components."minecraft:custom_data".{ns}.zombie_ha
 	# /player_tick
 	write_function(f"{path}/player_tick", f"""
 # Give saturation not indefinitely
-execute unless data entity @s {{foodLevel:20}} run effect give @s saturation 1 0 true
+execute unless predicate {ns}:has_full_food run effect give @s saturation 1 0 true
 
 # If zombie, make sure it has the zombie hands, and the armor
-execute if entity @s[team={ns}.temp.zombie] unless data entity @s SelectedItem run loot replace entity @s weapon.mainhand loot {ns}:i/zombie_hands
-execute if entity @s[team={ns}.temp.zombie] unless data entity @s equipment.chest run loot replace entity @s armor.chest loot {ns}:i/zombie_chest
-execute if entity @s[team={ns}.temp.zombie] unless data entity @s equipment.legs run loot replace entity @s armor.legs loot {ns}:i/zombie_legs
-execute if entity @s[team={ns}.temp.zombie] unless data entity @s equipment.feet run loot replace entity @s armor.feet loot {ns}:i/zombie_feet
+execute if entity @s[team={ns}.temp.zombie] unless items entity @s weapon.mainhand * run loot replace entity @s weapon.mainhand loot {ns}:i/zombie_hands
+execute if entity @s[team={ns}.temp.zombie] unless items entity @s armor.chest * run loot replace entity @s armor.chest loot {ns}:i/zombie_chest
+execute if entity @s[team={ns}.temp.zombie] unless items entity @s armor.legs * run loot replace entity @s armor.legs loot {ns}:i/zombie_legs
+execute if entity @s[team={ns}.temp.zombie] unless items entity @s armor.feet * run loot replace entity @s armor.feet loot {ns}:i/zombie_feet
 """)
 
 	# /process_end (translation ref rewritten)
@@ -234,6 +234,7 @@ execute as @a[tag=!detached] run attribute @s waypoint_receive_range base set 0
 team remove {ns}.temp.human
 team remove {ns}.temp.zombie
 scoreboard objectives remove {ns}.temp.dont_want_to_be_infected
+scoreboard objectives remove {ns}.temp.hits_gotten
 scoreboard objectives remove {ns}.temp.infection
 scoreboard objectives remove {ns}.temp.original_zombie
 scoreboard objectives remove {ns}.temp.kills
@@ -619,7 +620,7 @@ execute if data storage {ns}:main {{map:"old_japan_apocalypse"}} run function {n
 execute if data storage {ns}:main {{map:"lost_graveyard_remastered"}} run function {ns}:modes/infected/secrets/lost_graveyard/_tick
 
 # Zombie drop element 115
-execute as @a[tag=!detached,team={ns}.temp.zombie,nbt={{Inventory:[{{components:{{"minecraft:custom_data":{{{ns}:{{"element_115":true}}}}}}}}]}}] at @s run function {ns}:modes/infected/secrets/drop_element_115
+execute as @a[tag=!detached,team={ns}.temp.zombie] if items entity @s container.* *[custom_data~{{{ns}:{{element_115:true}}}}] at @s run function {ns}:modes/infected/secrets/drop_element_115
 """)
 
 	# /secrets/ancienne_egypte/_load
@@ -688,18 +689,18 @@ setblock 6071 114 10089 air destroy
 function {ns}:modes/infected/secrets/ancienne_egypte/next_state
 """)
 
-	# /secrets/item_set_owner (shared by ancienne_egypte / area_51 item_tick: reset the item Owner then
-	# point it at the nearest human still missing this item type)
+	# /secrets/item_set_owner: the nearest human still missing this item is the only one who can pick it up
 	write_function(f"{path}/secrets/item_set_owner", f"""
-# Owner become nearest human
 data modify entity @s Owner set value [I;1,1,1,1]
-execute if entity @s[tag={ns}.infected.stick] run data modify entity @s Owner set from entity @p[team={ns}.temp.human,nbt=!{{Inventory:[{{id:"minecraft:stick"}}]}}] UUID
-execute if entity @s[tag={ns}.infected.redstone] run data modify entity @s Owner set from entity @p[team={ns}.temp.human,nbt=!{{Inventory:[{{id:"minecraft:redstone"}}]}}] UUID
+$execute as @a[team={ns}.temp.human] unless items entity @s container.* $(item) run tag @s add {ns}.missing_item
+data modify entity @s Owner set from entity @p[tag={ns}.missing_item] UUID
+tag @a remove {ns}.missing_item
 """)
 
 	# /secrets/ancienne_egypte/item_tick
 	write_function(f"{path}/secrets/ancienne_egypte/item_tick", f"""
-function {ns}:modes/infected/secrets/item_set_owner
+execute if entity @s[tag={ns}.infected.stick] run function {ns}:modes/infected/secrets/item_set_owner {{item:"stick"}}
+execute if entity @s[tag={ns}.infected.redstone] run function {ns}:modes/infected/secrets/item_set_owner {{item:"redstone"}}
 
 # Add {ns}.checked tag
 tag @s add {ns}.checked
@@ -783,8 +784,9 @@ summon zombie 53 105 2104 {{NoAI:true,Rotation:[180.0f,0.0f],Tags:["{ns}.giant"]
 
 	# /secrets/area_51/item_tick
 	write_function(f"{path}/secrets/area_51/item_tick", f"""
-function {ns}:modes/infected/secrets/item_set_owner
-execute if entity @s[tag={ns}.infected.bottle] run data modify entity @s Owner set from entity @p[team={ns}.temp.human,nbt=!{{Inventory:[{{id:"minecraft:glass_bottle"}}]}}] UUID
+execute if entity @s[tag={ns}.infected.stick] run function {ns}:modes/infected/secrets/item_set_owner {{item:"stick"}}
+execute if entity @s[tag={ns}.infected.redstone] run function {ns}:modes/infected/secrets/item_set_owner {{item:"redstone"}}
+execute if entity @s[tag={ns}.infected.bottle] run function {ns}:modes/infected/secrets/item_set_owner {{item:"glass_bottle"}}
 
 # Add {ns}.checked tag
 tag @s add {ns}.checked
@@ -877,10 +879,8 @@ scoreboard players reset @a[tag=!detached] {ns}.temp.secret_kills
 
 	# /secrets/lost_graveyard/item_tick
 	write_function(f"{path}/secrets/lost_graveyard/item_tick", f"""
-# Owner become nearest human
-data modify entity @s Owner set value [I;1,1,1,1]
-execute if entity @s[tag={ns}.infected.shovel] run data modify entity @s Owner set from entity @p[team={ns}.temp.human,nbt=!{{Inventory:[{{id:"minecraft:stone_shovel"}}]}}] UUID
-execute if entity @s[tag={ns}.infected.iron_ingot] run data modify entity @s Owner set from entity @p[team={ns}.temp.human,nbt=!{{Inventory:[{{id:"minecraft:iron_ingot"}}]}}] UUID
+execute if entity @s[tag={ns}.infected.shovel] run function {ns}:modes/infected/secrets/item_set_owner {{item:"stone_shovel"}}
+execute if entity @s[tag={ns}.infected.iron_ingot] run function {ns}:modes/infected/secrets/item_set_owner {{item:"iron_ingot"}}
 
 # Add {ns}.checked tag
 tag @s add {ns}.checked
@@ -961,11 +961,9 @@ execute if score #infected_secret {ns}.data matches 17 if score #remaining_time 
 
 	# /secrets/old_japan_apocalypse/item_tick
 	write_function(f"{path}/secrets/old_japan_apocalypse/item_tick", f"""
-# Owner become nearest human
-data modify entity @s Owner set value [I;1,1,1,1]
-execute if entity @s[tag={ns}.infected.pickaxe] run data modify entity @s Owner set from entity @p[team={ns}.temp.human,nbt=!{{Inventory:[{{id:"minecraft:diamond_pickaxe"}}]}}] UUID
-execute if entity @s[tag={ns}.infected.nether_star] run data modify entity @s Owner set from entity @p[team={ns}.temp.human,nbt=!{{Inventory:[{{id:"minecraft:nether_star"}}]}}] UUID
-execute if entity @s[tag={ns}.infected.glass] run data modify entity @s Owner set from entity @p[team={ns}.temp.human,nbt=!{{Inventory:[{{id:"minecraft:glass"}}]}}] UUID
+execute if entity @s[tag={ns}.infected.pickaxe] run function {ns}:modes/infected/secrets/item_set_owner {{item:"diamond_pickaxe"}}
+execute if entity @s[tag={ns}.infected.nether_star] run function {ns}:modes/infected/secrets/item_set_owner {{item:"nether_star"}}
+execute if entity @s[tag={ns}.infected.glass] run function {ns}:modes/infected/secrets/item_set_owner {{item:"glass"}}
 
 # Add {ns}.checked tag
 tag @s add {ns}.checked

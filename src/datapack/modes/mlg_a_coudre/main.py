@@ -53,9 +53,6 @@ execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @
 gamemode spectator @s
 """)
 
-	# /give_items (empty)
-	write_function(f"{path}/give_items", "\n")
-
 	# /joined
 	write_function(f"{path}/joined", f"""
 # Reset attributes (like safe_fall_distance)

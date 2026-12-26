@@ -20,22 +20,22 @@ def write_mode():
 	write_function(f"{path}/give_items", f"""
 ## TO ADVANCEMENT
 
-clear @s[nbt=!{{Inventory:[{{Slot:0b}}]}}] warped_fungus_on_a_stick
-clear @s[nbt=!{{equipment:{{chest:{{}}}}}}] leather_chestplate
-clear @s[nbt=!{{equipment:{{head:{{}}}}}}] leather_helmet
+execute unless items entity @s hotbar.0 * run clear @s warped_fungus_on_a_stick
+execute unless items entity @s armor.chest * run clear @s leather_chestplate
+execute unless items entity @s armor.head * run clear @s leather_helmet
 
 item replace entity @s[team={ns}.laser_game.blue] hotbar.0 with warped_fungus_on_a_stick[item_model="{ns}:stardust_sniper",unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},item_name={{"text":"Laser-Gun","italic":false}},lore=[{{"text":"[One bullet per second]","color":"gray","italic":false}}]]
 item replace entity @s[team={ns}.laser_game.red] hotbar.0 with warped_fungus_on_a_stick[item_model="{ns}:awakened_stardust_sniper",unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},item_name={{"text":"Laser-Gun","italic":false}},lore=[{{"text":"[One bullet per second]","color":"gray","italic":false}}]]
+""")
 
-item replace entity @s[team={ns}.laser_game.blue,tag=!global.ignore,nbt=!{{equipment:{{chest:{{components:{{"minecraft:dyed_color":262399}}}}}}}}] armor.chest with leather_chestplate[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color=262399]
-item replace entity @s[team={ns}.laser_game.red,tag=!global.ignore,nbt=!{{equipment:{{chest:{{components:{{"minecraft:dyed_color":16711680}}}}}}}}] armor.chest with leather_chestplate[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color=16711680]
-item replace entity @s[team={ns}.laser_game.blue,tag=!global.ignore,nbt=!{{equipment:{{head:{{components:{{"minecraft:dyed_color":262399}}}}}}}}] armor.head with leather_helmet[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color=262399]
-item replace entity @s[team={ns}.laser_game.red,tag=!global.ignore,nbt=!{{equipment:{{head:{{components:{{"minecraft:dyed_color":16711680}}}}}}}}] armor.head with leather_helmet[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color=16711680]
-
-item replace entity @s[team={ns}.laser_game.blue,tag=global.ignore,nbt=!{{equipment:{{chest:{{components:{{"minecraft:dyed_color":65617}}}}}}}}] armor.chest with leather_chestplate[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color=65617]
-item replace entity @s[team={ns}.laser_game.red,tag=global.ignore,nbt=!{{equipment:{{chest:{{components:{{"minecraft:dyed_color":4128768}}}}}}}}] armor.chest with leather_chestplate[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color=4128768]
-item replace entity @s[team={ns}.laser_game.blue,tag=global.ignore,nbt=!{{equipment:{{head:{{components:{{"minecraft:dyed_color":65617}}}}}}}}] armor.head with leather_helmet[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color=65617]
-item replace entity @s[team={ns}.laser_game.red,tag=global.ignore,nbt=!{{equipment:{{head:{{components:{{"minecraft:dyed_color":4128768}}}}}}}}] armor.head with leather_helmet[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color=4128768]
+	# /give_items: the armour of the team, darker while the player is dead
+	for team, tag, color in (
+		("blue", "!global.ignore", 262399), ("red", "!global.ignore", 16711680),
+		("blue", "global.ignore", 65617), ("red", "global.ignore", 4128768),
+	):
+		for slot, item in (("armor.chest", "leather_chestplate"), ("armor.head", "leather_helmet")):
+			write_function(f"{path}/give_items", f"""
+execute if entity @s[team={ns}.laser_game.{team},tag={tag}] unless items entity @s {slot} *[dyed_color={color}] run item replace entity @s {slot} with {item}[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},dyed_color={color}]
 """)
 
 	# /joined

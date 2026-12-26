@@ -63,6 +63,8 @@ def write_predicates() -> None:
 	predicates["presses_a_key"] = set_json_encoder(Predicate({
 		"type": "minecraft:any_of", "terms": [entity_properties({"minecraft:type_specific/player": {"input": {key: True}}}) for key in KEYS],
 	}))
+	predicates["has_full_food"] = set_json_encoder(Predicate(entity_properties({"minecraft:type_specific/player": {"food": {"level": 20}}})))
+	predicates["has_visible_absorption"] = set_json_encoder(Predicate(entity_properties({"effects": {"minecraft:absorption": {"visible": True}}})))
 	predicates["has_vehicle"] = set_json_encoder(Predicate(entity_properties({"vehicle": {}})))
 	predicates["has_vehicle_with_tag"] = set_json_encoder(Predicate(entity_properties({"vehicle": {"nbt": f"{{Tags:[\"{ns}.temp\"]}}"}})))
 	predicates["has_passenger"] = set_json_encoder(Predicate(entity_properties({"passenger": {}})))

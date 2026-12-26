@@ -133,19 +133,15 @@ execute as @a[tag=!detached] at @s run playsound entity.player.levelup ambient @
 tag @s add {ns}.checked
 
 # If the player nearby (the one who throw the sheep) has the "Armored Sheep" kit
-scoreboard players set #armored_level {ns}.data 0
-execute as @p[tag=!detached] if score @s {ns}.sheepwars.chosen_kit matches 7 unless score @s {ns}.sheepwars.kit_armored_sheep matches 1.. run scoreboard players set #armored_level {ns}.data 1
-execute as @p[tag=!detached] if score @s {ns}.sheepwars.chosen_kit matches 7 if score @s {ns}.sheepwars.kit_armored_sheep matches 2 run scoreboard players set #armored_level {ns}.data 2
-execute as @p[tag=!detached] if score @s {ns}.sheepwars.chosen_kit matches 7 if score @s {ns}.sheepwars.kit_armored_sheep matches 3 run scoreboard players set #armored_level {ns}.data 3
-execute as @p[tag=!detached] if score @s {ns}.sheepwars.chosen_kit matches 7 if score @s {ns}.sheepwars.kit_armored_sheep matches 4 run scoreboard players set #armored_level {ns}.data 4
-execute as @p[tag=!detached] if score @s {ns}.sheepwars.chosen_kit matches 7 if score @s {ns}.sheepwars.kit_armored_sheep matches 5 run scoreboard players set #armored_level {ns}.data 5
+scoreboard players set #armored_level {ns}.data -1
+execute as @p[tag=!detached] if score @s {ns}.sheepwars.chosen_kit matches 7 run scoreboard players operation #armored_level {ns}.data = @s {ns}.sheepwars.kit_armored_sheep
 
 # Depending on armored_level, set the sheep's health
-execute if score #armored_level {ns}.data matches 1 run attribute @s max_health base set 9.6
-execute if score #armored_level {ns}.data matches 2 run attribute @s max_health base set 11.2
-execute if score #armored_level {ns}.data matches 3 run attribute @s max_health base set 12.8
-execute if score #armored_level {ns}.data matches 4 run attribute @s max_health base set 14.4
-execute if score #armored_level {ns}.data matches 5 run attribute @s max_health base set 16
+execute if score #armored_level {ns}.data matches 0 run attribute @s max_health base set 9.6
+execute if score #armored_level {ns}.data matches 1 run attribute @s max_health base set 11.2
+execute if score #armored_level {ns}.data matches 2 run attribute @s max_health base set 12.8
+execute if score #armored_level {ns}.data matches 3 run attribute @s max_health base set 14.4
+execute if score #armored_level {ns}.data matches 4 run attribute @s max_health base set 16
 data modify entity @s Health set value 16.0f
 """)
 
@@ -165,14 +161,10 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 
 	# /random_give
 	write_function(f"{path}/random_give", f"""
-# If player has More Sheep kit
+# More Sheep kit: a chance out of five to give two sheeps, and one more for each upgrade
 scoreboard players set #number_of_drops sheepwars.data 1
 execute if score @s {ns}.sheepwars.chosen_kit matches 4 store result score #random {ns}.data run random value 0..4
-execute if score @s {ns}.sheepwars.chosen_kit matches 4 unless score @s {ns}.sheepwars.kit_more_sheep matches 1.. if score #random {ns}.data matches ..0 run scoreboard players set #number_of_drops sheepwars.data 2
-execute if score @s {ns}.sheepwars.chosen_kit matches 4 if score @s {ns}.sheepwars.kit_more_sheep matches 2 if score #random {ns}.data matches ..1 run scoreboard players set #number_of_drops sheepwars.data 2
-execute if score @s {ns}.sheepwars.chosen_kit matches 4 if score @s {ns}.sheepwars.kit_more_sheep matches 3 if score #random {ns}.data matches ..2 run scoreboard players set #number_of_drops sheepwars.data 2
-execute if score @s {ns}.sheepwars.chosen_kit matches 4 if score @s {ns}.sheepwars.kit_more_sheep matches 4 if score #random {ns}.data matches ..3 run scoreboard players set #number_of_drops sheepwars.data 2
-execute if score @s {ns}.sheepwars.chosen_kit matches 4 if score @s {ns}.sheepwars.kit_more_sheep matches 5 run scoreboard players set #number_of_drops sheepwars.data 2
+execute if score @s {ns}.sheepwars.chosen_kit matches 4 if score #random {ns}.data <= @s {ns}.sheepwars.kit_more_sheep run scoreboard players set #number_of_drops sheepwars.data 2
 
 # Give sheep + playsound
 execute at @s run function sheepwars:utils/random_give
@@ -190,7 +182,7 @@ execute if score #red_fire_arrows {ns}.data matches 1.. run scoreboard players r
 execute if score #red_explosive_arrows {ns}.data matches 1.. run scoreboard players remove #red_explosive_arrows {ns}.data 1
 
 # Small fixes
-kill @e[type=falling_block,nbt={{BlockState:{{id:"minecraft:fire"}},OnGround:true}}]
+kill @e[type=falling_block,nbt={{BlockState:"minecraft:fire",OnGround:true}}]
 
 # Every minute, decrease the delay between the give of sheeps (minimum 2 seconds between each sheep)
 scoreboard players operation #minute_clock {ns}.data = #sheepwars_seconds {ns}.data
@@ -385,7 +377,7 @@ effect give @a[tag=!detached,predicate={ns}:in_water,nbt=!{{active_effects:[{{id
 
 # Kill items without custom data and give saturation
 kill @e[type=item,distance=0..,nbt=!{{Item:{{components:{{"minecraft:custom_data":{{}}}}}}}}]
-execute if score #sheepwars_seconds {ns}.data matches 1.. as @a[tag=!detached,nbt=!{{foodLevel:20}}] run effect give @s saturation 1 0 true
+execute if score #sheepwars_seconds {ns}.data matches 1.. run effect give @a[tag=!detached,predicate=!{ns}:has_full_food] saturation 1 0 true
 
 # Kill too low entities
 execute as @e[type=!player,type=!lightning_bolt,predicate={ns}:between/100_and_110] run function sheepwars:sheeps/final/disappear

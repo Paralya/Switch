@@ -4,10 +4,12 @@ from beet import BlockTag
 from stewbeet.core import Mem, set_json_encoder
 
 # Paintable surfaces: quartz bricks + every coloured wool / concrete powder / terracotta (no white).
-COLORS: tuple[str, ...] = (
-	"orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
-	"light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black",
-)
+COLORS: dict[str, str] = {
+	"orange": "#ff8000", "magenta": "#ff00ff", "light_blue": "#00ffff", "yellow": "#ffff00", "lime": "#00ff00",
+	"pink": "#ff00ff", "gray": "#808080", "light_gray": "#c0c0c0", "cyan": "#0080ff", "purple": "#8000ff",
+	"blue": "#0000ff", "brown": "#804000", "green": "#008000", "red": "#ff0000", "black": "#000000",
+}
+""" Colour of the paint, and of its name in the action bar. """
 
 
 def write_resources() -> None:

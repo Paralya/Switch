@@ -93,7 +93,7 @@ execute if score #temp {ns}.data matches 0 run effect give @a[tag=!detached,game
 
 # PVP Warning & Remaining time
 function {ns}:modes/_common/compute_mins_secs
-function {translations}/second
+function {ns}:translations/common/basic_actionbar
 """)
 
 	# /start
@@ -154,7 +154,7 @@ scoreboard players add #one_shot_ticks {ns}.data 1
 execute as @e[type=item,tag=!{ns}.checked] run function {path}/no_drop
 
 # Custom Saturation & Mort
-execute as @a[tag=!detached,gamemode=!spectator] unless data entity @s {{foodLevel:20}} run effect give @s saturation 1 0 true
+effect give @a[tag=!detached,gamemode=!spectator,predicate=!{ns}:has_full_food] saturation 1 0 true
 function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
 
 # Kill arrows that are in ground
@@ -199,7 +199,7 @@ execute if score #x {ns}.data < #min {ns}.data run scoreboard players operation 
 	# /respawn/get_marker_distance
 	write_function(f"{path}/respawn/get_marker_distance", f"""
 # Calculate the distance to the closest marker (sum of the absolute values of the coordinates difference)
-scoreboard players operation #min {ns}.data = #positive_max {ns}.data
+scoreboard players set #min {ns}.data 2147483647
 execute store result score #resp_x {ns}.data run data get entity @s Pos[0]
 execute store result score #resp_y {ns}.data run data get entity @s Pos[1]
 execute store result score #resp_z {ns}.data run data get entity @s Pos[2]
@@ -212,7 +212,7 @@ scoreboard players operation @s {ns}.data = #min {ns}.data
 	# /respawn/get_player_distance
 	write_function(f"{path}/respawn/get_player_distance", f"""
 # At every player that is not dead, calculate the minimal distance
-scoreboard players operation #min {ns}.data = #positive_max {ns}.data
+scoreboard players set #min {ns}.data 2147483647
 execute store result score #resp_x {ns}.data run data get entity @s Pos[0]
 execute store result score #resp_y {ns}.data run data get entity @s Pos[1]
 execute store result score #resp_z {ns}.data run data get entity @s Pos[2]
@@ -254,6 +254,7 @@ execute as @e[tag={ns}.respawn] if score @s {ns}.data = #max {ns}.data run tag @
 tp @s @n[tag={ns}.respawn_max]
 execute at @s facing entity @p[distance=0.01..] feet run tp @s ~ ~ ~ ~ ~
 execute as @n[tag={ns}.respawn_max] run function {path}/respawn/kill_marker
+tag @e[tag={ns}.respawn_max] remove {ns}.respawn_max
 
 # Spawn a new marker
 execute summon marker run function {path}/respawn/spawn_marker

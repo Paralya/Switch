@@ -149,7 +149,7 @@ execute store result score #random {ns}.data run random value 0..12
 # si le score est 0, on donne un effet de heal aux visibles
 execute if score #random {ns}.data matches 0 if entity @s[team={ns}.temp.visible] run effect give @a[tag=!detached,team={ns}.temp.visible] instant_health 1 1 true
 execute if score #random {ns}.data matches 0 if entity @s[team={ns}.temp.spectre] run effect give @a[tag=!detached,team={ns}.temp.spectre] regeneration 5 1 true
-execute if score #random {ns}.data matches 0 as @a[tag=!detached] at @s run playsound entity.drink ambient @s
+execute if score #random {ns}.data matches 0 as @a[tag=!detached] at @s run playsound entity.generic.drink ambient @s
 
 # si le score est 1, on donne un effet de speed aux visibles ou spectre
 execute if score #random {ns}.data matches 1 if entity @s[team={ns}.temp.visible] run effect give @a[tag=!detached,team={ns}.temp.visible] speed 12 1 true
@@ -159,7 +159,7 @@ execute if score #random {ns}.data matches 1 as @a[tag=!detached] at @s run play
 # si le score est 2, on donne deux pommes d'or aux visibles ou spectre
 execute if score #random {ns}.data matches 2 if entity @s[team={ns}.temp.visible] run give @a[tag=!detached,team={ns}.temp.visible] golden_apple 1
 execute if score #random {ns}.data matches 2 if entity @s[team={ns}.temp.spectre] run give @a[tag=!detached,team={ns}.temp.spectre] golden_apple 1
-execute if score #random {ns}.data matches 2 as @a[tag=!detached] at @s run playsound entity.eat ambient @s
+execute if score #random {ns}.data matches 2 as @a[tag=!detached] at @s run playsound entity.generic.eat ambient @s
 
 # si le score est 3, on donne un effet d'absorption aux visibles ou spectre
 execute if score #random {ns}.data matches 3 if entity @s[team={ns}.temp.visible] run effect give @a[tag=!detached,team={ns}.temp.visible] absorption 25 1 true
@@ -175,7 +175,7 @@ execute if score #random {ns}.data matches 4 as @a[tag=!detached] at @s run play
 execute if score #random {ns}.data matches 5 if entity @s[team={ns}.temp.visible] run effect give @a[tag=!detached,team={ns}.temp.visible] resistance 33 0 true
 execute if score #random {ns}.data matches 5 if entity @s[team={ns}.temp.spectre] run give @a[tag=!detached,team={ns}.temp.spectre] creeper_spawn_egg 2
 execute if score #random {ns}.data matches 5 if entity @s[team={ns}.temp.spectre] run give @a[tag=!detached,team={ns}.temp.spectre] zombie_villager_spawn_egg 2
-execute if score #random {ns}.data matches 5 as @a[tag=!detached] at @s run playsound entity.drink ambient @s
+execute if score #random {ns}.data matches 5 as @a[tag=!detached] at @s run playsound entity.generic.drink ambient @s
 
 # si le score est 6, on donne un effet d'invisibilité aux visibles ou on summon 3 golems de fer
 execute if score #random {ns}.data matches 6 if entity @s[team={ns}.temp.visible] run effect give @a[tag=!detached,team={ns}.temp.visible] invisibility 25 0 true
@@ -183,7 +183,7 @@ execute if score #random {ns}.data matches 6 if entity @s[team={ns}.temp.spectre
 execute if score #random {ns}.data matches 6 if entity @s[team={ns}.temp.spectre] run summon minecraft:iron_golem ~ ~ ~ {{Tags:["{ns}.new"]}}
 execute if score #random {ns}.data matches 6 if entity @s[team={ns}.temp.spectre] run summon minecraft:iron_golem ~ ~ ~ {{Tags:["{ns}.new"]}}
 execute if score #random {ns}.data matches 6 if entity @s[team={ns}.temp.spectre] as @e[type=iron_golem,tag={ns}.new] run function {ns}:maps/spread_one_player
-execute if score #random {ns}.data matches 6 as @a[tag=!detached] at @s run playsound entity.drink ambient @s
+execute if score #random {ns}.data matches 6 as @a[tag=!detached] at @s run playsound entity.generic.drink ambient @s
 
 # si le score est 7, on téléporte tous les visibles sur l'un des visibles
 execute if score #random {ns}.data matches 7 run teleport @a[tag=!detached,team={ns}.temp.visible,scores={{{ns}.alive=1}}] @r[tag=!detached,team={ns}.temp.visible,scores={{{ns}.alive=1}}]
@@ -368,7 +368,6 @@ execute if score #spectres_game_seconds {ns}.data matches 6 if score #SPECTROR_G
 execute if score #spectres_game_seconds {ns}.data matches 30 as @a[tag=!detached,team={ns}.temp.spectre] at @s run playsound entity.experience_orb.pickup ambient @s
 
 ## Message Si TASKS_GAME
-execute if score #spectres_game_seconds {ns}.data matches 15 if score #TASKS_GAME {ns}.data matches 1 run scoreboard players set @a[scores={{{ns}.temp.tasks=1}}] {ns}.alive 3
 execute if score #spectres_game_seconds {ns}.data matches 15 if score #TASKS_GAME {ns}.data matches 1 as @a[tag=!detached] at @s run playsound block.anvil.use ambient @s
 
 # Vagues d'obsidiennes
@@ -536,7 +535,7 @@ execute as @e[tag={ns}.task_obsidian] at @s unless block ~ ~-1 ~ #minecraft:air 
 execute at @a[tag=!detached,team={ns}.temp.spectre,gamemode=!spectator,predicate=!{ns}:is_sneaking,predicate=!{ns}:in_air,predicate={ns}:is_moving] run particle dolphin ~ ~ ~ 0.2 0 0.2 0 2 normal
 
 # On enlève les particules d'absorption
-execute as @a[tag=!detached,nbt={{active_effects:[{{id:"minecraft:absorption"}}]}}] unless data entity @s active_effects[{{id:"minecraft:absorption"}}].show_particles run function {ns}:modes/spectres_game/absorption
+execute as @a[tag=!detached,predicate={ns}:has_visible_absorption] run function {ns}:modes/spectres_game/absorption
 
 # Particules sur tous les spectres, pour les spectres
 execute at @a[tag=!detached,gamemode=!spectator,team={ns}.temp.spectre] run particle dust{{color:[1.0,1.0,0.5],scale:1.0}} ~ ~2.1 ~ 0.2 0 0.2 0 1 force @a[tag=!detached,team={ns}.temp.spectre]

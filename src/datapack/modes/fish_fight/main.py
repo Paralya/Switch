@@ -30,7 +30,7 @@ execute store result score #random {ns}.data run random value 0..12
 execute if score #random {ns}.data matches 0 if score #TEAM_FISH {ns}.data matches 0 run effect give @s slow_falling 25 1 true
 execute if score #random {ns}.data matches 0 if score #TEAM_FISH {ns}.data matches 1 if entity @s[team={ns}.temp.red] run effect give @a[team={ns}.temp.red] slow_falling 25 1 true
 execute if score #random {ns}.data matches 0 if score #TEAM_FISH {ns}.data matches 1 if entity @s[team={ns}.temp.blue] run effect give @a[team={ns}.temp.blue] slow_falling 25 1 true
-execute if score #random {ns}.data matches 0 as @a[tag=!detached] at @s run playsound entity.drink ambient @s
+execute if score #random {ns}.data matches 0 as @a[tag=!detached] at @s run playsound entity.generic.drink ambient @s
 execute if score #random {ns}.data matches 0 run effect give @s regeneration 8 1 true
 execute if score #random {ns}.data matches 0 run effect give @s speed 10 0 true
 
@@ -39,7 +39,7 @@ execute if score #random {ns}.data matches 0 run effect give @s speed 10 0 true
 execute if score #random {ns}.data matches 1 if score #TEAM_FISH {ns}.data matches 0 run effect give @s speed 10 1 true
 execute if score #random {ns}.data matches 1 if score #TEAM_FISH {ns}.data matches 1 if entity @s[team={ns}.temp.red] run effect give @a[team={ns}.temp.red] speed 10 1 true
 execute if score #random {ns}.data matches 1 if score #TEAM_FISH {ns}.data matches 1 if entity @s[team={ns}.temp.blue] run effect give @a[team={ns}.temp.blue] speed 10 1 true
-execute if score #random {ns}.data matches 1 as @a[tag=!detached] at @s run playsound entity.drink ambient @s
+execute if score #random {ns}.data matches 1 as @a[tag=!detached] at @s run playsound entity.generic.drink ambient @s
 execute if score #random {ns}.data matches 1 run effect give @s regeneration 8 1 true
 execute if score #random {ns}.data matches 1 run effect give @s speed 10 0 true
 
@@ -68,7 +68,7 @@ execute if score #random {ns}.data matches 4 run effect give @s speed 10 0 true
 
 # si le score est 5, on donne un effet de force au détenteur du score axolotl killed
 execute if score #random {ns}.data matches 5 run effect give @s strength 20 0 true
-execute if score #random {ns}.data matches 5 as @a[tag=!detached] at @s run playsound entity.drink ambient @s
+execute if score #random {ns}.data matches 5 as @a[tag=!detached] at @s run playsound entity.generic.drink ambient @s
 execute if score #random {ns}.data matches 5 run effect give @s regeneration 8 1 true
 execute if score #random {ns}.data matches 5 run effect give @s speed 10 0 true
 
@@ -138,7 +138,7 @@ execute if score #random {ns}.data matches 11 run effect give @s speed 10 0 true
 execute if score #random {ns}.data matches 12 if score #TEAM_FISH {ns}.data matches 0 run effect give @s jump_boost 8 1 true
 execute if score #random {ns}.data matches 12 if score #TEAM_FISH {ns}.data matches 1 if entity @s[team={ns}.temp.red] run effect give @a[team={ns}.temp.red] jump_boost 8 1 true
 execute if score #random {ns}.data matches 12 if score #TEAM_FISH {ns}.data matches 1 if entity @s[team={ns}.temp.blue] run effect give @a[team={ns}.temp.blue] jump_boost 8 1 true
-execute if score #random {ns}.data matches 12 as @a[tag=!detached] at @s run playsound entity.drink ambient @s
+execute if score #random {ns}.data matches 12 as @a[tag=!detached] at @s run playsound entity.generic.drink ambient @s
 function {ns}:modes/fish_fight/translations/axobonus
 execute if score #random {ns}.data matches 12 run effect give @s regeneration 8 1 true
 execute if score #random {ns}.data matches 12 run effect give @s speed 10 0 true
@@ -415,7 +415,7 @@ scoreboard players add #fish_fight_ticks {ns}.data 1
 execute as @e[type=item,tag=!{ns}.checked] run function {ns}:modes/fish_fight/no_drop
 
 # Custom Saturation
-execute as @a[tag=!detached,gamemode=!spectator] unless data entity @s {{foodLevel:20}} run effect give @s saturation 1 0 true
+effect give @a[tag=!detached,gamemode=!spectator,predicate=!{ns}:has_full_food] saturation 1 0 true
 
 # Détection si un joueur/axolotl est en mer
 execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @a[tag=!detached,gamemode=survival,scores={{{ns}.alive=1..,{ns}.temp.cooldown=1..}}] at @s if entity @s[y=20,dy=105] run function {ns}:modes/fish_fight/tp_airdox

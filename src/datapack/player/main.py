@@ -1,5 +1,4 @@
 
-# ruff: noqa: W291
 # Imports
 from stewbeet import Mem, write_function
 
@@ -19,6 +18,19 @@ from .trigger_succes import write_trigger_succes
 from .triggers import write_triggers
 from .tutorial import write_tutorial
 from .username_change import write_username_change
+
+# Constants
+EASTER_EGGS: dict[str, str] = {
+	"cc_001001": "Coucou, tu veux voir ma 01001100 ?",
+	"pi": "3.141592653589793238462643383279...",
+	"ping": "Ping",
+	"pong": "Pong",
+	"42": "42",
+	"ayjaraQ": "ayjaraQ",
+	"luxium": "Luxium",
+	"friends_cube": "Friends Cube",
+}
+""" Egg hidden in the lobby -> what it answers. """
 
 
 def main() -> None:
@@ -40,69 +52,21 @@ execute if score #ceremony_active {ns}.data matches 1 run return fail
 function {ns}:player/translations/detached_action_bar
 """)
 
-	# /easter_egg
+	egg_answers: str = "\n".join(
+		f"""execute if data storage {ns}:temp {{easter_egg:"{ns}.easter_egg.{egg}"}} run tellraw @s {{"text":"{answer}","color":"gold"}}"""
+		for egg, answer in EASTER_EGGS.items()
+	)
+
+	# /easter_egg The signs of the lobby call it with the tag of their egg
 	write_function(f"{path}/easter_egg", f"""
-# Tak
+$execute store success score #new_egg {ns}.data run tag @s add $(tag)
+execute if score #new_egg {ns}.data matches 1 run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
 
-# Liste des easter eggs : 
-# - $(tag) ; Texte qui s'affiche ; Panneau
-# - {ns}.easter_egg.cc_001001 ; Coucou, tu veux voir ma 01001100 ; same (16 74 83)
-# - {ns}.easter_egg.pi ; 3.141895 ; plus de décimales (24 69 8)
-# - {ns}.easter_egg.ping ; Ping ; Pong (-82 70 8)
-# - {ns}.easter_egg.pong ; Pong ; Ping (47 70 8)
-# - {ns}.easter_egg.42 ; 42 ; La réponse à la vie (-51 73 10)
-# - {ns}.easter_egg.ayjaraQ ; ayjaraQ ; A long time ago (25 76 52)
-# - {ns}.easter_egg.luxium ; Luxium ; in a galaxy far (2 68 140)
-# - {ns}.easter_egg.friends_cube ; Friends Cube ; far away (-36 68 -7)
+$data modify storage {ns}:temp easter_egg set value "$(tag)"
+{egg_answers}
 
-
-$tag @s add $(tag).temp
-
-
-# Si la personne a déjà cliqué sur un easter egg, on lui affiche un message
-execute if entity @s[tag={ns}.easter_egg.cc_001001.temp,tag={ns}.easter_egg.cc_001001] run tellraw @s ["",{{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}]
-execute if entity @s[tag={ns}.easter_egg.pi.temp,tag={ns}.easter_egg.pi] run tellraw @s ["",{{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}]
-execute if entity @s[tag={ns}.easter_egg.ping.temp,tag={ns}.easter_egg.ping] run tellraw @s ["",{{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}]
-execute if entity @s[tag={ns}.easter_egg.pong.temp,tag={ns}.easter_egg.pong] run tellraw @s ["",{{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}]
-execute if entity @s[tag={ns}.easter_egg.42.temp,tag={ns}.easter_egg.42] run tellraw @s ["",{{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}]
-execute if entity @s[tag={ns}.easter_egg.ayjaraQ.temp,tag={ns}.easter_egg.ayjaraQ] run tellraw @s ["",{{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}]
-execute if entity @s[tag={ns}.easter_egg.luxium.temp,tag={ns}.easter_egg.luxium] run tellraw @s ["",{{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}]
-execute if entity @s[tag={ns}.easter_egg.friends_cube.temp,tag={ns}.easter_egg.friends_cube] run tellraw @s ["",{{"text":"Tu as déjà trouvé cet easter egg !","color":"red"}}]
-
-
-
-# Si la personne clique sur un easter egg, on lui affiche un message
-execute if entity @s[tag={ns}.easter_egg.cc_001001.temp] run tellraw @s ["",{{"text":"Coucou, tu veux voir ma 01001100 ?","color":"gold"}}]
-execute if entity @s[tag={ns}.easter_egg.pi.temp] run tellraw @s ["",{{"text":"3.141592653589793238462643383279...","color":"gold"}}]
-execute if entity @s[tag={ns}.easter_egg.ping.temp] run tellraw @s ["",{{"text":"Ping","color":"gold"}}]
-execute if entity @s[tag={ns}.easter_egg.pong.temp] run tellraw @s ["",{{"text":"Pong","color":"gold"}}]
-execute if entity @s[tag={ns}.easter_egg.42.temp] run tellraw @s ["",{{"text":"42","color":"gold"}}]
-execute if entity @s[tag={ns}.easter_egg.ayjaraQ.temp] run tellraw @s ["",{{"text":"ayjaraQ","color":"gold"}}]
-execute if entity @s[tag={ns}.easter_egg.luxium.temp] run tellraw @s ["",{{"text":"Luxium","color":"gold"}}]
-execute if entity @s[tag={ns}.easter_egg.friends_cube.temp] run tellraw @s ["",{{"text":"Friends Cube","color":"gold"}}]
-
-
-
-# Si la personne clique pour la première fois sur un easter egg, on lui ajoute un point
-execute unless entity @s[tag={ns}.easter_egg.cc_001001] if entity @s[tag={ns}.easter_egg.cc_001001.temp] run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
-execute unless entity @s[tag={ns}.easter_egg.pi] if entity @s[tag={ns}.easter_egg.pi.temp] run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
-execute unless entity @s[tag={ns}.easter_egg.ping] if entity @s[tag={ns}.easter_egg.ping.temp] run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
-execute unless entity @s[tag={ns}.easter_egg.pong] if entity @s[tag={ns}.easter_egg.pong.temp] run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
-execute unless entity @s[tag={ns}.easter_egg.42] if entity @s[tag={ns}.easter_egg.42.temp] run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
-execute unless entity @s[tag={ns}.easter_egg.ayjaraQ] if entity @s[tag={ns}.easter_egg.ayjaraQ.temp] run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
-execute unless entity @s[tag={ns}.easter_egg.luxium] if entity @s[tag={ns}.easter_egg.luxium.temp] run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
-execute unless entity @s[tag={ns}.easter_egg.friends_cube] if entity @s[tag={ns}.easter_egg.friends_cube.temp] run scoreboard players add @s {ns}.lobby_easter_egg_counter 1
-
-
-
-tellraw @s[scores={{{ns}.lobby_easter_egg_counter=1}}] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Tu as trouvé un easter egg sur 8 !","color":"green"}}]
-tellraw @s[scores={{{ns}.lobby_easter_egg_counter=2..}}] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Tu as trouvé ","color":"green"}},{{"score":{{"name":"@s","objective":"{ns}.lobby_easter_egg_counter"}},"color":"gold"}},{{"text":" easter eggs sur 8 !","color":"green"}}]
-
-# Grant advancement if all easter eggs are found
+function {ns}:player/translations/easter_egg
 execute if score @s {ns}.lobby_easter_egg_counter matches 8 run advancement grant @s only {ns}:visible/83
-
-$tag @s remove $(tag).temp
-$tag @s add $(tag)
 """)
 
 	# /easter_egg_give

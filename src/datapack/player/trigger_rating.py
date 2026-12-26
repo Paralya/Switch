@@ -119,15 +119,7 @@ scoreboard players operation #points {ns}.data -= #previous {ns}.data
 $scoreboard players add #points {ns}.data $(digits)
 $execute store result storage {ns}:ratings all[{{index:$(index)}}].points int 1 run scoreboard players get #points {ns}.data
 
-# Calculate int and digits rating
-$execute store result score #count {ns}.data run data get storage {ns}:ratings all[{{index:$(index)}}].players
-scoreboard players operation #points {ns}.data *= #1000 {ns}.data
-scoreboard players operation #digits {ns}.data = #points {ns}.data
-scoreboard players operation #points {ns}.data /= #count {ns}.data
-scoreboard players operation #points {ns}.data /= #1000 {ns}.data
-scoreboard players operation #digits {ns}.data %= #count {ns}.data
-$execute store result storage {ns}:ratings all[{{index:$(index)}}].int int 1 run scoreboard players get #points {ns}.data
-$execute store result storage {ns}:ratings all[{{index:$(index)}}].digits int 1 run scoreboard players get #digits {ns}.data
+$function {ns}:player/trigger/rating/average {{index:$(index)}}
 
 # Verbose
 $scoreboard players set #temp {ns}.data $(digits)
@@ -135,6 +127,20 @@ function {ns}:player/translations/trigger_rating_note with storage {ns}:temp inp
 
 # Sort all the ratings
 function {ns}:player/trigger/rating/sort
+""")
+
+	# /trigger/rating/average (macro: index), the integer part and the two decimals of points / number of ratings
+	write_function(f"{path}/trigger/rating/average", f"""
+$execute store result score #count {ns}.data run data get storage {ns}:ratings all[{{index:$(index)}}].players
+execute if score #count {ns}.data matches 0 run return 0
+$execute store result score #points {ns}.data run data get storage {ns}:ratings all[{{index:$(index)}}].points
+scoreboard players operation #points {ns}.data *= #100 {ns}.data
+scoreboard players operation #points {ns}.data /= #count {ns}.data
+scoreboard players operation #digits {ns}.data = #points {ns}.data
+scoreboard players operation #digits {ns}.data %= #100 {ns}.data
+scoreboard players operation #points {ns}.data /= #100 {ns}.data
+$execute store result storage {ns}:ratings all[{{index:$(index)}}].int int 1 run scoreboard players get #points {ns}.data
+$execute store result storage {ns}:ratings all[{{index:$(index)}}].digits int 1 run scoreboard players get #digits {ns}.data
 """)
 
 	# /trigger/rating/print

@@ -129,10 +129,10 @@ def visible_advancements() -> None:
 
 # Difficulty/category parent nodes shown under the root: name -> (icon, title, description)
 CATEGORY_PARENTS: dict[str, tuple[str, str, str]] = {
-	"easy": ("minecraft:lime_dye", "Easy", "25 Saphirs par succès"),
-	"medium": ("minecraft:yellow_dye", "Medium", "50 Saphirs par succès"),
-	"hard": ("minecraft:red_dye", "Hard", "100 Saphirs par succès"),
-	"jumps": ("minecraft:slime_block", "Jumps", "Catégorie des jumps"),
+	"easy": ("minecraft:lime_dye", "Easy", "25 Sapphires per advancement"),
+	"medium": ("minecraft:yellow_dye", "Medium", "50 Sapphires per advancement"),
+	"hard": ("minecraft:red_dye", "Hard", "100 Sapphires per advancement"),
+	"jumps": ("minecraft:slime_block", "Jumps", "The jumps of the lobby"),
 }
 
 

@@ -119,6 +119,7 @@ tellraw @s[scores={{{ns}.lang=1,{ns}.alive=1..,{ns}.temp.role=4}}] ["\n",{{"nbt"
 	# /detect_end
 	write_function(f"{path}/detect_end", rf"""
 # French
+execute if score #game_state {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, aucun des camps n'est sorti vainqueur car il n'y a plus aucun joueur en vie !"}}]
 execute if score #game_state {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, victoire des "}},{{"text":"innocents","color":"green"}},{{"text":" ! GG à "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.role=..4}}]"}}]
 execute if score #game_state {ns}.data matches 2 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, victoire des "}},{{"text":"traitres","color":"red"}},{{"text":" ! GG à "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.role=5}}]"}}]
 execute if score #game_state {ns}.data matches 4 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, victoire du "}},{{"text":"gros traitre","color":"dark_red"}},{{"text":" ! GG "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.role=6}}]"}}]
@@ -129,6 +130,7 @@ execute if score #traitors_game_seconds {ns}.data matches 1200 if score #game_st
 execute if score #traitors_game_seconds {ns}.data matches 1200 if score #game_state {ns}.data matches 7 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin de partie, temps écoulé ! Aucun des camps n'est sorti vainqueur au bout de 20 minutes !"}}]
 
 # English
+execute if score #game_state {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, neither side has won because there are no players left alive!"}}]
 execute if score #game_state {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, victory for "}},{{"text":"innocents","color":"green"}},{{"text":"! GG to "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.role=..4}}]"}}]
 execute if score #game_state {ns}.data matches 2 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, victory for "}},{{"text":"traitors","color":"red"}},{{"text":"! GG to "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.role=5}}]"}}]
 execute if score #game_state {ns}.data matches 4 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, victory for "}},{{"text":"big traitor","color":"dark_red"}},{{"text":" ! GG "}},{{"selector":"@a[scores={{{ns}.alive=1..,{ns}.temp.role=6}}]"}}]
