@@ -9,6 +9,9 @@
 #			switch:competitive/end_wait
 #
 
+# An operator who attaches everybody leaves a new player in the welcome
+execute unless score @s switch.lang matches 0.. run return fail
+
 execute if score #state switch.competitive matches 2.. unless entity @s[team=switch.tutorial] unless score @s switch.competitive.group matches 1.. run return run function switch:competitive/spectate
 execute unless entity @s[team=switch.tutorial] run tag @s remove detached
 execute unless entity @s[team=switch.tutorial] run team leave @s

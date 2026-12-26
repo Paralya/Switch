@@ -5,6 +5,7 @@
 #
 # @within	switch:player/make_join
 #			switch:player/trigger/detach/main
+#			switch:welcome/choice/start
 #			switch:competitive/close [ as @a[tag=...,gamemode=spectator] ]
 #
 

@@ -1,0 +1,10 @@
+
+#> switch:welcome/choice/moment/55
+#
+# @executed	as @a[sort=random] & at @s
+#
+# @within	switch:welcome/choice/moment/54_57
+#
+
+data modify entity @e[type=item_display,tag=switch.welcome.cube,distance=..2,limit=1] item.components."minecraft:custom_model_data".floats[0] set value 55f
+

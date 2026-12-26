@@ -3,6 +3,7 @@
 import stouputils as stp
 from stewbeet.core import Mem, write_function
 
+from ...welcome.definitions import WORLDS
 from .coordinates import convert_tick_to_strings
 from .shared_memory import SharedMemory
 
@@ -65,6 +66,8 @@ def write_last_lines_of_regenerate(name: str, namespace: str, base_condition: st
 {base_condition} {last_tick}.. in minecraft:overworld run forceload remove {x1} {x2} {z1} {z2}
 {base_condition} {last_tick}.. in {ns}:game run forceload remove {x1} {x2} {z1} {z2}
 """.strip())
+	if namespace in (world.map for world in WORLDS):
+		write_function(path, f"{base_condition} {last_tick}.. run function {ns}:welcome/settle/{namespace}")
 
 	# Write the tellraw command
 	encoded_name: str = name.replace('"', r'\"')

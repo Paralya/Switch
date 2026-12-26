@@ -37,6 +37,7 @@ execute if score #rg_ancienne_egypte_2013 switch.data matches 386.. in minecraft
 execute if score #rg_ancienne_egypte_2013 switch.data matches 386.. in switch:game run forceload remove 6057 10000 6076 10113
 execute if score #rg_ancienne_egypte_2013 switch.data matches 386.. in minecraft:overworld run forceload remove 6076 10000 6095 10113
 execute if score #rg_ancienne_egypte_2013 switch.data matches 386.. in switch:game run forceload remove 6076 10000 6095 10113
+execute if score #rg_ancienne_egypte_2013 switch.data matches 386.. run function switch:welcome/settle/ancienne_egypte_2013
 
 execute if score #rg_ancienne_egypte_2013 switch.data matches 386.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Ancienne Egypte 2013","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"19","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
 execute if score #rg_ancienne_egypte_2013 switch.data matches 386.. run function switch:engine/log_message/apply {message:"Map `Ancienne Egypte 2013` just regenerated!"}

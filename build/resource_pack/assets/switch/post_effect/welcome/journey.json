@@ -1,0 +1,95 @@
+{
+	"targets": {
+		"clock": {
+			"width": 1,
+			"height": 1,
+			"persistent": true,
+			"clear_color": 0
+		},
+		"clock_next": {
+			"width": 1,
+			"height": 1
+		},
+		"swap": {},
+		"memory": {
+			"width": 3,
+			"height": 1,
+			"persistent": true,
+			"clear_color": 0
+		},
+		"memory_next": {
+			"width": 3,
+			"height": 1
+		},
+		"lobby": {
+			"persistent": true,
+			"clear_color": 0
+		}
+	},
+	"passes": [
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/welcome_remember",
+			"inputs": [
+				{"sampler_name": "Memory","target": "memory"},
+				{"sampler_name": "In","target": "minecraft:main"},
+				{"sampler_name": "Depth","target": "minecraft:main","use_depth_buffer": true}
+			],
+			"output": "memory_next"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/copy",
+			"inputs": [
+				{"sampler_name": "In","target": "memory_next"}
+			],
+			"output": "memory"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/welcome_keep",
+			"inputs": [
+				{"sampler_name": "Memory","target": "memory_next"},
+				{"sampler_name": "In","target": "minecraft:main"}
+			],
+			"output": "lobby"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/clock",
+			"inputs": [
+				{"sampler_name": "Clock","target": "clock"}
+			],
+			"output": "clock_next"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/copy",
+			"inputs": [
+				{"sampler_name": "In","target": "clock_next"}
+			],
+			"output": "clock"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/welcome_travel",
+			"inputs": [
+				{"sampler_name": "Clock","target": "clock_next"},
+				{"sampler_name": "In","target": "minecraft:main"},
+				{"sampler_name": "Memory","target": "memory_next"},
+				{"sampler_name": "Lobby","target": "lobby"},
+				{"sampler_name": "Cube","location": "switch:welcome/journey","width": 64,"height": 23}
+			],
+			"output": "swap",
+			"uniforms": {}
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/copy",
+			"inputs": [
+				{"sampler_name": "In","target": "swap"}
+			],
+			"output": "minecraft:main"
+		}
+	]
+}

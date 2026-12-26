@@ -10,6 +10,7 @@
 #			switch:utils/reset_players [ as @a[tag=!detached] ]
 #			switch:player/joined
 #			switch:player/trigger/detach/basic_stuff
+#			switch:welcome/arrive
 #
 
 attribute @s armor base reset

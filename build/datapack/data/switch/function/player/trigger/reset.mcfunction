@@ -4,6 +4,7 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:player/tutorial/start
+#			switch:welcome/arrive
 #
 
 function switch:player/trigger/enable
@@ -21,4 +22,7 @@ scoreboard players set @s switch.trigger.rating 0
 scoreboard players set @s switch.trigger.night_vision 0
 scoreboard players set @s switch.trigger.music 0
 scoreboard players set @s switch.trigger.coupdetat 0
+scoreboard players set @s switch.trigger.competitive 0
+scoreboard players set @s switch.trigger.coupdetat_vote 0
+scoreboard players set @s switch.trigger.lang 0
 

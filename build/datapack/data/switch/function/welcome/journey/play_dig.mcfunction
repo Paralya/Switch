@@ -1,0 +1,11 @@
+
+#> switch:welcome/journey/play_dig
+#
+# @executed	as @a[sort=random] & at @s
+#
+# @within	switch:welcome/journey/moment/1128
+#
+
+scoreboard players operation #welcome_play_dig switch.data = #welcome_now switch.data
+function switch:welcome/scenes/dig/start
+

@@ -9,13 +9,11 @@
 # Check if new username
 execute unless score @s switch.reconnect = #score switch.reconnect run function switch:player/username_change/check
 
+# A new player chooses their language, then travels through the maps before the tutorial
+execute unless score @s switch.lang matches 0.. run return run function switch:welcome/player
+
 # Handle player trigger inputs
 function switch:player/trigger/main
-
-# Ask for a lang if not set
-execute unless score @s switch.lang matches 0.. run function switch:player/trigger/lang/tick_undefined
-execute unless score @s switch.lang matches 0.. run tag @s add detached
-execute unless score @s switch.lang matches 0.. run return 1
 
 # Set player id
 execute unless score @s switch.id matches 1.. run function switch:player/set_id

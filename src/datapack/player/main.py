@@ -3,6 +3,7 @@
 from stewbeet import Mem, write_function
 
 from ...resource_pack.lobby_gui import PARTS as OVERLAY_PARTS
+from ...resource_pack.welcome.effects import WAKE_EFFECT
 from ..sounds.kill import write_kill_sound
 from .jump_timer import write_jump_timer_functions
 from .jumps import LOBBY_ITEMS
@@ -93,6 +94,7 @@ execute if entity @s[tag={ns}.prestige.viewer] run return run function {ns}:pres
 function {ns}:engine/launch_game/intro/remove
 function {ns}:engine/role_card/remove
 function {ns}:engine/ambiance/remove
+posteffect remove @s {ns}:{WAKE_EFFECT}
 execute if entity @s[tag={ns}.competitive.viewer] run function {ns}:competitive/ceremony/leave
 execute if entity @s[tag={ns}.competitive.in_shop] run function {ns}:competitive/stalls/leave
 
@@ -213,13 +215,11 @@ tag @s remove {ns}.lobby_setup
 # Check if new username
 execute unless score @s {ns}.reconnect = #score {ns}.reconnect run function {ns}:player/username_change/check
 
+# A new player chooses their language, then travels through the maps before the tutorial
+execute unless score @s {ns}.lang matches 0.. run return run function {ns}:welcome/player
+
 # Handle player trigger inputs
 function {ns}:player/trigger/main
-
-# Ask for a lang if not set
-execute unless score @s {ns}.lang matches 0.. run function {ns}:player/trigger/lang/tick_undefined
-execute unless score @s {ns}.lang matches 0.. run tag @s add detached
-execute unless score @s {ns}.lang matches 0.. run return 1
 
 # Set player id
 execute unless score @s {ns}.id matches 1.. run function {ns}:player/set_id

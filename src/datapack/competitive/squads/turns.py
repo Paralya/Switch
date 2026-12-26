@@ -101,7 +101,7 @@ def write_watch() -> None:
 	playing: str = f"@a[tag=!detached,tag=!{ns}.watcher,predicate={ns}:competitive/same_group"
 	write_function(f"{path}/tick", f"""
 # The flight that opens a game holds everyone
-execute if score #game_ticks {ns}.data matches ..{MAP_TITLE_TICKS + TRAVEL_TICKS + 19} if score #entities cinemalya.data matches 1.. run return 0
+execute if score #game_ticks {ns}.data matches ..{MAP_TITLE_TICKS + TRAVEL_TICKS + 19} if score #entities cinemalya.data matches 1.. in {ns}:game if entity @e[type=item_display,tag=cinemalya.cinematic,distance=0..] run return 0
 execute as @a[tag={ns}.absent] if predicate {ns}:presses_a_key run tag @s remove {ns}.absent
 execute as @a[tag=!detached,tag={ns}.watcher] run function {path}/watch
 """)

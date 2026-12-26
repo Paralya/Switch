@@ -5,6 +5,7 @@
 #
 # @within	switch:second [ as @a[team=switch.tutorial] & at @s ]
 #			switch:player/tutorial/next_dialogue
+#			switch:welcome/awake [ as @a[team=switch.tutorial,scores={switch.tutorial=0}] & at @s ]
 #
 
 ## Objectives:

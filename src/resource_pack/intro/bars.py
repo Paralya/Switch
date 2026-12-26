@@ -42,7 +42,7 @@ void main() {
     fragColor = vec4(texture(InSampler, texCoord).rgb * lit, 1.0);
 }
 """
-""" Apply pass of the three chains. """
+""" Apply pass of every chain with bars. """
 
 
 # Functions
@@ -53,13 +53,15 @@ def write_cinema_bars() -> None:
 		f"{POST_SHADER_HEADER}\n#include <minecraft:globals.glsl>\n#include <{ns}:clock.glsl>\n{BARS_FSH}"
 	)
 
-	for effect, height_from, height_to, (start, end) in (
-		(CLOSE_EFFECT, 0.0, BAR_HEIGHT, (0, COVER_TICKS)),
-		(HOLD_EFFECT, BAR_HEIGHT, BAR_HEIGHT, (0, 1)),
-		(OPEN_EFFECT, BAR_HEIGHT, 0.0, OPEN_TICKS),
-	):
-		timed_post_effect(effect, f"{ns}:post/bars", {"BarsConfig": [
-			post_uniform("From", "float", height_from), post_uniform("To", "float", height_to),
-			post_uniform("Start", "float", float(start)), post_uniform("End", "float", float(end)),
-		]})
+	cinema_bars(CLOSE_EFFECT, (0.0, BAR_HEIGHT), (0, COVER_TICKS))
+	cinema_bars(HOLD_EFFECT, (BAR_HEIGHT, BAR_HEIGHT), (0, 1))
+	cinema_bars(OPEN_EFFECT, (BAR_HEIGHT, 0.0), OPEN_TICKS)
+
+
+def cinema_bars(effect: str, heights: tuple[float, float], ticks: tuple[int, int]) -> None:
+	""" Register a chain whose bars go from a height to another one between two ticks. """
+	timed_post_effect(effect, f"{Mem.ctx.project_id}:post/bars", {"BarsConfig": [
+		post_uniform("From", "float", heights[0]), post_uniform("To", "float", heights[1]),
+		post_uniform("Start", "float", float(ticks[0])), post_uniform("End", "float", float(ticks[1])),
+	]})
 

@@ -22,6 +22,7 @@ from .datapack.shop.main import main as shop
 from .datapack.stats.main import main as stats
 from .datapack.translations.main import main as shared_translations
 from .datapack.utils.main import main as utils
+from .datapack.welcome.main import main as welcome
 from .validation import Validation
 
 
@@ -58,6 +59,7 @@ def beet_default(ctx: Context) -> None:
 	cosmetics()
 	shop()
 	prestige()
+	welcome()
 	competitive()
 
 	# Fail the build on a mode, group or map declaration that would only break in game

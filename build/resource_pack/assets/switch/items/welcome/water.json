@@ -1,0 +1,7 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "switch:item/welcome/water",
+		"tints": [{"type": "minecraft:constant","value": 4159204}]
+	}
+}

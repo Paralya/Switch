@@ -1,9 +1,9 @@
 
 #> switch:cosmetics/hats/wear
 #
-# @executed	as @a[gamemode=!spectator]
+# @executed	as @a[gamemode=!spectator,scores={switch.lang=0..}]
 #
-# @within	switch:cosmetics/hats/second [ as @a[gamemode=!spectator] ]
+# @within	switch:cosmetics/hats/second [ as @a[gamemode=!spectator,scores={switch.lang=0..}] ]
 #
 
 execute unless score @s switch.cosmetics.hat matches 1.. if items entity @s armor.head * run return run item replace entity @s armor.head with air

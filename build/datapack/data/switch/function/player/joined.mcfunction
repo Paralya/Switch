@@ -5,6 +5,7 @@
 #
 # @within	switch:player/tick
 #			switch:prestige/ceremony/viewer/rejoin [ at @s ]
+#			switch:welcome/arrive
 #
 
 execute unless score #squads switch.competitive matches 1 run tag @s remove switch.watcher
@@ -15,6 +16,7 @@ execute if entity @s[tag=switch.prestige.viewer] run return run function switch:
 function switch:engine/launch_game/intro/remove
 function switch:engine/role_card/remove
 function switch:engine/ambiance/remove
+posteffect remove @s switch:welcome/wake
 execute if entity @s[tag=switch.competitive.viewer] run function switch:competitive/ceremony/leave
 execute if entity @s[tag=switch.competitive.in_shop] run function switch:competitive/stalls/leave
 

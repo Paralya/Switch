@@ -57,6 +57,7 @@ execute if score #rg_traitor_original switch.data matches 901.. in minecraft:ove
 execute if score #rg_traitor_original switch.data matches 901.. in switch:game run forceload remove 2147 2000 2166 2155
 execute if score #rg_traitor_original switch.data matches 901.. in minecraft:overworld run forceload remove 2166 2000 2184 2155
 execute if score #rg_traitor_original switch.data matches 901.. in switch:game run forceload remove 2166 2000 2184 2155
+execute if score #rg_traitor_original switch.data matches 901.. run function switch:welcome/settle/traitor_original
 
 execute if score #rg_traitor_original switch.data matches 901.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Traitor Original","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"45","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
 execute if score #rg_traitor_original switch.data matches 901.. run function switch:engine/log_message/apply {message:"Map `Traitor Original` just regenerated!"}

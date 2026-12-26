@@ -1,0 +1,12 @@
+{
+	"criteria": {
+		"left": {"trigger": "minecraft:player_hurt_entity","conditions": {"entity": {"type": "minecraft:entity_properties","entity": "this","predicate": {"entity_tags": {"all_of": ["switch.welcome.hitbox"]}}}}},
+		"right": {"trigger": "minecraft:player_interacted_with_entity","conditions": {"entity": {"type": "minecraft:entity_properties","entity": "this","predicate": {"entity_tags": {"all_of": ["switch.welcome.hitbox"]}}}}}
+	},
+	"requirements": [
+		["left","right"]
+	],
+	"rewards": {
+		"function": "switch:welcome/choice/click"
+	}
+}

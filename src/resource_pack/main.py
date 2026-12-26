@@ -14,6 +14,7 @@ from .shaders import write_shaders
 from .sky.shader import write_sky_shader
 from .sounds import write_sounds
 from .textures import write_textures
+from .welcome.effects import write_welcome_effects
 
 
 def load_resource_pack_json() -> None:
@@ -36,4 +37,5 @@ def load_resource_pack_json() -> None:
 	write_subtitle_font()
 	write_thaw_effects()
 	write_banner_looks()
+	write_welcome_effects(glyphs)
 

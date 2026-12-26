@@ -29,6 +29,7 @@ execute if score #rg_gay_shooter switch.data matches 151.. in minecraft:overworl
 execute if score #rg_gay_shooter switch.data matches 151.. in switch:game run forceload remove 10023 -10000 10047 -9942
 execute if score #rg_gay_shooter switch.data matches 151.. in minecraft:overworld run forceload remove 10047 -10000 10070 -9942
 execute if score #rg_gay_shooter switch.data matches 151.. in switch:game run forceload remove 10047 -10000 10070 -9942
+execute if score #rg_gay_shooter switch.data matches 151.. run function switch:welcome/settle/gay_shooter
 
 execute if score #rg_gay_shooter switch.data matches 151.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Guy Shooter","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"7","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
 execute if score #rg_gay_shooter switch.data matches 151.. run function switch:engine/log_message/apply {message:"Map `Guy Shooter` just regenerated!"}

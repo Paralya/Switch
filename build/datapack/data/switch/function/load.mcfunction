@@ -258,3 +258,17 @@ execute if data storage switch:layout stale[0] run function switch:player/layout
 # Lobby inventories saved by another datapack version get the current jump items
 execute as @a[tag=detached] if items entity @s inventory.* *[custom_data~{"switch":{"jump":true}}] run function switch:player/setup_lobby_jumps
 
+scoreboard objectives add switch.welcome.look dummy
+scoreboard objectives add switch.welcome.side dummy
+
+scoreboard objectives add switch.welcome dummy
+scoreboard objectives add switch.welcome.language dummy
+scoreboard objectives add switch.welcome.sidebar dummy {"text":" ","font":"switch:welcome/nothing"}
+scoreboard objectives setdisplay sidebar.team.aqua switch.welcome.sidebar
+team add switch.welcome
+team modify switch.welcome color aqua
+team modify switch.welcome collisionRule never
+team modify switch.welcome nametagVisibility never
+team modify switch.welcome seeFriendlyInvisibles false
+scoreboard players reset * switch.welcome
+

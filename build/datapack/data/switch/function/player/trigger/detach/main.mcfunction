@@ -4,10 +4,12 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:player/joined
-#			switch:player/trigger/lang/tick_undefined
 #			switch:player/trigger/main
 #			switch:competitive/group/remove_by_host [ as @a[tag=!detached] ]
 #
+
+# An operator who detaches everybody leaves a new player in the welcome
+execute unless score @s switch.lang matches 0.. run return fail
 
 # Finish tutorial
 execute if score @s switch.tutorial matches 6 run function switch:player/tutorial/finish

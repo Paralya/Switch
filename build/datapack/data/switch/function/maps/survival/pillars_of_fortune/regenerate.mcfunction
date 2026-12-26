@@ -37,6 +37,7 @@ execute if score #rg_pillars_of_fortune switch.data matches 456.. in minecraft:o
 execute if score #rg_pillars_of_fortune switch.data matches 456.. in switch:game run forceload remove 10060 -12000 10080 -11900
 execute if score #rg_pillars_of_fortune switch.data matches 456.. in minecraft:overworld run forceload remove 10080 -12000 10100 -11900
 execute if score #rg_pillars_of_fortune switch.data matches 456.. in switch:game run forceload remove 10080 -12000 10100 -11900
+execute if score #rg_pillars_of_fortune switch.data matches 456.. run function switch:welcome/settle/pillars_of_fortune
 
 execute if score #rg_pillars_of_fortune switch.data matches 456.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Icy Ground Circle","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"22","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
 execute if score #rg_pillars_of_fortune switch.data matches 456.. run function switch:engine/log_message/apply {message:"Map `Icy Ground Circle` just regenerated!"}

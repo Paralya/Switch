@@ -4,6 +4,7 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:player/tick
+#			switch:welcome/arrive
 #
 
 scoreboard players add #next_id switch.id 1

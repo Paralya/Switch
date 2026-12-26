@@ -61,7 +61,7 @@ $tellraw @a[scores={{{ns}.lang=0}}] [{{"text":"★ ","color":"gold"}},{{"text":"
 $tellraw @a[scores={{{ns}.lang=1}}] [{{"text":"★ ","color":"gold"}},{{"text":"The community $(en)!","color":"yellow"}},{{"text":"\\nThe first $(frozen) registered players receive ","color":"gray"}},{{"text":"$(reward) Sapphires","color":"aqua"}},{{"text":". ","color":"gray"}},{{"text":"[See the tiers]","color":"light_purple",{see_tiers},"hover_event":{{"action":"show_text","value":"Open the community goals"}}}}]
 
 # The advancement toast plays the challenge sound for those who receive it
-$execute as @a unless score @s {ns}.id matches ..$(frozen) at @s run playsound minecraft:ui.toast.challenge_complete master @s
+$execute as @a[scores={{{ns}.lang=0..}}] unless score @s {ns}.id matches ..$(frozen) at @s run playsound minecraft:ui.toast.challenge_complete master @s
 $execute as @a if score @s {ns}.id matches ..$(frozen) run advancement grant @s only {ns}:community/$(id)
 """)
 

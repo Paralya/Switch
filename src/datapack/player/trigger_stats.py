@@ -24,6 +24,9 @@ scoreboard players set @s {ns}.trigger.rating 0
 scoreboard players set @s {ns}.trigger.night_vision 0
 scoreboard players set @s {ns}.trigger.music 0
 scoreboard players set @s {ns}.trigger.coupdetat 0
+scoreboard players set @s {ns}.trigger.competitive 0
+scoreboard players set @s {ns}.trigger.coupdetat_vote 0
+scoreboard players set @s {ns}.trigger.lang 0
 """)
 
 	# /trigger/stats/display_loop

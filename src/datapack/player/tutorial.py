@@ -97,7 +97,6 @@ function {ns}:player/trigger/reset
 execute in minecraft:overworld run tp @s -500 69.69 -500 0 0
 gamemode adventure @s
 clear @s
-execute at @s run playsound ui.toast.challenge_complete ambient @s
 
 advancement revoke @s only {ns}:a_switch
 advancement revoke @s only {ns}:tutorial

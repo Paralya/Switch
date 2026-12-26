@@ -56,3 +56,5 @@ execute in minecraft:overworld positioned 0 69 0 run function switch:lobby/tick
 ## Profiling
 #execute as Stoupy51 run function switch:devtools/profiling/start
 
+execute if score #welcome_open switch.data matches 1.. run function switch:welcome/tick
+

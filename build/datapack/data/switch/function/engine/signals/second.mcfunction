@@ -8,9 +8,9 @@
 # this signal keeps counting under lag while the cinematic (map title, then travel) only advances
 # per tick, so without this gate a mode's negative "seconds" countdown could arm its end-detection
 # while every player is still riding the cinematic in spectator (game ends on start). Gating on the
-# live entities (capped to the intro window in GAME ticks) releases the very second players land,
-# and never delays the maps that have no intro cinematic (kart_racer_relai, build_battle)
-execute if score #game_ticks switch.data matches ..264 if score #entities cinemalya.data matches 1.. run return 1
+# live cameras of the games' dimension (capped to the intro window in GAME ticks) releases the very
+# second players land, and never delays the maps that have no intro cinematic (kart_racer_relai, build_battle)
+execute if score #game_ticks switch.data matches ..264 if score #entities cinemalya.data matches 1.. in switch:game if entity @e[type=item_display,tag=cinemalya.cinematic,distance=0..] run return 1
 
 # Once the game is over the mode's second no longer runs, see process_end/stage
 execute if score #end_staged switch.data matches 1 run return 1

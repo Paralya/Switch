@@ -37,6 +37,9 @@ execute if score #is_close {ns}.data matches 0 in minecraft:overworld run tp @s 
 
 	# /trigger/detach/main
 	write_function(f"{path}/trigger/detach/main", f"""
+# An operator who detaches everybody leaves a new player in the welcome
+execute unless score @s {ns}.lang matches 0.. run return fail
+
 # Finish tutorial
 execute if score @s {ns}.tutorial matches 6 run function {ns}:player/tutorial/finish
 
@@ -92,7 +95,7 @@ execute if score @s {ns}.trigger.lang matches 11 run scoreboard players set @s {
 execute if score @s {ns}.trigger.lang matches 10 run tellraw @s [{{"text":"Vous avez choisi la langue française !\\nFaites '/lang' pour re-changer la langue","color":"aqua"}}]
 execute if score @s {ns}.trigger.lang matches 11 run tellraw @s [{{"text":"You have chosen the English language!\\nType '/lang' to change the language","color":"aqua"}}]
 
-# Clear the effects and reset the trigger score
+# Reset the trigger score
 scoreboard players set @s {ns}.trigger.lang 0
 """)
 
@@ -102,18 +105,6 @@ tellraw @s "\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\
 tellraw @s [{{"text":"Please choose a language by clicking it:","color":"aqua"}}]
 tellraw @s [{{"text":"\\n[Français]","color":"yellow","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.lang set 10"}},"hover_event":{{"action":"show_text","value":{{"text":"[Cliquez pour choisir Français]","color":"yellow"}}}}}}]
 tellraw @s [{{"text":"\\n[English]","color":"yellow","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.lang set 11"}},"hover_event":{{"action":"show_text","value":{{"text":"[Click to choose English]","color":"yellow"}}}}}}]
-""")
-
-	# /trigger/lang/tick_undefined
-	write_function(f"{path}/trigger/lang/tick_undefined", f"""
-execute if entity @s[tag=!detached] run function {ns}:player/trigger/detach/main
-
-effect give @s blindness 5 255 true
-effect give @s darkness 5 255 true
-effect give @s slowness 5 255 true
-effect give @s night_vision 5 255 true
-
-execute if score #tick {ns}.data matches 5 run function {ns}:player/trigger/lang/tellraw
 """)
 
 	# /trigger/main

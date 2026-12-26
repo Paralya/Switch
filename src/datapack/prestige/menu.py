@@ -89,7 +89,7 @@ tag @s add {ns}.prestige.pending
 execute if score #engine_state {ns}.data matches 0 run return 1
 function {path}/read
 function {texts}/ask
-execute as @a at @s run playsound minecraft:block.beacon.power_select ambient @s ~ ~ ~ 0.7 0.6
+execute as @a[scores={{{ns}.lang=0..}}] at @s run playsound minecraft:block.beacon.power_select ambient @s ~ ~ ~ 0.7 0.6
 function {path}/menu
 """)
 	write_function(f"{path}/cancel", f"""

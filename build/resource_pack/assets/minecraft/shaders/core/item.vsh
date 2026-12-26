@@ -37,6 +37,9 @@ layout(location = 6) out vec2 texCoordGlint;
 layout(location = 7) out vec3 vPos;
 layout(location = 8) out vec4 vNearPos;
 
+// Red and green of the tint of a face that shines by itself, whose blue is the share of its light that depends on no direction
+const vec2 SHINE_TINT = vec2(254., 253.);
+
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
 
@@ -45,6 +48,10 @@ void main() {
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     #endif
     vertexColor = minecraft_mix_light(Light0_Direction, Light1_Direction, Normal, Color);
+    if (all(lessThan(abs(Color.rg * 255. - SHINE_TINT), vec2(.5)))) {
+        vec4 lit = minecraft_mix_light(Light0_Direction, Light1_Direction, Normal, vec4(1.));
+        vertexColor = mix(lit, vec4(1.), Color.b);
+    }
     #ifndef OIT_ALPHA_ONLY
     lightMapColor = sample_lightmap(Sampler2, UV2);
     overlayColor = texelFetch(Sampler1, UV1, 0);

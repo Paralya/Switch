@@ -1,0 +1,7 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "switch:item/welcome/horns_8",
+		"tints": [{"type": "minecraft:constant","value": 16777215}]
+	}
+}

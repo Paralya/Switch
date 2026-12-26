@@ -1,7 +1,9 @@
 
 #> switch:community/announce_in_lobby
 #
-# @within	switch:community/second
+# @executed	in minecraft:overworld
+#
+# @within	switch:community/second [ in minecraft:overworld ]
 #
 
 function switch:community/release_pending

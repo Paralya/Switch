@@ -16,6 +16,9 @@ execute if score @s {ns}.lang matches 0.. run function {ns}:player/translations/
 
 	# /trigger/attach/real_attach
 	write_function(f"{path}/trigger/attach/real_attach", f"""
+# An operator who attaches everybody leaves a new player in the welcome
+execute unless score @s {ns}.lang matches 0.. run return fail
+
 execute if score #state {ns}.competitive matches 2.. unless entity @s[team={ns}.tutorial] unless score @s {ns}.competitive.group matches 1.. run return run function {ns}:competitive/spectate
 execute unless entity @s[team={ns}.tutorial] run tag @s remove detached
 execute unless entity @s[team={ns}.tutorial] run team leave @s

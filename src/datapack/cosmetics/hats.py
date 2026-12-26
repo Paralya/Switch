@@ -60,8 +60,8 @@ def write_hats() -> None:
 	write_function(f"{ns}:cosmetics/hats/second", f"""
 execute if score #engine_state {ns}.data matches 3 if function {ns}:cosmetics/hats/hidden run return run function {ns}:cosmetics/hats/take_off
 
-# A head holding anything but a hat, such as a mode's helmet, keeps it
-execute as @a[gamemode=!spectator] unless items entity @s armor.head *[!custom_data~{{{ns}:{{hat:true}}}}] run function {ns}:cosmetics/hats/wear
+# A head holding anything but a hat, such as a mode's helmet, keeps it. Without a language, a player is still in the welcome, unseen
+execute as @a[gamemode=!spectator,scores={{{ns}.lang=0..}}] unless items entity @s armor.head *[!custom_data~{{{ns}:{{hat:true}}}}] run function {ns}:cosmetics/hats/wear
 """)
 	wear: str = "\n".join(f"execute if score @s {worn} matches {k} run loot replace entity @s armor.head loot {ns}:i/{choice['id']}" for k, choice in enumerate(HATS) if k)
 	write_function(f"{ns}:cosmetics/hats/wear", f"""

@@ -59,8 +59,8 @@ scoreboard players operation #hours {ns}.community /= #3600 {ns}.data
 # Tiers reached before this game started
 execute if score #engine_state {ns}.data matches 3 if score #game_ticks {ns}.data matches {ANNOUNCE_DELAY_TICKS}.. if data storage {ns}:community ready[0] run function {ns}:community/announce_ready
 
-# No game to wait for: the tiers reached are announced to whoever is in the lobby
-execute unless score #engine_state {ns}.data matches 3 if score #players_in_lobby {ns}.data matches 1.. if data storage {ns}:community pending[0] run function {ns}:community/announce_in_lobby
+# No game to wait for: the tiers reached are announced to whoever is in the lobby and reads a language
+execute unless score #engine_state {ns}.data matches 3 if data storage {ns}:community pending[0] in minecraft:overworld if entity @a[x=0,y=69,z=0,distance=..200,scores={{{ns}.lang=0..}}] run function {ns}:community/announce_in_lobby
 """)
 	write_function(f"{ns}:community/release_pending", f"""
 data modify storage {ns}:community ready append from storage {ns}:community pending[]

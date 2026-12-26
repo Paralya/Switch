@@ -1,0 +1,9 @@
+{
+	"providers": [
+		{"type": "space","advances": {"": -4096,"": -4097}},
+		{"type": "bitmap","file": "switch:font/welcome/ink.png","height": 8192,"ascent": -22,"chars": [""]},
+		{"type": "bitmap","file": "switch:font/welcome/band.png","height": 40,"ascent": -23,"chars": ["","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","","",""]},
+		{"type": "bitmap","file": "switch:font/welcome/modes.png","height": 24,"ascent": 23,"chars": ["","","","","","",""]},
+		{"type": "bitmap","file": "switch:font/welcome/rules.png","height": 52,"ascent": 49,"chars": ["","","","","","","","","","","",""]}
+	]
+}
