@@ -189,8 +189,8 @@ execute as @e[tag={ns}.rtb.verify] at @s run particle happy_villager ~ ~ ~ .1 .1
 scoreboard players remove #rtb_calcul_time {ns}.data 1
 execute store result bossbar rtb.all value run scoreboard players get #rtb_calcul_time {ns}.data
 
-# The original block is at -29999997 23 1603
-execute as @e[tag={ns}.rtb.verify_center] at @s run clone ~ ~ ~ ~ ~ ~ -29999997 23 1603
+# The original block is at -29999997 23 1603. "strict", or a carpet or a crop copied without its support pops off
+execute as @e[tag={ns}.rtb.verify_center] at @s run clone ~ ~ ~ ~ ~ ~ -29999997 23 1603 strict
 
 # All island blocks are at -29999997 22 1603
 execute as @e[tag={ns}.rtb.verify_island] at @s run function {ns}:modes/replicate_the_build/utils/verify_a_block
@@ -220,7 +220,7 @@ bossbar set rtb.all max 343
 bossbar set rtb.all value 343
 bossbar set rtb.all color green
 
-scoreboard players set #rtb_wait_explosion {ns}.data 100
+scoreboard players set #rtb_wait_score {ns}.data 100
 """)
 
 	# /round/7
@@ -236,12 +236,12 @@ execute if score #rtb_wait_score {ns}.data matches ..0 run function {ns}:modes/r
 scoreboard players add #rtb_round_state {ns}.data 1
 
 scoreboard players set #min_score {ns}.data 343
-scoreboard players operation #min_score {ns}.data < @a[tag=!detached] {ns}.rtb.points
+scoreboard players operation #min_score {ns}.data < @a[tag=!detached,scores={{{ns}.alive=1..}}] {ns}.rtb.points
 
 execute as @a[scores={{{ns}.alive=1..}}] if score @s {ns}.rtb.points = #min_score {ns}.data run tag @s add {ns}.looser_score
 
 scoreboard players set #max_time {ns}.data 0
-scoreboard players operation #max_time {ns}.data > @a[tag=!detached] {ns}.rtb.time
+scoreboard players operation #max_time {ns}.data > @a[tag=!detached,scores={{{ns}.alive=1..}}] {ns}.rtb.time
 
 execute as @a[scores={{{ns}.alive=1..}}] if score @s {ns}.rtb.time = #max_time {ns}.data run tag @s add {ns}.looser_time
 
@@ -318,6 +318,8 @@ effect give @a[tag=!detached] weakness infinite 2 true
 function {ns}:utils/set_dynamic_time
 
 gamerule minecraft:block_drops false
+# A crop growing during the build would spoil an exact copy
+gamerule minecraft:random_tick_speed 0
 execute in {ns}:game run forceload add -29999997 1603
 
 ## Téléportation des joueurs
@@ -394,7 +396,8 @@ execute if score #random {ns}.data matches 2 run place template {ns}:replicate_t
 execute if score #random {ns}.data matches 3 run place template {ns}:replicate_the_build/chess
 execute if score #random {ns}.data matches 4 run place template {ns}:replicate_the_build/dragon
 execute if score #random {ns}.data matches 5 run place template {ns}:replicate_the_build/enchanting
-execute if score #random {ns}.data matches 6 run place template {ns}:replicate_the_build/farm
+# "strict", or the wheat pops off where the model is shown, too dark for a crop
+execute if score #random {ns}.data matches 6 run place template {ns}:replicate_the_build/farm ~ ~ ~ none none 1 0 strict
 execute if score #random {ns}.data matches 7 run place template {ns}:replicate_the_build/france
 execute if score #random {ns}.data matches 8 run place template {ns}:replicate_the_build/lampadaire
 execute if score #random {ns}.data matches 9 run place template {ns}:replicate_the_build/nether
@@ -503,7 +506,7 @@ tag @a remove {ns}.rtb.temp
 	# /utils/verify_a_block
 	write_function(f"{path}/utils/verify_a_block", f"""
 # -29999997 22 1603
-clone ~ ~ ~ ~ ~ ~ -29999997 22 1603
+clone ~ ~ ~ ~ ~ ~ -29999997 22 1603 strict
 
 scoreboard players operation #search_id {ns}.rtb.id = @s {ns}.rtb.id
 execute if blocks -29999997 22 1603 -29999997 22 1603 -29999997 23 1603 all as @a[scores={{{ns}.alive=1..}}] if score @s {ns}.rtb.id = #search_id {ns}.rtb.id run scoreboard players add @s {ns}.rtb.points 1

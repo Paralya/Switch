@@ -25,6 +25,8 @@ def write_start() -> None:
 	path: str = f"{ns}:competitive/squads/turns"
 	ours: str = f"predicate={ns}:competitive/same_group"
 	write_function(f"{path}/begin", f"""
+# A player who was away when the last game ended still has the tag of a ball that is over
+tag {ATTACHED} remove {ns}.turns_done
 scoreboard players set {ATTACHED} {ns}.competitive.turns 0
 scoreboard players set {ATTACHED} {ns}.competitive.idle 0
 tag {ATTACHED} add {ns}.watcher

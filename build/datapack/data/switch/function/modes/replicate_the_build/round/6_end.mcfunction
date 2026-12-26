@@ -11,5 +11,5 @@ bossbar set rtb.all max 343
 bossbar set rtb.all value 343
 bossbar set rtb.all color green
 
-scoreboard players set #rtb_wait_explosion switch.data 100
+scoreboard players set #rtb_wait_score switch.data 100
 

@@ -7,12 +7,12 @@
 scoreboard players add #rtb_round_state switch.data 1
 
 scoreboard players set #min_score switch.data 343
-scoreboard players operation #min_score switch.data < @a[tag=!detached] switch.rtb.points
+scoreboard players operation #min_score switch.data < @a[tag=!detached,scores={switch.alive=1..}] switch.rtb.points
 
 execute as @a[scores={switch.alive=1..}] if score @s switch.rtb.points = #min_score switch.data run tag @s add switch.looser_score
 
 scoreboard players set #max_time switch.data 0
-scoreboard players operation #max_time switch.data > @a[tag=!detached] switch.rtb.time
+scoreboard players operation #max_time switch.data > @a[tag=!detached,scores={switch.alive=1..}] switch.rtb.time
 
 execute as @a[scores={switch.alive=1..}] if score @s switch.rtb.time = #max_time switch.data run tag @s add switch.looser_time
 

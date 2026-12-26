@@ -15,6 +15,8 @@ effect give @a[tag=!detached] weakness infinite 2 true
 function switch:utils/set_dynamic_time
 
 gamerule minecraft:block_drops false
+# A crop growing during the build would spoil an exact copy
+gamerule minecraft:random_tick_speed 0
 execute in switch:game run forceload add -29999997 1603
 
 ## Téléportation des joueurs

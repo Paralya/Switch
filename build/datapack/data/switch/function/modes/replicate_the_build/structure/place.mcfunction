@@ -14,7 +14,8 @@ execute if score #random switch.data matches 2 run place template switch:replica
 execute if score #random switch.data matches 3 run place template switch:replicate_the_build/chess
 execute if score #random switch.data matches 4 run place template switch:replicate_the_build/dragon
 execute if score #random switch.data matches 5 run place template switch:replicate_the_build/enchanting
-execute if score #random switch.data matches 6 run place template switch:replicate_the_build/farm
+# "strict", or the wheat pops off where the model is shown, too dark for a crop
+execute if score #random switch.data matches 6 run place template switch:replicate_the_build/farm ~ ~ ~ none none 1 0 strict
 execute if score #random switch.data matches 7 run place template switch:replicate_the_build/france
 execute if score #random switch.data matches 8 run place template switch:replicate_the_build/lampadaire
 execute if score #random switch.data matches 9 run place template switch:replicate_the_build/nether

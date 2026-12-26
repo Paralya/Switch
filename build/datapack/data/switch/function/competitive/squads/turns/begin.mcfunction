@@ -7,6 +7,8 @@
 #			switch:competitive/squads/begin/race
 #
 
+# A player who was away when the last game ended still has the tag of a ball that is over
+tag @a[tag=!detached] remove switch.turns_done
 scoreboard players set @a[tag=!detached] switch.competitive.turns 0
 scoreboard players set @a[tag=!detached] switch.competitive.idle 0
 tag @a[tag=!detached] add switch.watcher

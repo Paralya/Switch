@@ -38,6 +38,9 @@ execute if block ~ ~-4 ~ barrier run scoreboard players set #finished {ns}.data 
 tag @s remove {ns}.in_hole
 execute if score #finished {ns}.data matches 1 run scoreboard players operation @s {ns}.alive = #minigolf_seconds {ns}.data
 execute if score #squads {ns}.competitive matches 1 run function {ns}:competitive/squads/turns/finish
+# A group that gave up holds no stroke either, or those who left it the ball would win with theirs
+execute if score #squads {ns}.competitive matches 1 unless score #process_end {ns}.data matches 1.. if score #finished {ns}.data matches 0 run scoreboard players set @a[tag=!detached,predicate={ns}:competitive/same_group] golf_ball.shots 0
+execute if score #squads {ns}.competitive matches 1 unless score #process_end {ns}.data matches 1.. if score #finished {ns}.data matches 0 run scoreboard players set @a[tag=!detached,predicate={ns}:competitive/same_group] {ns}.competitive.shared 0
 execute unless score #test_mode {ns}.data matches 1 unless score #squads {ns}.competitive matches 1 if score #finished {ns}.data matches 1 if score @s golf_ball.shots matches ..5 run advancement grant @s only {ns}:visible/48
 
 # Gave up

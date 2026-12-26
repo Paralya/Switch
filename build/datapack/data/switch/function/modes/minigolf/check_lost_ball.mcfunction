@@ -23,6 +23,9 @@ execute if block ~ ~-4 ~ barrier run scoreboard players set #finished switch.dat
 tag @s remove switch.in_hole
 execute if score #finished switch.data matches 1 run scoreboard players operation @s switch.alive = #minigolf_seconds switch.data
 execute if score #squads switch.competitive matches 1 run function switch:competitive/squads/turns/finish
+# A group that gave up holds no stroke either, or those who left it the ball would win with theirs
+execute if score #squads switch.competitive matches 1 unless score #process_end switch.data matches 1.. if score #finished switch.data matches 0 run scoreboard players set @a[tag=!detached,predicate=switch:competitive/same_group] golf_ball.shots 0
+execute if score #squads switch.competitive matches 1 unless score #process_end switch.data matches 1.. if score #finished switch.data matches 0 run scoreboard players set @a[tag=!detached,predicate=switch:competitive/same_group] switch.competitive.shared 0
 execute unless score #test_mode switch.data matches 1 unless score #squads switch.competitive matches 1 if score #finished switch.data matches 1 if score @s golf_ball.shots matches ..5 run advancement grant @s only switch:visible/48
 
 # Gave up
