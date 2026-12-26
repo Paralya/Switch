@@ -46,6 +46,8 @@ team modify switch.temp.human prefix ["",{"text": "聏","font": "switch:renders"
 team modify switch.temp.zombie prefix ["",{"text": "聐","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 team modify switch.temp.human friendlyFire false
 team modify switch.temp.zombie friendlyFire false
+# Whatever its name says, pushOwnTeam stops teammates from pushing each other
+team modify switch.temp.zombie collisionRule pushOwnTeam
 team modify switch.temp.human nametagVisibility never
 team modify switch.temp.zombie nametagVisibility never
 

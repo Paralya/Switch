@@ -4,6 +4,7 @@ from stewbeet import Mem, write_function
 
 from ....resource_pack.ambiance import ambiance_effect_path
 from ..emit import badge, write_modes_calls, write_time_xp_bar
+from .shop import SHOP
 from .translations import write_translations
 
 
@@ -222,6 +223,8 @@ team modify {ns}.temp.human prefix ["",{badge("human")}," "]
 team modify {ns}.temp.zombie prefix ["",{badge("zombie")}," "]
 team modify {ns}.temp.human friendlyFire false
 team modify {ns}.temp.zombie friendlyFire false
+# Whatever its name says, pushOwnTeam stops teammates from pushing each other
+team modify {ns}.temp.zombie collisionRule pushOwnTeam
 team modify {ns}.temp.human nametagVisibility never
 team modify {ns}.temp.zombie nametagVisibility never
 
@@ -531,17 +534,17 @@ clear @s
 
 
 # Give stuff depending on player's upgrades
-execute if score @s {ns}.infected.zombie_speed matches 0 run attribute @s movement_speed base set 0.115
-execute if score @s {ns}.infected.zombie_speed matches 1 run attribute @s movement_speed base set 0.116
-execute if score @s {ns}.infected.zombie_speed matches 2 run attribute @s movement_speed base set 0.117
-execute if score @s {ns}.infected.zombie_speed matches 3 run attribute @s movement_speed base set 0.118
-execute if score @s {ns}.infected.zombie_speed matches 4 run attribute @s movement_speed base set 0.119
-execute if score @s {ns}.infected.zombie_speed matches 5 run attribute @s movement_speed base set 0.120
-execute if score @s {ns}.infected.zombie_speed matches 6 run attribute @s movement_speed base set 0.121
-execute if score @s {ns}.infected.zombie_speed matches 7 run attribute @s movement_speed base set 0.122
-execute if score @s {ns}.infected.zombie_speed matches 8 run attribute @s movement_speed base set 0.123
-execute if score @s {ns}.infected.zombie_speed matches 9 run attribute @s movement_speed base set 0.124
-execute if score @s {ns}.infected.zombie_speed matches 10 run attribute @s movement_speed base set 0.125
+function {path}/death/zombie_upgrades
+""")
+
+	# /death/zombie_upgrades: a weaker jump boost does not replace a stronger one, hence the clear
+	speed_lines: str = "\n".join(
+		f"execute if score @s {ns}.infected.zombie_speed matches {level} run attribute @s movement_speed base set 0.{115 + level}"
+		for level in range(len(SHOP["zombie_speed"]["upgrades"]) + 1)
+	)
+	write_function(f"{path}/death/zombie_upgrades", f"""
+{speed_lines}
+effect clear @s jump_boost
 execute if score @s {ns}.infected.zombie_jump matches 0 run effect give @s jump_boost infinite 0 true
 execute if score @s {ns}.infected.zombie_jump matches 1 run effect give @s jump_boost infinite 1 true
 """)

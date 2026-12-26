@@ -23,6 +23,12 @@
 #			switch:player/update_stats_storage/main
 #			switch:player/username_change/check
 #			switch:advancements/update_percentages
+#			switch:welcome/scenes/dodge/start
+#			switch:welcome/scenes/dig/start
+#			switch:welcome/scenes/shoot/start
+#			switch:welcome/scenes/betray/start
+#			switch:welcome/scenes/pillars/start
+#			switch:welcome/scenes/survive/start
 #			switch:competitive/name
 #
 

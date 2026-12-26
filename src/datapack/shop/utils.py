@@ -28,6 +28,15 @@ from .shared_memory import (
 	shop_label,
 )
 
+# Constants
+INSTANT_GIVES: dict[str, tuple[str, str]] = {
+	"infected.sword": ("human", "human_give"),
+	"infected.armor": ("human", "human_give"),
+	"infected.zombie_speed": ("zombie", "zombie_upgrades"),
+	"infected.zombie_jump": ("zombie", "zombie_upgrades"),
+}
+""" Upgrades a player of a running game gets right away: the team it is for, and the function that gives it. The zombie strength is read at each hit. """
+
 
 # Functions
 def load_username_change(shop_name: str, shop_dict: JsonDict) -> None:
@@ -101,9 +110,8 @@ def write_upgrade_trade(path: str, shop_name: str, upgrade_id: str, data: JsonDi
 	prices: list[int] = [upgrade["price"] for upgrade in data["upgrades"]]
 	score: str = f"{ns}.{shop_name}.{upgrade_id}"
 
-	# A human in a running infected game gets the new equipment right away
-	human_give: str = f"if score #success {ns}.data matches 1.. if entity @s[team={ns}.temp.human] run function {ns}:modes/infected/death/human_give"
-	refreshes: bool = shop_name == "infected" and upgrade_id in ("sword", "armor")
+	side, give = INSTANT_GIVES.get(f"{shop_name}.{upgrade_id}", ("", ""))
+	refresh: str = f"if score #success {ns}.data matches 1.. if entity @s[team={ns}.temp.{side}] run function {ns}:modes/infected/death/{give}"
 
 	# Buying a level costs its price
 	write_function(path, f"\n# {upgrade_name}")
@@ -113,7 +121,7 @@ def write_upgrade_trade(path: str, shop_name: str, upgrade_id: str, data: JsonDi
 execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run scoreboard players add @s {score} 1
 execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 1.. run function {ns}:sounds/shop/buy
 execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.data matches 0 run function {ns}:sounds/shop/refused
-{f"execute if score @s {ns}.trigger.shop matches {counter} {human_give}" if refreshes else ""}
+{f"execute if score @s {ns}.trigger.shop matches {counter} {refresh}" if give else ""}
 """)
 
 	# Selling a level refunds part of the price paid for it, the last match staying open-ended
@@ -124,7 +132,7 @@ execute if score @s {ns}.trigger.shop matches {counter} if score #success {ns}.d
 	write_function(path, f"""
 execute if score @s {ns}.trigger.shop matches {sell_counter} if score #success {ns}.data matches 1.. run scoreboard players remove @s {score} 1
 execute if score @s {ns}.trigger.shop matches {sell_counter} if score #success {ns}.data matches 1.. run function {ns}:sounds/shop/sell
-{f"execute if score @s {ns}.trigger.shop matches {sell_counter} {human_give}" if refreshes else ""}
+{f"execute if score @s {ns}.trigger.shop matches {sell_counter} {refresh}" if give else ""}
 """)
 
 

@@ -87,7 +87,7 @@ execute if score @s switch.trigger.shop matches 2003 if score @s switch.infected
 execute if score @s switch.trigger.shop matches 2003 if score #success switch.data matches 1.. run scoreboard players add @s switch.infected.zombie_speed 1
 execute if score @s switch.trigger.shop matches 2003 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
 execute if score @s switch.trigger.shop matches 2003 if score #success switch.data matches 0 run function switch:sounds/shop/refused
-
+execute if score @s switch.trigger.shop matches 2003 if score #success switch.data matches 1.. if entity @s[team=switch.temp.zombie] run function switch:modes/infected/death/zombie_upgrades
 
 # Selling Zombie speed
 execute if score @s switch.trigger.shop matches 102003 if score @s switch.infected.zombie_speed matches 1 store success score #success switch.data run function switch:engine/refund_money {amount:40}
@@ -103,7 +103,7 @@ execute if score @s switch.trigger.shop matches 102003 if score @s switch.infect
 
 execute if score @s switch.trigger.shop matches 102003 if score #success switch.data matches 1.. run scoreboard players remove @s switch.infected.zombie_speed 1
 execute if score @s switch.trigger.shop matches 102003 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
-
+execute if score @s switch.trigger.shop matches 102003 if score #success switch.data matches 1.. if entity @s[team=switch.temp.zombie] run function switch:modes/infected/death/zombie_upgrades
 
 # Zombie strength
 execute if score @s switch.trigger.shop matches 2004 if score @s switch.infected.zombie_strength matches 0 if score @s switch.money matches 50.. store success score #success switch.data run function switch:engine/spend_money {amount:50}
@@ -140,14 +140,14 @@ execute if score @s switch.trigger.shop matches 2005 if score @s switch.infected
 execute if score @s switch.trigger.shop matches 2005 if score #success switch.data matches 1.. run scoreboard players add @s switch.infected.zombie_jump 1
 execute if score @s switch.trigger.shop matches 2005 if score #success switch.data matches 1.. run function switch:sounds/shop/buy
 execute if score @s switch.trigger.shop matches 2005 if score #success switch.data matches 0 run function switch:sounds/shop/refused
-
+execute if score @s switch.trigger.shop matches 2005 if score #success switch.data matches 1.. if entity @s[team=switch.temp.zombie] run function switch:modes/infected/death/zombie_upgrades
 
 # Selling Zombie jump height
 execute if score @s switch.trigger.shop matches 102005 if score @s switch.infected.zombie_jump matches 1.. store success score #success switch.data run function switch:engine/refund_money {amount:160}
 
 execute if score @s switch.trigger.shop matches 102005 if score #success switch.data matches 1.. run scoreboard players remove @s switch.infected.zombie_jump 1
 execute if score @s switch.trigger.shop matches 102005 if score #success switch.data matches 1.. run function switch:sounds/shop/sell
-
+execute if score @s switch.trigger.shop matches 102005 if score #success switch.data matches 1.. if entity @s[team=switch.temp.zombie] run function switch:modes/infected/death/zombie_upgrades
 
 # Messages
 execute if score @s switch.trigger.shop matches 2000 run function switch:sounds/shop/page
