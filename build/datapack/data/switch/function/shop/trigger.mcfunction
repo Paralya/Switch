@@ -51,8 +51,8 @@ scoreboard players operation @s switch.prestige.spent += #money_before switch.da
 scoreboard players operation @s switch.prestige.spent -= @s switch.money
 execute if entity @s[tag=switch.prestige.pending] unless score @s switch.prestige.spent matches 5000.. run function switch:prestige/cancel
 
-# Tutorial thing
-execute if score @s switch.tutorial matches 4 if score @s switch.money matches ..99 run scoreboard players set @s switch.tutorial 5
+# Buying anything ends the shop step of the tutorial, however rich the player is
+execute if score @s switch.tutorial matches 4 if score @s switch.money < #money_before switch.data run scoreboard players set @s switch.tutorial 5
 
 # If the player bought something, update the stats
 execute if score #success switch.data matches 1.. run function switch:stats/util_update_player

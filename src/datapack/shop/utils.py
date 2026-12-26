@@ -181,8 +181,8 @@ scoreboard players operation @s {ns}.prestige.spent += #money_before {ns}.data
 scoreboard players operation @s {ns}.prestige.spent -= @s {ns}.money
 execute if entity @s[tag={ns}.prestige.pending] unless score @s {ns}.prestige.spent matches {PRESTIGE_COST}.. run function {ns}:prestige/cancel
 
-# Tutorial thing
-execute if score @s {ns}.tutorial matches 4 if score @s {ns}.money matches ..99 run scoreboard players set @s {ns}.tutorial 5
+# Buying anything ends the shop step of the tutorial, however rich the player is
+execute if score @s {ns}.tutorial matches 4 if score @s {ns}.money < #money_before {ns}.data run scoreboard players set @s {ns}.tutorial 5
 
 # If the player bought something, update the stats
 execute if score #success {ns}.data matches 1.. run function {ns}:stats/util_update_player
