@@ -270,7 +270,7 @@ MODES: tuple[ModeSpec, ...] = (
 		),
 	),
 	ModeSpec(
-		id="castagne", name_fr="Castagne RP",
+		id="castagne", name_fr="Castagne",
 		min_players=2, max_players=UNLIMITED,
 		estimated_time="1-5 mins", inspiration="Domestic Violence", suggested_by="JustNoob", developed_by="Stoupy",
 		description=Localized(
