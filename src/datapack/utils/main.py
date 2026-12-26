@@ -194,33 +194,11 @@ execute store result storage {ns}:temp game_time.ticks int 6000 run random value
 function {ns}:utils/set_game_time with storage {ns}:temp game_time
 """)
 
-	# /set_game_time {ticks}, plus 0 to 2 ticks that pick one of the moment's three sky palettes (resource_pack/sky.py)
+	# /set_game_time {ticks}, plus 0 to 2 ticks that pick one of the moment's three sky palettes (resource_pack/sky)
 	write_function(f"{path}/set_game_time", f"""
 $time of {ns}:game set $(ticks)
 execute store result score #sky_variant {ns}.data run random value 0..2
 execute if score #sky_variant {ns}.data matches 1.. run time of {ns}:game add 1
 execute if score #sky_variant {ns}.data matches 2 run time of {ns}:game add 1
-""")
-
-	# /sqrt
-	write_function(f"{path}/sqrt", f"""
-# Initialize values
-scoreboard players set #output {ns}.data 0
-scoreboard players set #increment {ns}.data 32768
-# Execute recursive function
-function {ns}:utils/sqrt_loop
-""")
-
-	# /sqrt_loop
-	write_function(f"{path}/sqrt_loop", f"""
-# Compute test
-scoreboard players operation #test {ns}.data = #output {ns}.data
-scoreboard players operation #test {ns}.data += #increment {ns}.data
-scoreboard players operation #test {ns}.data *= #test {ns}.data
-# Compare values
-execute if score #test {ns}.data <= #input {ns}.data run scoreboard players operation #output {ns}.data += #increment {ns}.data
-# Execute recursive function
-scoreboard players operation #increment {ns}.data /= #2 {ns}.data
-execute if score #increment {ns}.data matches 1.. run function {ns}:utils/sqrt_loop
 """)
 

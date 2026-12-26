@@ -11,7 +11,7 @@ from .jump_icons import write_jump_icons
 from .lobby_gui import write_lobby_gui
 from .prestige.effects import write_badge_items, write_effects, write_subtitle_font
 from .shaders import write_shaders
-from .sky import write_sky_shader
+from .sky.shader import write_sky_shader
 from .sounds import write_sounds
 from .textures import write_textures
 

@@ -1,5 +1,6 @@
 """ Text of the intro card, drawn with the game's own bitmap font into the texture a chain samples. """
 # Imports
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 from beet import ResourcePack
@@ -95,13 +96,17 @@ def vanilla_glyphs() -> dict[str, Glyph]:
 			continue
 
 		sheet: Image.Image = assets.textures[provider["file"].removesuffix(".png")].image.convert("RGBA").getchannel("A")
-		rows: list[str] = provider["chars"]
-		cell_width, cell_height = sheet.width // len(rows[0]), sheet.height // len(rows)
-		for row, chars in enumerate(rows):
-			for column, char in enumerate(chars):
-				cell: Image.Image = sheet.crop((column * cell_width, row * cell_height, (column + 1) * cell_width, (row + 1) * cell_height))
-				box = cell.getbbox()
-				if box is not None and char not in glyphs:
-					glyphs[char] = Glyph(image=cell.point(lambda alpha: 255 if alpha else 0), ascent=provider["ascent"], advance=box[2] + 1)
+		for char, cell in sheet_cells(sheet, provider["chars"]):
+			box = cell.getbbox()
+			if box is not None and char not in glyphs:
+				glyphs[char] = Glyph(image=cell.point(lambda alpha: 255 if alpha else 0), ascent=provider["ascent"], advance=box[2] + 1)
 	return glyphs
+
+
+def sheet_cells(sheet: Image.Image, rows: list[str]) -> Iterator[tuple[str, Image.Image]]:
+	""" Every character of a font sheet with the cell that draws it, each row of the sheet holding one string of `rows`. """
+	width, height = sheet.width // len(rows[0]), sheet.height // len(rows)
+	for row, chars in enumerate(rows):
+		for column, char in enumerate(chars):
+			yield char, sheet.crop((column * width, row * height, (column + 1) * width, (row + 1) * height))
 

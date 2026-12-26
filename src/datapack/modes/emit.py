@@ -9,7 +9,7 @@ import stouputils as stp
 from beet import Sound, Structure
 from stewbeet import JsonDict, Mem, write_advancement, write_function
 
-from .de_a_coudre.shop import FIREWORK_COLORS, FIREWORK_SHAPES
+from .fireworks import FIREWORK_COLORS, FIREWORK_SHAPES
 
 ROOT: str = stp.get_root_path(__file__)
 

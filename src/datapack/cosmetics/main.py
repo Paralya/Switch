@@ -2,8 +2,8 @@
 # Imports
 from stewbeet import JsonDict, Mem, write_function
 
-from ..modes.de_a_coudre.shop import FIREWORK_COLORS, FIREWORK_SHAPES
 from ..modes.emit import firework_style
+from ..modes.fireworks import FIREWORK_COLORS, FIREWORK_SHAPES
 from .hats import HATS, write_hats
 
 # Constants

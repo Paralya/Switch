@@ -68,12 +68,3 @@ data modify storage {ns}:main copy set from storage {ns}:main groups
 function {ns}:engine/voting_time/get/index_min_players
 """)
 
-	# /voting_time/get/random
-	write_function(f"{path}/voting_time/get/random", f"""
-scoreboard players set #random {ns}.data 0
-execute store result score #random {ns}.data run data get entity @s UUID[0]
-scoreboard players operation #random {ns}.data %= #modulo_rand {ns}.data
-scoreboard players add #random {ns}.data 1
-kill @s
-""")
-

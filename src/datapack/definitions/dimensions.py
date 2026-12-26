@@ -6,7 +6,7 @@ from beet.contrib.worldgen import Dimension, DimensionType, WorldgenBiome
 from beet.library.data_pack import Timeline, WorldClock
 from stewbeet.core import Mem, set_json_encoder
 
-from ...resource_pack.sky import sky_tracks
+from ...resource_pack.sky.moments import sky_tracks
 
 
 def void_generator(dimension_type: str) -> dict[str, Any]:
