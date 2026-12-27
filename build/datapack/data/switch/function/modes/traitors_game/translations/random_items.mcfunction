@@ -1,7 +1,7 @@
 
 #> switch:modes/traitors_game/translations/random_items
 #
-# @executed	as @a[tag=!detached] & at @s
+# @executed	as @a[tag=!detached,sort=random] & at @s
 #
 # @within	switch:modes/traitors_game/random_items
 #

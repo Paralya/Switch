@@ -1,7 +1,7 @@
 
 #> switch:modes/pillars_of_fortune/swap/main
 #
-# @within	switch:modes/pillars_of_fortune/second
+# @within	switch:modes/pillars_of_fortune/swap/start
 #			switch:modes/pillars_of_fortune/swap/main
 #
 

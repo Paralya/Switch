@@ -35,12 +35,13 @@ scoreboard objectives add switch.temp.cooldown dummy
 scoreboard objectives add switch.temp.announced dummy
 scoreboard objectives add switch.temp.sidebar dummy {"text":"Remaining Roles","color":"#FFA600"}
 scoreboard objectives add switch.temp.killed_ninja dummy
+scoreboard objectives add switch.temp.killer dummy
 scoreboard objectives add switch.temp.kills playerKillCount
 scoreboard objectives setdisplay sidebar switch.temp.sidebar
 
 team add switch.temp.inspector {"text":"[Inspector]","color":"#2EFF8B"}
 team modify switch.temp.inspector color green
-team modify switch.temp.inspector prefix ["",{"text": "聙","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+team modify switch.temp.inspector prefix ["",{"text": "聚","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 
 team add switch.temp.sidebar.5 {"text":"[Sidebar 5]"}
 team add switch.temp.sidebar.4 {"text":"[Sidebar 4]"}
@@ -98,6 +99,8 @@ scoreboard players set #has_scenarios switch.data 1
 execute if score #sc_solitaire switch.data matches 0 if score #sc_floupy switch.data matches 0 if score #sc_silencieux switch.data matches 0 run scoreboard players set #has_scenarios switch.data 0
 
 # Choix des rôles
+data modify storage switch:temp article set value {inspector_fr:"l'",ninja_fr:"le ",inspector_en:"the ",ninja_en:"the "}
+execute if score #starting_count switch.data matches 25.. run data modify storage switch:temp article set value {inspector_fr:"un ",ninja_fr:"un ",inspector_en:"an ",ninja_en:"a "}
 scoreboard players set #next_role switch.data 0
 scoreboard players set #next_player_id switch.data 0
 execute as @a[tag=!detached] at @s run function switch:modes/traitors_game/give_items

@@ -1,10 +1,10 @@
 
 #> switch:modes/traitors_game/random_items
 #
-# @executed	as @a[tag=!detached] & at @s
+# @executed	as @a[tag=!detached,sort=random] & at @s
 #
-# @within	switch:modes/traitors_game/give_items
-#			switch:modes/traitors_game/roles/main
+# @within	switch:modes/traitors_game/roles/main
+#			switch:modes/traitors_game/give_items
 #
 
 function switch:modes/traitors_game/translations/random_items

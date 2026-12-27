@@ -24,11 +24,10 @@ effect clear @a[tag=!detached] mining_fatigue
 # Everyone glows for the last 5 minutes, given every second as the random items hold milk
 execute if score #remaining_time switch.data matches ..300 run effect give @a[tag=!detached,gamemode=survival] glowing infinite 0 true
 
-# Swap (grounded) players positions every minute after 3 minutes, and give 16 mangrove planks
+# Swap players positions every minute after 3 minutes, and give 16 pale oak planks
 execute if score #pillars_of_fortune_seconds switch.data matches 180.. run scoreboard players operation #swap switch.data = #pillars_of_fortune_seconds switch.data
 execute if score #pillars_of_fortune_seconds switch.data matches 180.. run scoreboard players operation #swap switch.data %= #60 switch.data
-execute if score #pillars_of_fortune_seconds switch.data matches 180.. if score #swap switch.data matches 55 as @a[tag=!detached,gamemode=survival] at @s unless block ~ ~-0.1 ~ air run tag @s add switch.to_swap
-execute if score #pillars_of_fortune_seconds switch.data matches 180.. if score #swap switch.data matches 55 if entity @a[tag=switch.to_swap] run function switch:modes/pillars_of_fortune/swap/main
+execute if score #pillars_of_fortune_seconds switch.data matches 180.. if score #swap switch.data matches 55 run function switch:modes/pillars_of_fortune/swap/start
 execute if score #pillars_of_fortune_seconds switch.data matches 180.. if score #swap switch.data matches 55 run give @a[tag=!detached,gamemode=survival] pale_oak_planks 16
 
 # Title action bar

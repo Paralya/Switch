@@ -17,6 +17,7 @@ scoreboard objectives remove switch.temp.cooldown
 scoreboard objectives remove switch.temp.announced
 scoreboard objectives remove switch.temp.sidebar
 scoreboard objectives remove switch.temp.killed_ninja
+scoreboard objectives remove switch.temp.killer
 scoreboard objectives remove switch.temp.kills
 
 tag @a remove switch.solitaire

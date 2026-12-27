@@ -36,6 +36,7 @@ execute if score #remaining_time switch.data matches 1.. if score #magic_wool sw
 execute unless score #test_mode switch.data matches 1 run advancement grant @a[tag=!detached,scores={switch.temp.killed_sheep=10..}] only switch:visible/45
 
 # Translations
+execute if score #sheepwars_seconds switch.data matches 0 as @a[tag=!detached] unless score @s switch.sheepwars.chosen_kit matches 1.. run function switch:shop/translations/random_kit
 function switch:modes/_common/compute_mins_secs
 function switch:translations/common/basic_actionbar
 

@@ -192,10 +192,9 @@ execute unless data storage switch:jumps practice.duality run data modify storag
 execute unless data storage switch:jumps graviglitch run data modify storage switch:jumps graviglitch set value []
 execute unless data storage switch:jumps practice.graviglitch run data modify storage switch:jumps practice.graviglitch set value []
 
-# One-time migration: the first version stored best times in ticks (20/s), we now use centiseconds
-# (100/s). Convert every existing entry once (ticks * 5 = centiseconds). The guard score persists.
-execute unless score #jump_timer_cs_migrated switch.data matches 1 run function switch:player/jump_timer/migrate
-scoreboard players set #jump_timer_cs_migrated switch.data 1
+# One-time migration: drop the practice times of the players who have a normal one. The guard score persists.
+execute unless score #jump_timer_practice_migrated switch.data matches 1 run function switch:player/jump_timer/migrate
+scoreboard players set #jump_timer_practice_migrated switch.data 1
 
 # Learned kit layouts: one memory objective per kit, the active kit index, ticks before learning
 scoreboard objectives add switch.layout.0569732a dummy {"text":"modes/_common/layers_starter_kit"}

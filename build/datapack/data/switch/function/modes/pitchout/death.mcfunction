@@ -4,7 +4,7 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:modes/pitchout/joined
-#			switch:modes/pitchout/tick [ as @a[tag=!detached,scores={switch.alive=1..},predicate=switch:in_water,sort=random] ]
+#			switch:modes/pitchout/tick [ as @a[tag=!detached,scores={switch.alive=1..,switch.temp.cooldown=..0},predicate=switch:touches_water,sort=random] ]
 #			string in switch:modes/pitchout/tick
 #
 

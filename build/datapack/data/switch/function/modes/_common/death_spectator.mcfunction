@@ -1,7 +1,7 @@
 
 #> switch:modes/_common/death_spectator
 #
-# @executed	at @s
+# @executed	as @a[tag=!detached,gamemode=!spectator,predicate=switch:touches_water] & at @s
 #
 # @within	switch:modes/bombardement/death
 #			switch:modes/spleef/death

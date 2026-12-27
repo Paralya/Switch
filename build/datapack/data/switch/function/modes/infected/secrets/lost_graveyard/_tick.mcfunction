@@ -4,6 +4,11 @@
 # @within	switch:modes/infected/secrets/tick
 #
 
+# One iron ingot per human, for the flint and steel and never for an armor
+execute as @a[tag=!detached,team=switch.temp.human] if items entity @s container.* iron_ingot run function switch:modes/infected/secrets/lost_graveyard/took_ingot
+execute as @e[type=item,tag=!switch.infected.item] if items entity @s contents iron_ingot run function switch:modes/infected/secrets/lost_graveyard/dropped_ingot
+execute as @e[type=item] if items entity @s contents iron_nugget run kill @s
+
 # Items to pickup
 execute if score #infected_secret switch.data matches 0..1 unless entity @e[type=item,tag=switch.infected.shovel] run summon item 2026 118 10071 {Tags:["switch.infected.shovel","switch.infected.item"],Item:{id:"minecraft:stone_shovel",count:1,components:{"minecraft:can_break":{blocks:["gravel","sand"]},"minecraft:damage":23,"minecraft:item_name":{"text":"Teuse","italic":false,"color":"#FF8FD8"},"minecraft:lore":[{"text":"Infected","italic":true,"color":"#1FA83C"}]}}}
 execute if score #infected_secret switch.data matches 0..1 unless entity @e[type=item,tag=switch.infected.iron_ingot] run summon item 2084 112 10016 {Tags:["switch.infected.iron_ingot","switch.infected.item"],Item:{id:"minecraft:iron_ingot",count:1,components:{"minecraft:item_name":{"text":"Lingot de fer","italic":false,"color":"#FF8FD8"},"minecraft:lore":[{"text":"Infected","italic":true,"color":"#1FA83C"}]}}}

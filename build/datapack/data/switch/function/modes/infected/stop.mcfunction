@@ -14,5 +14,6 @@ scoreboard objectives remove switch.temp.kills
 
 # Secrets objectives
 scoreboard objectives remove switch.temp.secret_kills
+scoreboard objectives remove switch.temp.took_ingot
 scoreboard objectives remove switch.temp.radio_trigger
 

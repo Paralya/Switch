@@ -11,8 +11,8 @@
 #			switch:modes/creeper_apocalypse/second [ as @e[limit=6] ]
 #			switch:modes/creeper_apocalypse/second [ as @e[limit=24] ]
 #			switch:modes/fireblast/place_power_up
-#			switch:modes/fish_fight/tick [ as @a[scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:in_water] ]
-#			switch:modes/fish_fight/tick [ as @e[type=axolotl,predicate=switch:in_water] ]
+#			switch:modes/fish_fight/tick [ as @a[scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water] ]
+#			switch:modes/fish_fight/tick [ as @e[type=axolotl,predicate=switch:touches_water] ]
 #			switch:modes/fish_fight/teams_tp/only_one_winner [ as @a[tag=!detached] ]
 #			switch:modes/fish_fight/teams_tp/tp_give
 #			switch:modes/one_shot/respawn/spawn_marker

@@ -13,7 +13,6 @@ clear @a[tag=switch.temp]
 
 function switch:modes/spectres_game/death/inventory_filter
 function switch:modes/_common/death/global_effects
-execute if entity @a[tag=switch.temp,scores={switch.temp.spectror=1}] run scoreboard players set @s switch.alive 3
 
 function switch:modes/spectres_game/translations/death_for_global
 

@@ -27,11 +27,11 @@ execute if score #widest switch.community matches 1000.. run scoreboard players 
 execute if score #widest switch.community matches 10000.. run scoreboard players set #widest_digits switch.community 5
 execute if score #widest switch.community matches 100000.. run scoreboard players set #widest_digits switch.community 6
 execute if score #widest switch.community matches 1000000.. run scoreboard players set #widest_digits switch.community 7
-execute if score #widest_digits switch.community matches 1 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
-execute if score #widest_digits switch.community matches 2 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
-execute if score #widest_digits switch.community matches 3 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
-execute if score #widest_digits switch.community matches 4 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
-execute if score #widest_digits switch.community matches 5 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
-execute if score #widest_digits switch.community matches 6 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
-execute if score #widest_digits switch.community matches 7 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
+execute if score #widest_digits switch.community matches 1 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
+execute if score #widest_digits switch.community matches 2 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
+execute if score #widest_digits switch.community matches 3 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
+execute if score #widest_digits switch.community matches 4 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
+execute if score #widest_digits switch.community matches 5 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
+execute if score #widest_digits switch.community matches 6 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
+execute if score #widest_digits switch.community matches 7 run data modify storage switch:community title set value {text:"★ Community goals ★\n",color:"gold"}
 

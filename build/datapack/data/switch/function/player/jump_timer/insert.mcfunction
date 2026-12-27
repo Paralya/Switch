@@ -7,16 +7,17 @@
 #			switch:player/jump_timer/admin/set_time with storage switch:temp jt_input
 #
 # @args		time (int)
-#			times (string)
+#			jump (string)
 #			player (string)
+#			times (string)
 #			s (int)
 #			d1 (int)
 #			d2 (int)
-#			jump (string)
 #
 
-# Remove the old entry of the player, then walk the sorted list to find the insertion position
+# Remove the old entries of the player, then walk the sorted list to find the insertion position
 $scoreboard players set #new_time switch.data $(time)
+$data remove storage switch:jumps practice.$(jump)[{name:"$(player)"}]
 $data remove storage switch:jumps $(times)[{name:"$(player)"}]
 $data modify storage switch:temp jt_rest set from storage switch:jumps $(times)
 data modify storage switch:temp jt_new set value []

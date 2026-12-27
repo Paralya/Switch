@@ -53,8 +53,6 @@ team modify switch.temp.blue_king color dark_blue
 team modify switch.temp.red_king prefix ["",{"text": "聕","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 team modify switch.temp.blue_king prefix ["",{"text": "聖","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 function switch:modes/_common/setup_teams_red_blue {team:"temp"}
-team modify switch.temp.red collisionRule never
-team modify switch.temp.blue collisionRule never
 scoreboard players set #next_role switch.data 0
 execute as @a[tag=!detached,sort=random] at @s run function switch:modes/protect_the_king/roles
 function switch:modes/protect_the_king/better_tp

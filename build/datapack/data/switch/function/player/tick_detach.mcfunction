@@ -72,7 +72,7 @@ function switch:player/jump_timer/tick
 ## Jumps completion: requires an active timer for that jump (practice mode players also get the practice run advancement)
 execute if entity @s[x=-8,y=81,z=-22,distance=..2,gamemode=!creative,gamemode=!spectator] if score @s switch.jump_timer_id matches 1 run function switch:player/jump_timer/finish {jump:"green"}
 execute if entity @s[x=22,y=88,z=0,distance=..2,gamemode=!creative,gamemode=!spectator] if score @s switch.jump_timer_id matches 2 run function switch:player/jump_timer/finish {jump:"white"}
-execute if entity @s[x=0,y=82,z=-39,distance=..2,gamemode=!creative,gamemode=!spectator] if score @s switch.jump_timer_id matches 3 run function switch:player/jump_timer/finish {jump:"blue"}
+execute if entity @s[x=0,y=82,z=-39,distance=..1.5,gamemode=!creative,gamemode=!spectator] if score @s switch.jump_timer_id matches 3 run function switch:player/jump_timer/finish {jump:"blue"}
 execute if entity @s[x=63,y=88,z=10,distance=..2,gamemode=!creative,gamemode=!spectator] if score @s switch.jump_timer_id matches 4 run function switch:player/jump_timer/finish {jump:"yellow"}
 execute if entity @s[x=-26,y=91,z=15,distance=..2,gamemode=!creative,gamemode=!spectator] if score @s switch.jump_timer_id matches 5 run function switch:player/jump_timer/finish {jump:"red"}
 execute if entity @s[x=-20,y=75,z=-78,distance=..2,gamemode=!creative,gamemode=!spectator] if score @s switch.jump_timer_id matches 6 run function switch:player/jump_timer/finish {jump:"brown"}
@@ -85,7 +85,7 @@ execute if entity @s[x=-83,y=100,z=71,distance=..2,gamemode=!creative,gamemode=!
 execute if entity @a[gamemode=adventure,x=43,y=86,z=84,dx=0,dy=0,dz=0] if entity @a[gamemode=adventure,x=45,y=86,z=84,dx=0,dy=0,dz=0] if entity @s[gamemode=adventure,x=44,y=86,z=84,distance=..2] if score @s switch.jump_timer_id matches 12 run function switch:player/jump_timer/finish {jump:"duality"}
 advancement grant @s[x=-8,y=81,z=-22,distance=..2,gamemode=!creative,gamemode=!spectator,tag=switch.practice] only switch:visible/jump_practice
 advancement grant @s[x=22,y=88,z=0,distance=..2,gamemode=!creative,gamemode=!spectator,tag=switch.practice] only switch:visible/jump_practice
-advancement grant @s[x=0,y=82,z=-39,distance=..2,gamemode=!creative,gamemode=!spectator,tag=switch.practice] only switch:visible/jump_practice
+advancement grant @s[x=0,y=82,z=-39,distance=..1.5,gamemode=!creative,gamemode=!spectator,tag=switch.practice] only switch:visible/jump_practice
 advancement grant @s[x=63,y=88,z=10,distance=..2,gamemode=!creative,gamemode=!spectator,tag=switch.practice] only switch:visible/jump_practice
 advancement grant @s[x=-26,y=91,z=15,distance=..2,gamemode=!creative,gamemode=!spectator,tag=switch.practice] only switch:visible/jump_practice
 advancement grant @s[x=-20,y=75,z=-78,distance=..2,gamemode=!creative,gamemode=!spectator,tag=switch.practice] only switch:visible/jump_practice

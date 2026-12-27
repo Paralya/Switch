@@ -7,7 +7,7 @@
 #
 
 execute if entity @s[tag=switch.infected.shovel] run function switch:modes/infected/secrets/item_set_owner {item:"stone_shovel"}
-execute if entity @s[tag=switch.infected.iron_ingot] run function switch:modes/infected/secrets/item_set_owner {item:"iron_ingot"}
+execute if entity @s[tag=switch.infected.iron_ingot] run function switch:modes/infected/secrets/lost_graveyard/ingot_set_owner
 
 # Add switch.checked tag
 tag @s add switch.checked

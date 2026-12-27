@@ -3,7 +3,7 @@
 		"icon": {"id": "minecraft:amethyst_shard"},
 		"title": {"text": "Sapphires spent: 5 000","color": "#55FF55"},
 		"description": {"text": "The community spent 5 000 Sapphires.\n+150 Sapphires to every player registered before.","color": "#00E5FF"},
-		"frame": "goal",
+		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": false,
 		"hidden": false

@@ -14,7 +14,7 @@
 #			switch:modes/protect_the_king/detect_end
 #			switch:modes/rush_the_flag/process_end
 #			switch:modes/rush_the_point/process_end
-#			switch:modes/spectres_game/detect_end
+#			switch:modes/spectres_game/recap
 #
 
 # A player who never scored has no value on the objective, which would leave them out of the ranking

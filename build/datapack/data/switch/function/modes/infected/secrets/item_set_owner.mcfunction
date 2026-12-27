@@ -9,7 +9,6 @@
 #			switch:modes/infected/secrets/area_51/item_tick {item:"redstone"}
 #			switch:modes/infected/secrets/area_51/item_tick {item:"glass_bottle"}
 #			switch:modes/infected/secrets/lost_graveyard/item_tick {item:"stone_shovel"}
-#			switch:modes/infected/secrets/lost_graveyard/item_tick {item:"iron_ingot"}
 #			switch:modes/infected/secrets/old_japan_apocalypse/item_tick {item:"diamond_pickaxe"}
 #			switch:modes/infected/secrets/old_japan_apocalypse/item_tick {item:"nether_star"}
 #			switch:modes/infected/secrets/old_japan_apocalypse/item_tick {item:"glass"}

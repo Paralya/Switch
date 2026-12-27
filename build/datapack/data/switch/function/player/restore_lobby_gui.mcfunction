@@ -6,7 +6,7 @@
 # @within	switch:engine/signals/inventory_changed
 #
 
-execute if items entity @s inventory.0 *[item_model="switch:gui/lobby"] if items entity @s inventory.26 *[item_model="switch:gui/lobby_wing"] run return 0
+execute if items entity @s inventory.0 *[item_model="switch:gui/lobby"] if items entity @s inventory.26 *[item_model="switch:gui/lobby_wing"] if items entity @s hotbar.8 *[custom_data~{"switch":{"lobby_hint":true}}] run return 0
 execute unless items entity @s inventory.* *[custom_data~{"switch":{"jump":true}}] run return 0
 
 tag @s add switch.lobby_setup

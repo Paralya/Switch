@@ -1,7 +1,7 @@
 
 #> switch:player/layout/deactivate
 #
-# @executed	at @s
+# @executed	as @a[tag=!detached,gamemode=!spectator,predicate=switch:touches_water] & at @s
 #
 # @within	switch:modes/_common/death_spectator
 #			switch:modes/_common/death_spectator_lives

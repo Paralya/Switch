@@ -1,9 +1,9 @@
 
 #> switch:modes/pitchout/in_water_with_cooldown
 #
-# @executed	as @a[tag=!detached,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:in_water]
+# @executed	as @a[tag=!detached,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water]
 #
-# @within	switch:modes/pitchout/tick [ as @a[tag=!detached,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:in_water] ]
+# @within	switch:modes/pitchout/tick [ as @a[tag=!detached,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water] ]
 #
 
 # Depending on the map, teleport players back to spawn

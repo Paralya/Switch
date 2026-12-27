@@ -6,6 +6,7 @@
 
 team remove switch.temp.visible
 team remove switch.temp.spectre
+team remove switch.temp.spectror
 scoreboard objectives remove switch.temp.cooldown
 function switch:modes/_common/recap/stop
 scoreboard objectives remove switch.temp.spectror

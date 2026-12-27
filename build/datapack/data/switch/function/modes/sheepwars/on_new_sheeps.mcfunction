@@ -11,7 +11,7 @@ tag @s add switch.checked
 
 # If the player nearby (the one who throw the sheep) has the "Armored Sheep" kit
 scoreboard players set #armored_level switch.data -1
-execute as @p[tag=!detached] if score @s switch.sheepwars.chosen_kit matches 7 run scoreboard players operation #armored_level switch.data = @s switch.sheepwars.kit_armored_sheep
+execute as @p[tag=!detached] if score @s switch.sheepwars.kit matches 7 run scoreboard players operation #armored_level switch.data = @s switch.sheepwars.kit_armored_sheep
 
 # Depending on armored_level, set the sheep's health
 execute if score #armored_level switch.data matches 0 run attribute @s max_health base set 9.6

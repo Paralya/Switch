@@ -111,4 +111,10 @@ execute if score @s switch.id <= #frozen_sapphires_spent_5 switch.community run 
 execute if score @s switch.id <= #frozen_sapphires_spent_6 switch.community run advancement grant @s only switch:community/sapphires_spent_6
 execute if score @s switch.id <= #frozen_sapphires_spent_7 switch.community run advancement grant @s only switch:community/sapphires_spent_7
 execute if score @s switch.id <= #frozen_sapphires_spent_8 switch.community run advancement grant @s only switch:community/sapphires_spent_8
+execute if score @s switch.id <= #frozen_sapphires_spent_9 switch.community run advancement grant @s only switch:community/sapphires_spent_9
+execute if score @s switch.id <= #frozen_sapphires_spent_10 switch.community run advancement grant @s only switch:community/sapphires_spent_10
+execute if score @s switch.id <= #frozen_sapphires_spent_11 switch.community run advancement grant @s only switch:community/sapphires_spent_11
+execute if score @s switch.id <= #frozen_sapphires_spent_12 switch.community run advancement grant @s only switch:community/sapphires_spent_12
+execute if score @s switch.id <= #frozen_sapphires_spent_13 switch.community run advancement grant @s only switch:community/sapphires_spent_13
+execute if score @s switch.id <= #frozen_sapphires_spent_14 switch.community run advancement grant @s only switch:community/sapphires_spent_14
 

@@ -13,6 +13,7 @@ tag @s remove switch.floupy
 # Role selection (1 = inspecteur, 2 = innocent, 3 & 4 = ninja, 5 = traitor, 6 = big traitor)
 scoreboard players add #next_player_id switch.data 1
 scoreboard players add #next_role switch.data 1
+execute if score #next_player_id switch.data matches 21.. run function switch:modes/traitors_game/roles/big_game
 # Inspecteur
 execute if score #next_role switch.data matches 1 run team join switch.temp.inspector @s
 execute if score #next_role switch.data matches 1 run scoreboard players set @s switch.temp.role 1

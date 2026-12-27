@@ -6,6 +6,7 @@
 
 scoreboard players set #infected_secret switch.data 0
 scoreboard objectives add switch.temp.secret_kills playerKillCount
+scoreboard objectives add switch.temp.took_ingot dummy
 gamerule minecraft:block_drops true
 
 # Place some stardust ore

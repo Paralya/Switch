@@ -16,7 +16,6 @@ scoreboard players set @s switch.infected.zombie_jump 0
 scoreboard players set @s switch.spleef.snow_block 0
 scoreboard players set @s switch.spleef.powder_snow 0
 scoreboard players set @s switch.spleef.shovel 0
-scoreboard players set @s switch.sheepwars.chosen_kit 0
 scoreboard players set @s switch.sheepwars.kit_health 0
 scoreboard players set @s switch.sheepwars.kit_bow 0
 scoreboard players set @s switch.sheepwars.kit_sword 0
@@ -28,7 +27,7 @@ scoreboard players set @s switch.spectres_game.sp_arrows 0
 scoreboard players set @s switch.spectres_game.sp_tnt 0
 scoreboard players set @s switch.spectres_game.vi_arrows 0
 scoreboard players set @s switch.spectres_game.vi_tnt 0
-scoreboard players set @s switch.de_a_coudre.firework_color 0
+execute unless score @s switch.de_a_coudre.firework_color matches 0 run scoreboard players set @s switch.de_a_coudre.firework_color 0
 scoreboard players set @s switch.de_a_coudre.firework_color.red 0
 scoreboard players set @s switch.de_a_coudre.firework_color.orange 0
 scoreboard players set @s switch.de_a_coudre.firework_color.yellow 0
@@ -44,11 +43,11 @@ scoreboard players set @s switch.de_a_coudre.firework_color.rainbow 0
 scoreboard players set @s switch.de_a_coudre.firework_shape 0
 scoreboard players set @s switch.fish_fight.fish 0
 scoreboard players set @s switch.murder_mystery.knife 0
-scoreboard players set @s switch.murder_mystery.bow 0
+execute unless score @s switch.murder_mystery.bow matches 0 run scoreboard players set @s switch.murder_mystery.bow 0
 scoreboard players set @s switch.murder_mystery.bow.stardust 0
 scoreboard players set @s switch.murder_mystery.bow.awakened_stardust 0
 scoreboard players set @s switch.murder_mystery.bow.ultimate 0
-scoreboard players set @s switch.race.kart 0
+execute unless score @s switch.race.kart matches 0 unless score @s switch.race.kart matches 1 unless score @s switch.race.kart matches 2 unless score @s switch.race.kart matches 3 unless score @s switch.race.kart matches 4 run scoreboard players set @s switch.race.kart 0
 scoreboard players set @s switch.race.kart.saddled_pig 0
 scoreboard players set @s switch.race.kart.sheared_sheep 0
 scoreboard players set @s switch.race.kart.orange_sheep 0
@@ -94,7 +93,7 @@ scoreboard players set @s switch.race.kart.sniffer 0
 scoreboard players set @s switch.race.kart.baby_sniffer 0
 scoreboard players set @s switch.race.kart.strider 0
 scoreboard players set @s switch.race.kart.turtle 0
-scoreboard players set @s switch.race.boat 0
+execute unless score @s switch.race.boat matches 0 run scoreboard players set @s switch.race.boat 0
 scoreboard players set @s switch.race.boat.oak 0
 scoreboard players set @s switch.race.boat.spruce 0
 scoreboard players set @s switch.race.boat.birch 0
@@ -104,7 +103,7 @@ scoreboard players set @s switch.race.boat.dark_oak 0
 scoreboard players set @s switch.race.boat.mangrove 0
 scoreboard players set @s switch.race.boat.cherry 0
 scoreboard players set @s switch.race.boat.pale_oak 0
-scoreboard players set @s switch.cosmetics.hat 0
+execute unless score @s switch.cosmetics.hat matches 0 run scoreboard players set @s switch.cosmetics.hat 0
 scoreboard players set @s switch.cosmetics.hat.horns 0
 scoreboard players set @s switch.cosmetics.hat.small_horns 0
 scoreboard players set @s switch.cosmetics.hat.sombrero 0
@@ -114,7 +113,7 @@ scoreboard players set @s switch.cosmetics.hat.mask_re2 0
 scoreboard players set @s switch.cosmetics.hat.abyssion_crown 0
 scoreboard players set @s switch.cosmetics.hat.rat 0
 scoreboard players set @s switch.cosmetics.hat.rat_chef 0
-scoreboard players set @s switch.cosmetics.victory_color 0
+execute unless score @s switch.cosmetics.victory_color matches 0 run scoreboard players set @s switch.cosmetics.victory_color 0
 scoreboard players set @s switch.cosmetics.victory_color.red 0
 scoreboard players set @s switch.cosmetics.victory_color.orange 0
 scoreboard players set @s switch.cosmetics.victory_color.yellow 0

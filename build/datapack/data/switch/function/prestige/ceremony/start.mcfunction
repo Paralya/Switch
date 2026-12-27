@@ -32,6 +32,7 @@ data modify storage switch:prestige ceremony.heroes[7] merge from storage switch
 execute in minecraft:overworld positioned 0.5 69 0.5 run function switch:prestige/stage/prepare
 
 tag @a[scores={switch.lang=0..},team=!switch.tutorial] add switch.prestige.viewer
+tag @a[tag=switch.prestige.viewer,tag=switch.jump_timing,tag=!switch.prestige.hero,nbt={OnGround:false}] remove switch.prestige.viewer
 posteffect add @a[tag=switch.prestige.viewer] switch:prestige/pull
 stopsound @a[tag=switch.prestige.viewer]
 execute as @a[tag=switch.prestige.viewer] at @s run playsound entity.warden.sonic_charge ambient @s ~ ~ ~ 1 1.2

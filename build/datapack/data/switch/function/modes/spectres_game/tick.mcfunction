@@ -13,11 +13,9 @@ function switch:utils/on_death_run_function {function:"switch:modes/spectres_gam
 execute if score #spectres_game_seconds switch.data matches 1..900 as @e[type=marker,tag=switch.temp.player,tag=!switch.player_dead] run function switch:modes/spectres_game/death/detect
 execute if score #spectres_game_seconds switch.data matches 1..900 as @e[type=marker,tag=switch.player_dead] run function switch:modes/spectres_game/death/for_global
 
-# Si un joueur casse la crying obsidienne executer une fonction
+# Si un joueur casse la crying obsidienne, supprimer le bloc lâché avant qu'il soit ramassable (et reposable) puis exécuter une fonction
+execute at @a[tag=!detached,scores={switch.temp.break_obsidian=1..}] as @e[type=item,distance=..16] if items entity @s contents crying_obsidian run kill @s
 execute as @a[tag=!detached,scores={switch.temp.break_obsidian=1..}] run function switch:modes/spectres_game/obsidian_effect
-
-# Clear les crying obsidiennes des inventaires
-clear @a[tag=!detached] crying_obsidian
 
 # Obsidienne poulet (posée dès que le poulet touche le sol)
 execute as @e[tag=switch.task_obsidian] at @s unless block ~ ~-1 ~ #minecraft:air run function switch:modes/spectres_game/place_obsidian_from_chicken

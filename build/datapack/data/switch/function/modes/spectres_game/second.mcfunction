@@ -12,9 +12,7 @@ execute if score #spectres_game_seconds switch.data matches 15 run gamerule mine
 execute if score #spectres_game_seconds switch.data matches 0.. run effect give @a[tag=!detached,team=switch.temp.spectre] resistance infinite 0 true
 execute if score #spectres_game_seconds switch.data matches 0 run function switch:modes/spectres_game/roles/announcement
 
-## Message Si Spectror
 ## Bruit si Spectror
-execute if score #spectres_game_seconds switch.data matches 6 if score #SPECTROR_GAME switch.data matches 1 run scoreboard players set @a[scores={switch.temp.spectror=1}] switch.alive 3
 execute if score #spectres_game_seconds switch.data matches 6 if score #SPECTROR_GAME switch.data matches 1 as @a[tag=!detached] at @s run playsound entity.piglin.angry ambient @s
 
 execute if score #spectres_game_seconds switch.data matches 30 as @a[tag=!detached,team=switch.temp.spectre] at @s run playsound entity.experience_orb.pickup ambient @s

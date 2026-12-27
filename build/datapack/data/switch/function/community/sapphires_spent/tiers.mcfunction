@@ -53,8 +53,44 @@ execute if score #tier_sapphires_spent switch.community matches 7 run scoreboard
 execute if score #tier_sapphires_spent switch.community matches 7 run data modify storage switch:community goal.sapphires_spent set value {text:" / 100 000",color:"gray"}
 execute if score #tier_sapphires_spent switch.community matches 7 run bossbar set switch:community/sapphires_spent/fr max 100000
 execute if score #tier_sapphires_spent switch.community matches 7 run bossbar set switch:community/sapphires_spent/en max 100000
-execute if score #tier_sapphires_spent switch.community matches 8.. run data modify storage switch:community stars.sapphires_spent set value {text:"★",color:"#FF5555",extra:[{score:{name:"#tier_sapphires_spent",objective:"switch.community"}}]}
-execute if score #tier_sapphires_spent switch.community matches 8.. run scoreboard players set #next_sapphires_spent switch.community 2147483647
-execute if score #tier_sapphires_spent switch.community matches 8.. run scoreboard players set #warn_sapphires_spent switch.community 2147483647
-execute if score #tier_sapphires_spent switch.community matches 8.. run data modify storage switch:community goal.sapphires_spent set value {text:" ✔",color:"green",bold:true,font:"minecraft:uniform"}
+execute if score #tier_sapphires_spent switch.community matches 8 run data modify storage switch:community stars.sapphires_spent set value {text:"★",color:"#FF5555",extra:[{score:{name:"#tier_sapphires_spent",objective:"switch.community"}}]}
+execute if score #tier_sapphires_spent switch.community matches 8 run scoreboard players set #next_sapphires_spent switch.community 200000
+execute if score #tier_sapphires_spent switch.community matches 8 run scoreboard players set #warn_sapphires_spent switch.community 190000
+execute if score #tier_sapphires_spent switch.community matches 8 run data modify storage switch:community goal.sapphires_spent set value {text:" / 200 000",color:"gray"}
+execute if score #tier_sapphires_spent switch.community matches 8 run bossbar set switch:community/sapphires_spent/fr max 200000
+execute if score #tier_sapphires_spent switch.community matches 8 run bossbar set switch:community/sapphires_spent/en max 200000
+execute if score #tier_sapphires_spent switch.community matches 9 run data modify storage switch:community stars.sapphires_spent set value {text:"★",color:"#FF9900",extra:[{score:{name:"#tier_sapphires_spent",objective:"switch.community"}}]}
+execute if score #tier_sapphires_spent switch.community matches 9 run scoreboard players set #next_sapphires_spent switch.community 300000
+execute if score #tier_sapphires_spent switch.community matches 9 run scoreboard players set #warn_sapphires_spent switch.community 285000
+execute if score #tier_sapphires_spent switch.community matches 9 run data modify storage switch:community goal.sapphires_spent set value {text:" / 300 000",color:"gray"}
+execute if score #tier_sapphires_spent switch.community matches 9 run bossbar set switch:community/sapphires_spent/fr max 300000
+execute if score #tier_sapphires_spent switch.community matches 9 run bossbar set switch:community/sapphires_spent/en max 300000
+execute if score #tier_sapphires_spent switch.community matches 10 run data modify storage switch:community stars.sapphires_spent set value {text:"★",color:"#FF77CC",extra:[{score:{name:"#tier_sapphires_spent",objective:"switch.community"}}]}
+execute if score #tier_sapphires_spent switch.community matches 10 run scoreboard players set #next_sapphires_spent switch.community 400000
+execute if score #tier_sapphires_spent switch.community matches 10 run scoreboard players set #warn_sapphires_spent switch.community 380000
+execute if score #tier_sapphires_spent switch.community matches 10 run data modify storage switch:community goal.sapphires_spent set value {text:" / 400 000",color:"gray"}
+execute if score #tier_sapphires_spent switch.community matches 10 run bossbar set switch:community/sapphires_spent/fr max 400000
+execute if score #tier_sapphires_spent switch.community matches 10 run bossbar set switch:community/sapphires_spent/en max 400000
+execute if score #tier_sapphires_spent switch.community matches 11 run data modify storage switch:community stars.sapphires_spent set value {text:"★",color:"#B8FF3D",extra:[{score:{name:"#tier_sapphires_spent",objective:"switch.community"}}]}
+execute if score #tier_sapphires_spent switch.community matches 11 run scoreboard players set #next_sapphires_spent switch.community 500000
+execute if score #tier_sapphires_spent switch.community matches 11 run scoreboard players set #warn_sapphires_spent switch.community 475000
+execute if score #tier_sapphires_spent switch.community matches 11 run data modify storage switch:community goal.sapphires_spent set value {text:" / 500 000",color:"gray"}
+execute if score #tier_sapphires_spent switch.community matches 11 run bossbar set switch:community/sapphires_spent/fr max 500000
+execute if score #tier_sapphires_spent switch.community matches 11 run bossbar set switch:community/sapphires_spent/en max 500000
+execute if score #tier_sapphires_spent switch.community matches 12 run data modify storage switch:community stars.sapphires_spent set value {text:"★",color:"#33E6C0",extra:[{score:{name:"#tier_sapphires_spent",objective:"switch.community"}}]}
+execute if score #tier_sapphires_spent switch.community matches 12 run scoreboard players set #next_sapphires_spent switch.community 750000
+execute if score #tier_sapphires_spent switch.community matches 12 run scoreboard players set #warn_sapphires_spent switch.community 712500
+execute if score #tier_sapphires_spent switch.community matches 12 run data modify storage switch:community goal.sapphires_spent set value {text:" / 750 000",color:"gray"}
+execute if score #tier_sapphires_spent switch.community matches 12 run bossbar set switch:community/sapphires_spent/fr max 750000
+execute if score #tier_sapphires_spent switch.community matches 12 run bossbar set switch:community/sapphires_spent/en max 750000
+execute if score #tier_sapphires_spent switch.community matches 13 run data modify storage switch:community stars.sapphires_spent set value {text:"★",color:"#8FD3FF",extra:[{score:{name:"#tier_sapphires_spent",objective:"switch.community"}}]}
+execute if score #tier_sapphires_spent switch.community matches 13 run scoreboard players set #next_sapphires_spent switch.community 1000000
+execute if score #tier_sapphires_spent switch.community matches 13 run scoreboard players set #warn_sapphires_spent switch.community 950000
+execute if score #tier_sapphires_spent switch.community matches 13 run data modify storage switch:community goal.sapphires_spent set value {text:" / 1 000 000",color:"gray"}
+execute if score #tier_sapphires_spent switch.community matches 13 run bossbar set switch:community/sapphires_spent/fr max 1000000
+execute if score #tier_sapphires_spent switch.community matches 13 run bossbar set switch:community/sapphires_spent/en max 1000000
+execute if score #tier_sapphires_spent switch.community matches 14.. run data modify storage switch:community stars.sapphires_spent set value {text:"★",color:"#FFFFFF",extra:[{score:{name:"#tier_sapphires_spent",objective:"switch.community"}}]}
+execute if score #tier_sapphires_spent switch.community matches 14.. run scoreboard players set #next_sapphires_spent switch.community 2147483647
+execute if score #tier_sapphires_spent switch.community matches 14.. run scoreboard players set #warn_sapphires_spent switch.community 2147483647
+execute if score #tier_sapphires_spent switch.community matches 14.. run data modify storage switch:community goal.sapphires_spent set value {text:" ✔",color:"green",bold:true,font:"minecraft:uniform"}
 

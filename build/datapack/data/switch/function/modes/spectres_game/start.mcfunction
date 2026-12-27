@@ -59,16 +59,19 @@ team modify switch.temp.visible color dark_green
 team modify switch.temp.spectre color yellow
 team modify switch.temp.visible prefix ["",{"text": "聗","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 team modify switch.temp.spectre prefix ["",{"text": "聘","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
+team add switch.temp.spectror {"text":"[Spectror]","color":"#FF3347"}
+team modify switch.temp.spectror color red
+team modify switch.temp.spectror prefix ["",{"text": "聙","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 scoreboard players set #next_role switch.data 0
 scoreboard players set #next_player_id switch.data 0
 scoreboard objectives add switch.games_not_being_spectre dummy
 function switch:modes/spectres_game/percentage/select_roles
-execute as @a[tag=!detached] run function switch:modes/spectres_game/roles/main
 
-# Si partie spectror game
+# Si partie spectror game (avant roles/main, dont les markers portent le rôle)
 execute if score #SPECTROR_GAME switch.data matches 1 run scoreboard players set @r[team=switch.temp.visible] switch.temp.spectror 1
 execute if score #SPECTROR_GAME switch.data matches 1 run team join switch.temp.spectre @a[scores={switch.temp.spectror=1}]
 execute if score #SPECTROR_GAME switch.data matches 1 run scoreboard players set @a[scores={switch.temp.spectror=1}] switch.alive 3
+execute as @a[tag=!detached] run function switch:modes/spectres_game/roles/main
 
 # Give items
 execute as @a[tag=!detached] at @s run function switch:modes/spectres_game/give_items

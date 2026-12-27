@@ -8,13 +8,19 @@
 # @args		s (int)
 #			d1 (int)
 #			d2 (int)
+#			jump (string)
+#			player (string)
 #			time (int)
 #			times (string)
-#			player (string)
 #
 
 # Build the display string of the new time
 $data modify storage switch:temp jt_input.display set value "$(s).$(d1)$(d2)s"
+
+# A player with a normal time has no practice one
+$execute if entity @s[tag=switch.practice] if data storage switch:jumps $(jump)[{name:"$(player)"}] run data modify storage switch:temp jt_input.old_display set from storage switch:jumps $(jump)[{name:"$(player)"}].display
+execute if data storage switch:temp jt_input.old_display run playsound block.note_block.pling ambient @s
+execute if data storage switch:temp jt_input.old_display run return run function switch:player/translations/jump_timer_no_record
 
 # Get the current best time of the player (if any)
 $scoreboard players set #new_time switch.data $(time)

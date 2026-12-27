@@ -21,7 +21,7 @@ execute if score #spectres_game_seconds switch.data matches 900 if score #game_s
 # Cas de fin de partie
 execute if score #game_state switch.data matches 1..5 run scoreboard players set #spectres_game_seconds switch.data 100000
 
-execute if score #game_state switch.data matches 1..5 run function switch:modes/_common/recap/show
+execute if score #game_state switch.data matches 1..5 run function switch:modes/spectres_game/recap
 # Cas des vainqueurs
 function switch:modes/spectres_game/translations/detect_end
 
