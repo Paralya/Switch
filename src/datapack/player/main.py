@@ -5,6 +5,7 @@ from stewbeet import Mem, write_function
 from ...resource_pack.lobby_gui import PARTS as OVERLAY_PARTS
 from ...resource_pack.welcome.effects import WAKE_EFFECT
 from ..sounds.kill import write_kill_sound
+from .game_left import write_game_left
 from .jump_timer import write_jump_timer_functions
 from .jumps import LOBBY_ITEMS
 from .layout import write_layout_functions
@@ -39,6 +40,7 @@ def main() -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:player"
 	write_translations()
+	write_game_left()
 	write_kill_sound()
 	write_practice_functions()
 	write_jump_timer_functions()
@@ -52,6 +54,7 @@ execute if score #players_in_game {ns}.data matches 0 run return fail
 execute if score #ceremony_active {ns}.data matches 1 run return fail
 
 # Title action bar
+execute if score #engine_state {ns}.data matches 3 run function {path}/game_left/main with storage {ns}:main
 function {ns}:player/translations/detached_action_bar
 """)
 

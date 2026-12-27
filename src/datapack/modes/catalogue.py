@@ -3,6 +3,7 @@
 A mode generates even when its entry sits in DISABLED_MODES: only its presence in MODES puts it in the vote.
 Kept as a single table on purpose, so one Ctrl+F finds any game.
 """
+# stouputils: ignore[long-file]
 # Imports
 from .spec import UNLIMITED, GroupSpec, Localized, ModeSpec, RoleSpec, VariantSpec
 
@@ -18,6 +19,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Survive by pushing away creepers", "in a closed arena."),
 		),
 		accent="#4fbf3a",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Repoussez les creepers qui approchent", "Survivez jusqu'à la fin du temps"),
 			en=("Push back the creepers closing in", "Survive until the time runs out"),
@@ -38,6 +40,7 @@ MODES: tuple[ModeSpec, ...] = (
 			),
 		),
 		accent="#2ee6d6",
+		ends_by="clock",
 		ambiance="neon",
 		rules=Localized(
 			fr=("Tirez sur les ennemis et les bases bonus", "L'équipe avec le plus de points gagne"),
@@ -53,6 +56,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Survive the wardens in", "a closed arena."),
 		),
 		accent="#1fa3a8",
+		ends_by="clock",
 		ambiance="dark",
 		rules=Localized(
 			fr=("Restez discrets : les wardens écoutent", "Soyez le dernier en vie"),
@@ -82,6 +86,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Survive the creepers that", "duplicate and explode."),
 		),
 		accent="#e2452f",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Les creepers se dupliquent sans cesse", "Survivez à leurs explosions"),
 			en=("The creepers keep duplicating", "Survive their explosions"),
@@ -144,6 +149,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Race for reaching the finish line", "in first to claim the win!"),
 		),
 		accent="#ffb020",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Finissez la course le plus vite possible", "Le premier arrivé gagne"),
 			en=("Finish the race as fast as you can", "First to arrive wins"),
@@ -174,6 +180,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Capture the central points in the void", "with your special classes."),
 		),
 		accent="#ff7a1a",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Capturez tous les points de la map", "Choisissez un kit pour votre équipe", "Le meilleur score gagne"),
 			en=("Capture every point of the map", "Pick a kit for your team", "The best score wins"),
@@ -188,6 +195,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Steal the enemy flag", "with your special classes."),
 		),
 		accent="#e84a5f",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Volez le drapeau ennemi", "Ramenez-le jusqu'à votre base", "Choisissez bien votre kit"),
 			en=("Steal the enemy flag", "Bring it back to your base", "Pick your kit wisely"),
@@ -216,6 +224,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Take on the other players in", "Minecraft's iconic pool jump!"),
 		),
 		accent="#27c4f5",
+		ends_by="rounds",
 		rules=Localized(
 			fr=("Sautez dans la piscine, chacun son tour", "Visez l'eau entourée de blocs", "Marquez le plus de points"),
 			en=("Jump into the pool, one at a time", "Aim for water surrounded by blocks", "Score the most points"),
@@ -230,6 +239,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Eat the most food", "possible to win!"),
 		),
 		accent="#f2913d",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Mangez les aliments les plus nourrissants", "Marquez le plus de points"),
 			en=("Eat the most filling foods", "Score the most points"),
@@ -320,6 +330,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Use your three-dimensional maneuver gear", "and explosive spears!"),
 		),
 		accent="#ffe14d",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Tuez avec vos lances foudroyantes", "Esquivez grâce à l'équipement 3D", "Le plus de kills gagne"),
 			en=("Kill with your thunder spears", "Dodge with your 3D gear", "Most kills wins"),
@@ -390,6 +401,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Paint the most blocks possible", "with your snowballs!"),
 		),
 		accent="#6c8cff",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Peignez le tableau à la boule de neige", "Le plus de blocs peints gagne"),
 			en=("Paint the board with your snowballs", "Most painted blocks wins"),
@@ -404,6 +416,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Archers versus climbers:", "prevent them from reaching the top!"),
 		),
 		accent="#8e6bd8",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Les coureurs grimpent la tour", "Les tireurs les en empêchent"),
 			en=("Runners climb the tower", "Shooters stop them"),
@@ -418,6 +431,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Build on a theme and", "vote for the best build!"),
 		),
 		accent="#f0a04b",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Votez pour le thème dans votre inventaire", "Construisez, puis notez les autres"),
 			en=("Vote for the theme in your inventory", "Build, then rate the others"),
@@ -452,6 +466,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Collect the most gold possible", "with your elytra!"),
 		),
 		accent="#ffd447",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Volez avec vos ailes et votre équipement 3D", "Ramassez le plus d'or possible"),
 			en=("Fly with your wings and your 3D gear", "Collect as much gold as you can"),
@@ -466,6 +481,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("A murderer, a detective,", "and innocents in a map full of gold!"),
 		),
 		accent="#9e1b32",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Un meurtrier, un détective, des innocents", "Votre rôle va vous être donné"),
 			en=("A murderer, a detective, innocents", "Your role is about to be given"),
@@ -488,6 +504,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Survive the hunters in", "a small closed arena!"),
 		),
 		accent="#ff5d73",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Les souris fuient, les chasseurs chassent", "Les souris ne peuvent pas frapper", "Tenez jusqu'à la fin du temps"),
 			en=("Mice run, hunters hunt", "Mice cannot hit back", "Hold on until the time runs out"),
@@ -502,6 +519,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Pool jump or MLG water bucket,", "but everyone jumps at the same time!"),
 		),
 		accent="#1fb6ff",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Tout le monde saute en même temps", "Visez l'eau entourée de blocs"),
 			en=("Everyone jumps at the same time", "Aim for water surrounded by blocks"),
@@ -536,6 +554,7 @@ MODES: tuple[ModeSpec, ...] = (
 			),
 		),
 		accent="#7bd651",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Tirez sur les moutons qui tombent du ciel", "Certains rapportent plus de points"),
 			en=("Shoot the sheep falling from the sky", "Some are worth more points"),
@@ -550,6 +569,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Be the one to drop your golf ball in", "the hole with the fewest strokes possible!"),
 		),
 		accent="#4cc26e",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Rentrez la balle dans le trou", "Avec le moins de coups possible"),
 			en=("Get the ball into the hole", "In as few strokes as possible"),
@@ -584,6 +604,7 @@ MODES: tuple[ModeSpec, ...] = (
 			),
 		),
 		accent="#7a9a3a",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Un joueur au hasard devient infecté", "Humains : survivez jusqu'à la fin", "Zombies : infectez tout le monde"),
 			en=("A random player becomes infected", "Humans: survive until the end", "Zombies: infect everyone"),
@@ -610,6 +631,7 @@ MODES: tuple[ModeSpec, ...] = (
 			),
 		),
 		accent="#54c8e8",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Capturez les points pour marquer", "Votre inventaire est une boutique", "Elle se paie en niveaux d'xp"),
 			en=("Capture the points to score", "Your inventory is a shop", "It is paid in xp levels"),
@@ -628,6 +650,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Two teams must compete to capture the enemy flag", "with the help of different specific classes"),
 		),
 		accent="#3f7fe0",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Capturez le drapeau ennemi", "Choisissez votre classe"),
 			en=("Capture the enemy flag", "Pick your class"),
@@ -673,6 +696,7 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Eliminate your opponents with your", "powerful bow and sword to claim victory!"),
 		),
 		accent="#e8c170",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Un arc surpuissant et une épée", "Atteignez l'objectif de kills en premier"),
 			en=("An overpowered bow and a sword", "Be first to reach the kill goal"),
@@ -718,6 +742,7 @@ DISABLED_MODES: tuple[ModeSpec, ...] = (
 			en=("Race for reaching the finish line", "in first to claim the win!"),
 		),
 		accent="#3fa7d6",
+		ends_by="clock",
 		rules=Localized(
 			fr=("Placez votre bateau et montez dedans", "Finissez la course en premier"),
 			en=("Place your boat and get in", "Finish the race first"),

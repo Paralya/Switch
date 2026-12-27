@@ -150,6 +150,7 @@ def mode_entry(mode: ModeSpec, index: int) -> JsonDict:
 		entry["group"] = mode.id
 	for lang in ("fr", "en"):
 		entry[f"pad_{lang}"] = pad_to(name_column(lang), mode.display_name(lang))
+	entry["ends_by"] = mode.ends_by
 	return entry
 
 

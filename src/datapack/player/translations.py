@@ -12,14 +12,27 @@ def write_translations() -> None:
 	path: str = f"{ns}:player/translations"
 
 	# /detached_action_bar (players with an active jump timer keep their timer actionbar instead)
+	name: str = f'{{"nbt":"current_game_name","storage":"{ns}:main","interpret":true,"color":"yellow"}},{{"text":" | ","color":"gray"}}'
+	count: str = f'{{"text":" | ","color":"gray"}},{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}}}}'
+	alive: str = f'{{"score":{{"name":"#players_alive","objective":"{ns}.data"}}}},"/",{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}}}}'
+	rounds: str = f'{{"score":{{"name":"#round","objective":"{ns}.data"}}}},"/",{{"score":{{"name":"#max_rounds","objective":"{ns}.data"}}}}'
+	time_left: str = f'{{"nbt":"time_left","storage":"{ns}:temp","interpret":true,"color":"gold"}}'
 	write_function(f"{path}/detached_action_bar", f"""
 # French
 execute unless score #engine_state {ns}.data matches 3 run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=0}}] actionbar [{{"text":"Vote du ","color":"aqua"}},{{"text":"mini-jeu","color":"yellow"}},{{"text":" en cours"}},{{"text":" | ","color":"gray"}},{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}},"color":"yellow"}},{{"text":" joueurs en jeu"}}]
-execute if score #engine_state {ns}.data matches 3 run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=0}}] actionbar [{{"nbt":"current_game_name","storage":"{ns}:main","interpret":true,"color":"yellow"}},{{"text":" en cours","color":"aqua"}},{{"text":" | ","color":"gray"}},{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}}}},{{"text":" joueurs en jeu","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 if data storage {ns}:temp {{game_left:"elimination"}} run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=0}}] actionbar [{name},{alive},{{"text":" en vie","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 if data storage {ns}:temp {{game_left:"clock"}} run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=0}}] actionbar [{name},{time_left},{count},{{"text":" en jeu","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 if data storage {ns}:temp {{game_left:"rounds"}} run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=0}}] actionbar [{name},{{"text":"manche ","color":"aqua"}},{rounds},{count},{{"text":" en jeu","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 if data storage {ns}:temp {{game_left:"over"}} run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=0}}] actionbar [{name},{{"text":"fin de partie","color":"aqua"}},{count},{{"text":" en jeu","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 unless data storage {ns}:temp game_left run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=0}}] actionbar [{{"nbt":"current_game_name","storage":"{ns}:main","interpret":true,"color":"yellow"}},{{"text":" en cours","color":"aqua"}},{{"text":" | ","color":"gray"}},{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}}}},{{"text":" joueurs en jeu","color":"aqua"}}]
 
 # English
 execute unless score #engine_state {ns}.data matches 3 run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=1}}] actionbar [{{"text":"Mini-game","color":"yellow"}},{{"text":" vote in progress","color":"aqua"}},{{"text":" | ","color":"gray"}},{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}},"color":"yellow"}},{{"text":" players in game","color":"aqua"}}]
-execute if score #engine_state {ns}.data matches 3 run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=1}}] actionbar [{{"nbt":"current_game_name","storage":"{ns}:main","interpret":true,"color":"yellow"}},{{"text":" in progress","color":"aqua"}},{{"text":" | ","color":"gray"}},{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}}}},{{"text":" players in game","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 if data storage {ns}:temp {{game_left:"elimination"}} run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=1}}] actionbar [{name},{alive},{{"text":" alive","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 if data storage {ns}:temp {{game_left:"clock"}} run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=1}}] actionbar [{name},{time_left},{count},{{"text":" in game","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 if data storage {ns}:temp {{game_left:"rounds"}} run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=1}}] actionbar [{name},{{"text":"round ","color":"aqua"}},{rounds},{count},{{"text":" in game","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 if data storage {ns}:temp {{game_left:"over"}} run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=1}}] actionbar [{name},{{"text":"game over","color":"aqua"}},{count},{{"text":" in game","color":"aqua"}}]
+execute if score #engine_state {ns}.data matches 3 unless data storage {ns}:temp game_left run title @a[tag=detached,tag=!{ns}.jump_timing,scores={{{ns}.lang=1}}] actionbar [{{"nbt":"current_game_name","storage":"{ns}:main","interpret":true,"color":"yellow"}},{{"text":" in progress","color":"aqua"}},{{"text":" | ","color":"gray"}},{{"score":{{"name":"#players_in_game","objective":"{ns}.data"}}}},{{"text":" players in game","color":"aqua"}}]
 """)
 
 	# /easter_egg

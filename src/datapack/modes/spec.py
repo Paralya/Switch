@@ -5,6 +5,7 @@ pop-ups need is declared here, and definitions.py turns it into storage entries.
 """
 # Imports
 from dataclasses import dataclass
+from typing import Literal
 
 # Constants
 UNLIMITED: None = None
@@ -118,6 +119,9 @@ class ModeSpec:
 
 	rules: Localized
 	""" Up to three short lines of the intro card telling how to play, ex: ("Ne vous arrêtez jamais de courir",) """
+
+	ends_by: Literal["elimination", "clock", "rounds"] = "elimination"
+	""" What decides the end of a game, so what the lobby shows meanwhile: the players still alive, the time left or the current round. """
 
 	ambiance: str | None = None
 	""" Post effect every player of the game sees from the end of the intro card to the end of the game, a key of resource_pack/ambiance.py AMBIANCES. """
