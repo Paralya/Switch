@@ -6,6 +6,8 @@
 # @within	switch:maps/intro_spread
 #
 
-execute in switch:game positioned -3849.44 122.89 6061.38 rotated 308.06 13.02 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Caddie League",subtitle:"Oraclette, math730 (Survisland)",particle:"minecraft:glow"}}
+# With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
+gamerule minecraft:player_movement_check false
+execute in switch:game positioned -3849.44 122.89 6061.38 rotated 308.06 13.02 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Caddie League",subtitle:"Oraclette, math730 (Survisland)",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
 

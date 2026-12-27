@@ -112,6 +112,9 @@ execute if score #had_bars {ns}.data matches 1 run posteffect add @s {ns}:{OPEN_
 		tags=["cinemalya:v1/signals/on_finish"],
 	)
 
+	# /check_movement (Cinemalya fires it as each player it sets down, whose body is back on them)
+	write_function(f"{ns}:maps/check_movement", "gamerule minecraft:player_movement_check true", tags=["cinemalya:v1/signals/on_finish"])
+
 
 def map_pools() -> dict[str, dict[str, list[str]]]:
 	""" Mode id -> pool id -> its maps, read from the calls to maps/choose_map_for of each mode, race having a pool per variant. """

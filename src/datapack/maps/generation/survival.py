@@ -24,6 +24,12 @@ BIOME_LAYERS: int = 16
 TRAVEL_TICKS: int = 50
 """ Ticks of the flight from the establishing shot down to each player's spot. """
 
+VOICE_GROUP_SIZE: int = 12
+""" Players whose bodies wait together during the flight, so that Mumble lets each one hear that many at most. """
+
+VOICE_GROUPS_FROM: int = 16
+""" Players from which the bodies are split in groups: with fewer, all of them hearing each other is fine. """
+
 
 # Functions
 # Create the function that generates a folder for a gamemode with regeneration using /clone
@@ -42,7 +48,9 @@ def write_map_intro_spread(namespace: str, view: tuple[float, float, float, floa
 	# The dimension MUST be explicit: the cinematic spectate entity is summoned in the execution dimension and the players are released at its position when the cinematic ends, so running this from a server context (schedule/tick) would drop every player in the overworld copy.
 	ns: str = Mem.ctx.project_id
 	write_function(f"{ns}:maps/survival/{namespace}/intro_spread", f"""
-execute in {ns}:game positioned {view[0]} {view[1]} {view[2]} rotated {view[3]} {view[4]} run function #cinemalya:v1/intro {{with:{{selector:"@a[tag=!detached]",display_time:{MAP_TITLE_TICKS},duration:{TRAVEL_TICKS},arc_height:20.0,title:"{name}",subtitle:"{credits}",particle:"minecraft:glow"}}}}
+# With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
+gamerule minecraft:player_movement_check false
+execute in {ns}:game positioned {view[0]} {view[1]} {view[2]} rotated {view[3]} {view[4]} run function #cinemalya:v1/intro {{with:{{selector:"@a[tag=!detached]",display_time:{MAP_TITLE_TICKS},duration:{TRAVEL_TICKS},arc_height:20.0,title:"{name}",subtitle:"{credits}",particle:"minecraft:glow",voice_groups_of:{VOICE_GROUP_SIZE},voice_groups_from:{VOICE_GROUPS_FROM}}}}}
 posteffect add @a[tag=!detached] {ns}:{HOLD_EFFECT}
 """)
 

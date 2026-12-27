@@ -6,6 +6,8 @@
 # @within	switch:maps/intro_spread
 #
 
-execute in switch:game positioned -11888.37 135.34 -3829.38 rotated 225.25 14.09 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Plains Castle",subtitle:"Empire War Network",particle:"minecraft:glow"}}
+# With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
+gamerule minecraft:player_movement_check false
+execute in switch:game positioned -11888.37 135.34 -3829.38 rotated 225.25 14.09 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Plains Castle",subtitle:"Empire War Network",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
 

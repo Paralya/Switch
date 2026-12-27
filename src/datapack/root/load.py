@@ -72,6 +72,7 @@ scoreboard objectives add {ns}.stats.wins dummy
 scoreboard objectives add {ns}.stats.winrate dummy
 
 scoreboard objectives add {ns}.win_streak dummy
+scoreboard objectives add {ns}.intro_sound dummy
 scoreboard objectives add {ns}.lobby_easter_egg_counter dummy
 
 # Wall-clock game timer (lag resistant): the per-second signal is driven by real elapsed time

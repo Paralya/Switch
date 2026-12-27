@@ -1,5 +1,6 @@
 {
 	"values": [
-		"switch:maps/remove_bars"
+		"switch:maps/remove_bars",
+		"switch:maps/check_movement"
 	]
 }

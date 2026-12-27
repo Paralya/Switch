@@ -4,6 +4,6 @@
 # @within	switch:engine/launch_game/intro/tick
 #
 
-execute if score #intro_rules switch.data matches 3.. as @a[tag=!detached] at @s run playsound minecraft:ui.button.click ambient @s ~ ~ ~ 0.5 1.4
+execute if score #intro_rules switch.data matches 3.. run scoreboard players set @a[tag=!detached] switch.intro_sound 2
 scoreboard players add #intro_step switch.data 1
 

@@ -65,6 +65,7 @@ scoreboard objectives add switch.stats.wins dummy
 scoreboard objectives add switch.stats.winrate dummy
 
 scoreboard objectives add switch.win_streak dummy
+scoreboard objectives add switch.intro_sound dummy
 scoreboard objectives add switch.lobby_easter_egg_counter dummy
 
 # Wall-clock game timer (lag resistant): the per-second signal is driven by real elapsed time

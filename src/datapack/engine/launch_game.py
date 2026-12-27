@@ -1,5 +1,5 @@
 # Imports
-from stewbeet import Mem, write_function
+from stewbeet import Mem, write_advancement, write_function
 
 from ...resource_pack.ambiance import AMBIANCES, ambiance_effect_path
 from ...resource_pack.intro.bars import CLOSE_EFFECT
@@ -9,6 +9,16 @@ from ..modes.catalogue import DISABLED_MODES, MODES
 from ..modes.definitions import LANG_PRETEXT
 from ..sounds.countdown import write_countdown_sounds
 from ..utils.timeline import timeline_start, write_timeline
+
+# Constants
+INTRO_SOUNDS: dict[str, str] = {
+	"title":  "minecraft:item.mace.smash_ground_heavy ambient @s ~ ~ ~ 0.8 1",
+	"rule":   "minecraft:ui.button.click ambient @s ~ ~ ~ 0.5 1.4",
+	"reveal": "minecraft:item.trident.riptide_1 ambient @s ~ ~ ~ 0.5 1.4",
+}
+""" What `playsound` takes for each sound of the card played while the map's cinematic holds the players.
+Cinemalya keeps their body far from the camera they hear from, where a function can find them: these sounds wait for the player's own tick.
+"""
 
 
 def write_launch_game() -> None:
@@ -162,16 +172,37 @@ stopwatch create {ns}:intro
 stopwatch restart {ns}:intro
 """)
 
+	# /launch_game/intro/sound (as a player in their own tick, when the server has just put them back on the camera they hear from)
+	write_advancement(f"{ns}:engine/intro_sound", {
+		"criteria": {"requirement": {
+			"trigger": "minecraft:tick",
+			"conditions": {"player": {
+				"type": "minecraft:entity_scores",
+				"entity": "this",
+				"scores": {f"{ns}.intro_sound": {"min": 1}},
+			}},
+		}},
+		"rewards": {"function": f"{path}/launch_game/intro/sound"},
+	})
+	write_function(f"{path}/launch_game/intro/sound", "\n".join((
+		f"advancement revoke @s only {ns}:engine/intro_sound",
+		*(f"execute if score @s {ns}.intro_sound matches {score} run playsound {sound}" for score, sound in enumerate(INTRO_SOUNDS.values(), 1)),
+		f"scoreboard players reset @s {ns}.intro_sound",
+	)))
+
 	# /launch_game/intro/tick
+	ask_sound: dict[str, str] = {
+		name: f"scoreboard players set @a[tag=!detached] {ns}.intro_sound {score}" for score, name in enumerate(INTRO_SOUNDS, 1)
+	}
 	rule_events: list[tuple[int, str]] = [
-		(tick, f"execute if score #intro_rules {ns}.data matches {index + 1}.. as @a[tag=!detached] at @s run playsound minecraft:ui.button.click ambient @s ~ ~ ~ 0.5 1.4")
+		(tick, f"execute if score #intro_rules {ns}.data matches {index + 1}.. run {ask_sound['rule']}")
 		for index, tick in enumerate(RULE_TICKS)
 	]
 	write_timeline("intro", f"{path}/launch_game/intro", sorted([
 		(LAUNCH_TICK, f"execute if score #intro_launch {ns}.data matches 1 run function {ns}:engine/launch_game/launch"),
-		(TITLE_TICK, "execute as @a[tag=!detached] at @s run playsound minecraft:item.mace.smash_ground_heavy ambient @s ~ ~ ~ 0.8 1"),
+		(TITLE_TICK, ask_sound["title"]),
 		*rule_events,
-		(REVEAL_TICK, "execute as @a[tag=!detached] at @s run playsound minecraft:item.trident.riptide_1 ambient @s ~ ~ ~ 0.5 1.4"),
+		(REVEAL_TICK, ask_sound["reveal"]),
 		(INTRO_TICKS + 20, "\n".join((
 			f"execute as @a run function {ns}:engine/launch_game/intro/remove",
 			f"scoreboard players set #intro_active {ns}.data 0",
