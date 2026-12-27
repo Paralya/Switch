@@ -153,8 +153,12 @@ execute if score #SPECTROR_GAME {ns}.data matches 1 run give @s[scores={{{ns}.te
 
 	# /obsidian_effect (translation ref rewritten)
 	write_function(f"{path}/obsidian_effect", f"""
-# Tirage au sort du bonus pour les visibles
+# Tirage au sort du bonus de l'équipe
 execute store result score #random {ns}.data run random value 0..12
+
+# On retire au sort un bonus sans effet : aucun visible à ressusciter, ou la respiration aquatique des visibles pour un spectre
+execute if score #random {ns}.data matches 4 if entity @s[team={ns}.temp.visible] unless entity @a[tag=!detached,team={ns}.temp.visible,scores={{{ns}.alive=0}}] run return run function {path}/obsidian_effect
+execute if score #random {ns}.data matches 12 if entity @s[team={ns}.temp.spectre] run return run function {path}/obsidian_effect
 
 # si le score est 0, on donne un effet de heal aux visibles
 execute if score #random {ns}.data matches 0 if entity @s[team={ns}.temp.visible] run effect give @a[tag=!detached,team={ns}.temp.visible] instant_health 1 1 true

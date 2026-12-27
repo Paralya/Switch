@@ -1,13 +1,16 @@
 
 #> switch:modes/spectres_game/obsidian_effect
 #
-# @executed	as @a[tag=!detached,scores={switch.temp.break_obsidian=1..}]
-#
-# @within	switch:modes/spectres_game/tick [ as @a[tag=!detached,scores={switch.temp.break_obsidian=1..}] ]
+# @within	switch:modes/spectres_game/obsidian_effect
+#			switch:modes/spectres_game/tick [ as @a[tag=!detached,scores={switch.temp.break_obsidian=1..}] ]
 #
 
-# Tirage au sort du bonus pour les visibles
+# Tirage au sort du bonus de l'équipe
 execute store result score #random switch.data run random value 0..12
+
+# On retire au sort un bonus sans effet : aucun visible à ressusciter, ou la respiration aquatique des visibles pour un spectre
+execute if score #random switch.data matches 4 if entity @s[team=switch.temp.visible] unless entity @a[tag=!detached,team=switch.temp.visible,scores={switch.alive=0}] run return run function switch:modes/spectres_game/obsidian_effect
+execute if score #random switch.data matches 12 if entity @s[team=switch.temp.spectre] run return run function switch:modes/spectres_game/obsidian_effect
 
 # si le score est 0, on donne un effet de heal aux visibles
 execute if score #random switch.data matches 0 if entity @s[team=switch.temp.visible] run effect give @a[tag=!detached,team=switch.temp.visible] instant_health 1 1 true

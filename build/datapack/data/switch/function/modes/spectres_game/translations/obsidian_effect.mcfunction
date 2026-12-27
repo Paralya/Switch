@@ -1,14 +1,12 @@
 
 #> switch:modes/spectres_game/translations/obsidian_effect
 #
-# @executed	as @a[tag=!detached,scores={switch.temp.break_obsidian=1..}]
-#
 # @within	switch:modes/spectres_game/obsidian_effect
 #
 
 # French
-execute if score #random switch.data matches 0 if entity @s[team=switch.temp.visible] run tellraw @a[scores={switch.lang=0},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" a obtenu un soin pour son équipe !\n","color":"#E4ECF7"}]
-execute if score #random switch.data matches 1 run tellraw @a[scores={switch.lang=0},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" aobtenu un effet de vitesse pour son équipe !\n","color":"#E4ECF7"}]
+execute if score #random switch.data matches 0 run tellraw @a[scores={switch.lang=0},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" a obtenu un soin pour son équipe !\n","color":"#E4ECF7"}]
+execute if score #random switch.data matches 1 run tellraw @a[scores={switch.lang=0},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" a obtenuun effet de vitesse pour son équipe !\n","color":"#E4ECF7"}]
 execute if score #random switch.data matches 2 run tellraw @a[scores={switch.lang=0},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" a obtenu une pomme d'or pour son équipe !\n","color":"#E4ECF7"}]
 execute if score #random switch.data matches 3 run tellraw @a[scores={switch.lang=0},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" a obtenu un effet d'absorption pour son équipe !\n","color":"#E4ECF7"}]
 execute if score #random switch.data matches 4 if entity @s[team=switch.temp.visible] run tellraw @a[scores={switch.lang=0},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" a réssucité l'un des visibles !\n","color":"#E4ECF7"}]
@@ -28,7 +26,7 @@ execute if score #random switch.data matches 11 if entity @s[team=switch.temp.sp
 execute if score #random switch.data matches 12 run tellraw @a[scores={switch.lang=0},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"text":"Les visibles ont obtenu un effet de respiration aquatique !\n","color":"#E4ECF7"}]
 
 # English
-execute if score #random switch.data matches 0 if entity @s[team=switch.temp.visible] run tellraw @a[scores={switch.lang=1},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" got a care for their team!\n","color":"#E4ECF7"}]
+execute if score #random switch.data matches 0 run tellraw @a[scores={switch.lang=1},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" got a care for their team!\n","color":"#E4ECF7"}]
 execute if score #random switch.data matches 1 run tellraw @a[scores={switch.lang=1},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" got a speed effect for their team!","color":"#E4ECF7"},{"text":" "}]
 execute if score #random switch.data matches 2 run tellraw @a[scores={switch.lang=1},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" got a golden apple for their team!","color":"#E4ECF7"},{"text":" "}]
 execute if score #random switch.data matches 3 run tellraw @a[scores={switch.lang=1},tag=!detached] ["",{"text":"Tasks Game","bold":true,"color":"#2EFF8B"},{"text":" \u2022 ","bold":true,"color":"#AEBBD0"},{"selector":"@s","color":"#FFE60A","bold":true},{"text":" got an absorption effect for their team!","color":"#E4ECF7"},{"text":" "}]
