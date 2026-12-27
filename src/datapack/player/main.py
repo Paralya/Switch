@@ -35,6 +35,13 @@ EASTER_EGGS: dict[str, str] = {
 }
 """ Egg hidden in the lobby -> what it answers. """
 
+HINT_SLOT: str = "hotbar.8"
+INVENTORY_HINT: tuple[tuple[str, ...], ...] = (
+	("Ouvrez votre inventaire", "Cliquez sur l'étoile d'un jump pour y aller", "et y réapparaître à chaque chute", "Le Practice Mode s'active aussi là"),
+	("Open your inventory", "Click the star of a jump to go there", "and to respawn there after each fall", "The Practice Mode is enabled there too"),
+)
+""" Name and lore of the paper of the lobby hotbar, per {ns}.lang score. """
+
 
 def main() -> None:
 	ns: str = Mem.ctx.project_id
@@ -173,7 +180,7 @@ function {ns}:player/tutorial/start
 	# Each `clear` or `item replace` on a player fires inventory_changed at once: {ns}.lobby_setup keeps this function from running again mid-write
 	in_place: str = " ".join(f'if items entity @s inventory.{part.slot} *[item_model="{ns}:gui/{name}"]' for name, part in OVERLAY_PARTS.items())
 	write_function(f"{path}/restore_lobby_gui", f"""
-execute {in_place} run return 0
+execute {in_place} if items entity @s {HINT_SLOT} *[custom_data~{{"{ns}":{{"lobby_hint":true}}}}] run return 0
 execute unless items entity @s inventory.* *[custom_data~{{"{ns}":{{"jump":true}}}}] run return 0
 
 tag @s add {ns}.lobby_setup
@@ -188,7 +195,11 @@ function {ns}:player/setup_lobby_inventory
 		for key, slot, item, name, color, authors in LOBBY_ITEMS
 		for done, state, style in (("false", "todo", "failure"), ("true", "done", "success"))
 	)
-	write_function(f"{path}/setup_lobby_jumps", jump_lines)
+	hint_lines: str = "\n".join(
+		f'item replace entity @s[scores={{{ns}.lang={lang}}}] {HINT_SLOT} with paper[item_name={{"text":"{name} (","color":"yellow","extra":[{{"keybind":"key.inventory"}},")"]}},lore=[{", ".join(f"""{{"text":"{line}","color":"white","italic":false}}""" for line in lore)}],tooltip_display={{split_lines:false}},custom_data={{"{ns}":{{"lobby_gui":true,"lobby_hint":true}}}}]'
+		for lang, (name, *lore) in enumerate(INVENTORY_HINT)
+	)
+	write_function(f"{path}/setup_lobby_jumps", f"{jump_lines}\n{hint_lines}")
 	write_function(f"{ns}:load", f"""
 # Lobby inventories saved by another datapack version get the current jump items
 execute as @a[tag=detached] if items entity @s inventory.* *[custom_data~{{"{ns}":{{"jump":true}}}}] run function {ns}:player/setup_lobby_jumps

@@ -14,7 +14,7 @@ def write_jump_timer_functions() -> None:
 	Any teleportation but a practice checkpoint cancels the timer (cinematic launch, detach) and finishing a jump requires an active timer for that jump.
 	A prestige ceremony only pauses it, since the player is put back where they were.
 	Best times are stored sorted in the "{ns}:jumps" storage: a new best time is inserted at the correct position directly instead of sorting the whole list.
-	A run finished in Practice Mode goes to its own list "practice.<jump>", which the boards show after the normal times.
+	A run finished in Practice Mode goes to its own list "practice.<jump>", which the boards show after the normal times, until the player has a normal time.
 	Admins can edit the leaderboards with a chat menu: /function {ns}:player/jump_timer/admin/menu
 	"""
 	ns: str = Mem.ctx.project_id
@@ -33,32 +33,31 @@ scoreboard objectives add {ns}.jump_timer_id dummy
 scoreboard objectives add {ns}.jump_timer_paused dummy
 {storage_init}
 
-# One-time migration: the first version stored best times in ticks (20/s), we now use centiseconds
-# (100/s). Convert every existing entry once (ticks * 5 = centiseconds). The guard score persists.
-execute unless score #jump_timer_cs_migrated {ns}.data matches 1 run function {ns}:player/jump_timer/migrate
-scoreboard players set #jump_timer_cs_migrated {ns}.data 1
+# One-time migration: drop the practice times of the players who have a normal one. The guard score persists.
+execute unless score #jump_timer_practice_migrated {ns}.data matches 1 run function {ns}:player/jump_timer/migrate
+scoreboard players set #jump_timer_practice_migrated {ns}.data 1
 """)
 
-	# /migrate (one-time ticks -> centiseconds conversion of every leaderboard entry)
-	migrate_lines: str = "\n".join(
-		f"data modify storage {ns}:temp jt_mig_src set from storage {ns}:jumps {key}\n"
-		f"data modify storage {ns}:temp jt_mig_dst set value []\n"
-		f"execute if data storage {ns}:temp jt_mig_src[0] run function {ns}:player/jump_timer/migrate_loop\n"
-		f"data modify storage {ns}:jumps {key} set from storage {ns}:temp jt_mig_dst"
+	# /migrate (fill each practice list again, without the players who have a normal time)
+	write_function(f"{path}/migrate", "\n".join(f"""
+data modify storage {ns}:temp jt_mig set value {{jump:"{key}"}}
+data modify storage {ns}:temp jt_mig_src set from storage {ns}:jumps practice.{key}
+data modify storage {ns}:jumps practice.{key} set value []
+execute if data storage {ns}:temp jt_mig_src[0] run function {ns}:player/jump_timer/migrate_loop"""
 		for _, key, _, _, _, _ in JUMPS
-	)
-	write_function(f"{path}/migrate", f"""
-{migrate_lines}
-""")
+	))
 
-	# /migrate_loop (multiply the first entry's time by 5, then move it to the destination list)
+	# /migrate_loop
 	write_function(f"{path}/migrate_loop", f"""
-execute store result score #mig_time {ns}.data run data get storage {ns}:temp jt_mig_src[0].time
-scoreboard players operation #mig_time {ns}.data *= #5 {ns}.data
-execute store result storage {ns}:temp jt_mig_src[0].time int 1 run scoreboard players get #mig_time {ns}.data
-data modify storage {ns}:temp jt_mig_dst append from storage {ns}:temp jt_mig_src[0]
+data modify storage {ns}:temp jt_mig.name set from storage {ns}:temp jt_mig_src[0].name
+function {ns}:player/jump_timer/migrate_entry with storage {ns}:temp jt_mig
 data remove storage {ns}:temp jt_mig_src[0]
 execute if data storage {ns}:temp jt_mig_src[0] run function {ns}:player/jump_timer/migrate_loop
+""")
+
+	# /migrate_entry (macro: jump, name)
+	write_function(f"{path}/migrate_entry", f"""
+$execute unless data storage {ns}:jumps $(jump)[{{name:"$(name)"}}] run data modify storage {ns}:jumps practice.$(jump) append from storage {ns}:temp jt_mig_src[0]
 """)
 
 	# /tick (called by {ns}:player/tick_detach, before the jumps completion checks)
@@ -182,6 +181,11 @@ function {ns}:player/jump_timer/record with storage {ns}:temp jt_input
 # Build the display string of the new time
 $data modify storage {ns}:temp jt_input.display set value "$(s).$(d1)$(d2)s"
 
+# A player with a normal time has no practice one
+$execute if entity @s[tag={ns}.practice] if data storage {ns}:jumps $(jump)[{{name:"$(player)"}}] run data modify storage {ns}:temp jt_input.old_display set from storage {ns}:jumps $(jump)[{{name:"$(player)"}}].display
+execute if data storage {ns}:temp jt_input.old_display run playsound block.note_block.pling ambient @s
+execute if data storage {ns}:temp jt_input.old_display run return run function {ns}:player/translations/jump_timer_no_record
+
 # Get the current best time of the player (if any)
 $scoreboard players set #new_time {ns}.data $(time)
 scoreboard players set #old_time {ns}.data 2147483647
@@ -200,8 +204,9 @@ function {ns}:player/translations/jump_timer_record
 
 	# /insert (macro: jump, times (the list path, "<jump>" or "practice.<jump>"), player, time, s, d1, d2; shared by /record and /admin/set_time)
 	write_function(f"{path}/insert", f"""
-# Remove the old entry of the player, then walk the sorted list to find the insertion position
+# Remove the old entries of the player, then walk the sorted list to find the insertion position
 $scoreboard players set #new_time {ns}.data $(time)
+$data remove storage {ns}:jumps practice.$(jump)[{{name:"$(player)"}}]
 $data remove storage {ns}:jumps $(times)[{{name:"$(player)"}}]
 $data modify storage {ns}:temp jt_rest set from storage {ns}:jumps $(times)
 data modify storage {ns}:temp jt_new set value []
@@ -259,10 +264,10 @@ tellraw @s[scores={{{ns}.lang=1}},tag={ns}.practice] ["",{{"nbt":"Paralya","stor
 	write_function(f"{path}/jump_timer_no_record", f"""
 # French
 tellraw @s[scores={{{ns}.lang=0}},tag=!{ns}.practice] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Jump terminé en ","color":"gray"}},{{"nbt":"jt_input.display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":" (record personnel : ","color":"gray"}},{{"nbt":"jt_input.old_display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":")","color":"gray"}}]
-tellraw @s[scores={{{ns}.lang=0}},tag={ns}.practice] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Jump terminé en Practice Mode en ","color":"gray"}},{{"nbt":"jt_input.display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":" (record personnel en Practice Mode : ","color":"gray"}},{{"nbt":"jt_input.old_display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":")","color":"gray"}}]
+tellraw @s[scores={{{ns}.lang=0}},tag={ns}.practice] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Jump terminé en Practice Mode en ","color":"gray"}},{{"nbt":"jt_input.display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":" (record personnel : ","color":"gray"}},{{"nbt":"jt_input.old_display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":")","color":"gray"}}]
 
 # English
 tellraw @s[scores={{{ns}.lang=1}},tag=!{ns}.practice] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Jump completed in ","color":"gray"}},{{"nbt":"jt_input.display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":" (personal best: ","color":"gray"}},{{"nbt":"jt_input.old_display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":")","color":"gray"}}]
-tellraw @s[scores={{{ns}.lang=1}},tag={ns}.practice] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Jump completed in Practice Mode in ","color":"gray"}},{{"nbt":"jt_input.display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":" (Practice Mode personal best: ","color":"gray"}},{{"nbt":"jt_input.old_display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":")","color":"gray"}}]
+tellraw @s[scores={{{ns}.lang=1}},tag={ns}.practice] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Jump completed in Practice Mode in ","color":"gray"}},{{"nbt":"jt_input.display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":" (personal best: ","color":"gray"}},{{"nbt":"jt_input.old_display","storage":"{ns}:temp","interpret":true,"color":"yellow"}},{{"text":")","color":"gray"}}]
 """)
 

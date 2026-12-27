@@ -123,8 +123,6 @@ execute if score #remaining_time {ns}.data matches 1.. run scoreboard players re
 
 execute if score #protect_the_king_seconds {ns}.data matches 0.. run function {path}/xp_bar
 execute if score #protect_the_king_seconds {ns}.data matches 0.. run effect give @a[tag=!detached,gamemode=!spectator,team=!{ns}.temp.red,team=!{ns}.temp.blue] glowing infinite 255 true
-execute if score #protect_the_king_seconds {ns}.data matches 0 run team modify {ns}.temp.red collisionRule always
-execute if score #protect_the_king_seconds {ns}.data matches 0 run team modify {ns}.temp.blue collisionRule always
 execute if score #protect_the_king_seconds {ns}.data matches 15 run gamerule minecraft:fall_damage true
 execute if score #protect_the_king_seconds {ns}.data matches 5 as @a[tag=!detached,team={ns}.temp.red_king] run function {ns}:engine/role_card/protect_the_king/red_king
 execute if score #protect_the_king_seconds {ns}.data matches 5 as @a[tag=!detached,team={ns}.temp.blue_king] run function {ns}:engine/role_card/protect_the_king/blue_king
@@ -183,8 +181,6 @@ team modify {ns}.temp.blue_king color dark_blue
 team modify {ns}.temp.red_king prefix ["",{badge("red_king")}," "]
 team modify {ns}.temp.blue_king prefix ["",{badge("blue_king")}," "]
 function {ns}:modes/_common/setup_teams_red_blue {{team:"temp"}}
-team modify {ns}.temp.red collisionRule never
-team modify {ns}.temp.blue collisionRule never
 scoreboard players set #next_role {ns}.data 0
 execute as @a[tag=!detached,sort=random] at @s run function {ns}:modes/protect_the_king/roles
 function {ns}:modes/protect_the_king/better_tp

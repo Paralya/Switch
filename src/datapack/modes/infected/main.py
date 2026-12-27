@@ -244,6 +244,7 @@ scoreboard objectives remove {ns}.temp.kills
 
 # Secrets objectives
 scoreboard objectives remove {ns}.temp.secret_kills
+scoreboard objectives remove {ns}.temp.took_ingot
 scoreboard objectives remove {ns}.temp.radio_trigger
 """)
 
@@ -481,6 +482,7 @@ execute if data storage {ns}:main {{map:"old_japan_apocalypse"}} run tp @s 4013 
 execute if data storage {ns}:main {{map:"lost_graveyard_remastered"}} run tp @s 2055 129 10046 -90 0
 scoreboard players enable @s {ns}.temp.dont_want_to_be_infected
 scoreboard players set @s {ns}.temp.hits_gotten 0
+execute if data storage {ns}:main {{map:"lost_graveyard_remastered"}} run scoreboard players set @s {ns}.temp.took_ingot 0
 attribute @s attack_speed base set 1024
 effect clear @s
 clear @s
@@ -844,6 +846,7 @@ summon slime 92 122 2087 {{Size:5,Silent:true,Tags:["{ns}.infected.slime"]}}
 	write_function(f"{path}/secrets/lost_graveyard/_load", f"""
 scoreboard players set #infected_secret {ns}.data 0
 scoreboard objectives add {ns}.temp.secret_kills playerKillCount
+scoreboard objectives add {ns}.temp.took_ingot dummy
 gamerule minecraft:block_drops true
 
 # Place some stardust ore
@@ -857,6 +860,11 @@ execute positioned 2131 122 10114 run function {ns}:custom_blocks/nether_stardus
 
 	# /secrets/lost_graveyard/_tick
 	write_function(f"{path}/secrets/lost_graveyard/_tick", f"""
+# One iron ingot per human, for the flint and steel and never for an armor
+execute as @a[tag=!detached,team={ns}.temp.human] if items entity @s container.* iron_ingot run function {ns}:modes/infected/secrets/lost_graveyard/took_ingot
+execute as @e[type=item,tag=!{ns}.infected.item] if items entity @s contents iron_ingot run function {ns}:modes/infected/secrets/lost_graveyard/dropped_ingot
+execute as @e[type=item] if items entity @s contents iron_nugget run kill @s
+
 # Items to pickup
 execute if score #infected_secret {ns}.data matches 0..1 unless entity @e[type=item,tag={ns}.infected.shovel] run summon item 2026 118 10071 {{Tags:["{ns}.infected.shovel","{ns}.infected.item"],Item:{{id:"minecraft:stone_shovel",count:1,components:{{"minecraft:can_break":{{blocks:["gravel","sand"]}},"minecraft:damage":23,"minecraft:item_name":{{"text":"Teuse","italic":false,"color":"light_purple"}},"minecraft:lore":[{{"text":"Infected","italic":true,"color":"dark_green"}}]}}}}}}
 execute if score #infected_secret {ns}.data matches 0..1 unless entity @e[type=item,tag={ns}.infected.iron_ingot] run summon item 2084 112 10016 {{Tags:["{ns}.infected.iron_ingot","{ns}.infected.item"],Item:{{id:"minecraft:iron_ingot",count:1,components:{{"minecraft:item_name":{{"text":"Lingot de fer","italic":false,"color":"light_purple"}},"minecraft:lore":[{{"text":"Infected","italic":true,"color":"dark_green"}}]}}}}}}
@@ -883,10 +891,30 @@ scoreboard players reset @a[tag=!detached] {ns}.temp.secret_kills
 	# /secrets/lost_graveyard/item_tick
 	write_function(f"{path}/secrets/lost_graveyard/item_tick", f"""
 execute if entity @s[tag={ns}.infected.shovel] run function {ns}:modes/infected/secrets/item_set_owner {{item:"stone_shovel"}}
-execute if entity @s[tag={ns}.infected.iron_ingot] run function {ns}:modes/infected/secrets/item_set_owner {{item:"iron_ingot"}}
+execute if entity @s[tag={ns}.infected.iron_ingot] run function {ns}:modes/infected/secrets/lost_graveyard/ingot_set_owner
 
 # Add {ns}.checked tag
 tag @s add {ns}.checked
+""")
+
+	# /secrets/lost_graveyard/ingot_set_owner
+	write_function(f"{path}/secrets/lost_graveyard/ingot_set_owner", f"""
+scoreboard players add @a[tag=!detached,team={ns}.temp.human] {ns}.temp.took_ingot 0
+data modify entity @s Owner set value [I;1,1,1,1]
+data modify entity @s Owner set from entity @p[tag=!detached,team={ns}.temp.human,scores={{{ns}.temp.took_ingot=0}}] UUID
+""")
+
+	# /secrets/lost_graveyard/took_ingot (a second ingot, taken from a chest, is removed)
+	write_function(f"{path}/secrets/lost_graveyard/took_ingot", f"""
+scoreboard players set @s {ns}.temp.took_ingot 1
+execute store result score #ingots {ns}.data run clear @s iron_ingot 0
+execute if score #ingots {ns}.data matches 2.. run clear @s iron_ingot 1
+""")
+
+	# /secrets/lost_graveyard/dropped_ingot (its thrower may take another one)
+	write_function(f"{path}/secrets/lost_graveyard/dropped_ingot", f"""
+execute on origin run scoreboard players set @s {ns}.temp.took_ingot 0
+kill @s
 """)
 
 	# /secrets/lost_graveyard/next_state (translation ref rewritten)

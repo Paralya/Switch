@@ -131,7 +131,7 @@ tag @s add {ns}.checked
 
 # If the player nearby (the one who throw the sheep) has the "Armored Sheep" kit
 scoreboard players set #armored_level {ns}.data -1
-execute as @p[tag=!detached] if score @s {ns}.sheepwars.chosen_kit matches 7 run scoreboard players operation #armored_level {ns}.data = @s {ns}.sheepwars.kit_armored_sheep
+execute as @p[tag=!detached] if score @s {ns}.sheepwars.kit matches 7 run scoreboard players operation #armored_level {ns}.data = @s {ns}.sheepwars.kit_armored_sheep
 
 # Depending on armored_level, set the sheep's health
 execute if score #armored_level {ns}.data matches 0 run attribute @s max_health base set 9.6
@@ -160,8 +160,8 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 	write_function(f"{path}/random_give", f"""
 # More Sheep kit: a chance out of five to give two sheeps, and one more for each upgrade
 scoreboard players set #number_of_drops sheepwars.data 1
-execute if score @s {ns}.sheepwars.chosen_kit matches 4 store result score #random {ns}.data run random value 0..4
-execute if score @s {ns}.sheepwars.chosen_kit matches 4 if score #random {ns}.data <= @s {ns}.sheepwars.kit_more_sheep run scoreboard players set #number_of_drops sheepwars.data 2
+execute if score @s {ns}.sheepwars.kit matches 4 store result score #random {ns}.data run random value 0..4
+execute if score @s {ns}.sheepwars.kit matches 4 if score #random {ns}.data <= @s {ns}.sheepwars.kit_more_sheep run scoreboard players set #number_of_drops sheepwars.data 2
 
 # Give sheep + playsound
 execute at @s run function sheepwars:utils/random_give
@@ -202,6 +202,7 @@ execute if score #remaining_time {ns}.data matches 1.. if score #magic_wool {ns}
 execute unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.temp.killed_sheep=10..}}] only {ns}:visible/45
 
 # Translations
+execute if score #sheepwars_seconds {ns}.data matches 0 as @a[tag=!detached] unless score @s {ns}.sheepwars.chosen_kit matches 1.. run function {ns}:shop/translations/random_kit
 function {ns}:modes/_common/compute_mins_secs
 function {ns}:translations/common/basic_actionbar
 """)
@@ -234,6 +235,7 @@ scoreboard players set #red_fire_arrows {ns}.data 0
 scoreboard players set #red_explosive_arrows {ns}.data 0
 scoreboard players reset * sheepwars.launched_count
 scoreboard objectives add {ns}.temp.killed_sheep minecraft.killed:minecraft.sheep
+scoreboard objectives add {ns}.sheepwars.kit dummy
 scoreboard objectives setdisplay list {ns}.health
 
 # Apocalypse
@@ -280,9 +282,19 @@ execute if data storage {ns}:main {{map:"sheepwars_ilots"}} if entity @s[team={n
 execute if data storage {ns}:main {{map:"sheepwars_colored_sheeps"}} if entity @s[team={ns}.temp.blue] run function {ns}:maps/survival/sheepwars_colored_sheeps/tp_blue_player
 execute if data storage {ns}:main {{map:"sheepwars_colored_sheeps"}} if entity @s[team={ns}.temp.red] run function {ns}:maps/survival/sheepwars_colored_sheeps/tp_red_player
 
+# Kit of this game: the chosen one, or a random one until the player chooses
+execute if score @s {ns}.sheepwars.chosen_kit matches 1.. run scoreboard players operation @s {ns}.sheepwars.kit = @s {ns}.sheepwars.chosen_kit
+execute unless score @s {ns}.sheepwars.chosen_kit matches 1.. run function {ns}:modes/sheepwars/random_kit
 """)
 
-	# /team_and_give: the starter kit; the chosen_kit upgrades replace the base weapons in the same slot, or add the Builder's bricks and tnt.
+	# /random_kit (a step of 1 to 6 around the seven kits never lands on the one of the last game)
+	write_function(f"{path}/random_kit", f"""
+execute store result score #random {ns}.data run random value 1..6
+scoreboard players operation @s {ns}.sheepwars.kit += #random {ns}.data
+execute if score @s {ns}.sheepwars.kit matches 8.. run scoreboard players remove @s {ns}.sheepwars.kit 7
+""")
+
+	# /team_and_give: the starter kit; the kit upgrades replace the base weapons in the same slot, or add the Builder's bricks and tnt.
 	# All the armour and attribute lines stay raw: never remapped.
 	Kit("sheepwars", pre=f"""
 # Starter kit
@@ -297,64 +309,64 @@ execute if entity @s[team={ns}.temp.blue] run item replace entity @s armor.feet 
 		KitItem(slot="hotbar.0", item='stone_sword[unbreakable={},can_break={blocks:"#realistic_explosion:all"},tooltip_display={"hidden_components":["minecraft:can_break"]}]'),
 		KitItem(slot="hotbar.1", item='bow[unbreakable={},enchantments={infinity:1},can_break={blocks:"#realistic_explosion:all"},tooltip_display={"hidden_components":["minecraft:can_break"]}]'),
 		KitItem(slot="inventory.0", item="arrow"),
-		# Kit Better Bow (chosen_kit = 2)
-		KitItem(slot="hotbar.1", cond=f"if score @s {ns}.sheepwars.chosen_kit matches 2",
+		# Kit Better Bow (kit =2)
+		KitItem(slot="hotbar.1", cond=f"if score @s {ns}.sheepwars.kit matches 2",
 			item=f'bow[unbreakable={{}},enchantments={{infinity:1}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},item_model="{ns}:stardust_bow"]'),
-		# Kit Better Sword (chosen_kit = 3): the sword gains attack damage with each upgrade level
-		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.chosen_kit matches 3 unless score @s {ns}.sheepwars.kit_sword matches 1..",
+		# Kit Better Sword (kit =3): the sword gains attack damage with each upgrade level
+		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 unless score @s {ns}.sheepwars.kit_sword matches 1..",
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.42,operation:"add_value"}}]]'),
-		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.chosen_kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 1",
+		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 1",
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.44,operation:"add_value"}}]]'),
-		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.chosen_kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 2",
+		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 2",
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.46,operation:"add_value"}}]]'),
-		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.chosen_kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 3",
+		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 3",
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.48,operation:"add_value"}}]]'),
-		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.chosen_kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 4",
+		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 4",
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.50,operation:"add_value"}}]]'),
-		# Kit Builder (chosen_kit = 5)
+		# Kit Builder (kit =5)
 		KitItem(slot="hotbar.2", item='bricks[can_break={blocks:"#realistic_explosion:all"}]',
-			cond=f"if score @s {ns}.sheepwars.chosen_kit matches 5",
+			cond=f"if score @s {ns}.sheepwars.kit matches 5",
 			count=ScoreCount(objective=f"{ns}.sheepwars.kit_builder", counts=(5, 6, 7, 9, 10), first_unless=True, last_open=False)),
 		KitItem(slot="hotbar.3", item='tnt[can_break={blocks:"#realistic_explosion:all"}]',
-			cond=f"if score @s {ns}.sheepwars.chosen_kit matches 5",
+			cond=f"if score @s {ns}.sheepwars.kit matches 5",
 			count=ScoreCount(objective=f"{ns}.sheepwars.kit_builder", counts=(2, 2, 3, 3, 4), first_unless=True, last_open=False)),
 	), post=f"""
 attribute @s armor base set 3.0
 
 ## Shop things
 # Kit More Health
-execute if score @s {ns}.sheepwars.chosen_kit matches 1 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=16514816]
-execute if score @s {ns}.sheepwars.chosen_kit matches 1 run item replace entity @s armor.chest with leather_chestplate[unbreakable={{}},equippable={{slot:"chest",asset_id:"minecraft:chainmail"}},item_model="minecraft:chainmail_chestplate"]
-execute if score @s {ns}.sheepwars.chosen_kit matches 1 if score @s {ns}.sheepwars.kit_health matches 0 run attribute @s max_health base set 21
-execute if score @s {ns}.sheepwars.chosen_kit matches 1 if score @s {ns}.sheepwars.kit_health matches 1 run attribute @s max_health base set 22
-execute if score @s {ns}.sheepwars.chosen_kit matches 1 if score @s {ns}.sheepwars.kit_health matches 2 run attribute @s max_health base set 23
-execute if score @s {ns}.sheepwars.chosen_kit matches 1 if score @s {ns}.sheepwars.kit_health matches 3 run attribute @s max_health base set 24
-execute if score @s {ns}.sheepwars.chosen_kit matches 1 if score @s {ns}.sheepwars.kit_health matches 4 run attribute @s max_health base set 25
+execute if score @s {ns}.sheepwars.kit matches 1 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=16514816]
+execute if score @s {ns}.sheepwars.kit matches 1 run item replace entity @s armor.chest with leather_chestplate[unbreakable={{}},equippable={{slot:"chest",asset_id:"minecraft:chainmail"}},item_model="minecraft:chainmail_chestplate"]
+execute if score @s {ns}.sheepwars.kit matches 1 if score @s {ns}.sheepwars.kit_health matches 0 run attribute @s max_health base set 21
+execute if score @s {ns}.sheepwars.kit matches 1 if score @s {ns}.sheepwars.kit_health matches 1 run attribute @s max_health base set 22
+execute if score @s {ns}.sheepwars.kit matches 1 if score @s {ns}.sheepwars.kit_health matches 2 run attribute @s max_health base set 23
+execute if score @s {ns}.sheepwars.kit matches 1 if score @s {ns}.sheepwars.kit_health matches 3 run attribute @s max_health base set 24
+execute if score @s {ns}.sheepwars.kit matches 1 if score @s {ns}.sheepwars.kit_health matches 4 run attribute @s max_health base set 25
 
 # Kit leggings colors (Better Bow, Better Sword, Builder)
-execute if score @s {ns}.sheepwars.chosen_kit matches 2 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=6225664]
-execute if score @s {ns}.sheepwars.chosen_kit matches 3 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=65480]
-execute if score @s {ns}.sheepwars.chosen_kit matches 5 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=16187647]
+execute if score @s {ns}.sheepwars.kit matches 2 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=6225664]
+execute if score @s {ns}.sheepwars.kit matches 3 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=65480]
+execute if score @s {ns}.sheepwars.kit matches 5 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=16187647]
 
 # Kit Mobility
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=16777215]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 unless score @s {ns}.sheepwars.kit_mobility matches 1.. run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:1}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.01,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 unless score @s {ns}.sheepwars.kit_mobility matches 1.. run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:1}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.01,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 1 run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:1}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.015,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 1 run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:1}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.015,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 2 run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:2}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.02,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 2 run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:2}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.02,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 3 run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:2}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.025,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 3 run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:2}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.025,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 4 run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:3}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.03,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 4 run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:3}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.03,operation:"add_value"}}]]
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 1..2 run effect give @s jump_boost infinite 0 true
-execute if score @s {ns}.sheepwars.chosen_kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 3.. run effect give @s jump_boost infinite 1 true
+execute if score @s {ns}.sheepwars.kit matches 6 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=16777215]
+execute if score @s {ns}.sheepwars.kit matches 6 unless score @s {ns}.sheepwars.kit_mobility matches 1.. run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:1}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.01,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 unless score @s {ns}.sheepwars.kit_mobility matches 1.. run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:1}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.01,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 1 run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:1}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.015,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 1 run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:1}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.015,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 2 run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:2}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.02,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 2 run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:2}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.02,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 3 run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:2}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.025,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 3 run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:2}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.025,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 4 run item replace entity @s[team={ns}.temp.red] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:3}},dyed_color=16711680,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.03,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 4 run item replace entity @s[team={ns}.temp.blue] armor.feet with leather_boots[unbreakable={{}},enchantments={{feather_falling:3}},dyed_color=255,attribute_modifiers=[{{type:"movement_speed",slot:"feet",id:"{ns}.movement_speed",amount:0.03,operation:"add_value"}}]]
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 1..2 run effect give @s jump_boost infinite 0 true
+execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 3.. run effect give @s jump_boost infinite 1 true
 
 ## Not an Item based kit
-# Kit More Sheep (chosen_kit = 4) / Kit Armored Sheep (chosen_kit = 7)
-execute if score @s {ns}.sheepwars.chosen_kit matches 4 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=7274751]
-execute if score @s {ns}.sheepwars.chosen_kit matches 7 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=3552822]
+# Kit More Sheep (kit =4) / Kit Armored Sheep (kit =7)
+execute if score @s {ns}.sheepwars.kit matches 4 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=7274751]
+execute if score @s {ns}.sheepwars.kit matches 7 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=3552822]
 
 # Set attack speed
 attribute @s attack_speed base set 1024
@@ -370,7 +382,7 @@ execute as @e[type=arrow] run function {ns}:modes/sheepwars/tick_arrow
 
 # Détection des morts
 function {ns}:utils/on_death_run_function {{function:"{ns}:utils/classic_death"}}
-effect give @a[tag=!detached,predicate={ns}:in_water,nbt=!{{active_effects:[{{id:"minecraft:wither"}}]}}] wither 2 2 true
+effect give @a[tag=!detached,predicate={ns}:touches_water,nbt=!{{active_effects:[{{id:"minecraft:wither"}}]}}] wither 2 2 true
 
 # Kill items without custom data and give saturation
 kill @e[type=item,distance=0..,nbt=!{{Item:{{components:{{"minecraft:custom_data":{{}}}}}}}}]
@@ -409,8 +421,8 @@ execute if data entity @s inBlockState run tag @s add {ns}.to_kill
 # Damage depending on the upgrade
 data modify entity @s damage set value 1.0d
 scoreboard players set #level {ns}.data 0
-execute on origin if score @s {ns}.sheepwars.chosen_kit matches 2 run scoreboard players operation #level {ns}.data = @s {ns}.sheepwars.kit_bow
-execute on origin if score @s {ns}.sheepwars.chosen_kit matches 2 run scoreboard players add #level {ns}.data 1
+execute on origin if score @s {ns}.sheepwars.kit matches 2 run scoreboard players operation #level {ns}.data = @s {ns}.sheepwars.kit_bow
+execute on origin if score @s {ns}.sheepwars.kit matches 2 run scoreboard players add #level {ns}.data 1
 execute if score #level {ns}.data matches 1 run data modify entity @s damage set value 1.1d
 execute if score #level {ns}.data matches 2 run data modify entity @s damage set value 1.2d
 execute if score #level {ns}.data matches 3 run data modify entity @s damage set value 1.3d

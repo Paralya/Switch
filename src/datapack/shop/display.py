@@ -12,6 +12,7 @@ from .shared_memory import (
 	SHEEPWARS_CHOOSE_KIT,
 	SHEEPWARS_KIT_HOVER,
 	SHEEPWARS_KIT_OFFSET,
+	SHEEPWARS_RANDOM_KIT,
 	STAR,
 	VIEW_OFFSET,
 	first_counters,
@@ -49,6 +50,9 @@ def write_translations(index: int, shop_name: str, shop_dict: JsonDict) -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:shop/translations/{shop_name}"
 	mini: int = get_shop_range(index)[0]
+
+	if shop_name == "sheepwars":
+		write_random_kit_message(shop_dict, mini)
 
 	write_choice_views(shop_name, shop_dict, mini)
 	first_views: dict[str, int] = {upgrade_id: view for view, (upgrade_id, _, _, page) in enumerate(views(shop_dict, mini)) if page == 0}
@@ -112,6 +116,31 @@ def write_kit_tellraws(path: str, selector: str, tellraw_json: list[JsonDict], k
 	write_function(path, f"execute unless {kit_matches} run tellraw {selector} {stp.json_dump([clickable, *tellraw_json[1:]], max_level=0)[:-1]}")
 	chosen: JsonDict = {**tellraw_json[0], "color": "green", "hover_event": {"action": "show_text", "value": {"text": chosen_hover, "color": "green"}}}
 	write_function(path, f"execute if {kit_matches} run tellraw {selector} {stp.json_dump([chosen, *tellraw_json[1:]], max_level=0)[:-1]}")
+
+
+def write_random_kit_message(shop_dict: JsonDict, mini: int) -> None:
+	""" Write the message of a sheepwars player who chose no kit: the one drawn for the game, and a button to the shop. """
+	ns: str = Mem.ctx.project_id
+	for lang_id, (lang_score, lang_name, *_) in LANGUAGE_SCORES.items():
+		intro, button, hover = SHEEPWARS_RANDOM_KIT[lang_id]
+		write_function(f"{ns}:shop/translations/random_kit", f"# {lang_name}")
+		for _, data, counter in first_counters(shop_dict, mini):
+			message: list[JsonDict] = [
+				{
+					"text": "\n",
+					"click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {mini}"},
+					"hover_event": {"action": "show_text", "value": {"text": hover, "color": "yellow"}},
+				},
+				{"nbt": "Paralya", "storage": f"{ns}:main", "interpret": True},
+				{"text": f" {intro} ", "color": "white"},
+				icon(data["icons"][0]),
+				{"text": f" {data['upgrade_name'][lang_id]} ", "color": "aqua"},
+				{"text": button, "color": "green"},
+			]
+			write_function(
+				f"{ns}:shop/translations/random_kit",
+				f"execute if score @s {ns}.sheepwars.kit matches {counter - mini} run tellraw @s[scores={{{ns}.lang={lang_score}}}] {stp.json_dump(message, max_level=0)[:-1]}",
+			)
 
 
 def sell_message(data: JsonDict, upgrade_name: str, lang_id: str) -> str:

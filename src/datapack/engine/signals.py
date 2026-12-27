@@ -2,12 +2,14 @@
 from stewbeet import Mem, write_function
 
 from ..maps.generation.survival import MAP_TITLE_TICKS, TRAVEL_TICKS
+from .landing import write_landing
 
 
 def write_signals() -> None:
 	""" Write the signal functions that dispatch each engine event to the current mode. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:engine"
+	write_landing()
 
 	# /signals/inventory_changed runs on every slot change: no macro, which fails to build for each mode without a listener
 	listeners: str = "".join(
@@ -74,6 +76,7 @@ $execute in {ns}:game run function {ns}:modes/$(id)/calls/tick
 # live cameras of the games' dimension (capped to the intro window in GAME ticks) releases the very
 # second players land, and never delays the maps that have no intro cinematic (kart_racer_relai, build_battle)
 execute if score #game_ticks {ns}.data matches ..{MAP_TITLE_TICKS + TRAVEL_TICKS + 19} if score #entities cinemalya.data matches 1.. in {ns}:game if entity @e[type=item_display,tag=cinemalya.cinematic,distance=0..] run return 1
+execute if score #landing {ns}.data matches 1.. if score #game_ticks {ns}.data matches 5.. run function {ns}:engine/landing/second
 
 # Once the game is over the mode's second no longer runs, see process_end/stage
 execute if score #end_staged {ns}.data matches 1 run return 1
@@ -109,6 +112,7 @@ function #{ns}:dependencies
 data modify storage {ns}:main input set value {{id:""}}
 data modify storage {ns}:main input.id set from storage {ns}:main current_game
 function {ns}:engine/signals/macro_start with storage {ns}:main input
+function {ns}:engine/landing/start
 
 # Start map intro explicitly in the game dimension: start_state can be reached from a server context (force start, coup d'état),
 # and the cinematic drops players in the execution dimension

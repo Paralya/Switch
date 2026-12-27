@@ -56,8 +56,17 @@ def load_username_change(shop_name: str, shop_dict: JsonDict) -> None:
 		f"$scoreboard players operation $(username) {objective} = $(old_username) {objective}" for objective in objectives))
 	write_function(f"{ns}:{INITIALIZE_SHOP_SCORES_PATH}", "\n".join(
 		f"scoreboard players add @s {objective} 0" for objective in objectives))
-	write_function(f"{ns}:{RESET_SHOP_SCORES_PATH}", "\n".join(
-		f"scoreboard players set @s {objective} 0" for objective in objectives))
+
+	# What is free stays chosen: the sheepwars kit, which is no upgrade, and the looks without a price
+	for upgrade_id, data in shop_dict.items():
+		worn: str = f"{ns}.{shop_name}.{upgrade_id}"
+		if "choices" in data:
+			free: str = " ".join(f"unless score @s {worn} matches {k}" for k, choice in enumerate(data["choices"]) if not choice["price"])
+			write_function(f"{ns}:{RESET_SHOP_SCORES_PATH}", f"execute {free} run scoreboard players set @s {worn} 0")
+			write_function(f"{ns}:{RESET_SHOP_SCORES_PATH}", "\n".join(
+				f"scoreboard players set @s {owned} 0" for owned in choice_objectives(shop_name, upgrade_id, data)[1:]))
+		elif data:
+			write_function(f"{ns}:{RESET_SHOP_SCORES_PATH}", f"scoreboard players set @s {worn} 0")
 
 
 def write_technicals(index: int, shop_name: str, shop_dict: JsonDict) -> None:

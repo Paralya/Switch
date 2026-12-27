@@ -4,6 +4,7 @@ from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem, Variants
 from ..emit import badge, write_modes_calls, write_time_xp_bar
+from .roles import write_roles
 from .translations import write_translations
 
 
@@ -15,23 +16,42 @@ def write_mode():
 	# Write /calls/ and /translations/ functions
 	write_modes_calls(mode)
 	write_translations()
+	write_roles()
 
 	# Non-standard call: inventory_changed
 	write_function(f"{path}/calls/inventory_changed", f"""
 tag @s add {ns}.temp.inventory_changed
 """)
 
+	just_died: str = "@a[tag=!detached,nbt={Health:0f,DeathTime:0s}]"
+
 	# Non-standard call: killed_ninja
 	write_function(f"{path}/calls/killed_ninja", f"""
 advancement revoke @s only {ns}:traitors_game/killed_ninja
-execute if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"traitors_game"}} run scoreboard players add @s {ns}.temp.killed_ninja 1
-execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"traitors_game"}} if score @s {ns}.temp.killed_ninja matches 2 run advancement grant @s only {ns}:visible/32
+execute unless data storage {ns}:main {{current_game:"traitors_game"}} run return fail
+execute unless score #engine_state {ns}.data matches 3 run return fail
+scoreboard players add @s {ns}.temp.killed_ninja 1
+
+# The ninja who just died remembers who killed them
+scoreboard players operation #player_id {ns}.id = @s {ns}.id
+scoreboard players set #same_ninja {ns}.data 0
+execute as {just_died} if score @s {ns}.temp.killer = #player_id {ns}.id run scoreboard players set #same_ninja {ns}.data 1
+execute as {just_died} run scoreboard players operation @s {ns}.temp.killer = #player_id {ns}.id
+execute unless score #test_mode {ns}.data matches 1 if score #same_ninja {ns}.data matches 1 run advancement grant @s only {ns}:visible/32
 """)
 
 	# Non-standard call: ninja_revenge
 	write_function(f"{path}/calls/ninja_revenge", f"""
 advancement revoke @s only {ns}:traitors_game/ninja_revenge
-execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"traitors_game"}} if score @s {ns}.temp.role matches 3..4 run advancement grant @s only {ns}:visible/41
+execute unless data storage {ns}:main {{current_game:"traitors_game"}} run return fail
+execute unless score #engine_state {ns}.data matches 3 run return fail
+execute unless score @s {ns}.temp.role matches 3..4 run return fail
+
+# The victim must be the one who killed this ninja, not another one
+scoreboard players set #revenge {ns}.data 0
+scoreboard players operation #player_id {ns}.id = @s {ns}.temp.killer
+execute as {just_died} if score @s {ns}.id = #player_id {ns}.id run scoreboard players set #revenge {ns}.data 1
+execute unless score #test_mode {ns}.data matches 1 if score #revenge {ns}.data matches 1 run advancement grant @s only {ns}:visible/41
 """)
 
 
@@ -272,123 +292,6 @@ execute if score #random {ns}.data matches 45 run give @s enchanted_book[stored_
 execute if score #random {ns}.data matches 46 run loot give @s loot {ns}:traitors_game/bomber_man
 """)
 
-	# /roles/announcement (translation ref rewritten)
-	write_function(f"{path}/roles/announcement", f"""
-execute as @a[tag=!detached] at @s run playsound entity.wither.spawn ambient @s ~ ~ ~ 0.25
-
-item replace entity @a[scores={{{ns}.temp.role=5..6}}] inventory.26 with potion[item_name={{"text":"Potion de Traître","color":"white"}},potion_contents={{custom_color:7505152,custom_effects:[{{id:"speed",amplifier:0b,duration:1200}},{{id:"strength",amplifier:0b,duration:200}},{{id:"instant_health",amplifier:0b,duration:20}},{{id:"resistance",amplifier:0b,duration:300}}]}}]
-
-execute as @a[tag=!detached,scores={{{ns}.temp.role=1}}] run function {ns}:engine/role_card/traitors_game/inspector
-execute as @a[tag=!detached,scores={{{ns}.temp.role=2}}] run function {ns}:engine/role_card/traitors_game/innocent
-execute as @a[tag=!detached,scores={{{ns}.temp.role=3}}] run function {ns}:engine/role_card/traitors_game/ninja
-execute as @a[tag=!detached,scores={{{ns}.temp.role=5}}] run function {ns}:engine/role_card/traitors_game/traitor
-execute as @a[tag=!detached,scores={{{ns}.temp.role=6}}] run function {ns}:engine/role_card/traitors_game/big_traitor
-execute as @a[tag=!detached,scores={{{ns}.temp.role=7}}] run function {ns}:engine/role_card/traitors_game/floupy
-
-function {ns}:modes/traitors_game/translations/roles_announcement
-""")
-
-	# /roles/choose_solitaire (translation ref rewritten)
-	write_function(f"{path}/roles/choose_solitaire", f"""
-# Choose a solitaire alive
-tag @r[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=2..4}}] add {ns}.solitaire
-
-# Tellraw
-function {ns}:modes/traitors_game/translations/roles_choose_solitaire
-attribute @p[tag={ns}.solitaire] max_health base set 24
-""")
-
-	# /roles/main
-	write_function(f"{path}/roles/main", f"""
-tag @s add {ns}.temp
-tag @s remove {ns}.solitaire
-tag @s remove {ns}.floupy
-
-# Role selection (1 = inspecteur, 2 = innocent, 3 & 4 = ninja, 5 = traitor, 6 = big traitor)
-scoreboard players add #next_player_id {ns}.data 1
-scoreboard players add #next_role {ns}.data 1
-# Inspecteur
-execute if score #next_role {ns}.data matches 1 run team join {ns}.temp.inspector @s
-execute if score #next_role {ns}.data matches 1 run scoreboard players set @s {ns}.temp.role 1
-execute if score #next_role {ns}.data matches 1 run attribute @s max_health base set 16
-execute if score #next_role {ns}.data matches 1 run item replace entity @s {{type:"minecraft:limit_slots",limit:1,slot_source:{{type:"minecraft:filtered",slot_source:[{{type:"minecraft:slot_range",slots:"hotbar.0"}},{{type:"minecraft:slot_range",slots:"hotbar.1"}},{{type:"minecraft:slot_range",slots:"hotbar.2"}},{{type:"minecraft:slot_range",slots:"hotbar.3"}},{{type:"minecraft:slot_range",slots:"hotbar.4"}},{{type:"minecraft:slot_range",slots:"hotbar.5"}},{{type:"minecraft:slot_range",slots:"hotbar.6"}},{{type:"minecraft:slot_range",slots:"hotbar.7"}},{{type:"minecraft:slot_range",slots:"hotbar.8"}},{{type:"minecraft:slot_range",slots:"weapon.offhand"}}],item_filter:{{items:"minecraft:bow"}}}}}} with bow[enchantments={{power:2}},attribute_modifiers=[{{type:"movement_speed",slot:"mainhand",id:"{ns}.movement_speed",amount:0.16,operation:"add_multiplied_total"}},{{type:"movement_speed",slot:"offhand",id:"{ns}.movement_speed",amount:0.16,operation:"add_multiplied_total"}}]]
-# Traitre
-execute if score #next_role {ns}.data matches 2 run scoreboard players set @s {ns}.temp.role 5
-# Ninja
-execute if score #next_role {ns}.data matches 3 run scoreboard players set @s {ns}.temp.role 3
-execute if score #next_role {ns}.data matches 3 run attribute @s movement_speed base set 0.115
-# Traitre
-execute if score #next_role {ns}.data matches 4 run scoreboard players set @s {ns}.temp.role 5
-# Innocents (but first is Floupy if scenario)
-execute if score #next_role {ns}.data matches 5..6 run scoreboard players set @s {ns}.temp.role 2
-execute if score #next_role {ns}.data matches 5 if score #sc_floupy {ns}.data matches 1 run function {ns}:modes/traitors_game/random_items
-execute if score #next_role {ns}.data matches 5 if score #sc_floupy {ns}.data matches 1 run scoreboard players set @s {ns}.temp.role 7
-execute if score #next_role {ns}.data matches 5 if score #sc_floupy {ns}.data matches 1 run tag @s add {ns}.floupy
-# Gros Traitre
-execute if score #next_role {ns}.data matches 7 run scoreboard players set @s {ns}.temp.role 6
-execute if score #next_role {ns}.data matches 7 run attribute @s max_health base set 30
-# Innocents
-execute if score #next_role {ns}.data matches 8..9 run scoreboard players set @s {ns}.temp.role 2
-# Traitre
-execute if score #next_role {ns}.data matches 10 run scoreboard players set @s {ns}.temp.role 5
-# Innocent
-execute if score #next_role {ns}.data matches 11 run scoreboard players set @s {ns}.temp.role 2
-# Traitre
-execute if score #next_role {ns}.data matches 12 run scoreboard players set @s {ns}.temp.role 5
-# Innocent
-execute if score #next_role {ns}.data matches 13 run scoreboard players set @s {ns}.temp.role 2
-# Traitre
-execute if score #next_role {ns}.data matches 14 run scoreboard players set @s {ns}.temp.role 5
-
-# Reroll at 7
-execute if score #next_role {ns}.data matches 14 run scoreboard players set #next_role {ns}.data 7
-
-
-## Linked marker for offline players
-function {ns}:utils/read_profile
-summon marker 0 11 0 {{Tags:["{ns}.temp.player","{ns}.new"]}}
-scoreboard players operation #player_id {ns}.id = @s {ns}.id
-execute as @e[tag={ns}.new] run function {ns}:modes/traitors_game/roles/marker
-
-tag @s remove {ns}.temp
-""")
-
-	# /roles/marker
-	write_function(f"{path}/roles/marker", f"""
-scoreboard players operation @s {ns}.id = #player_id {ns}.id
-data modify entity @s data.name set from storage {ns}:temp profile.name
-data modify entity @s Tags set from entity @p[tag={ns}.temp] Tags
-scoreboard players operation @s {ns}.temp.role = @p[tag={ns}.temp] {ns}.temp.role
-tag @s add {ns}.temp.player
-""")
-
-	# /roles/vol (translation ref rewritten)
-	write_function(f"{path}/roles/vol", f"""
-# Tag the Floupy and copy new role
-tag @p[tag=!detached,scores={{{ns}.temp.kills=-1..,{ns}.temp.role=7}}] add {ns}.temp.floupy
-scoreboard players operation #role {ns}.data = @s {ns}.temp.role
-scoreboard players operation #player_id {ns}.id = @p[tag={ns}.temp.floupy] {ns}.id
-scoreboard players operation @p[tag={ns}.temp.floupy] {ns}.temp.role = #role {ns}.data
-scoreboard players operation @e[type=marker,predicate={ns}:has_same_id] {ns}.temp.role = #role {ns}.data
-
-# Copy solitaire if any
-execute if entity @s[tag={ns}.solitaire] run tag @p[tag={ns}.temp.floupy] add {ns}.solitaire
-execute if entity @s[tag={ns}.solitaire] run tag @e[type=marker,predicate={ns}:has_same_id] add {ns}.solitaire
-
-# Tellraws
-function {ns}:modes/traitors_game/translations/roles_vol
-
-# Effects
-execute if score #role {ns}.data matches 1 run attribute @p[tag={ns}.temp.floupy] max_health base set 16
-execute if score #role {ns}.data matches 1 run team join {ns}.temp.inspector @p[tag={ns}.temp.floupy]
-execute if score #role {ns}.data matches 3..4 run attribute @p[tag={ns}.temp.floupy] movement_speed base set 0.115
-execute if score #role {ns}.data matches 6 run attribute @p[tag={ns}.temp.floupy] max_health base set 30
-
-# Remove tag
-scoreboard players reset @a[tag={ns}.temp.floupy] {ns}.temp.kills
-tag @a[tag={ns}.temp.floupy] remove {ns}.temp.floupy
-""")
-
 	# /second (translation ref rewritten)
 	write_function(f"{path}/second", f"""
 scoreboard players add #traitors_game_seconds {ns}.data 1
@@ -448,6 +351,7 @@ scoreboard objectives add {ns}.temp.cooldown dummy
 scoreboard objectives add {ns}.temp.announced dummy
 scoreboard objectives add {ns}.temp.sidebar dummy {{"text":"Remaining Roles","color":"gold"}}
 scoreboard objectives add {ns}.temp.killed_ninja dummy
+scoreboard objectives add {ns}.temp.killer dummy
 scoreboard objectives add {ns}.temp.kills playerKillCount
 scoreboard objectives setdisplay sidebar {ns}.temp.sidebar
 
@@ -511,6 +415,8 @@ scoreboard players set #has_scenarios {ns}.data 1
 execute if score #sc_solitaire {ns}.data matches 0 if score #sc_floupy {ns}.data matches 0 if score #sc_silencieux {ns}.data matches 0 run scoreboard players set #has_scenarios {ns}.data 0
 
 # Choix des rôles
+data modify storage {ns}:temp article set value {{inspector_fr:"l'",ninja_fr:"le ",inspector_en:"the ",ninja_en:"the "}}
+execute if score #starting_count {ns}.data matches 25.. run data modify storage {ns}:temp article set value {{inspector_fr:"un ",ninja_fr:"un ",inspector_en:"an ",ninja_en:"a "}}
 scoreboard players set #next_role {ns}.data 0
 scoreboard players set #next_player_id {ns}.data 0
 execute as @a[tag=!detached] at @s run function {ns}:modes/traitors_game/give_items
@@ -533,6 +439,7 @@ scoreboard objectives remove {ns}.temp.cooldown
 scoreboard objectives remove {ns}.temp.announced
 scoreboard objectives remove {ns}.temp.sidebar
 scoreboard objectives remove {ns}.temp.killed_ninja
+scoreboard objectives remove {ns}.temp.killer
 scoreboard objectives remove {ns}.temp.kills
 
 tag @a remove {ns}.solitaire
