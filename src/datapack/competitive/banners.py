@@ -136,7 +136,7 @@ execute if score @s {ns}.competitive.ask matches 1.. run function {path}/mark_as
 			f"$item replace entity @s inventory.{slot} with minecraft:{group.color}_banner["
 			f'item_model="{ns}:competitive/banner/{group.color}",custom_model_data={{strings:["$(status_{number})"]}},'
 			f"custom_name={dumps({'text': group.name(lang), 'color': group.text, 'bold': True, 'italic': False})},lore=$(lore_{number}),"
-			f'custom_data={{{ns}:{{banner:true,group:{number}}}}},tooltip_display={{hidden_components:["minecraft:banner_patterns"]}},'
+			f'custom_data={{{ns}:{{banner:true,group:{number}}}}},tooltip_display={{split_lines:false,hidden_components:["minecraft:banner_patterns"]}},'
 			f"banner_patterns={patterns(group)}] $(count_{number})"
 			for number, (slot, group) in enumerate(zip(SLOTS, GROUPS, strict=True), start=1)
 		))

@@ -79,6 +79,7 @@ function {path}/set_up with storage {ns}:prestige ceremony
 {stage} run function {ns}:prestige/stage/prepare
 
 tag @a[scores={{{ns}.lang=0..}},team=!{ns}.tutorial] add {ns}.prestige.viewer
+tag {mid_jump()} remove {ns}.prestige.viewer
 posteffect add @a[tag={ns}.prestige.viewer] {ns}:{PULL_EFFECT}
 stopsound @a[tag={ns}.prestige.viewer]
 execute as @a[tag={ns}.prestige.viewer] at @s run playsound entity.warden.sonic_charge ambient @s ~ ~ ~ 1 1.2
@@ -144,6 +145,7 @@ def timeline_events(path: str, stage: str) -> list[tuple[int, str]]:
 	)
 	events: list[tuple[int, str]] = [
 		(SEAT_TICK, f"""
+execute as {mid_jump()} run function {path}/viewer/leave
 execute as @a[tag={ns}.prestige.viewer] at @s run function {path}/viewer/seat
 posteffect add @a[tag={ns}.prestige.seated] {ns}:{OPENING_EFFECT}
 {stage} run function {ns}:prestige/stage/build
@@ -206,4 +208,10 @@ tag @e[type=item_display,tag={tag}] add {ns}.prestige.camera
 """),
 		]
 	return sorted(events, key=lambda event: event[0])
+
+
+def mid_jump() -> str:
+	""" Viewers in the air during a timed lobby jump, which the ceremony would ruin. A hero stays, as nothing starts without them. """
+	ns: str = Mem.ctx.project_id
+	return f"@a[tag={ns}.prestige.viewer,tag={ns}.jump_timing,tag=!{ns}.prestige.hero,nbt={{OnGround:false}}]"
 

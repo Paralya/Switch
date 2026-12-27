@@ -44,10 +44,10 @@ kill @s
 	# /give_items (dash item, given per language in /start)
 	write_function(f"{path}/give_items", f"""
 # French
-item replace entity @s[scores={{{ns}.lang=0}}] hotbar.4 with warped_fungus_on_a_stick[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},item_model="minecraft:rabbit_foot",item_name={{"text":"Dash","color":"aqua"}},lore=[{{"text":"Clic droit pour dash (dès 100 blocs détruits, de plus en plus rare)","color":"gray","italic":false}}],custom_data={{"{ns}":{{"tnt_run_dash":true}}}}]
+item replace entity @s[scores={{{ns}.lang=0}}] hotbar.4 with warped_fungus_on_a_stick[unbreakable={{}},tooltip_display={{"split_lines":false,"hidden_components":["minecraft:unbreakable"]}},item_model="minecraft:rabbit_foot",item_name={{"text":"Dash","color":"aqua"}},lore=[{{"text":"Clic droit pour dash (dès 100 blocs détruits, de plus en plus rare)","color":"gray","italic":false}}],custom_data={{"{ns}":{{"tnt_run_dash":true}}}}]
 
 # English
-item replace entity @s[scores={{{ns}.lang=1}}] hotbar.4 with warped_fungus_on_a_stick[unbreakable={{}},tooltip_display={{"hidden_components":["minecraft:unbreakable"]}},item_model="minecraft:rabbit_foot",item_name={{"text":"Dash","color":"aqua"}},lore=[{{"text":"Right click to dash (from 100 blocks destroyed, then rarer each time)","color":"gray","italic":false}}],custom_data={{"{ns}":{{"tnt_run_dash":true}}}}]
+item replace entity @s[scores={{{ns}.lang=1}}] hotbar.4 with warped_fungus_on_a_stick[unbreakable={{}},tooltip_display={{"split_lines":false,"hidden_components":["minecraft:unbreakable"]}},item_model="minecraft:rabbit_foot",item_name={{"text":"Dash","color":"aqua"}},lore=[{{"text":"Right click to dash (from 100 blocks destroyed, then rarer each time)","color":"gray","italic":false}}],custom_data={{"{ns}":{{"tnt_run_dash":true}}}}]
 """)
 
 	# /is_on_ground

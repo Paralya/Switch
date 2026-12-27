@@ -44,9 +44,9 @@ execute if data storage {ns}:records bombardement run function {path}/record_tel
 scoreboard players add #bombardement_ticks {ns}.data 1
 
 # Death system
-execute if score #bombardement_seconds {ns}.data matches ..-1 in {ns}:game run tp @a[tag=!detached,gamemode=!spectator,predicate={ns}:in_water] 10057 110 2064 180 -30
-execute if score #bombardement_seconds {ns}.data matches 42.. unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,gamemode=!spectator,predicate={ns}:in_water] only {ns}:visible/75
-execute if score #bombardement_seconds {ns}.data matches 0.. as @a[tag=!detached,gamemode=!spectator,predicate={ns}:in_water] at @s run function {path}/death
+execute if score #bombardement_seconds {ns}.data matches ..-1 in {ns}:game run tp @a[tag=!detached,gamemode=!spectator,predicate={ns}:touches_water] 10057 110 2064 180 -30
+execute if score #bombardement_seconds {ns}.data matches 42.. unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,gamemode=!spectator,predicate={ns}:touches_water] only {ns}:visible/75
+execute if score #bombardement_seconds {ns}.data matches 0.. as @a[tag=!detached,gamemode=!spectator,predicate={ns}:touches_water] at @s run function {path}/death
 function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
 
 # Ball tick
@@ -103,7 +103,7 @@ function {path}/death
 
 	# /death
 	write_function(f"{path}/death", f"""
-execute unless score #test_mode {ns}.data matches 1 if entity @s[gamemode=!spectator] unless block ~ ~ ~ water if score #bombardement_seconds {ns}.data matches 0..5 run advancement grant @s only {ns}:visible/79
+execute unless score #test_mode {ns}.data matches 1 if entity @s[gamemode=!spectator,predicate=!{ns}:touches_water] if score #bombardement_seconds {ns}.data matches 0..5 run advancement grant @s only {ns}:visible/79
 function {translations}/death
 execute if entity @s[gamemode=!spectator] run function {path}/record_runner_up
 function {ns}:modes/_common/death_spectator

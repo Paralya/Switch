@@ -110,6 +110,7 @@ def write_resources() -> None:
 				{"text": "Fait spawn une fireball devant vous qui détruit tout sur son passage", "color": "dark_gray", "italic": False},
 				[{"text": "Prix : ", "color": "dark_gray", "italic": False}, {"text": "15 pièces", "color": "gold", "italic": False}],
 			],
+			"minecraft:tooltip_display": {"split_lines": False},
 		}}],
 	}]}]}))
 

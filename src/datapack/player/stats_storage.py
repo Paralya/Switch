@@ -61,13 +61,13 @@ $execute unless data storage {ns}:stats all.player.total_money[{{name:"$(player)
 $execute store result storage {ns}:stats all.player.total_money[{{name:"$(player)"}}].value int 1 run scoreboard players get $(player) {ns}.money
 
 ## Winrate
-# Compute winrate and store it globally only if the player has at least 25 wins
+# Compute winrate and store it globally only if the player has at least 25 games
 $execute unless data storage {ns}:stats all.player.played_win_ratio[{{name:"$(player)"}}] run data modify storage {ns}:stats all.player.played_win_ratio append value {{name:"$(player)",value:0}}
 $scoreboard players operation #temp {ns}.data = $(player) {ns}.stats.wins
 scoreboard players operation #temp {ns}.data *= #100000 {ns}.data
 $scoreboard players operation #temp {ns}.data /= $(player) {ns}.stats.played
-$execute if score $(player) {ns}.stats.wins matches 25.. store result storage {ns}:stats all.player.played_win_ratio[{{name:"$(player)"}}].value float 0.001 run scoreboard players get #temp {ns}.data
-$execute unless score $(player) {ns}.stats.wins matches 25.. run data modify storage {ns}:stats all.player.played_win_ratio[{{name:"$(player)"}}].value set value 0.0f
+$execute if score $(player) {ns}.stats.played matches 25.. store result storage {ns}:stats all.player.played_win_ratio[{{name:"$(player)"}}].value float 0.001 run scoreboard players get #temp {ns}.data
+$execute unless score $(player) {ns}.stats.played matches 25.. run data modify storage {ns}:stats all.player.played_win_ratio[{{name:"$(player)"}}].value set value 0.0f
 
 # Store winrate in the player's stats anyway (no digits, e.g. 35.15% -> 35%)
 #$tellraw @a [{{"text":"$(player)","color":"gold"}},{{"text":" has a winrate of ","color":"gray"}},{{"score":{{"name":"#temp","objective":"{ns}.data"}},"color":"gold"}},{{"text":"%","color":"gray"}}]

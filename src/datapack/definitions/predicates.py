@@ -47,6 +47,10 @@ def write_predicates() -> None:
 	# Location checks
 	predicates["in_air"] = set_json_encoder(Predicate(block_at("minecraft:air", offset_y=-1)))
 	predicates["in_water"] = set_json_encoder(Predicate(block_at("minecraft:water")))
+	# The flag also sees kelp, seagrass and waterlogged blocks, and stays true until the end of the tick of a teleport
+	predicates["touches_water"] = set_json_encoder(Predicate({
+		"type": "minecraft:any_of", "terms": [block_at("minecraft:water"), entity_properties({"flags": {"is_in_water": True}})],
+	}))
 	predicates["in_lava"] = set_json_encoder(Predicate(block_at("minecraft:lava")))
 	predicates["is_at_spawn"] = set_json_encoder(Predicate({
 		"type": "minecraft:location_check",

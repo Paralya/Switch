@@ -163,8 +163,8 @@ function {ns}:modes/_common/death_spectator_lives
 scoreboard players set @s {ns}.temp.deathCooldown 0
 """)
 
-	# /give_items
-	write_function(f"{path}/give_items", f"""
+	# /give_items (on respawn too: the pearls land first, since they would replace a fish kept in their slot)
+	Kit("fish_fight", pre="""
 # Clear old items
 clear @s white_concrete
 clear @s red_concrete
@@ -173,34 +173,14 @@ clear @s ender_pearl
 clear @s shears 1
 
 # Effects
-effect give @s instant_health 4 5 true 
-
-# replace tropical fish knockback 1 rename "Fishy Fish"
-execute unless items entity @s container.* tropical_fish run give @s tropical_fish[enchantments={{"minecraft:knockback":2,"minecraft:sharpness":2}},item_name={{"text":"Fishy Fish","color":"aqua"}}] 42
+effect give @s instant_health 4 5 true
+""", items=(KitItem(item="ender_pearl", count=6, slot="hotbar.8"),), post=f"""
+execute unless items entity @s container.* tropical_fish unless items entity @s weapon.offhand tropical_fish run give @s tropical_fish[enchantments={{"minecraft:knockback":2,"minecraft:sharpness":2}},item_name={{"text":"Fishy Fish","color":"aqua"}}] 42
 function {path}/fish_look
 execute if score #TEAM_FISH {ns}.data matches 0 run give @s white_concrete 6
 execute if score #TEAM_FISH {ns}.data matches 1 run give @s[team={ns}.temp.blue] blue_concrete 6 
 execute if score #TEAM_FISH {ns}.data matches 1 run give @s[team={ns}.temp.red] red_concrete 6 
 give @s shears 1
-
-
-# Give ender pearls (but keep the slot they are in)
-scoreboard players set #pearls_count {ns}.data 0
-execute if score #pearls_count {ns}.data matches 0 store result score #pearls_count {ns}.data if items entity @s container.* ender_pearl
-execute if score #pearls_count {ns}.data matches 0 store result score #pearls_count {ns}.data if items entity @s weapon.* ender_pearl
-""")
-
-	# /give_items runs again on respawn, so the pearls are only *placed* when the player has none left; otherwise they are topped up with `give`, which leaves the stack where they moved it.
-	# Only that first placement follows the layout learned for this kit (players like pearls in the offhand).
-	Kit("fish_fight", items=(
-		KitItem(item="ender_pearl", count=6, slot="hotbar.8",
-			cond=f"if score #pearls_count {ns}.data matches 0"),
-	), post=f"""
-execute if score #pearls_count {ns}.data matches 1 run give @s ender_pearl 5
-execute if score #pearls_count {ns}.data matches 2 run give @s ender_pearl 4
-execute if score #pearls_count {ns}.data matches 3 run give @s ender_pearl 3
-execute if score #pearls_count {ns}.data matches 4 run give @s ender_pearl 2
-execute if score #pearls_count {ns}.data matches 5 run give @s ender_pearl 1
 """).write(f"{path}/give_items")
 	write_cosmetic(f"{path}/fish_look", f"{ns}.fish_fight.fish", "minecraft:tropical_fish", [{"minecraft:item_model": fish["model"]} for fish in FISHES])
 
@@ -420,7 +400,7 @@ effect give @a[tag=!detached,gamemode=!spectator,predicate=!{ns}:has_full_food] 
 # Détection si un joueur/axolotl est en mer
 execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @a[tag=!detached,gamemode=survival,scores={{{ns}.alive=1..,{ns}.temp.cooldown=1..}}] at @s if entity @s[y=20,dy=105] run function {ns}:modes/fish_fight/tp_airdox
 
-execute as @a[scores={{{ns}.alive=1..,{ns}.temp.cooldown=1..}},predicate={ns}:in_water] run function {ns}:maps/spread_one_player
+execute as @a[scores={{{ns}.alive=1..,{ns}.temp.cooldown=1..}},predicate={ns}:touches_water] run function {ns}:maps/spread_one_player
 function {ns}:utils/on_death_run_function {{function:"{ns}:modes/fish_fight/death"}}
 # axolot si map airdox
 execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @e[type=axolotl] at @s if entity @s[y=20,dy=105] run function {ns}:modes/fish_fight/tp_airdox
@@ -432,8 +412,8 @@ execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @a[tag=!detache
 execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @a[tag=!detached,gamemode=survival,scores={{{ns}.temp.deathCooldown=60..}}] run function {ns}:modes/fish_fight/death
 
 
-execute as @a[scores={{{ns}.alive=1..}},predicate={ns}:in_water,sort=random] run function {ns}:modes/fish_fight/death
-execute as @e[type=axolotl,predicate={ns}:in_water] run function {ns}:maps/spread_one_player
+execute as @a[scores={{{ns}.alive=1..,{ns}.temp.cooldown=..0}},predicate={ns}:touches_water,sort=random] run function {ns}:modes/fish_fight/death
+execute as @e[type=axolotl,predicate={ns}:touches_water] run function {ns}:maps/spread_one_player
 
 
 # Détection si un joueur tue un axolotl
