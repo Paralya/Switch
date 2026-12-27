@@ -12,6 +12,7 @@ def write_jump_timer_functions() -> None:
 	Crossing the start line (1 block in front of the jump tp) starts/restarts the timer, shown in the actionbar.
 	The time is measured by a per-player /stopwatch (wall clock, lag resistant) and stored in centiseconds.
 	Any teleportation but a practice checkpoint cancels the timer (cinematic launch, detach) and finishing a jump requires an active timer for that jump.
+	A prestige ceremony only pauses it, since the player is put back where they were.
 	Best times are stored sorted in the "{ns}:jumps" storage: a new best time is inserted at the correct position directly instead of sorting the whole list.
 	A run finished in Practice Mode goes to its own list "practice.<jump>", which the boards show after the normal times.
 	Admins can edit the leaderboards with a chat menu: /function {ns}:player/jump_timer/admin/menu
@@ -29,6 +30,7 @@ def write_jump_timer_functions() -> None:
 # Jump timers (best times leaderboards)
 scoreboard objectives add {ns}.jump_timer dummy
 scoreboard objectives add {ns}.jump_timer_id dummy
+scoreboard objectives add {ns}.jump_timer_paused dummy
 {storage_init}
 
 # One-time migration: the first version stored best times in ticks (20/s), we now use centiseconds
@@ -77,6 +79,7 @@ execute if entity @s[tag={ns}.jump_timing] run function {ns}:player/jump_timer/a
 	write_function(f"{path}/start", f"""
 $scoreboard players set @s {ns}.jump_timer_id $(id)
 scoreboard players set @s {ns}.jump_timer 0
+scoreboard players set @s {ns}.jump_timer_paused 0
 tag @s add {ns}.jump_timing
 execute store result storage {ns}:temp jt_sw.pid int 1 run scoreboard players get @s {ns}.id
 function {ns}:player/jump_timer/stopwatch_start with storage {ns}:temp jt_sw
@@ -89,13 +92,22 @@ $stopwatch create {ns}:jump_timer/$(pid)
 $stopwatch restart {ns}:jump_timer/$(pid)
 """)
 
-	# /query (stores the elapsed time of the player stopwatch in centiseconds)
+	# /query (stores the elapsed time of the player stopwatch in centiseconds, without its pauses)
 	write_function(f"{path}/query", f"""
 execute store result storage {ns}:temp jt_sw.pid int 1 run scoreboard players get @s {ns}.id
 function {ns}:player/jump_timer/stopwatch_query with storage {ns}:temp jt_sw
+scoreboard players operation @s {ns}.jump_timer -= @s {ns}.jump_timer_paused
 """)
 	write_function(f"{path}/stopwatch_query", f"""
 $execute store result score @s {ns}.jump_timer run stopwatch query {ns}:jump_timer/$(pid) 100
+""")
+
+	# /resume (counts as a pause all the time since the last /query, for a player whose lobby tick was suspended)
+	write_function(f"{path}/resume", f"""
+scoreboard players operation #paused_at {ns}.data = @s {ns}.jump_timer
+function {ns}:player/jump_timer/query
+scoreboard players operation @s {ns}.jump_timer_paused += @s {ns}.jump_timer
+scoreboard players operation @s {ns}.jump_timer_paused -= #paused_at {ns}.data
 """)
 
 	# /cancel (called by anything that teleports a player: cinematic launch, detach)

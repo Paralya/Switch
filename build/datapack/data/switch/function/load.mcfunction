@@ -163,6 +163,7 @@ execute unless data storage switch:practice players run data modify storage swit
 # Jump timers (best times leaderboards)
 scoreboard objectives add switch.jump_timer dummy
 scoreboard objectives add switch.jump_timer_id dummy
+scoreboard objectives add switch.jump_timer_paused dummy
 execute unless data storage switch:jumps green run data modify storage switch:jumps green set value []
 execute unless data storage switch:jumps practice.green run data modify storage switch:jumps practice.green set value []
 execute unless data storage switch:jumps white run data modify storage switch:jumps white set value []

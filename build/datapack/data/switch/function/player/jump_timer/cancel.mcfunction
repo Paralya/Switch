@@ -1,8 +1,6 @@
 
 #> switch:player/jump_timer/cancel
 #
-# @executed	as @a[tag=switch.prestige.viewer] & at @s
-#
 # @within	switch:player/jump_timer/on_cinematic
 #			switch:player/jump_timer/finish
 #			switch:player/trigger/detach/basic_stuff

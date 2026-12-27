@@ -27,7 +27,6 @@ def write_viewers() -> None:
 	write_function(f"{path}/seat", f"""
 posteffect remove @s {ns}:{PULL_EFFECT}
 function #cinemalya:v1/stop {{with:{{restore:true}}}}
-function {ns}:player/jump_timer/on_cinematic
 ride @s dismount
 
 execute store result storage {seat}.id int 1 run scoreboard players get @s {ns}.id
@@ -62,6 +61,7 @@ execute store result storage {seat}.id int 1 run scoreboard players get @s {ns}.
 function {path}/take_seat with storage {seat}
 {gamemodes}
 function {path}/teleport with storage {seat}
+execute if entity @s[tag={ns}.jump_timing] run function {ns}:player/jump_timer/resume
 
 function {path}/remove_effects
 posteffect add @s {ns}:{BACK_EFFECT}
