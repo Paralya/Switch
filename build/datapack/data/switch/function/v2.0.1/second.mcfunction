@@ -1,7 +1,7 @@
 
-#> switch:v2.0.0/second
+#> switch:v2.0.1/second
 #
-# @within	switch:v2.0.0/tick
+# @within	switch:v2.0.1/tick
 #
 
 # Reset timer
