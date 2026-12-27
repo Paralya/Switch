@@ -17,10 +17,10 @@ def write_mode():
 	write_modes_calls(mode, targets={"joined": f"{ns}:utils/classic_death"})
 	write_translations()
 
-	# /calls/entity_hurt_player (non-standard call)
+	# /calls/entity_hurt_player (non-standard call): the advancement also fires in the tutorial, and for the dead who fall into the void
 	write_function(f"{path}/calls/entity_hurt_player", f"""
 advancement revoke @s only {ns}:murder_mystery/entity_hurt_player
-execute if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"{mode}"}} if score #murder_mystery_seconds {ns}.data matches 0.. run function {path}/entity_hurt_player
+execute if entity @s[tag=!detached,gamemode=!spectator] if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"{mode}"}} if score #murder_mystery_seconds {ns}.data matches 0.. run function {path}/entity_hurt_player
 """)
 
 

@@ -76,6 +76,7 @@ scoreboard players set #clock_secs switch.data 0
 team add switch.tutorial {"text":"[Tutorial]","color":"#FFE60A"}
 team modify switch.tutorial prefix ["",{"text": "耭","font": "switch:renders","color":"#FFFFFF","shadow_color":0}," "]
 team modify switch.tutorial color gold
+team modify switch.tutorial friendlyFire false
 
 # Four times the longest chain of the pack, so that an endless loop is cut instead of freezing the server
 gamerule minecraft:max_command_sequence_length 1000000
