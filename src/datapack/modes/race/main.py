@@ -14,7 +14,7 @@ from .translations import write_translations
 CHECKPOINT_SCAN_RADIUS: int = 20
 """ Radius around a checkpoint marker outside which no player can be inside its box.
 
-check_player_pos reads three coordinates out of the player NBT, the most expensive thing a hot path can do, so it must only run for players who could plausibly pass.
+check_player_pos reads the position out of the player NBT, the most expensive thing a hot path can do, so it must only run for players who could plausibly pass.
 The widest box in the map tables is 14x5x8 and comparing truncated coordinates adds a block per axis, which puts every winning position within sqrt(15^2 + 6^2 + 9^2) = 18.5 blocks. check_conventions.py enforces the bound.
 """
 
@@ -58,10 +58,10 @@ execute if score #success {ns}.data matches 1 if score #can_vote {ns}.data match
 
 	# /checkpoints/check_player_pos (translation ref rewritten)
 	write_function(f"{path}/checkpoints/check_player_pos", f"""
-execute store result score #px {ns}.data run data get entity @s Pos[0]
-execute store result score #py {ns}.data run data get entity @s Pos[1]
-execute store result score #pz {ns}.data run data get entity @s Pos[2]
-
+data modify storage {ns}:main player_pos set from entity @s Pos
+execute store result score #px {ns}.data run data get storage {ns}:main player_pos[0]
+execute store result score #py {ns}.data run data get storage {ns}:main player_pos[1]
+execute store result score #pz {ns}.data run data get storage {ns}:main player_pos[2]
 
 scoreboard players operation #px {ns}.data -= #x {ns}.data
 scoreboard players operation #py {ns}.data -= #y {ns}.data
@@ -106,17 +106,15 @@ execute if score #squads {ns}.competitive matches 1 if score @s {ns}.alive match
 """)
 
 	# /checkpoints/remember/get_from_kart
+	kart_state: str = "\n".join(
+		f"data modify storage {ns}:main temp.{key} set from storage {ns}:main kart.{key}"
+		for key in ("Pos", "Rotation", "Motion", "Tags", "active_effects", "Fire", "HurtTime", "Brain")
+	)
 	write_function(f"{path}/checkpoints/remember/get_from_kart", f"""
 function {ns}:modes/race/tm_blocks/reset_checkpoint
 
-data modify storage {ns}:main temp.Pos set from entity @s Pos
-data modify storage {ns}:main temp.Rotation set from entity @s Rotation
-data modify storage {ns}:main temp.Motion set from entity @s Motion
-data modify storage {ns}:main temp.Tags set from entity @s Tags
-data modify storage {ns}:main temp.active_effects set from entity @s active_effects
-data modify storage {ns}:main temp.Fire set from entity @s Fire
-data modify storage {ns}:main temp.HurtTime set from entity @s HurtTime
-data modify storage {ns}:main temp.Brain set from entity @s Brain
+data modify storage {ns}:main kart set from entity @s
+{kart_state}
 execute store result storage {ns}:main temp.scores.shopping_kart.engine int 1 run scoreboard players get @s shopping_kart.engine
 execute store result storage {ns}:main temp.scores.shopping_kart.max_engine int 1 run scoreboard players get @s shopping_kart.max_engine
 execute store result storage {ns}:main temp.scores.shopping_kart.motion_x int 1 run scoreboard players get @s shopping_kart.motion_x
@@ -129,6 +127,7 @@ execute store result storage {ns}:main temp.scores.shopping_kart.old_pos_z int 1
 execute store result storage {ns}:main temp.scores.shopping_kart.booster_timer int 1 run scoreboard players get @s shopping_kart.booster_timer
 execute store result storage {ns}:main temp.scores.shopping_kart.reactor_boost int 1 run scoreboard players get @s shopping_kart.reactor_boost
 execute store result storage {ns}:main temp.scores.shopping_kart.cruise_control int 1 run scoreboard players get @s shopping_kart.cruise_control
+execute store result storage {ns}:main temp.scores.shopping_kart.heading int 1 run scoreboard players get @s shopping_kart.heading
 """)
 
 	# /checkpoints/remember/main
@@ -197,6 +196,7 @@ execute store result score @s shopping_kart.old_pos_z run data get storage {ns}:
 execute store result score @s shopping_kart.booster_timer run data get storage {ns}:main copy[0].scores.shopping_kart.booster_timer
 execute store result score @s shopping_kart.reactor_boost run data get storage {ns}:main copy[0].scores.shopping_kart.reactor_boost
 execute store result score @s shopping_kart.cruise_control run data get storage {ns}:main copy[0].scores.shopping_kart.cruise_control
+execute store result score @s shopping_kart.heading run data get storage {ns}:main copy[0].scores.shopping_kart.heading
 scoreboard players remove @s shopping_kart.old_pos_y 100000
 scoreboard players reset @s {ns}.temp.compteur
 scoreboard players reset @s {ns}.effects.timer
@@ -317,11 +317,13 @@ scoreboard players add #add {ns}.data 1
 """)
 
 	# /classement/main
-	team_joins: str = "\n".join(f"team join {ns}.temp.{i} @a[tag=!{ns}.watcher,scores={{{ns}.temp.classement={i}}}]" for i in range(1, len(RANKING_TEAMS) + 1))
+	team_joins: str = "\n".join(
+		f"team join {ns}.temp.{i} @a[tag=!{ns}.watcher,scores={{{ns}.temp.classement={i}}},team=!{ns}.temp.{i}]" for i in range(1, len(RANKING_TEAMS) + 1)
+	)
 	write_function(f"{path}/classement/main", f"""
 # Définition du classement selon le nombre de checkpoints passés
 scoreboard players set @a[tag=!detached,tag=!{ns}.watcher] {ns}.temp.classement 1
-execute as @a[tag=!detached,tag=!{ns}.watcher] at @a[tag=!detached,tag=!{ns}.watcher] if score @s {ns}.temp.checkpoint < @p[tag=!{ns}.watcher] {ns}.temp.checkpoint run scoreboard players add @s {ns}.temp.classement 1
+execute as @a[tag=!detached,tag=!{ns}.watcher,scores={{{ns}.temp.checkpoint=0..}}] run function {ns}:modes/race/classement/push_down_lower
 
 
 # Amélioration du classement selon leur distance du prochain checkpoint si des joueurs ont le même nombre de checkpoints
@@ -329,9 +331,9 @@ execute as @a[tag=!detached,tag=!{ns}.watcher] run function {ns}:modes/race/clas
 execute as @a[tag=!detached,tag=!{ns}.watcher] run function {ns}:modes/race/classement/try
 
 
-# Attribution des places
+# Attribution des places (rejoindre sa propre équipe renverrait quand même des paquets à tout le monde)
 {team_joins}
-team join {ns}.temp.25+ @a[tag=!{ns}.watcher,scores={{{ns}.temp.classement=26..}}]
+team join {ns}.temp.25+ @a[tag=!{ns}.watcher,scores={{{ns}.temp.classement=26..}},team=!{ns}.temp.25+]
 execute as @a[tag=!detached,tag=!{ns}.watcher] run scoreboard players operation @s {ns}.temp.pv_classement = @s {ns}.temp.classement
 
 
@@ -343,6 +345,13 @@ scoreboard players operation @a[tag=!detached,tag=!{ns}.watcher] {ns}.temp.class
 
 # Application des changements à droite
 execute as @a[tag=!detached,tag=!{ns}.watcher] run scoreboard players operation @s {ns}.temp.sidebar = @s {ns}.temp.classement
+""")
+
+	# /classement/push_down_lower
+	write_function(f"{path}/classement/push_down_lower", f"""
+scoreboard players operation #checkpoint_below {ns}.data = @s {ns}.temp.checkpoint
+scoreboard players remove #checkpoint_below {ns}.data 1
+scoreboard players add @a[tag=!detached,tag=!{ns}.watcher,predicate={ns}:has_lower_temp_checkpoint] {ns}.temp.classement 1
 """)
 
 	# /classement/try
@@ -1236,6 +1245,13 @@ tag @s remove shopping_kart.no_grip
 """)
 
 	# /tm_blocks/tick
+	blocks: str = "\n".join(
+		f"execute if block ~ ~-1 ~ {wool}_wool unless score #recent_effect {ns}.data matches {effect} if entity @e[tag={ns}.tm_blocks.{name},distance=..4] run return run function {path}/tm_blocks/{name}"
+		for effect, (name, wool) in enumerate((
+			("reset", "lime"), ("engine_off", "red"), ("no_steering", "purple"),
+			("cruise_control", "blue"), ("reactor_boost", "orange"), ("no_grip", "light_blue"),
+		), start=1)
+	)
 	write_function(f"{path}/tm_blocks/tick", f"""
 ## Out of map
 execute if block ~ ~-1 ~ barrier if block ~ ~-2 ~ structure_void run function {ns}:modes/race/out_of_map
@@ -1244,29 +1260,12 @@ execute if block ~ ~-1 ~ barrier if block ~ ~-2 ~ structure_void run function {n
 ## Trackmania blocks
 execute if score @s {ns}.effects.timer matches 1.. run scoreboard players remove @s {ns}.effects.timer 1
 
-# Reset Block
-execute unless score @s {ns}.effects.last matches 1 if entity @e[tag={ns}.tm_blocks.reset,distance=..4] at @s if block ~ ~-1 ~ lime_wool run function {ns}:modes/race/tm_blocks/reset
-execute if score @s {ns}.effects.last matches 1 unless score @s {ns}.effects.timer matches 1.. if entity @e[tag={ns}.tm_blocks.reset,distance=..4] at @s if block ~ ~-1 ~ lime_wool run function {ns}:modes/race/tm_blocks/reset
+execute unless block ~ ~-1 ~ #minecraft:wool run return 0
 
-# Engine Off Block
-execute unless score @s {ns}.effects.last matches 2 if entity @e[tag={ns}.tm_blocks.engine_off,distance=..4] at @s if block ~ ~-1 ~ red_wool run function {ns}:modes/race/tm_blocks/engine_off
-execute if score @s {ns}.effects.last matches 2 unless score @s {ns}.effects.timer matches 1.. if entity @e[tag={ns}.tm_blocks.engine_off,distance=..4] at @s if block ~ ~-1 ~ red_wool run function {ns}:modes/race/tm_blocks/engine_off
-
-# No Steering Block
-execute unless score @s {ns}.effects.last matches 3 if entity @e[tag={ns}.tm_blocks.no_steering,distance=..4] at @s if block ~ ~-1 ~ purple_wool run function {ns}:modes/race/tm_blocks/no_steering
-execute if score @s {ns}.effects.last matches 3 unless score @s {ns}.effects.timer matches 1.. if entity @e[tag={ns}.tm_blocks.no_steering,distance=..4] at @s if block ~ ~-1 ~ purple_wool run function {ns}:modes/race/tm_blocks/no_steering
-
-# Cruise Control Block
-execute unless score @s {ns}.effects.last matches 4 if entity @e[tag={ns}.tm_blocks.cruise_control,distance=..4] at @s if block ~ ~-1 ~ blue_wool run function {ns}:modes/race/tm_blocks/cruise_control
-execute if score @s {ns}.effects.last matches 4 unless score @s {ns}.effects.timer matches 1.. if entity @e[tag={ns}.tm_blocks.cruise_control,distance=..4] at @s if block ~ ~-1 ~ blue_wool run function {ns}:modes/race/tm_blocks/cruise_control
-
-# Reactor Boost Block
-execute unless score @s {ns}.effects.last matches 5 if entity @e[tag={ns}.tm_blocks.reactor_boost,distance=..4] at @s if block ~ ~-1 ~ orange_wool run function {ns}:modes/race/tm_blocks/reactor_boost
-execute if score @s {ns}.effects.last matches 5 unless score @s {ns}.effects.timer matches 1.. if entity @e[tag={ns}.tm_blocks.reactor_boost,distance=..4] at @s if block ~ ~-1 ~ orange_wool run function {ns}:modes/race/tm_blocks/reactor_boost
-
-# No Grip Block
-execute unless score @s {ns}.effects.last matches 6 if entity @e[tag={ns}.tm_blocks.no_grip,distance=..4] at @s if block ~ ~-1 ~ light_blue_wool run function {ns}:modes/race/tm_blocks/no_grip
-execute if score @s {ns}.effects.last matches 6 unless score @s {ns}.effects.timer matches 1.. if entity @e[tag={ns}.tm_blocks.no_grip,distance=..4] at @s if block ~ ~-1 ~ light_blue_wool run function {ns}:modes/race/tm_blocks/no_grip
+# A block does not act again on a kart before its timer ends
+scoreboard players set #recent_effect {ns}.data 0
+execute if score @s {ns}.effects.timer matches 1.. run scoreboard players operation #recent_effect {ns}.data = @s {ns}.effects.last
+{blocks}
 """)
 
 	# /vote_for_change_map (translation ref rewritten)

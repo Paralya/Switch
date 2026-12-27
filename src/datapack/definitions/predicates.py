@@ -66,10 +66,10 @@ def write_predicates() -> None:
 	predicates["has_full_food"] = set_json_encoder(Predicate(entity_properties({"minecraft:type_specific/player": {"food": {"level": 20}}})))
 	predicates["has_visible_absorption"] = set_json_encoder(Predicate(entity_properties({"effects": {"minecraft:absorption": {"visible": True}}})))
 	predicates["has_vehicle"] = set_json_encoder(Predicate(entity_properties({"vehicle": {}})))
-	predicates["has_vehicle_with_tag"] = set_json_encoder(Predicate(entity_properties({"vehicle": {"nbt": f"{{Tags:[\"{ns}.temp\"]}}"}})))
+	predicates["has_vehicle_with_tag"] = set_json_encoder(Predicate(entity_properties({"vehicle": {"entity_tags": {"all_of": [f"{ns}.temp"]}}})))
 	predicates["has_passenger"] = set_json_encoder(Predicate(entity_properties({"passenger": {}})))
 	predicates["has_player_passenger"] = set_json_encoder(Predicate(entity_properties({"passenger": {"entity_type": "minecraft:player"}})))
-	predicates["have_temp_player_passenger"] = set_json_encoder(Predicate(entity_properties({"passenger": {"entity_type": "minecraft:player", "nbt": f"{{Tags:[\"{ns}.temp\"]}}"}})))
+	predicates["have_temp_player_passenger"] = set_json_encoder(Predicate(entity_properties({"passenger": {"entity_type": "minecraft:player", "entity_tags": {"all_of": [f"{ns}.temp"]}}})))
 	predicates["nbt/enough_gravel"] = set_json_encoder(Predicate(entity_properties({"slots": {"hotbar.*": {"items": "minecraft:suspicious_gravel", "count": 42}}})))
 
 	# Same-score checks (id / temp id / checkpoint / temp checkpoint)

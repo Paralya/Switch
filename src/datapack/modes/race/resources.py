@@ -34,6 +34,12 @@ def write_resources() -> None:
 	switch.predicates["has_same_classement"] = set_json_encoder(Predicate(same_score(f"{ns}.temp.classement", "#predicate")))
 	switch.predicates["has_same_respawn_cp_id"] = set_json_encoder(Predicate(same_score(f"{ns}.temp.id", "#respawn_cp_id")))
 
+	switch.predicates["has_lower_temp_checkpoint"] = set_json_encoder(Predicate({
+		"type": "minecraft:entity_scores", "entity": "this", "scores": {f"{ns}.temp.checkpoint": {
+			"max": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#checkpoint_below"}, "score": f"{ns}.data"},
+		}},
+	}))
+
 	# Kart surface block tags
 	switch.block_tags["kart_surfaces/fast"] = set_json_encoder(BlockTag({"values": [f"{c}_concrete" for c in COLORS]}))
 	switch.block_tags["kart_surfaces/slippery"] = set_json_encoder(BlockTag({"values": ["ice", "packed_ice", "blue_ice"]}))
