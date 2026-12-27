@@ -19,6 +19,7 @@ execute if data storage switch:prestige seat{gamemode:1} run gamemode creative @
 execute if data storage switch:prestige seat{gamemode:2} run gamemode adventure @s
 execute if data storage switch:prestige seat{gamemode:3} run gamemode spectator @s
 function switch:prestige/ceremony/viewer/teleport with storage switch:prestige seat
+execute if entity @s[tag=switch.jump_timing] run function switch:player/jump_timer/resume
 
 function switch:prestige/ceremony/viewer/remove_effects
 posteffect add @s switch:prestige/back

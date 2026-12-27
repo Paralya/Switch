@@ -8,7 +8,6 @@
 
 posteffect remove @s switch:prestige/pull
 function #cinemalya:v1/stop {with:{restore:true}}
-function switch:player/jump_timer/on_cinematic
 ride @s dismount
 
 execute store result storage switch:prestige seat.id int 1 run scoreboard players get @s switch.id
