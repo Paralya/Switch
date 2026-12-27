@@ -181,11 +181,10 @@ effect clear @a[tag=!detached] mining_fatigue
 # Everyone glows for the last 5 minutes, given every second as the random items hold milk
 execute if score #remaining_time {ns}.data matches ..300 run effect give @a[tag=!detached,gamemode=survival] glowing infinite 0 true
 
-# Swap (grounded) players positions every minute after 3 minutes, and give 16 mangrove planks
+# Swap players positions every minute after 3 minutes, and give 16 pale oak planks
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. run scoreboard players operation #swap {ns}.data = #pillars_of_fortune_seconds {ns}.data
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. run scoreboard players operation #swap {ns}.data %= #60 {ns}.data
-execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 55 as @a[tag=!detached,gamemode=survival] at @s unless block ~ ~-0.1 ~ air run tag @s add {ns}.to_swap
-execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 55 if entity @a[tag={ns}.to_swap] run function {path}/swap/main
+execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 55 run function {path}/swap/start
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 55 run give @a[tag=!detached,gamemode=survival] pale_oak_planks 16
 
 # Title action bar
@@ -279,6 +278,16 @@ execute if score #remaining_time {ns}.data matches ..0 run function {path}/proce
 
 	# === swap ===
 
+	# /swap/start
+	write_function(f"{path}/swap/start", f"""
+# Everyone but the players falling, on foot or with their mount (a happy ghast flies)
+tag @a[tag=!detached,gamemode=survival] add {ns}.to_swap
+execute as @a[tag={ns}.to_swap,predicate=!{ns}:has_vehicle] at @s if block ~ ~-0.1 ~ air run tag @s remove {ns}.to_swap
+execute as @a[tag={ns}.to_swap,predicate={ns}:has_vehicle] on vehicle unless entity @s[type=happy_ghast] at @s if block ~ ~-0.1 ~ air on passengers run tag @s remove {ns}.to_swap
+
+execute if entity @a[tag={ns}.to_swap] run function {path}/swap/main
+""")
+
 	# /swap/main
 	write_function(f"{path}/swap/main", f"""
 # Swap one player with another
@@ -296,22 +305,34 @@ summon marker ~ ~ ~ {{Tags:["{ns}.swap_marker"]}}
 # Add temporary tag & remove to_swap
 tag @s add {ns}.player_1
 tag @s remove {ns}.to_swap
+execute on vehicle run tag @s add {ns}.swap_mount_1
 
 # Execute function for player 2
 execute as @r[tag={ns}.to_swap] at @s run function {path}/swap/player_2
 
 # Clean up, the last player of an odd number having found nobody to swap with
 kill @e[type=marker,tag={ns}.swap_marker]
+tag @e[tag={ns}.swap_mount_1] remove {ns}.swap_mount_1
+tag @e[tag={ns}.swap_mount_2] remove {ns}.swap_mount_2
 tag @s remove {ns}.player_1
 """)
 
 	# /swap/player_2
 	write_function(f"{path}/swap/player_2", f"""
+# Mounts stay where they are, both riders leave them first
+execute on vehicle run tag @s add {ns}.swap_mount_2
+ride @s dismount
+ride @p[tag={ns}.player_1] dismount
+
 # Teleport player 1 to self
 tp @p[tag={ns}.player_1] ~ ~ ~ ~ ~
 
 # Teleport self to marker
 tp @s @e[type=marker,tag={ns}.swap_marker,limit=1]
+
+# Each one takes the mount of the other
+ride @p[tag={ns}.player_1] mount @e[tag={ns}.swap_mount_2,limit=1]
+ride @s mount @e[tag={ns}.swap_mount_1,limit=1]
 
 # Remove to_swap
 tag @s remove {ns}.to_swap

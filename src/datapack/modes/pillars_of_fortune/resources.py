@@ -6,6 +6,7 @@ from stewbeet import Item, JsonDict, LootTable, Mem
 # Constants
 ITEMS_LINK: str = "https://raw.githubusercontent.com/misode/mcmeta/VERSION-summary/registries/data.min.json"
 SPAWN_EGG_WEIGHT: int = 2
+TNT_WEIGHT: int = 5
 IGNORE_SPAWN_EGG: list[str] = ["wither", "ghast"]
 THROWN_POTIONS: tuple[str, ...] = ("minecraft:splash_potion", "minecraft:lingering_potion")
 """ Potion containers rolled with every vanilla potion variant.
@@ -19,6 +20,8 @@ def get_entry(item: str) -> JsonDict:
 	entry: JsonDict = {"type": "minecraft:item", "name": item}
 	if "spawn_egg" in item and all(ignore not in item for ignore in IGNORE_SPAWN_EGG):
 		entry["weight"] = SPAWN_EGG_WEIGHT
+	if item == "minecraft:tnt":
+		entry["weight"] = TNT_WEIGHT
 	return entry
 
 def get_potion_entry(item: str, potion: str) -> JsonDict:
