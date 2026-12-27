@@ -4,7 +4,7 @@
 # @within	switch:tick
 #
 
-# A hero who leaves before the impact has lost nothing, and gets their ceremony at the end of another game
+# Heroes who leave before the impact have lost nothing, and get their ceremony at the end of another game
 execute if score #ceremony_applied switch.data matches 0 unless entity @a[tag=switch.prestige.hero] run return run function switch:prestige/ceremony/clean
 
 function switch:prestige/ceremony/tick

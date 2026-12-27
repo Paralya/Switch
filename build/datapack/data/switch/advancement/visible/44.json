@@ -2,7 +2,7 @@
 	"display": {
 		"icon": {"id": "minecraft:emerald_block"},
 		"title": {"text": "C'est tout naturel","color": "#FFE60A"},
-		"description": {"text": "Push a player towards a hole in Simultaneous Jump","color": "#00E5FF"},
+		"description": {"text": "Complete 2 holes in a row in Simultaneous Jump","color": "#00E5FF"},
 		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": true,

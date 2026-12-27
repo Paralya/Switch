@@ -6,4 +6,5 @@
 
 scoreboard objectives remove switch.temp.damages
 scoreboard objectives remove switch.temp.kills
+scoreboard objectives remove switch.temp.streak
 

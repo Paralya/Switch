@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:bow"},
+		"title": {"text": "Mais d'où ça sort ?","color": "#FFE60A"},
+		"description": {"text": "Kill a player from over 30 blocks away with an arrow in One Shot","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/medium"
+	},
+	"parent": "switch:visible/55"
+}

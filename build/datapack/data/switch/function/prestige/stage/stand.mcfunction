@@ -1,10 +1,9 @@
 
 #> switch:prestige/stage/stand
 #
-# @executed	as @a[tag=switch.prestige.hero,limit=1]
+# @executed	positioned ~0 ~1 ~6 & as @a[tag=...,limit=1]
 #
-# @within	switch:prestige/stage/build {tag:"body"} [ as @a[tag=switch.prestige.hero,limit=1] ]
-#			switch:prestige/stage/build {tag:"crowd"} [ positioned ~0 ~1 ~6 & as @a[tag=...,limit=1] ]
+# @within	switch:prestige/stage/build {tag:"crowd"} [ positioned ~0 ~1 ~6 & as @a[tag=...,limit=1] ]
 #			switch:prestige/stage/build {tag:"crowd"} [ positioned ~6 ~1 ~0 & as @a[tag=...,limit=1] ]
 #			switch:prestige/stage/build {tag:"crowd"} [ positioned ~-6 ~1 ~0 & as @a[tag=...,limit=1] ]
 #			switch:prestige/stage/build {tag:"crowd"} [ positioned ~5 ~1 ~3 & as @a[tag=...,limit=1] ]
@@ -28,6 +27,7 @@
 #			switch:prestige/stage/build {tag:"crowd"} [ positioned ~5 ~1 ~7 & as @a[tag=...,limit=1] ]
 #			switch:prestige/stage/build {tag:"crowd"} [ positioned ~-6 ~1 ~2 & as @a[tag=...,limit=1] ]
 #			switch:prestige/stage/build {tag:"crowd"} [ positioned ~6 ~1 ~2 & as @a[tag=...,limit=1] ]
+#			switch:prestige/stage/set_down {tag:"body"}
 #
 # @args		tag (string)
 #

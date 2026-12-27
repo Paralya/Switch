@@ -44,7 +44,7 @@ execute if data storage switch:main {current_game:"beat_the_kings"} run scoreboa
 execute if data storage switch:main {current_game:"coin_chaser"} run scoreboard players set #intro_rules switch.data 2
 execute if data storage switch:main {current_game:"murder_mystery"} run scoreboard players set #intro_rules switch.data 2
 execute if data storage switch:main {current_game:"panic_chase"} run scoreboard players set #intro_rules switch.data 3
-execute if data storage switch:main {current_game:"simultaneous_jump"} run scoreboard players set #intro_rules switch.data 3
+execute if data storage switch:main {current_game:"simultaneous_jump"} run scoreboard players set #intro_rules switch.data 2
 execute if data storage switch:main {current_game:"bombardement"} run scoreboard players set #intro_rules switch.data 3
 execute if data storage switch:main {current_game:"shoot_da_sheep"} run scoreboard players set #intro_rules switch.data 2
 execute if data storage switch:main {current_game:"minigolf"} run scoreboard players set #intro_rules switch.data 2

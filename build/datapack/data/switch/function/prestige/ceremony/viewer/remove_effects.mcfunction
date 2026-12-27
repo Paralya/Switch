@@ -20,4 +20,14 @@ posteffect remove @s switch:prestige/stage_7
 posteffect remove @s switch:prestige/stage_8
 posteffect remove @s switch:prestige/stage_9
 posteffect remove @s switch:prestige/stage_10
+posteffect remove @s switch:prestige/mixed_1
+posteffect remove @s switch:prestige/mixed_2
+posteffect remove @s switch:prestige/mixed_3
+posteffect remove @s switch:prestige/mixed_4
+posteffect remove @s switch:prestige/mixed_5
+posteffect remove @s switch:prestige/mixed_6
+posteffect remove @s switch:prestige/mixed_7
+posteffect remove @s switch:prestige/mixed_8
+posteffect remove @s switch:prestige/mixed_9
+posteffect remove @s switch:prestige/mixed_10
 

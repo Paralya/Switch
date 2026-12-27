@@ -2,6 +2,6 @@
 	"type": "minecraft:entity_properties",
 	"entity": "this",
 	"predicate": {
-		"passenger": {"entity_type": "minecraft:player","nbt": "{Tags:[\"switch.temp\"]}"}
+		"passenger": {"entity_type": "minecraft:player","entity_tags": {"all_of": ["switch.temp"]}}
 	}
 }

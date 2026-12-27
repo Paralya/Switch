@@ -18,9 +18,13 @@ function switch:utils/read_profile
 data modify storage switch:main Rotation set from entity @s Rotation
 execute summon mannequin run function switch:modes/murder_mystery/apply_properties_to_mannequin
 
-# Drop bow if detective
-execute if data entity @s Inventory[].components."minecraft:custom_data".switch.detective_bow run summon item_display ~ ~1 ~ {item:{id:"bow",count:1},Tags:["switch.detective_bow"],Glowing:true}
-execute if data entity @s equipment.offhand.components."minecraft:custom_data".switch.detective_bow run summon item_display ~ ~1 ~ {item:{id:"bow",count:1},Tags:["switch.detective_bow"],Glowing:true}
+# Lay the body on the ground below a player killed in the air (an immovable mannequin never falls)
+execute if entity @s[nbt={OnGround:false}] rotated ~ 90 run function #bs.raycast:run {with:{blocks:true,entities:false,max_distance:128,on_entry_point:"tp @e[type=mannequin,tag=switch.new_body] ~ ~ ~"}}
+
+# Drop bow over the body if detective
+execute if data entity @s Inventory[].components."minecraft:custom_data".switch.detective_bow at @e[type=mannequin,tag=switch.new_body] run summon item_display ~ ~1 ~ {item:{id:"bow",count:1},Tags:["switch.detective_bow"],Glowing:true}
+execute if data entity @s equipment.offhand.components."minecraft:custom_data".switch.detective_bow at @e[type=mannequin,tag=switch.new_body] run summon item_display ~ ~1 ~ {item:{id:"bow",count:1},Tags:["switch.detective_bow"],Glowing:true}
+tag @e[type=mannequin,tag=switch.new_body] remove switch.new_body
 
 # Title & clear
 function switch:modes/murder_mystery/translations/kill_player

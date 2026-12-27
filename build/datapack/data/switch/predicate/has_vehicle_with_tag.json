@@ -2,6 +2,6 @@
 	"type": "minecraft:entity_properties",
 	"entity": "this",
 	"predicate": {
-		"vehicle": {"nbt": "{Tags:[\"switch.temp\"]}"}
+		"vehicle": {"entity_tags": {"all_of": ["switch.temp"]}}
 	}
 }

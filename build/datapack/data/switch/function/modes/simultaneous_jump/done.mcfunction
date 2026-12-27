@@ -8,9 +8,11 @@
 
 function switch:modes/_common/place_wool_count_sides
 
-execute unless score #test_mode switch.data matches 1 if score #points switch.data matches 5 on attacker run advancement grant @s only switch:visible/44
+execute unless score #points switch.data matches 5 run scoreboard players set @s switch.temp.streak 0
+execute if score #points switch.data matches 5 run scoreboard players add @s switch.temp.streak 1
+execute unless score #test_mode switch.data matches 1 if score @s switch.temp.streak matches 2 run advancement grant @s only switch:visible/44
 execute if score #points switch.data matches 5 run setblock ~ ~ ~ emerald_block
-function switch:modes/_common/firework
+execute if score #points switch.data matches 5 run function switch:modes/_common/firework
 
 execute if score #points switch.data matches 5 run scoreboard players set #points switch.data 6
 execute if score #points switch.data matches 6 run scoreboard players add @s switch.temp.nb_de_a_coudre 1

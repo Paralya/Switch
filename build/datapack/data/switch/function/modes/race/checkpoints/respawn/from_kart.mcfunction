@@ -28,6 +28,7 @@ execute store result score @s shopping_kart.old_pos_z run data get storage switc
 execute store result score @s shopping_kart.booster_timer run data get storage switch:main copy[0].scores.shopping_kart.booster_timer
 execute store result score @s shopping_kart.reactor_boost run data get storage switch:main copy[0].scores.shopping_kart.reactor_boost
 execute store result score @s shopping_kart.cruise_control run data get storage switch:main copy[0].scores.shopping_kart.cruise_control
+execute store result score @s shopping_kart.heading run data get storage switch:main copy[0].scores.shopping_kart.heading
 scoreboard players remove @s shopping_kart.old_pos_y 100000
 scoreboard players reset @s switch.temp.compteur
 scoreboard players reset @s switch.effects.timer

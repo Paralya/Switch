@@ -3,7 +3,7 @@
 #
 # @executed	in minecraft:overworld & positioned 0.5 69 0.5
 #
-# @within	switch:prestige/stage/build with storage switch:prestige relic
+# @within	switch:prestige/stage/set_down with storage switch:prestige relic
 #
 # @args		height (double)
 #			yaw (double)

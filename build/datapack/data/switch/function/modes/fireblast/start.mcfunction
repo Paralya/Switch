@@ -28,4 +28,9 @@ scoreboard players set #fireblast_ticks switch.data 0
 scoreboard players set #process_end switch.data 0
 scoreboard objectives add switch.temp.cooldown dummy
 scoreboard objectives add switch.temp.reload_boost dummy
+scoreboard objectives add switch.temp.propelled dummy
+scoreboard objectives add switch.temp.propelled_from dummy
+scoreboard objectives add switch.temp.sugar dummy
+scoreboard objectives add switch.temp.blaze_powder dummy
+scoreboard objectives add switch.temp.rabbit_foot dummy
 

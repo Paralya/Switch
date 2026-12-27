@@ -3,7 +3,7 @@
 #
 # @executed	at @s
 #
-# @within	switch:modes/race/tm_blocks/tick [ at @s ]
+# @within	switch:modes/race/tm_blocks/tick
 #
 
 ## No grip block

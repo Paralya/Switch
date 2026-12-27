@@ -21,6 +21,12 @@ execute if items entity @s container.* rabbit_foot[custom_data~{switch:{power_up
 # Tellraw messages
 function switch:modes/fireblast/translations/got_power_up
 
+# Advancement for the three power-ups in one game
+execute if items entity @s container.* sugar[custom_data~{switch:{power_up:true}}] run scoreboard players set @s switch.temp.sugar 1
+execute if items entity @s container.* blaze_powder[custom_data~{switch:{power_up:true}}] run scoreboard players set @s switch.temp.blaze_powder 1
+execute if items entity @s container.* rabbit_foot[custom_data~{switch:{power_up:true}}] run scoreboard players set @s switch.temp.rabbit_foot 1
+execute unless score #test_mode switch.data matches 1 run advancement grant @s[scores={switch.temp.sugar=1,switch.temp.blaze_powder=1,switch.temp.rabbit_foot=1}] only switch:visible/87
+
 # Remove the power-up item from inventory after applying effects
 clear @s *[custom_data~{switch:{power_up:true}}]
 

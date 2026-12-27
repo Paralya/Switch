@@ -4,7 +4,7 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:prestige/menu
-#			switch:prestige/stage/build [ as @a[tag=switch.prestige.hero,limit=1] ]
+#			switch:prestige/stage/set_down
 #			switch:prestige/credit
 #
 

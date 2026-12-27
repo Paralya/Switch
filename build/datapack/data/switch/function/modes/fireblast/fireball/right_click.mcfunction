@@ -7,6 +7,7 @@
 #
 
 execute anchored eyes run summon fireball ~ ~1 ~ {Tags:["switch.new"],ExplosionPower:0b,NoGravity:true,Passengers:[{id:"armor_stand",Tags:["switch.fireball"],NoGravity:true,Silent:true,Invulnerable:true,Marker:true,Invisible:true}]}
+execute if entity @s[x_rotation=45..90] run function switch:modes/fireblast/propel/sign_shot
 
 function switch:modes/_common/fireball/aim_and_launch
 playsound entity.ghast.shoot ambient @s

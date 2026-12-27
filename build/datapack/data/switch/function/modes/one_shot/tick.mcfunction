@@ -12,6 +12,7 @@ execute as @e[type=item,tag=!switch.checked] run function switch:modes/one_shot/
 # Custom Saturation & Mort
 effect give @a[tag=!detached,gamemode=!spectator,predicate=!switch:has_full_food] saturation 1 0 true
 function switch:utils/on_death_run_function {function:"switch:modes/one_shot/death"}
+execute unless score #test_mode switch.data matches 1 run advancement grant @a[tag=!detached,scores={switch.temp.streak=5..}] only switch:visible/85
 
 # Kill arrows that are in ground
 kill @e[type=arrow,nbt={inGround:1b}]

@@ -6,9 +6,10 @@
 # @within	switch:modes/race/checkpoints/tick [ as @a[tag=!detached,gamemode=!spectator,distance=..20,predicate=switch:has_same_checkpoint] ]
 #
 
-execute store result score #px switch.data run data get entity @s Pos[0]
-execute store result score #py switch.data run data get entity @s Pos[1]
-execute store result score #pz switch.data run data get entity @s Pos[2]
+data modify storage switch:main player_pos set from entity @s Pos
+execute store result score #px switch.data run data get storage switch:main player_pos[0]
+execute store result score #py switch.data run data get storage switch:main player_pos[1]
+execute store result score #pz switch.data run data get storage switch:main player_pos[2]
 
 scoreboard players operation #px switch.data -= #x switch.data
 scoreboard players operation #py switch.data -= #y switch.data

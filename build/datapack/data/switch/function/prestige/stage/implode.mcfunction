@@ -7,5 +7,5 @@
 #
 
 kill @e[type=item_display,tag=switch.prestige.relic,distance=..48]
-particle reverse_portal ~ ~1 ~ 0.3 0.6 0.3 0.4 120 force @a[tag=switch.prestige.seated]
+execute at @e[type=mannequin,tag=switch.prestige.body,distance=..48] run particle reverse_portal ~ ~1 ~ 0.3 0.6 0.3 0.4 120 force @a[tag=switch.prestige.seated]
 

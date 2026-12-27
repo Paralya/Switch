@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:fire_charge"},
+		"title": {"text": "Rocket Jump","color": "#FFE60A"},
+		"description": {"text": "Launch yourself by shooting a fireball at your feet in Fireblast","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/easy"
+	},
+	"parent": "switch:visible/81"
+}

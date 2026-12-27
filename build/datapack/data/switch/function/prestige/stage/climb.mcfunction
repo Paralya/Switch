@@ -8,6 +8,6 @@
 # @args		lift (unknown)
 #
 
-$execute as @e[type=mannequin,limit=1,tag=switch.prestige.body,distance=..48] at @s run tp @s ~ ~$(lift) ~
+$execute as @e[type=mannequin,tag=switch.prestige.body,distance=..48] at @s run tp @s ~ ~$(lift) ~
 $execute as @e[type=item_display,tag=switch.prestige.relic,distance=..48] at @s run tp @s ~ ~$(lift) ~
 

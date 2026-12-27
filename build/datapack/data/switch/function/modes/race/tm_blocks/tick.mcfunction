@@ -12,27 +12,15 @@ execute if block ~ ~-1 ~ barrier if block ~ ~-2 ~ structure_void run function sw
 ## Trackmania blocks
 execute if score @s switch.effects.timer matches 1.. run scoreboard players remove @s switch.effects.timer 1
 
-# Reset Block
-execute unless score @s switch.effects.last matches 1 if entity @e[tag=switch.tm_blocks.reset,distance=..4] at @s if block ~ ~-1 ~ lime_wool run function switch:modes/race/tm_blocks/reset
-execute if score @s switch.effects.last matches 1 unless score @s switch.effects.timer matches 1.. if entity @e[tag=switch.tm_blocks.reset,distance=..4] at @s if block ~ ~-1 ~ lime_wool run function switch:modes/race/tm_blocks/reset
+execute unless block ~ ~-1 ~ #minecraft:wool run return 0
 
-# Engine Off Block
-execute unless score @s switch.effects.last matches 2 if entity @e[tag=switch.tm_blocks.engine_off,distance=..4] at @s if block ~ ~-1 ~ red_wool run function switch:modes/race/tm_blocks/engine_off
-execute if score @s switch.effects.last matches 2 unless score @s switch.effects.timer matches 1.. if entity @e[tag=switch.tm_blocks.engine_off,distance=..4] at @s if block ~ ~-1 ~ red_wool run function switch:modes/race/tm_blocks/engine_off
-
-# No Steering Block
-execute unless score @s switch.effects.last matches 3 if entity @e[tag=switch.tm_blocks.no_steering,distance=..4] at @s if block ~ ~-1 ~ purple_wool run function switch:modes/race/tm_blocks/no_steering
-execute if score @s switch.effects.last matches 3 unless score @s switch.effects.timer matches 1.. if entity @e[tag=switch.tm_blocks.no_steering,distance=..4] at @s if block ~ ~-1 ~ purple_wool run function switch:modes/race/tm_blocks/no_steering
-
-# Cruise Control Block
-execute unless score @s switch.effects.last matches 4 if entity @e[tag=switch.tm_blocks.cruise_control,distance=..4] at @s if block ~ ~-1 ~ blue_wool run function switch:modes/race/tm_blocks/cruise_control
-execute if score @s switch.effects.last matches 4 unless score @s switch.effects.timer matches 1.. if entity @e[tag=switch.tm_blocks.cruise_control,distance=..4] at @s if block ~ ~-1 ~ blue_wool run function switch:modes/race/tm_blocks/cruise_control
-
-# Reactor Boost Block
-execute unless score @s switch.effects.last matches 5 if entity @e[tag=switch.tm_blocks.reactor_boost,distance=..4] at @s if block ~ ~-1 ~ orange_wool run function switch:modes/race/tm_blocks/reactor_boost
-execute if score @s switch.effects.last matches 5 unless score @s switch.effects.timer matches 1.. if entity @e[tag=switch.tm_blocks.reactor_boost,distance=..4] at @s if block ~ ~-1 ~ orange_wool run function switch:modes/race/tm_blocks/reactor_boost
-
-# No Grip Block
-execute unless score @s switch.effects.last matches 6 if entity @e[tag=switch.tm_blocks.no_grip,distance=..4] at @s if block ~ ~-1 ~ light_blue_wool run function switch:modes/race/tm_blocks/no_grip
-execute if score @s switch.effects.last matches 6 unless score @s switch.effects.timer matches 1.. if entity @e[tag=switch.tm_blocks.no_grip,distance=..4] at @s if block ~ ~-1 ~ light_blue_wool run function switch:modes/race/tm_blocks/no_grip
+# A block does not act again on a kart before its timer ends
+scoreboard players set #recent_effect switch.data 0
+execute if score @s switch.effects.timer matches 1.. run scoreboard players operation #recent_effect switch.data = @s switch.effects.last
+execute if block ~ ~-1 ~ lime_wool unless score #recent_effect switch.data matches 1 if entity @e[tag=switch.tm_blocks.reset,distance=..4] run return run function switch:modes/race/tm_blocks/reset
+execute if block ~ ~-1 ~ red_wool unless score #recent_effect switch.data matches 2 if entity @e[tag=switch.tm_blocks.engine_off,distance=..4] run return run function switch:modes/race/tm_blocks/engine_off
+execute if block ~ ~-1 ~ purple_wool unless score #recent_effect switch.data matches 3 if entity @e[tag=switch.tm_blocks.no_steering,distance=..4] run return run function switch:modes/race/tm_blocks/no_steering
+execute if block ~ ~-1 ~ blue_wool unless score #recent_effect switch.data matches 4 if entity @e[tag=switch.tm_blocks.cruise_control,distance=..4] run return run function switch:modes/race/tm_blocks/cruise_control
+execute if block ~ ~-1 ~ orange_wool unless score #recent_effect switch.data matches 5 if entity @e[tag=switch.tm_blocks.reactor_boost,distance=..4] run return run function switch:modes/race/tm_blocks/reactor_boost
+execute if block ~ ~-1 ~ light_blue_wool unless score #recent_effect switch.data matches 6 if entity @e[tag=switch.tm_blocks.no_grip,distance=..4] run return run function switch:modes/race/tm_blocks/no_grip
 

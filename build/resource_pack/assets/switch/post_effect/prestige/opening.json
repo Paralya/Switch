@@ -97,7 +97,7 @@
 				{"sampler_name": "In","target": "minecraft:main"},
 				{"sampler_name": "Depth","target": "minecraft:main","use_depth_buffer": true},
 				{"sampler_name": "Bloom","target": "blur","bilinear": true},
-				{"sampler_name": "Text","location": "switch:prestige/stage_1","width": 256,"height": 12}
+				{"sampler_name": "Text","location": "switch:prestige/mixed_title","width": 256,"height": 12}
 			],
 			"output": "swap",
 			"uniforms": {

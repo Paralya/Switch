@@ -12,6 +12,7 @@ function switch:utils/set_dynamic_time
 ## Téléportation des joueurs
 function switch:maps/choose_map_for {id:"simultaneous_jump", maps:["de_a_coudre_1","mlg_a_coudre_1"]}
 
+gamerule minecraft:pvp false
 gamerule minecraft:show_death_messages false
 gamerule minecraft:keep_inventory true
 
@@ -23,6 +24,7 @@ scoreboard players set #detect_end switch.data 0
 scoreboard objectives add switch.temp.color dummy
 scoreboard objectives add switch.temp.points dummy {"text":"Points","color":"#FF3347"}
 scoreboard objectives add switch.temp.nb_de_a_coudre dummy
+scoreboard objectives add switch.temp.streak dummy
 scoreboard objectives setdisplay sidebar switch.temp.points
 
 ## Order selection for the color
