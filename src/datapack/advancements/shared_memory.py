@@ -111,6 +111,10 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:white_banner"}	79	81	ArtiGrrr	easy	Reviens par ici	Replacer le drapeau de son équipe en une partie de Capture/Rush The Flag	Return your team's flag in a game of Capture/Rush The Flag
 {"id": "minecraft:turtle_egg"}	24	82	Stoupy	hard	Bien placé	Survivre 25 secondes sans bouger en Block Party	Survive 25 seconds without moving in Block Party
 {"id": "minecraft:turtle_egg"}	24	83	AirDox	medium	Chercheur Acharné	Trouver tous les Easter Eggs du lobby	Find all the Easter Eggs in the lobby
+{"id": "minecraft:bow"}	55	84	Stoupy	medium	Mais d'où ça sort ?	Tuer un joueur à plus de 30 blocs d'une flèche en One Shot	Kill a player from over 30 blocks away with an arrow in One Shot
+{"id": "minecraft:netherite_sword"}	65	85	Stoupy	hard	Même pas mal	Tuer 5 joueurs sans mourir une seule fois entre temps en One Shot	Kill 5 players in a row without dying in One Shot
+{"id": "minecraft:fire_charge"}	81	86	Stoupy	easy	Rocket Jump	Se propulser en tirant une boule de feu sous ses pieds en Fireblast	Launch yourself by shooting a fireball at your feet in Fireblast
+{"id": "minecraft:rabbit_foot"}	58	87	Stoupy	medium	La totale	Ramasser les 3 bonus différents en une partie de Fireblast	Collect the 3 different power-ups in one game of Fireblast
 
 """
 

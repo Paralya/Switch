@@ -27,6 +27,7 @@ def write_mode():
 	# /death
 	write_function(f"{path}/death", f"""
 execute unless score @s {ns}.alive matches 1.. run scoreboard players add @s {ns}.stats.deaths 1
+scoreboard players set @s {ns}.temp.streak 0
 gamemode adventure @s[gamemode=!adventure]
 function {path}/respawn/main
 """)
@@ -45,6 +46,12 @@ attribute @s max_health base set 1
 	write_function(f"{path}/joined", f"""
 function {path}/death
 function {path}/give_items
+""")
+
+	# /long_shot
+	write_function(f"{path}/long_shot", f"""
+advancement revoke @s only {ns}:one_shot/long_shot
+execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"one_shot"}} run advancement grant @s only {ns}:visible/84
 """)
 
 	# /no_drop
@@ -118,6 +125,7 @@ scoreboard players set #goal {ns}.data {GOAL}
 execute if score #squads {ns}.competitive matches 1 run function {path}/raise_goal
 scoreboard objectives add {ns}.temp.kills playerKillCount {{"text":"[Goal: ","color":"gold","extra":[{{"score":{{"name":"#goal","objective":"{ns}.data"}}}}," Kills]"]}}
 scoreboard objectives setdisplay sidebar {ns}.temp.kills
+scoreboard objectives add {ns}.temp.streak playerKillCount
 
 scoreboard players set #remaining_time {ns}.data 591
 scoreboard players set #one_shot_seconds {ns}.data -1
@@ -144,6 +152,7 @@ execute as @a[tag=!detached] run function {path}/respawn/main
 	write_function(f"{path}/stop", f"""
 scoreboard objectives remove {ns}.temp.damages
 scoreboard objectives remove {ns}.temp.kills
+scoreboard objectives remove {ns}.temp.streak
 """)
 
 	# /tick
@@ -156,6 +165,7 @@ execute as @e[type=item,tag=!{ns}.checked] run function {path}/no_drop
 # Custom Saturation & Mort
 effect give @a[tag=!detached,gamemode=!spectator,predicate=!{ns}:has_full_food] saturation 1 0 true
 function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
+execute unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.temp.streak=5..}}] only {ns}:visible/85
 
 # Kill arrows that are in ground
 kill @e[type=arrow,nbt={{inGround:1b}}]
