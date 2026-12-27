@@ -3,9 +3,9 @@
 from math import log2, sqrt
 
 from ..utils.score import Cue, play
-from .definitions import CUT_TICKS, LEAVE_TICKS, PLACE_TICKS
+from .definitions import LEAVE_TICKS, LOBBY_TICK, PLACE_TICKS, STAY_TICKS
 from .scenes.main import SCENES
-from .song import JOURNEY_SONG, WAITING_SONG
+from .song import DEPARTURE_SONG, END_SONG, WAITING_SONG, WORLD_SONGS
 
 # Constants
 CHOICE_CUES: tuple[Cue, ...] = (
@@ -14,28 +14,32 @@ CHOICE_CUES: tuple[Cue, ...] = (
 	*WAITING_SONG,
 )
 
-CLICK: Cue = Cue(tick=1, sound="block.wooden_button.click_on")
-""" Answers the click. The journey plays it, and so does the choice when the departure has to wait. """
-
 REACH: int = 1_600_000
 """ Blocks from which a sound of the journey is heard. The game lowers it from its full volume to nothing along them. """
 ANCHORED: frozenset[str] = frozenset({
-	"block.grindstone.use", "block.wooden_button.click_on", "block.wooden_trapdoor.close", "block.wooden_trapdoor.open",
-	"entity.wind_charge.wind_burst",
+	"block.grindstone.use", "block.wooden_trapdoor.close", "block.wooden_trapdoor.open", "entity.wind_charge.wind_burst",
 })
 """ Sounds that stay where they are played: the game gives them a volume or a distance of their own, which REACH would distort. """
 
 
 # Functions
 def journey_sounds() -> list[tuple[int, str]]:
-	""" Commands that play the sounds from the departure to the tutorial, each with its tick.
+	""" Commands that play the sounds of the departure and of the return to the lobby, each with its tick. """
+	return play_from_afar((*turn(1), *turn(LOBBY_TICK + 1), *open_face(LOBBY_TICK), *DEPARTURE_SONG, *END_SONG))
 
-	A sound stays where it is played, and the camera leaves for places thousands of blocks away.
+
+def world_sounds(rank: int) -> list[tuple[int, str]]:
+	""" The same for a world, on ticks counted from the arrival on its map. Its last notes ring on the next one. """
+	return play_from_afar((*turn(1), *open_face(0), *close_face(STAY_TICKS), *SCENES[rank].cues, *WORLD_SONGS[rank]))
+
+
+def play_from_afar(cues: tuple[Cue, ...]) -> list[tuple[int, str]]:
+	""" A sound stays where it is played, and the camera leaves for places thousands of blocks away.
 	So each one comes from far above, at the distance that gives its volume, where the travels change nothing.
 	"""
 	return [
 		(cue.tick, play("@s", cue.sound, cue.volume, cue.pitch) if cue.sound in ANCHORED else from_afar(cue))
-		for cue in journey_cues()
+		for cue in cues
 	]
 
 
@@ -49,20 +53,6 @@ def from_afar(cue: Cue) -> str:
 def leftness(cue: Cue) -> float:
 	""" Side a sound comes from, 1 being the left ear. The piano spreads like its keyboard, from the low notes to the high ones. """
 	return -0.4 * log2(cue.pitch) if cue.sound == "block.note_block.harp" else 0
-
-
-def journey_cues() -> list[Cue]:
-	return [
-		CLICK,
-		*turn(1),
-		*(cue for cut in CUT_TICKS for cue in (*turn(cut + 1), *open_face(cut))),
-		*(cue for cut in CUT_TICKS[1:] for cue in close_face(cut)),
-		*(
-			Cue(tick=cut + cue.tick, sound=cue.sound, volume=cue.volume, pitch=cue.pitch)
-			for cut, scene in zip(CUT_TICKS, SCENES, strict=False) for cue in scene.cues
-		),
-		*JOURNEY_SONG,
-	]
 
 
 def turn(tick: int) -> tuple[Cue, ...]:

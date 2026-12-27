@@ -32,17 +32,12 @@ class Waypoint:
 	z: float
 	yaw: float
 	pitch: float
-	ticks: int = 0
-	""" Length of the hop that arrives here, 0 for the first one. """
 
 
 # Functions
 def flight(*keys: Key) -> tuple[Waypoint, ...]:
-	""" Waypoints of a camera that goes through the keys without a jolt, the last tick being a multiple of `HOP_TICKS`. """
-	return tuple(
-		Waypoint(*(round(value, 2) for value in place(keys, tick)), ticks=HOP_TICKS if tick else 0)
-		for tick in range(0, keys[-1].tick + 1, HOP_TICKS)
-	)
+	""" Waypoints, `HOP_TICKS` apart, of a camera that goes through the keys without a jolt. """
+	return tuple(Waypoint(*(round(value, 2) for value in place(keys, tick))) for tick in range(0, keys[-1].tick + 1, HOP_TICKS))
 
 
 def place(keys: tuple[Key, ...], tick: float) -> list[float]:

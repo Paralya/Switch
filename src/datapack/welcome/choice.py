@@ -6,28 +6,23 @@ from beet import Advancement
 from stewbeet import Mem, set_json_encoder, write_function
 from stouputils.typing import JsonDict
 
-from ...resource_pack.welcome.captions import HINT, PICKED, WAITING, band_text
+from ...resource_pack.welcome.captions import HINT, LOADING, PICKED, band_text
 from ...resource_pack.welcome.cube import CUBE_MODEL, LIT_TICKS
 from ...resource_pack.welcome.effects import BANDS_EFFECT, CLOSED_EFFECT, EFFECTS
 from ..definitions.predicates import entity_properties
 from ..utils.easing import ease_out, overshoot, tween
 from ..utils.score import play, score_events
-from .definitions import BUILD_TICKS, CUBE_AHEAD, CUBE_PITCH, CUBE_SIDE, HIT_TICK, PLACE_TICKS, TURNED_TICK
+from .definitions import BUILD_TICKS, CUBE_AHEAD, CUBE_PITCH, CUBE_SIDE, CURTAIN_TICKS, HIT_TICK, PATIENCE, PLACE_TICKS, TURNED_TICK
+from .departure import HIDDEN_BODY
 from .journey import DEPARTURE
 from .moments import write_moments, write_search
 from .scenes import cast
 from .song import WAITING_LOOP
-from .soundtrack import CHOICE_CUES, CLICK
+from .soundtrack import CHOICE_CUES
 
 # Constants
-PATIENCE: int = 600
-""" Ticks at most before the cube comes for a client that never says it has loaded the lobby. """
 ANSWER_TICKS: int = 40
-""" Ticks taken off that wait each time the client answers: fourteen answers in a row, and it has stopped freezing. """
-CURTAIN_TICKS: int = 40
-""" Ticks of black left once the client is ready, during which the end of the lobby and its sky appear. """
-GAP_TICKS: int = 114
-""" Ticks from one departure to the next: the actors of a group have left each map when the next group reaches it. """
+""" Ticks taken off its PATIENCE each time a client answers: fourteen answers in a row, and it has stopped freezing. """
 
 SEAT_HEIGHT: int = 97
 SEATS: tuple[tuple[int, int], ...] = tuple((x, z) for z in (-44, -47, -50) for x in (0, 3, -3, 6, -6, 9, -9, 12, -12, 15, -15))
@@ -37,11 +32,9 @@ RIDER_HEIGHT: float = 0.6
 EYE_HEIGHT: float = 1.62
 """ Over the feet of a player: what they sit on, then their eyes. """
 HITBOX: float = 0.9
-HIDDEN_BODY: str = 'DeathTime:19s,immovable:true,NoGravity:true,active_effects:[{id:"invisibility",duration:-1,show_particles:false}]'
-""" NBT of a mannequin nobody sees, which leaves in the tick it is killed. """
 CAST_PLACE: str = "0 97 -60"
-LOBBY_CHUNKS: str = "-16 -64 15 -33"
-""" Block coordinates `x1 z1 x2 z2` of the chunks with the seats, the cast and the start of the last flight. """
+SEAT_CHUNKS: str = "-16 -64 15 -33"
+""" Block coordinates `x1 z1 x2 z2` of the chunks with the seats and the cast. """
 
 REST_YAW: float = -45
 REST_LEAN: float = -8
@@ -92,22 +85,23 @@ execute in minecraft:overworld run function {path}/sit
 		f"tp @s {SEATS[0][0]} {FALL_HEIGHT} {SEATS[0][1]} 0 22",
 	)))
 
-	# /tick: sneaking makes a player leave their seat
+	# /tick: sneaking makes a player leave their seat. They only take one the client knows, for `hint` to come after the message of the game.
+	# Leaving a seat takes the whole tick of a player, whose effects are not sent: whoever is out of it at 0 stays out until 1
 	is_lower: str = f"positioned ~ {FALL_HEIGHT} ~ unless entity @s[distance=..0.02]"
+	is_out: str = f"unless score @s {ns}.welcome matches 0 positioned ~ {SEAT_HEIGHT} ~ unless entity @s[distance=..0.02]"
 	write_function(f"{path}/tick", f"""
-execute unless score @s {ns}.welcome.language matches 10.. run function {path}/hint
 execute if score @s {ns}.welcome matches ..-{CURTAIN_TICKS + 1} {is_lower} run function {path}/fell
+execute if score @s {ns}.welcome matches -{CURTAIN_TICKS - 1}.. {is_out} run ride @s mount {part("seat")}
 execute if score @s {ns}.welcome matches -{CURTAIN_TICKS} positioned ~ {SEAT_HEIGHT} ~ run function {path}/ready
+execute unless score @s {ns}.welcome.language matches 10.. run function {path}/hint
 execute if score @s {ns}.welcome matches ..-1 run return 0
 
 execute if score @s {ns}.welcome matches 0 run function {path}/show
 execute if score @s {ns}.welcome matches {WAITING_LOOP[1]}.. run scoreboard players set @s {ns}.welcome {WAITING_LOOP[0]}
-execute positioned ~ {SEAT_HEIGHT} ~ unless entity @s[distance=..0.02] run ride @s mount {part("seat")}
 function {path}/moment
-execute if score @s {ns}.welcome.language matches 10.. run return run function {path}/wait
-execute if score @s {ns}.welcome matches {HIT_TICK}.. run function {path}/look
+execute if score @s {ns}.welcome matches {HIT_TICK}.. unless score @s {ns}.welcome.language matches 10.. run function {path}/look
 """)
-	write_moments(f"{path}/moment", 0, [*entrance(), *score_events("@s", list(CHOICE_CUES))])
+	write_moments(f"{path}/moment", f"@s {ns}.welcome", 0, [*entrance(), *score_events("@s", list(CHOICE_CUES))])
 
 	# /fell: a client that has loaded the lobby falls, and freezes a moment to compile the effects. Each answer shortens the wait
 	write_function(f"{path}/fell", f"""
@@ -122,8 +116,14 @@ posteffect remove @s {ns}:{CLOSED_EFFECT}
 posteffect add @s {ns}:{BANDS_EFFECT}
 """)
 
+	# /loading: each search starts from the last tick
+	write_search(f"{path}/loading", sorted(LOADING, reverse=True), lambda _, first: f"if score @s {ns}.welcome matches {first}..")
+	for tick, caption in LOADING.items():
+		write_function(f"{path}/loading/{tick}", f"title @s actionbar {band_text(caption)}")
+
 	# /hint: every tick, over the message with which the game says how to leave a seat
 	write_function(f"{path}/hint", f"""
+execute if score @s {ns}.welcome matches ..{BUILD_TICKS[0] - 1} run return run function {path}/loading
 execute if score @s {ns}.welcome matches ..{HIT_TICK - 1} run return run title @s actionbar {band_text(None)}
 execute if score @s {ns}.welcome.side matches 10 run return run title @s actionbar {band_text(PICKED[0])}
 execute if score @s {ns}.welcome.side matches 11 run return run title @s actionbar {band_text(PICKED[1])}
@@ -160,18 +160,8 @@ kill @e[tag={place},distance=..2]
 summon item_display ~ ~{RIDER_HEIGHT} ~ {{{tags("seat")}}}
 summon interaction ~ ~{EYE_HEIGHT - HITBOX / 2} ~ {{{tags("hitbox")},width:{HITBOX}f,height:{HITBOX}f}}
 summon item_display ~ ~{EYE_HEIGHT} ~ {{{tags("cube")},{item},view_range:0.002f,brightness:{{sky:15,block:15}},{unseen}}}
-ride @s mount {part("seat")}
 """)
 	write_function(f"{path}/clear", f"kill @e[tag={place},distance=..2]")
-
-	# /leave: the player will watch from a body with their height and their look, as a client goes slowly from one eye height to another
-	write_function(f"{path}/leave", f"""
-scoreboard players operation #welcome_left {ns}.data = #welcome_now {ns}.data
-scoreboard players set @s {ns}.welcome {DEPARTURE - 1}
-data modify storage {ns}:welcome watch.look set from entity @s Rotation
-function {path}/watch with storage {ns}:welcome watch
-""")
-	write_function(f"{path}/watch", f"$summon mannequin ~ ~ ~ {{{tags('camera')},Rotation:$(look),{HIDDEN_BODY}}}")
 
 	# /sweep: once a second, for everybody. A client downloads a skin when it first meets its mannequin: all of them wait here, unseen
 	present: str = f"@e[type=mannequin,tag={ns}.welcome.cast,distance=..1]"
@@ -218,7 +208,7 @@ scoreboard players set @s {ns}.welcome.side {side}
 
 
 def write_click() -> None:
-	""" Write what follows a click: the answer, then the departure, at once or after the group ahead. """
+	""" Write what follows a click on the cube: a player who has looked at a language chooses it. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:welcome/choice"
 	conditions: JsonDict = {"entity": entity_properties({"entity_tags": {"all_of": [f"{ns}.welcome.hitbox"]}})}
@@ -236,35 +226,13 @@ advancement revoke @s only {ns}:welcome/click
 execute if score @s {ns}.welcome matches {HIT_TICK}..{DEPARTURE - 1} {can_accept} run function {path}/accept
 """)
 
-	# /accept: the face of the language turns right in front of the eyes. The departure has the sound of the click too
+	# /accept: the face of the language turns right in front of the eyes
 	write_function(f"{path}/accept", f"""
 scoreboard players operation @s {ns}.welcome.language = @s {ns}.welcome.side
 execute if score @s {ns}.welcome.language matches 10 run {turn_cube(0, CUBE_PITCH, TURNED_TICK)}
 execute if score @s {ns}.welcome.language matches 11 run {turn_cube(-90, CUBE_PITCH, TURNED_TICK)}
-function {path}/count
-execute if score #welcome_wait {ns}.data matches 2..{GAP_TICKS - 1} run {play("@s", CLICK.sound, CLICK.volume, CLICK.pitch)}
+{play("@s", "block.wooden_button.click_on", 1, 1)}
 """)
-
-	# /wait: players who are ready at the same tick leave together, and share the actors of each map
-	write_function(f"{path}/wait", f"""
-function {path}/count
-execute unless score #welcome_wait {ns}.data matches 1..{GAP_TICKS - 1} run return run function {path}/leave
-execute if score @s {ns}.welcome.language matches 10 run return run function {path}/wait/10
-function {path}/wait/11
-""")
-	write_function(f"{path}/count", f"""
-execute store result score #welcome_now {ns}.data run time query gametime
-scoreboard players operation #welcome_wait {ns}.data = #welcome_left {ns}.data
-scoreboard players add #welcome_wait {ns}.data {GAP_TICKS}
-scoreboard players operation #welcome_wait {ns}.data -= #welcome_now {ns}.data
-""")
-	is_left: str = f"execute if score #welcome_wait {ns}.data matches"
-	for language, captions in zip((10, 11), WAITING, strict=True):
-		last: int = len(captions) - 1
-		write_function(f"{path}/wait/{language}", "\n".join(
-			f"{is_left} {GAP_TICKS * (last - step) // last}.. run return run title @s actionbar {band_text(caption)}"
-			for step, caption in enumerate(captions)
-		))
 
 
 def entrance() -> list[tuple[int, str]]:

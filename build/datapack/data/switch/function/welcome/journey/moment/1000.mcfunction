@@ -3,7 +3,7 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:welcome/journey/moment/1000_1001
+# @within	switch:welcome/journey/moment/1000_1002
 #
 
 title @s actionbar ""

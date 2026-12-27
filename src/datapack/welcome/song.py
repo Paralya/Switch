@@ -1,10 +1,11 @@
 """ Song of the first login, for the five sounds of the first note block: piano, bass and drums.
 
-Each world lasts four bars of four beats, and its fourth bar covers the turn of the cube. The song is in A minor, and ends in A major.
+Each world has four bars of four beats, and its fourth bar covers the turn of the cube. The song is in A minor, and ends in A major.
+A player can start with any of the worlds, so the bars of each one lead to those of the next, and to the end.
 """
 # Imports
 from ..utils.score import Cue, Part
-from .definitions import BEAT_TICKS, CUT_TICKS, GROW_TICK, HIT_TICK, LAND_TICKS, LETTER_TICKS, OPEN_TICK, PLACE_TICKS, WELCOME_TICK
+from .definitions import BEAT_TICKS, CLICK_TICKS, GROW_TICK, HIT_TICK, LAND_TICKS, LETTER_TICKS, OPEN_TICK, PLACE_TICKS, WELCOME_TICK
 
 # Constants
 BAR: int = 4 * BEAT_TICKS
@@ -28,16 +29,11 @@ CHORDS: dict[str, tuple[str, str, str]] = {
 	"G": ("G3", "B3", "D4"),
 }
 
-THEME: str = """
-	E5 . . D5 . C5 A4 .   C5 . . A4 . F4 A4 .   E5 . . D5 . C5 G4 .   A4 . C5 . F5 . E5 .
-	D5 . . B4 . D5 G4 .   E5 . . B4 . G4 B4 .   F5 . . E5 . D5 A4 .   B4 . G#4 . B4 . E5 .
-"""
-
 
 # Functions
 def bar(number: int) -> int:
-	""" Tick of a bar, 0 being the first landing. """
-	return CUT_TICKS[0] + LAND_TICKS + number * BAR
+	""" Tick of a bar from the arrival on a map, 0 being the landing. """
+	return LAND_TICKS + number * BAR
 
 
 def swung(instrument: str, volume: float, start: int, notes: str) -> list[Cue]:
@@ -101,71 +97,89 @@ WAITING_SONG: tuple[Cue, ...] = tuple(
 	) if cue.tick < WAITING_LOOP[1]
 )
 
-JOURNEY_SONG: tuple[Cue, ...] = (
-	# The departure calls the first map
+DEPARTURE_SONG: tuple[Cue, ...] = (
 	*swung("harp", 0.6, 1, "G#3+B3+E4"),
 	*drum("basedrum", 1, "x"),
-	*lead(0.8, bar(-1), "E4 . G#4 . B4 . D5 ."),
-	*drum("snare", bar(-1), ". . . . o . x x"),
+	*lead(0.8, CLICK_TICKS + bar(-1), "E4 . G#4 . B4 . D5 ."),
+	*drum("snare", CLICK_TICKS + bar(-1), ". . . . o . x x"),
+)
 
-	# Bombardement and Spleef: the theme
-	*lead(0.9, bar(0), THEME),
-	*comp(0.34, bar(0), "Am F C F", "0 2 1 2 0 2 1 2"),
-	*comp(0.34, bar(4), "G Em Dm E", "2 1 0 1 2 1 0 1"),
-	*bassline(0.36, bar(0), "A1 F2 C2 F2 G1 E2 D2 E2", "r . . r . r o ."),
-	*drum("basedrum", bar(0), "x . . x . x . . " * 7 + "x . . x x . x ."),
-	*drum("snare", bar(0), ". . . . x . . . " * 3 + ". . . . x . o x" + ". . x . . . x . " * 3 + ". . x . x . x x"),
-	*drum("hat", bar(0), "x o x o x o x o " * 8),
-
+WORLD_SONGS: tuple[tuple[Cue, ...], ...] = (
+	# Bombardement: the theme
+	(
+		*lead(0.9, bar(0), "E5 . . D5 . C5 A4 .   C5 . . A4 . F4 A4 .   E5 . . D5 . C5 G4 .   A4 . C5 . F5 . E5 ."),
+		*comp(0.34, bar(0), "Am F C F", "0 2 1 2 0 2 1 2"),
+		*bassline(0.36, bar(0), "A1 F2 C2 F2", "r . . r . r o ."),
+		*drum("basedrum", bar(0), "x . . x . x . . " * 4),
+		*drum("snare", bar(0), ". . . . x . . . " * 3 + ". . . . x . o o"),
+		*drum("hat", bar(0), "x o x o x o x o " * 4),
+	),
+	# Spleef: the theme goes on
+	(
+		*lead(0.9, bar(0), "D5 . . B4 . D5 G4 .   E5 . . B4 . G4 B4 .   F5 . . E5 . D5 A4 .   B4 . G#4 . B4 . E5 ."),
+		*comp(0.34, bar(0), "G Em Dm E", "2 1 0 1 2 1 0 1"),
+		*bassline(0.36, bar(0), "G1 E2 D2 E2", "r . . r . r o ."),
+		*drum("basedrum", bar(0), "x . . x . x . . " * 3 + "x . . x x . x ."),
+		*drum("snare", bar(0), ". x . . . x . . " * 3 + ". x . x . x x ."),
+		*drum("hat", bar(0), "x o x o x o x o " * 4),
+	),
 	# Guy Shooter: everything climbs, one step a bar
-	*lead(0.9, bar(8), "A4 . B4 C5 . . A4 .   B4 . C5 D5 . . B4 .   C5 . D5 E5 . . C5 .   D5 . F#5 . E5 . B4 ."),
-	*comp(0.34, bar(8), "Am G C", "0 1 2 1 0 1 2 1"),
-	*swung("harp", 0.34, bar(11), "A3 D4 F#4 D4 G#3 B3 E4 B3"),
-	*swung("bass", 0.36, bar(8), "A1 . . A1 . A1 A2 .   B1 . . B1 . B1 B2 .   C2 . . C2 . C2 C3 .   D2 . . D2 E2 . E2 ."),
-	*drum("basedrum", bar(8), "x . . x . x . . " * 3 + "x . . . x . . ."),
-	*drum("snare", bar(8), ". . x . . . x . " * 3 + "x . x . x . . ."),
-	*drum("hat", bar(8), "x o x o x o x o " * 3 + "x o x o x . . ."),
-
+	(
+		*lead(0.9, bar(0), "A4 . B4 C5 . . A4 .   B4 . C5 D5 . . B4 .   C5 . D5 E5 . . C5 .   D5 . F#5 . E5 . B4 ."),
+		*comp(0.34, bar(0), "Am G C", "0 1 2 1 0 1 2 1"),
+		*swung("harp", 0.34, bar(3), "A3 D4 F#4 D4 G#3 B3 E4 B3"),
+		*swung("bass", 0.36, bar(0), "A1 . . A1 . A1 A2 .   B1 . . B1 . B1 B2 .   C2 . . C2 . C2 C3 .   D2 . . D2 E2 . E2 ."),
+		*drum("basedrum", bar(0), "x . . x . x . . " * 3 + "x . . . x . . ."),
+		*drum("snare", bar(0), ". . x . . . x . " * 3 + "x . x . x . . ."),
+		*drum("hat", bar(0), "x o x o x o x o " * 3 + "x o x o x . . ."),
+	),
 	# Traitors Game: the theme on tiptoe, a bar of silence for the finger on the mouth, then a chase that stops dead
-	*swung("harp", 0.7, bar(12), "E4 . . D4 . C4 A3 ."),
-	*swung("bass", 0.4, bar(12), "A2 . . . G#2 . . ."),
-	*drum("hat", bar(12), "x . x . x . x ."),
-	*swung("harp", 0.7, bar(14), "G#3+B3+D4 E4 F4 G#4 . . . .   F#3 . A3 . C4 . E4 ."),
-	*swung("bass", 0.4, bar(14), "E2 E2 E2 E2 . . . .   F#2 . . . F#2 . F#2 ."),
-	*drum("basedrum", bar(14), "x . x ."),
-	*drum("hat", bar(14), "x o x o . . . .   x o x o x o x o"),
-	*drum("snare", bar(14), "o o x x . . . .   . . . . o . x x"),
-
+	(
+		*swung("harp", 0.7, bar(0), "E4 . . D4 . C4 A3 ."),
+		*swung("bass", 0.4, bar(0), "A2 . . . G#2 . . ."),
+		*drum("hat", bar(0), "x . x . x . x ."),
+		*swung("harp", 0.7, bar(2), "G#3+B3+D4 E4 F4 G#4 . . . .   F#3 . A3 . C4 . E4 ."),
+		*swung("bass", 0.4, bar(2), "E2 E2 E2 E2 . . . .   F#2 . . . F#2 . F#2 ."),
+		*drum("basedrum", bar(2), "x . x ."),
+		*drum("hat", bar(2), "x o x o . . . .   x o x o x o x o"),
+		*drum("snare", bar(2), "o o x x . . . .   . . . . o . x x"),
+	),
 	# Pillars of Fortune: the theme in brighter chords, cut by the burst, a scale that falls with the player, then the splash in C major
-	*lead(0.9, bar(16), "E5 . . D5 . C5"),
-	*swung("harp", 0.38, bar(16), "A3 C4 F4 C4 A3 C4"),
-	*swung("harp", 0.8, bar(16), ". . . . . . A3+C4+F4+A4"),
-	*swung("bass", 0.4, bar(16), "F2 . . . F2 . G1"),
-	*drum("basedrum", bar(16), "x . . x . x x"),
-	*drum("snare", bar(16), ". . . . o . x"),
-	*drum("hat", bar(16), "x o x o x o x"),
-	*swung("harp", 0.55, bar(16), ". . . . . . . D5   C5 B4 A4 G4"),
-	*swung("harp", 0.85, bar(17), ". . . . F4 E4 D4 B3"),
-	*drum("snare", bar(17), ". . . . . o o x"),
-	*swung("harp", 0.8, bar(18), "G3+C4+E4+C5"),
-	*lead(0.9, bar(18), ". . E5 . . D5 C5 .   C5 . D5 . E5 . . ."),
-	*comp(0.38, bar(18), "C Am", ". 1 2 1 0 1 2 1"),
-	*bassline(0.36, bar(18), "C2 A1", "r . . . r . o ."),
-	*drum("basedrum", bar(18), "x . . . . x . .   x . . x . x x ."),
-	*drum("snare", bar(18), "x . . . x . . .   . . . . x . x x"),
-	*drum("hat", bar(18), "x . x o x . x o " * 2),
-
+	(
+		*lead(0.9, bar(0), "E5 . . D5 . C5"),
+		*swung("harp", 0.38, bar(0), "A3 C4 F4 C4 A3 C4"),
+		*swung("harp", 0.8, bar(0), ". . . . . . A3+C4+F4+A4"),
+		*swung("bass", 0.4, bar(0), "F2 . . . F2 . G1"),
+		*drum("basedrum", bar(0), "x . . x . x x"),
+		*drum("snare", bar(0), ". . . . o . x"),
+		*drum("hat", bar(0), "x o x o x o x"),
+		*swung("harp", 0.55, bar(0), ". . . . . . . D5   C5 B4 A4 G4"),
+		*swung("harp", 0.85, bar(1), ". . . . F4 E4 D4 B3"),
+		*drum("snare", bar(1), ". . . . . o o x"),
+		*swung("harp", 0.8, bar(2), "G3+C4+E4+C5"),
+		*lead(0.9, bar(2), ". . E5 . . D5 C5 .   C5 . D5 . E5 . . ."),
+		*comp(0.38, bar(2), "C Am", ". 1 2 1 0 1 2 1"),
+		*bassline(0.36, bar(2), "C2 A1", "r . . . r . o ."),
+		*drum("basedrum", bar(2), "x . . . . x . .   x . . x . x x ."),
+		*drum("snare", bar(2), "x . . . x . . .   . . . . x . x x"),
+		*drum("hat", bar(2), "x . x o x . x o " * 2),
+	),
 	# Infected: the maqsum, the rhythm of Egypt, under its scale. It holds its breath while the friend turns, and strikes with them
-	*lead(0.9, bar(20), "E5 . F5 E5 . D5 C5 .   C5 . D5 C5 . . . .   B4 . C5 B4 . A4 G#4 .   E4 . G#4 . B4 . D5 ."),
-	*comp(0.34, bar(20), "E", "* . . * . . * ."),
-	*swung("harp", 0.6, bar(21), "A3+C4+F4 . . . E4 F4 E4 F4"),
-	*swung("harp", 0.7, bar(22), "G#3+D4+F4"),
-	*comp(0.34, bar(22), "E E", ". . . * . . * ."),
-	*swung("bass", 0.4, bar(20), "E2 E2 . E2 E2 . E3 .   F2 F2 . F2 . . . .   E2 E2 . E2 E2 . E3 .   E2 E2 . E2 E2 . E3 ."),
-	*drum("basedrum", bar(20), "x . . . x . . .   x . . . x . x .   x . . . x . x .   x . x . x . x ."),
-	*drum("snare", bar(20), ". x . x . . x .   x x . x . . . .   x x . x . . x .   o o o o x x x x"),
-	*drum("hat", bar(20), "x o x o x o x o   x o x o . . . .   x o x o x o x o   x o x o x o x o"),
+	(
+		*lead(0.9, bar(0), "E5 . F5 E5 . D5 C5 .   C5 . D5 C5 . . . .   B4 . C5 B4 . A4 G#4 .   E4 . G#4 . B4 . D5 ."),
+		*comp(0.34, bar(0), "E", "* . . * . . * ."),
+		*swung("harp", 0.6, bar(1), "A3+C4+F4 . . . E4 F4 E4 F4"),
+		*swung("harp", 0.7, bar(2), "G#3+D4+F4"),
+		*comp(0.34, bar(2), "E E", ". . . * . . * ."),
+		*swung("bass", 0.4, bar(0), "E2 E2 . E2 E2 . E3 .   F2 F2 . F2 . . . .   E2 E2 . E2 E2 . E3 .   E2 E2 . E2 E2 . E3 ."),
+		*drum("basedrum", bar(0), "x . . . x . . .   x . . . x . x .   x . . . x . x .   x . x . x . x ."),
+		*drum("snare", bar(0), ". x . x . . x .   x x . x . . . .   x x . x . . x .   o o o o x x x x"),
+		*drum("hat", bar(0), "x o x o x o x o   x o x o . . . .   x o x o x o x o   x o x o x o x o"),
+	),
+)
+""" Bars of each world, in the order of the faces of the cube. """
 
+END_SONG: tuple[Cue, ...] = (
 	# The letters open on the lobby, a note for each, and the theme comes back in A major with the welcome
 	*(cue for tick, note in zip(LETTER_TICKS, ("A3", "C#4", "E4", "A4", "C#5", "E5"), strict=True) for cue in lead(0.9, tick, note)),
 	*lead(0.9, GROW_TICK, "F#5 . . E5 . D5 B4 ."),

@@ -18,7 +18,7 @@ class Act:
 
 @dataclass(frozen=True)
 class Actor:
-	""" An entity of a scene, summoned at tick 0. It leaves the stage after its last key. """
+	""" An entity of a scene. It leaves the stage after its last key. """
 	path: tuple[Key, ...]
 	nbt: str = ""
 	acts: tuple[Act, ...] = ()
@@ -29,7 +29,7 @@ class Actor:
 
 @dataclass(frozen=True)
 class Prop:
-	""" A piece of the set that the map does not have. It stands there from tick 0, until an act kills it or the last actor leaves. """
+	""" A piece of the set that the map does not have. It stands there until an act kills it or the player leaves. """
 	x: float
 	y: float
 	z: float
@@ -41,10 +41,7 @@ class Prop:
 
 @dataclass(frozen=True)
 class Scene:
-	""" One world, on ticks counted from the arrival of the camera.
-
-	`welcome/scenes/<id>/start`, run as the player at tick 0, summons the actors, who play on their own and leave by themselves.
-	"""
+	""" One world, on ticks counted from the arrival of the camera. """
 	id: str
 	camera: tuple[Waypoint, ...]
 	actors: Callable[[], tuple[Actor, ...]]
@@ -53,6 +50,6 @@ class Scene:
 	cues: tuple[Cue, ...] = ()
 	""" Sounds the player hears. """
 	chunks: str = ""
-	""" Block coordinates `x1 z1 x2 z2` of the chunks to keep loaded while somebody is in the sequence, or an actor on stage. """
+	""" Block coordinates `x1 z1 x2 z2` of the chunks that hold the whole map, since the player who watches loads none. """
 	props: tuple[Prop, ...] = ()
 

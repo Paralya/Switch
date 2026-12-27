@@ -1,9 +1,8 @@
 """ The journey of a new player from their departure to the tutorial: the cube opens on six worlds, then SWITCH on the lobby.
 
-Those who leave at the same tick share the cameras and the actors: the first one the server comes to brings them in for everybody.
+The maps are on a loop, which a player can enter at any of them. Everything that happens on one is written in advance, tick by tick.
 """
 # Imports
-import json
 from math import cos, radians, sin
 
 from stewbeet import Mem, write_function
@@ -11,17 +10,32 @@ from stewbeet import Mem, write_function
 from ...resource_pack.welcome.captions import MODE_SHEET, MODES, RULE_SHEET, RULES
 from ...resource_pack.welcome.effects import BANDS_EFFECT
 from ...resource_pack.welcome.journey import JOURNEY_EFFECT
-from .definitions import BEAT_TICKS, CUBE_PITCH, CUT_TICKS, END_TICK, FADE_TICK, LAND_TICKS, OPEN_TICK, TAKE_TICK, WELCOME_TICK
+from .definitions import (
+	BEAT_TICKS,
+	CLICK_TICKS,
+	CUBE_PITCH,
+	END_TICK,
+	FADE_TICK,
+	LAND_TICKS,
+	LOBBY_TICK,
+	OPEN_TICK,
+	STAY_TICKS,
+	TAKE_TICK,
+	WELCOME_TICK,
+)
 from .moments import write_moments
 from .scenes.curve import HOP_TICKS, Key, Waypoint, flight
 from .scenes.main import SCENES
-from .soundtrack import journey_sounds
+from .scenes.stage import perform
+from .soundtrack import journey_sounds, world_sounds
 
 # Constants
 DEPARTURE: int = 1000
 """ Score of a player who leaves. The ticks of the choice are below. """
-CAMERA_LEAD: int = 4
-""" Ticks a camera waits at its first place before the cut: a client has to know the entity it is about to watch from. """
+TUTORIAL_TICK: int = FADE_TICK + BEAT_TICKS
+""" The screen is black, and the player reaches the place where they start to play. """
+LOOP_TICKS: int = STAY_TICKS * len(SCENES)
+""" Ticks around the loop of the maps. A player reaches the map of a scene when their `welcome.place` is its rank times `STAY_TICKS`. """
 TITLE_TICK: int = LAND_TICKS - 2
 TITLE_TIMES: str = "4 66 6"
 """ When the title of a map comes, then the ticks it takes to appear, to stay and to fade. """
@@ -41,44 +55,62 @@ def write_journey() -> None:
 	""" Write the functions run as and at one player, whose score counts the ticks since their departure. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:welcome/journey"
-	home_tick: int = FADE_TICK + BEAT_TICKS
+	write_function(f"{ns}:load", f"scoreboard objectives add {ns}.welcome.place dummy")
 
+	# /tick: with this rule off, a spectator does not load the void around the maps.
+	# A new player is a lot of work for the server, so those who travelled at the same time land one after the other, on a black screen.
 	write_function(f"{path}/tick", f"""
 execute if score @s {ns}.welcome matches {DEPARTURE + END_TICK}.. run return run function {ns}:welcome/arrive
+execute if score @s {ns}.welcome matches {DEPARTURE + TUTORIAL_TICK} if score #welcome_landed {ns}.data matches 1 run scoreboard players remove @s {ns}.welcome 1
+gamerule minecraft:spectators_generate_chunks false
 function {path}/moment
-execute if score @s {ns}.welcome matches ..{DEPARTURE + home_tick - 1} at @s run function {path}/follow
+function {path}/travel
+execute if score @s {ns}.welcome matches ..{DEPARTURE + TUTORIAL_TICK - 1} at @s run function {path}/watch
+gamerule minecraft:spectators_generate_chunks true
 """)
 
-	# /follow: a teleport gives the player their own eyes back, and the client ignores a camera it has not received yet
-	camera: str = f"@e[tag={ns}.welcome.camera,distance=..16,sort=nearest,limit=1]"
-	write_function(f"{path}/follow", f"""
-tp @s {camera}
-execute at @s run spectate {camera} @s
-""")
-
-	write_moments(f"{path}/moment", DEPARTURE, [
+	# /watch: a client ignores a camera it has not received yet, so it is told every tick, which the server only does for a change.
+	# Each change also cancels the position the client answers to the one before, and the server loads chunks around such an answer.
+	write_function(f"{path}/watch", f"spectate\nspectate {camera()} @s")
+	write_moments(f"{path}/moment", f"@s {ns}.welcome", DEPARTURE, [
 		*departure(),
-		*(event for rank in range(len(SCENES)) for event in visit(rank)),
-		(CUT_TICKS[-1] - CAMERA_LEAD, once("fly_home", launch(LOBBY_FLIGHT, CAMERA_LEAD + LAND_TICKS))),
-		(CUT_TICKS[-1], go_to(LOBBY_FLIGHT[0])),
+		*fly(LOBBY_FLIGHT, LOBBY_TICK, LAND_TICKS),
 		(WELCOME_TICK, f"""
 title @s times 6 28 8
 title @s subtitle {{"selector":"@s","color":"#4fd8ff"}}
 title @s[scores={{{ns}.welcome.language=10}}] title {{"text":"Bienvenue","color":"#fbf8ed"}}
 title @s[scores={{{ns}.welcome.language=11}}] title {{"text":"Welcome","color":"#fbf8ed"}}
 """),
-		(home_tick, f"""
+		(TUTORIAL_TICK, f"""
+scoreboard players set #welcome_landed {ns}.data 1
+{leave_camera()}
+gamerule minecraft:spectators_generate_chunks true
 execute in minecraft:overworld unless score @s {ns}.id matches 1.. run tp @s -500 69.69 -500 0 0
 execute in minecraft:overworld if score @s {ns}.id matches 1.. run tp @s 0 69.69 0 0 0
 """),
 		*journey_sounds(),
 	])
 
+	# /travel: the last notes of a map, and the end of its scene, come while the player is on the next one
+	visits: list[tuple[int, int, str]] = [(rank, tick, commands) for rank in range(len(SCENES)) for tick, commands in visit(rank)]
+	first, last = DEPARTURE + CLICK_TICKS, DEPARTURE + LOBBY_TICK - 1
+	echo: int = max(tick for _, tick, _ in visits) - STAY_TICKS
+	write_function(f"{path}/travel", f"""
+scoreboard players add @s {ns}.welcome.place 1
+execute if score @s {ns}.welcome.place matches {LOOP_TICKS}.. run scoreboard players set @s {ns}.welcome.place 0
+execute if score @s {ns}.welcome matches {first}..{last} run function {path}/world
+execute if score @s {ns}.welcome matches {first + STAY_TICKS}..{last + 1 + echo} run function {path}/echo
+""")
+	for name, is_echo in (("world", False), ("echo", True)):
+		write_moments(f"{path}/{name}", f"@s {ns}.welcome.place", 0, [
+			((rank * STAY_TICKS + tick) % LOOP_TICKS, commands) for rank, tick, commands in visits if (tick >= STAY_TICKS) == is_echo
+		])
+
 
 def departure() -> list[tuple[int, str]]:
 	""" The player watches from a body in their place, whose look goes to the middle of the cube. """
 	ns: str = Mem.ctx.project_id
-	camera: str = f"@e[type=mannequin,tag={ns}.welcome.camera,distance=..1,limit=1]"
+	body: str = f"@e[type=mannequin,tag={ns}.welcome.camera,distance=..1,limit=1]"
 	x, y, z = 0, -sin(radians(CUBE_PITCH)), cos(radians(CUBE_PITCH))
 	halfway: str = f"positioned ^ ^ ^-1 positioned ~{-x} ~{-y:.4f} ~{-z:.4f} facing entity @s feet run rotate @s ~ ~"
 	return [
@@ -90,60 +122,57 @@ posteffect remove @s {ns}:{BANDS_EFFECT}
 posteffect add @s {ns}:{JOURNEY_EFFECT}
 gamemode spectator @s
 """),
-		*((tick, f"execute as {camera} at @s {halfway}") for tick in range(1, 6)),
-		(6, f"rotate {camera} 0 {CUBE_PITCH}"),
+		*((tick, f"execute as {body} at @s {halfway}") for tick in range(1, 6)),
+		(6, f"rotate {body} 0 {CUBE_PITCH}"),
 		(TAKE_TICK + 1, f"kill @e[type=item_display,tag={ns}.welcome.cube,distance=..2]"),
-		(CUT_TICKS[0], f"function {ns}:welcome/choice/clear"),
+		(CLICK_TICKS, f"function {ns}:welcome/choice/clear"),
 	]
 
 
 def visit(rank: int) -> list[tuple[int, str]]:
-	""" Events of a world, from the launch of its camera to its title. """
+	""" Events of a world, on ticks counted from the arrival on its map. Those from `STAY_TICKS` on come after the player has left it. """
 	ns: str = Mem.ctx.project_id
-	scene, cut = SCENES[rank], CUT_TICKS[rank]
 	titles: str = "\n".join(
 		f"title @s[scores={{{ns}.welcome.language={language}}}] {place} {sheet.component(captions[rank][index])}"
 		for index, language in enumerate((10, 11))
 		for place, sheet, captions in (("subtitle", RULE_SHEET, RULES), ("title", MODE_SHEET, MODES))
 	)
 	return [
-		(cut - CAMERA_LEAD, once(f"fly_{scene.id}", launch(scene.camera, CAMERA_LEAD))),
-		(cut, go_to(scene.camera[0]) + once(f"play_{scene.id}", f"function {ns}:welcome/scenes/{scene.id}/start")),
-		(cut + TITLE_TICK, f"title @s times {TITLE_TIMES}\n{titles}"),
+		*fly(SCENES[rank].camera[:STAY_TICKS // HOP_TICKS], 0, 0),
+		*perform(rank, SCENES[rank]),
+		(TITLE_TICK, f"title @s times {TITLE_TIMES}\n{titles}"),
+		*world_sounds(rank),
 	]
 
 
-def once(name: str, commands: str) -> str:
-	""" Write `journey/<name>`, and give the lines that run it for the first player of a group only. """
-	ns: str = Mem.ctx.project_id
-	write_function(f"{ns}:welcome/journey/{name}", f"""
-scoreboard players operation #welcome_{name} {ns}.data = #welcome_now {ns}.data
-{commands}
-""")
-	return f"""
-execute store result score #welcome_now {ns}.data run time query gametime
-execute unless score #welcome_{name} {ns}.data = #welcome_now {ns}.data run function {ns}:welcome/journey/{name}
-"""
+def camera() -> str:
+	""" Selector of what a player watches from, run at them. """
+	return f"@e[tag={Mem.ctx.project_id}.welcome.camera,distance=..16,sort=nearest,limit=1]"
 
 
-def go_to(place: Waypoint) -> str:
-	return f"execute in minecraft:overworld run tp @s {place.x} {place.y} {place.z} {place.yaw} {place.pitch}\n"
+def leave_camera() -> str:
+	return f"kill @e[type=item_display,tag={Mem.ctx.project_id}.welcome.camera,distance=..2]"
 
 
-def launch(waypoints: tuple[Waypoint, ...], delay: int) -> str:
-	""" The command that sends a camera along a flight, for every player who watches from it.
+def fly(waypoints: tuple[Waypoint, ...], cut: int, delay: int) -> list[tuple[int, str]]:
+	""" The player goes from their camera to a new one, which follows a flight. Those who reach it at the same tick share it.
 
 	Args:
-		delay: Ticks it waits at its first place.
+		cut:   Tick at which they reach its start.
+		delay: Ticks it waits there.
 	"""
-	path: str = ",".join(
-		f"{{args:{json.dumps([place.x, place.y, place.z, place.yaw, place.pitch, *([place.ticks] if place.ticks else [])])}}}"
-		for place in waypoints
-	)
-	tags: str = json.dumps(["global.ignore.kill", f"{Mem.ctx.project_id}.welcome.camera"])
-
-	# One frame for each hop: twice as many would double the time the launch takes the server
-	duration: int = sum(place.ticks for place in waypoints) - 1
-	options: str = f'gamemode:"none",smoothing:{HOP_TICKS},delay:{delay},duration:{duration},tags:{tags}'
-	return f"execute in minecraft:overworld run function #cinemalya:v1/launch_path {{with:{{{options},waypoints:[{path}]}}}}"
+	start: Waypoint = waypoints[0]
+	tag: str = f"{Mem.ctx.project_id}.welcome.camera"
+	nbt: str = f'Tags:["global.ignore.kill","{tag}"],Rotation:[{start.yaw}f,{start.pitch}f],teleport_duration:{HOP_TICKS}'
+	here: str = f"execute in minecraft:overworld positioned {start.x} {start.y} {start.z}"
+	return [
+		(cut, f"""
+{leave_camera()}
+{here} unless entity @e[tag={tag},distance=..0.1] run summon item_display ~ ~ ~ {{{nbt}}}
+{here} run tp @s ~ ~ ~ {start.yaw} {start.pitch}
+"""),
+		# The game rounds the angles it sends, except when `OnGround` changes
+		*((cut + delay + hop * HOP_TICKS, f"data merge entity {camera()} {{Pos:[{to.x},{to.y},{to.z}],Rotation:[{to.yaw}f,{to.pitch}f],OnGround:{hop % 2}b}}")
+			for hop, to in enumerate(waypoints[1:], 1)),
+	]
 

@@ -8,7 +8,7 @@ from stewbeet import POST_SHADER_HEADER, Mem, timed_post_effect
 from stouputils.typing import JsonDict
 
 from ...datapack.welcome import definitions
-from ...datapack.welcome.definitions import CUBE_AHEAD, CUBE_PITCH, CUBE_SIDE, CUT_TICKS, LETTER_TICKS
+from ...datapack.welcome.definitions import CUBE_AHEAD, CUBE_PITCH, CUBE_SIDE, LETTER_TICKS
 from ..intro.text import Glyph
 from ..prestige.effects import glsl_vec3
 from .captions import BAND_HEIGHT
@@ -140,7 +140,7 @@ def shared_numbers(word_width: int, stem: float) -> str:
 	numbers: dict[str, float] = {name: value for name, value in vars(definitions).items() if isinstance(value, int | float)}
 	numbers |= {
 		"BORDER": BORDER, "EDGE": EDGE, "CORNER": CORNER, "WOOD_SHINE": SHINES[0], "BAND_HEIGHT": BAND_HEIGHT,
-		"FRONT": front, "REST": REST, "FOCAL": FOCAL, "ROOM_LIGHT": ROOM_LIGHT, "LAST_CUT": CUT_TICKS[-1], "LETTER_LINE": LETTER_LINE,
+		"FRONT": front, "REST": REST, "FOCAL": FOCAL, "ROOM_LIGHT": ROOM_LIGHT, "LETTER_LINE": LETTER_LINE,
 	}
 	return f"""
 {"\n".join(f"#define {name} {float(value)}" for name, value in numbers.items())}

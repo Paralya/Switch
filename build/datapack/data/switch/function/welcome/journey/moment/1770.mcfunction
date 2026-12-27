@@ -3,9 +3,10 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:welcome/journey/moment/1767_1770
+# @within	switch:welcome/journey/moment/1770_1771
 #
 
+data merge entity @e[tag=switch.welcome.camera,distance=..16,sort=nearest,limit=1] {Pos:[-2.0,88.0,-22.0],Rotation:[-6.0f,18.0f],OnGround:0b}
 title @s times 6 28 8
 title @s subtitle {"selector":"@s","color":"#4fd8ff"}
 title @s[scores={switch.welcome.language=10}] title {"text":"Bienvenue","color":"#fbf8ed"}

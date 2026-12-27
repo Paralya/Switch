@@ -13,7 +13,7 @@ from PIL import Image, ImageColor
 from stewbeet import Mem
 from stouputils.typing import JsonDict
 
-from ...datapack.welcome.definitions import WORLDS
+from ...datapack.welcome.definitions import CURTAIN_TICKS, PATIENCE, WORLDS
 from ..intro.text import Glyph
 from .cube import LANGUAGES
 
@@ -27,11 +27,13 @@ FRENCH, ENGLISH = ("#{:02x}{:02x}{:02x}".format(*language.glow) for language in 
 LINE_PITCH: int = 10
 CAPITAL: int = 7
 """ Pixels from a line to the next one, and height of a capital letter. """
-GAUGE_STEPS: int = 16
-GAUGE_STEP: int = 7
-""" Parts of the gauge of a player who waits, and pixels of each. """
+GAUGE_WIDTH: int = 112
 GAUGE_THICK: int = 3
 EMPTY: str = "#3a3a3a"
+GAUGE_STEP: int = 7
+""" Pixels by which the gauge of a player who waits for another one grows. """
+DOT_TICKS: int = 8
+""" Ticks between two dots after the words of a loading screen. """
 
 BAND_TOP: int = 43
 """ Pixels of the interface from the bottom of the screen up to the black that hides the hotbar, its hearts and its food. """
@@ -49,9 +51,23 @@ class Caption:
 	""" Lines of words shown together. """
 	lines: tuple[Words, ...]
 	gauge: int | None = None
-	""" Parts that are full in the gauge under the words, None without a gauge. """
+	""" Pixels that are full in the gauge under the words, None without a gauge. """
 	plain: Words = ()
 	""" What is read without the resource pack, when it is not the first line. """
+
+	@staticmethod
+	def loading(tick: int) -> Caption:
+		""" The loading screen at a tick before the curtain opens: half of its gauge is for the client to answer, half for the black after that. """
+		filled: float = min(1, (tick + PATIENCE) / (PATIENCE - CURTAIN_TICKS)) + max(0, 1 + tick / CURTAIN_TICKS)
+		lit: int = tick // DOT_TICKS % 4
+		dots: tuple[str, str] = "." * lit, "." * (3 - lit)
+		return Caption(
+			lines=((
+				("Chargement" + dots[0], FRENCH), (dots[1], "#000000"), ("    ", FRENCH), ("Loading" + dots[0], ENGLISH), (dots[1], "#000000"),
+			),),
+			gauge=round(filled / 2 * GAUGE_WIDTH),
+			plain=(("Chargement", FRENCH), ("   |   ", "gray"), ("Loading", ENGLISH)),
+		)
 
 
 @dataclass(frozen=True)
@@ -95,7 +111,7 @@ class Sheet:
 	def draw(self, caption: Caption, glyphs: dict[str, Glyph]) -> Image.Image:
 		""" The words of a caption centred on each other, with the shadow the game gives to its texts. """
 		widths: list[int] = [sum(glyphs[char].advance for text, _ in line for char in text) for line in caption.lines]
-		picture: Image.Image = Image.new("RGBA", (max(*widths, 0 if caption.gauge is None else GAUGE_STEPS * GAUGE_STEP + 1), self.rows))
+		picture: Image.Image = Image.new("RGBA", (max(*widths, 0 if caption.gauge is None else GAUGE_WIDTH + 1), self.rows))
 		tall: int = CAPITAL + LINE_PITCH * (len(caption.lines) - (caption.gauge is None))
 		top: int = (self.rows - self.empty - tall) // 2
 		for row, (line, width) in enumerate(zip(caption.lines, widths, strict=True)):
@@ -109,12 +125,16 @@ class Sheet:
 					left += glyph.advance
 
 		if caption.gauge is not None:
-			left, top = (picture.width - GAUGE_STEPS * GAUGE_STEP) // 2, top + tall - (CAPITAL + GAUGE_THICK) // 2
-			picture.paste(EMPTY, (left, top, left + GAUGE_STEPS * GAUGE_STEP, top + GAUGE_THICK))
-			picture.paste(caption.lines[0][0][1], (left, top, left + caption.gauge * GAUGE_STEP, top + GAUGE_THICK))
+			left, top = (picture.width - GAUGE_WIDTH) // 2, top + tall - (CAPITAL + GAUGE_THICK) // 2
+			picture.paste(EMPTY, (left, top, left + GAUGE_WIDTH, top + GAUGE_THICK))
+			picture.paste(caption.lines[0][0][1], (left, top, left + caption.gauge, top + GAUGE_THICK))
 		return picture
 
 
+LOADING: dict[int, Caption] = {
+	tick: Caption.loading(tick) for tick in (*range(-PATIENCE, -CURTAIN_TICKS, DOT_TICKS), *range(-CURTAIN_TICKS, 1))
+}
+""" By the first tick at which it is shown. """
 HINT: Caption = Caption(
 	lines=((("Regarde une face, puis clique", FRENCH),), (("Look at a face, then click", ENGLISH),)),
 	plain=(("Français : regarde à gauche", FRENCH), ("   |   ", "gray"), ("English: look right", ENGLISH)),
@@ -125,8 +145,8 @@ PICKED: tuple[Caption, Caption] = (
 )
 """ What to do, before a player looks at a language and while they do. """
 WAITING: tuple[tuple[Caption, ...], tuple[Caption, ...]] = (
-	tuple(Caption(lines=((("Préparation de ton intro", FRENCH),),), gauge=step) for step in range(GAUGE_STEPS + 1)),
-	tuple(Caption(lines=((("Preparing your intro", ENGLISH),),), gauge=step) for step in range(GAUGE_STEPS + 1)),
+	tuple(Caption(lines=((("Préparation de ton intro", FRENCH),),), gauge=filled) for filled in range(0, GAUGE_WIDTH + 1, GAUGE_STEP)),
+	tuple(Caption(lines=((("Preparing your intro", ENGLISH),),), gauge=filled) for filled in range(0, GAUGE_WIDTH + 1, GAUGE_STEP)),
 )
 """ For a player whose language is chosen while another one is on the way. """
 MODES: tuple[tuple[Caption, Caption], ...] = tuple(
@@ -137,7 +157,10 @@ RULES: tuple[tuple[Caption, Caption], ...] = tuple(
 )
 """ The title and the subtitle of each world. """
 
-BAND_SHEET: Sheet = Sheet(name="band", captions=(HINT, *PICKED, *WAITING[0], *WAITING[1]), first=0xE100, rows=20, empty=0, height=40, ascent=-23)
+BAND_SHEET: Sheet = Sheet(
+	name="band", captions=(HINT, *PICKED, *WAITING[0], *WAITING[1], *dict.fromkeys(LOADING.values())),
+	first=0xE100, rows=20, empty=0, height=40, ascent=-23,
+)
 MODE_SHEET: Sheet = Sheet(
 	name="modes", captions=tuple(dict.fromkeys(caption for pair in MODES for caption in pair)), first=0xE200, rows=32, empty=22, height=24, ascent=23,
 )

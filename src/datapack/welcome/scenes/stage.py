@@ -1,81 +1,65 @@
-""" Functions that make the actors of a scene play.
+""" What the actors and the props of a scene do, tick after tick, in the timeline of the player who watches it.
 
-Every position of every actor, tick after tick, sits in one list of the storage. The score of an actor is its place in that list.
-Two players in the same scene therefore never share anything but the list, and an actor needs nobody to reach its end.
+A player is alone on a map, so each actor has a fixed id, by which the server finds it without searching among the entities.
 """
 # Imports
-import json
-from itertools import accumulate
+from collections.abc import Iterator
 
 from stewbeet import Mem, write_function
 
-from ..definitions import LAND_TICKS, LEAVE_TICKS, LIVE_TICKS
+from ..definitions import STAY_TICKS
 from .curve import Key, place
 from .scene import Actor, Prop, Scene
 
 # Constants
+ENTER_TICK: int = 1
+""" The actors come a tick after those of a player who left halfway are killed: they have the same ids. """
+STAGE_ID: int = 0x5317C4
 STAGE_RADIUS: int = 48
 WINGS: int = 400
 """ How far down an actor is sent, a tick before it is killed: a death puffs smoke where the players still see the body. """
 
 
 # Functions
-def write_scene(scene: Scene) -> None:
-	""" Write `<id>/start` and `<id>/tick`, which lets the actors of the scene play one more tick. """
-	if sum(point.ticks for point in scene.camera) < LAND_TICKS + LIVE_TICKS + LEAVE_TICKS:
-		raise ValueError(f"The camera of {scene.id} lands before the end of the scene, which would free the player")
+def perform(rank: int, scene: Scene) -> list[tuple[int, str]]:
+	""" Events of a scene, whose commands are to run as and at the player who watches.
 
+	Args:
+		rank: Place of the scene in the cube, which the ids of its actors hold.
+	"""
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:welcome/scenes/{scene.id}"
 	actors: tuple[Actor, ...] = scene.actors()
-	paths: list[list[str]] = [frames(actor.path) for actor in actors]
-	starts: list[int] = list(accumulate((len(places) for places in paths[:-1]), initial=0))
-	longest: int = max(map(len, paths)) + 1
-
-	write_function(f"{path}/start", f"""
-data modify storage {ns}:welcome frames.{scene.id} set value {json.dumps([frame for places in paths for frame in places], separators=(",", ":"))}
-scoreboard players set #welcome_{scene.id} {ns}.data {longest}
-execute unless score #welcome_actors {ns}.data matches {longest}.. run scoreboard players set #welcome_actors {ns}.data {longest}
-function {ns}:utils/read_profile
-execute in minecraft:overworld run function {path}/summon with storage {ns}:temp
-""")
 	x, y, z = scene.center
-	strike: str = f"positioned {x} {y} {z} run kill @e[tag={ns}.welcome.prop,distance=..{STAGE_RADIUS}]"
-	write_function(f"{path}/summon", "\n".join((
-		f"execute {strike}", *(lay(prop) for prop in scene.props), *(summon(actor, start) for actor, start in zip(actors, starts, strict=True)),
-	)))
-	write_function(f"{path}/tick", f"""
-scoreboard players remove #welcome_{scene.id} {ns}.data 1
-execute in minecraft:overworld positioned {x} {y - WINGS} {z} run kill @e[tag={ns}.welcome.actor,distance=..{STAGE_RADIUS}]
-execute in minecraft:overworld positioned {x} {y} {z} as @e[tag={ns}.welcome.actor,distance=..{STAGE_RADIUS}] at @s run function {path}/play
-execute if score #welcome_{scene.id} {ns}.data matches 0 in minecraft:overworld {strike}
-execute if score #welcome_{scene.id} {ns}.data matches 0 in minecraft:overworld positioned {x} {y} {z} run kill @e[tag={ns}.welcome.actor,distance=..{STAGE_RADIUS}]
-""")
-
-	write_function(f"{path}/play", f"""
-execute unless score @s {ns}.data matches 0.. store result score @s {ns}.data run data get entity @s data.start
-execute store result storage {ns}:welcome step.frame int 1 run scoreboard players add @s {ns}.data 1
-function {path}/find with storage {ns}:welcome step
-function {ns}:welcome/scenes/move with storage {ns}:welcome step
-execute at @s run function {path}/act
-""")
-	write_function(f"{path}/find", f"$data modify storage {ns}:welcome step.at set from storage {ns}:welcome frames.{scene.id}[$(frame)]")
-	write_acts(f"{path}/act", actors, starts)
+	strike: str = "\n".join(
+		f"execute positioned {x} {y} {z} run kill @e[tag={ns}.welcome.{kind},distance=..{STAGE_RADIUS}]" for kind in ("actor", "prop")
+	)
+	write_function(path, "\n".join((*map(lay, scene.props), *(summon(actor, rank, index) for index, actor in enumerate(actors)))))
+	return [
+		(0, strike),
+		(ENTER_TICK, f"function {ns}:utils/read_profile\nfunction {path} with storage {ns}:temp"),
+		*(event for index, actor in enumerate(actors) for event in play(f"{STAGE_ID:x}-0-0-{rank:x}-{index:x}", actor)),
+		(STAY_TICKS, strike),
+	]
 
 
-def write_acts(path: str, actors: tuple[Actor, ...], starts: list[int]) -> None:
-	""" Write the function that sends each actor to the lines of its own acts, so that nobody reads those of the others. """
-	ns: str = Mem.ctx.project_id
-	calls: list[str] = []
-	for index, (actor, start) in enumerate(zip(actors, starts, strict=True)):
-		if not actor.acts:
-			continue
-		calls.append(f"execute if score @s {ns}.data matches {start}..{start + actor.path[-1].tick} run return run function {path}/{index}")
-		write_function(f"{path}/{index}", "\n".join(
-			f"execute if score @s {ns}.data matches {start + act.tick}{f'..{start + act.until}' if act.until else ''} run {command}"
-			for act in actor.acts for command in act.commands.strip().splitlines()
-		))
-	write_function(path, "\n".join(calls))
+def play(name: str, actor: Actor) -> Iterator[tuple[int, str]]:
+	""" Every position of an actor and what it does there, until it goes down into the wings. The scenes count from 1 on arrival. """
+	before: str = ""
+	for tick in range(1, STAY_TICKS + 1):
+		moment: int = max(tick - 1, ENTER_TICK)
+		if tick > actor.path[-1].tick:
+			yield moment, f"execute as {name} at @s run tp @s ~ ~-{WINGS} ~"
+			yield moment + 1, f"kill {name}"
+			return
+
+		here: str = " ".join(str(round(value, 3)) for value in place(actor.path, tick))
+		if here != before:
+			yield moment, f"tp {name} {here}"
+		before = here
+		for act in actor.acts:
+			if act.tick <= tick <= max(act.tick, act.until):
+				yield moment, "\n".join(f"execute as {name} at @s run {command}" for command in act.commands.strip().splitlines())
 
 
 def lay(prop: Prop) -> str:
@@ -85,28 +69,13 @@ def lay(prop: Prop) -> str:
 	return f"summon {prop.entity} {float(prop.x)} {float(prop.y)} {float(prop.z)} {{{look}}}"
 
 
-def summon(actor: Actor, start: int) -> str:
-	""" The command that brings an actor on stage, a macro line taking `profile` for the one of the viewer.
-
-	Everything is in its data, since no selector finds an entity summoned in a chunk that loads in the same tick.
-
-	Args:
-		start: Place of its first position in the list of the scene.
-	"""
+def summon(actor: Actor, rank: int, index: int) -> str:
+	""" The command that brings an actor on stage, a macro line taking `profile` for the one of the viewer. """
 	ns: str = Mem.ctx.project_id
 	first: Key = actor.path[0]
-	tags: str = f'Tags:["global.ignore.kill","{ns}.welcome.actor"],data:{{start:{start}}}'
+	tags: str = f'Tags:["global.ignore.kill","{ns}.welcome.actor"],UUID:[I;{STAGE_ID},0,{rank << 16},{index}]'
 	# A death lasts 20 ticks, and an autosave during it logs an error: this one is at its last tick from the start
 	body: str = "DeathTime:19s,immovable:true,NoGravity:true,Silent:true,hide_description:true," if actor.entity == "mannequin" else ""
 	look: str = f"{tags},Rotation:[{first.yaw}f,{first.pitch}f],{body}{'profile:$(profile),' if actor.is_viewer else ''}{actor.nbt}"
 	return f"{'$' if actor.is_viewer else ''}summon {actor.entity} {first.x} {first.y} {first.z} {{{look}}}"
-
-
-def frames(keys: tuple[Key, ...]) -> list[str]:
-	""" Arguments of `tp` at each tick from the first key to the last one, then the fall into the wings.
-
-	>>> frames((Key(0, 0, 64, 0), Key(2, 1, 64, 0)))
-	['0.0 64.0 0.0 0.0 0.0', '0.5 64.0 0.0 0.0 0.0', '1.0 64.0 0.0 0.0 0.0', '~ ~-400 ~']
-	"""
-	return [" ".join(str(round(value, 3)) for value in place(keys, tick)) for tick in range(keys[-1].tick + 1)] + [f"~ ~-{WINGS} ~"]
 

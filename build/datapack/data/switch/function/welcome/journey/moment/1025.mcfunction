@@ -3,7 +3,7 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:welcome/journey/moment/1025_1027
+# @within	switch:welcome/journey/moment/1016_1025
 #
 
 execute at @s run playsound block.note_block.harp ambient @s ^82772 ^1238838 ^ 100000 0.8909

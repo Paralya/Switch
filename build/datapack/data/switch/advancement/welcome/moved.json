@@ -1,0 +1,8 @@
+{
+	"criteria": {
+		"moved": {"trigger": "minecraft:tick","conditions": {"player": {"type": "minecraft:entity_scores","entity": "this","scores": {"switch.welcome": {"min": 1000,"max": 1818}}}}}
+	},
+	"rewards": {
+		"function": "switch:welcome/moved"
+	}
+}

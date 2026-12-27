@@ -283,7 +283,7 @@ void main() {
 
     if (memory.place >= GONE) color = vec3(0.0);
     else if (memory.place == 0.0 && memory.tick < TAKE_TICK) color *= step(abs(p.y), 0.5 - BAND_HEIGHT * (1.0 - eased(ramp(0.0, 9.0, memory.tick))));
-    else if (memory.place == LOBBY && memory.tick >= LAND_TICKS) color = finale(p, LAST_CUT + memory.tick, color);
+    else if (memory.place == LOBBY && memory.tick >= LAND_TICKS) color = finale(p, LOBBY_TICK + memory.tick, color);
     else if (memory.place == 0.0 || memory.tick < LAND_TICKS || memory.tick >= LAND_TICKS + LIVE_TICKS) color = cube(p, memory, color);
     fragColor = vec4(color, 1.0);
 }

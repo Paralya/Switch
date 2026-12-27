@@ -1,10 +1,10 @@
 """ Functions that find in a few tests, without a macro, the one thing a player has to run now. """
 # Imports
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from itertools import batched
 from math import ceil
 
-from stewbeet import Mem, write_function
+from stewbeet import write_function
 
 # Constants
 BRANCHES: int = 6
@@ -12,19 +12,19 @@ BRANCHES: int = 6
 
 
 # Functions
-def write_moments(path: str, origin: int, events: list[tuple[int, str]]) -> None:
-	""" Write `<path>`, which runs as a player the commands of the tick their `welcome` score has reached.
+def write_moments(path: str, score: str, origin: int, events: Iterable[tuple[int, str]]) -> None:
+	""" Write `<path>`, which runs the commands of the tick a score has reached.
 
 	Args:
+		score:  Holder and objective, such as `@s switch.welcome`.
 		origin: Score at tick 0.
 	"""
-	ns: str = Mem.ctx.project_id
 	moments: dict[int, list[str]] = {}
 	for tick, commands in events:
 		moments.setdefault(origin + tick, []).append(commands.strip())
-	for score, commands in moments.items():
-		write_function(f"{path}/{score}", "\n".join(commands))
-	write_search(path, sorted(moments), lambda first, last: f"if score @s {ns}.welcome matches {first}..{last}")
+	for reached, commands in moments.items():
+		write_function(f"{path}/{reached}", "\n".join(commands))
+	write_search(path, sorted(moments), lambda first, last: f"if score {score} matches {first}..{last}")
 
 
 def write_search(path: str, keys: Sequence[int], condition: Callable[[int, int], str]) -> None:

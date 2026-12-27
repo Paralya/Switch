@@ -15,6 +15,11 @@ The game sends an angle in 256ths of a turn, so this one reaches a camera withou
 
 BEAT_TICKS: int = 7
 
+PATIENCE: int = 600
+""" Ticks at most before the cube comes for a client that never says it has loaded the lobby. """
+CURTAIN_TICKS: int = 40
+""" Ticks of black left once the client is ready, during which the end of the lobby and its sky appear. """
+
 BUILD_TICKS: tuple[int, int] = (7, 40)
 """ First and last tick of the choice at which the cube comes closer. """
 PLACE_TICKS: tuple[int, int, int, int] = (42, 46, 49, 53)
@@ -31,13 +36,15 @@ TAKE_TICK: int = 11
 LAND_TICKS: int = 26
 """ Ticks from the moment the camera reaches a map, hidden by the cube, to the moment its picture fills the screen. """
 LIVE_TICKS: int = 80
-""" Ticks the picture of a map fills the screen: each map lasts sixteen beats in all. """
+""" Ticks the picture of a map fills the screen. """
 LEAVE_TICKS: int = 6
 """ Ticks the camera stays in a map while the face closes on it. """
-CUT_TICKS: tuple[int, ...] = tuple(CLICK_TICKS + rank * (LAND_TICKS + LIVE_TICKS + LEAVE_TICKS) for rank in range(7))
-""" Ticks of the journey at which the camera is sent to each map, then to the lobby. """
+STAY_TICKS: int = LAND_TICKS + LIVE_TICKS + LEAVE_TICKS
+""" Ticks the camera spends in each map, sixteen beats. """
+LOBBY_TICK: int = CLICK_TICKS + 6 * STAY_TICKS
+""" The camera leaves the last map for the lobby. """
 
-OPEN_TICK: int = CUT_TICKS[-1] + LAND_TICKS
+OPEN_TICK: int = LOBBY_TICK + LAND_TICKS
 """ The screen is black, and the letters start to open it on the lobby. """
 LETTER_TICKS: tuple[int, ...] = tuple(OPEN_TICK + delay for delay in (0, 4, 7, 11, 14, 18))
 GROW_TICK: int = OPEN_TICK + 4 * BEAT_TICKS
@@ -70,4 +77,6 @@ WORLDS: tuple[World, ...] = (
 	),
 	World(map="ancienne_egypte_2013", mode=("Infected", "Infected"), rule=("Survivez jusqu'aux renforts", "Survive until help arrives")),
 )
+LOBBY_MAP: str = "switch_space"
+""" The map rebuilt from the lobby, whose chunks the journey needs too. """
 

@@ -198,6 +198,6 @@ BETRAY: Scene = Scene(
 		Cue(tick=DRAW_TICK, sound="block.grindstone.use", pitch=1.7),
 		Cue(tick=CAUGHT_TICK, sound="entity.villager.ambient", volume=0.8, pitch=1.1),
 	),
-	chunks="2032 2016 2160 2112",
+	chunks="2000 2000 2191 2159",
 )
 

@@ -5,6 +5,6 @@
 #			switch:welcome/close
 #
 
-execute if score #welcome_open switch.data matches 1.. in minecraft:overworld run return run forceload add 2032 2016 2160 2112
-execute in minecraft:overworld run forceload remove 2032 2016 2160 2112
+execute if score #welcome_open switch.data matches 1.. in minecraft:overworld run forceload add 2000 2000 2191 2159
+execute unless score #welcome_open switch.data matches 1.. in minecraft:overworld run forceload remove 2000 2000 2191 2159
 

@@ -12,7 +12,6 @@ scoreboard players remove @s switch.lang 10
 scoreboard players reset @s switch.welcome
 scoreboard players reset @s switch.welcome.language
 
-function #cinemalya:v1/stop {with:{restore:false}}
 function switch:welcome/choice/clear
 function switch:welcome/remove_effects
 effect clear @s invisibility

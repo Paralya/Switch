@@ -263,6 +263,11 @@ execute as @a[tag=detached] if items entity @s inventory.* *[custom_data~{"switc
 scoreboard objectives add switch.welcome.look dummy
 scoreboard objectives add switch.welcome.side dummy
 
+scoreboard players set #welcome_stay switch.data 112
+scoreboard players set #welcome_maps switch.data 6
+
+scoreboard objectives add switch.welcome.place dummy
+
 scoreboard objectives add switch.welcome dummy
 scoreboard objectives add switch.welcome.language dummy
 scoreboard objectives add switch.welcome.sidebar dummy {"text":" ","font":"switch:welcome/nothing"}

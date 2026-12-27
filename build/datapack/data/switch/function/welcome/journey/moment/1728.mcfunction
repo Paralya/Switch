@@ -3,9 +3,9 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:welcome/journey/moment/1725_1728
+# @within	switch:welcome/journey/moment/1728_1730
 #
 
-execute at @s run playsound block.note_block.harp ambient @s ^-380586 ^1375520 ^ 100000 1.5874
+data merge entity @e[tag=switch.welcome.camera,distance=..16,sort=nearest,limit=1] {Pos:[-11.6,101.19,-35.19],Rotation:[-17.68f,23.08f],OnGround:1b}
 execute at @s run playsound block.note_block.harp ambient @s ^-37333 ^155584 ^ 100000 1.4983
 

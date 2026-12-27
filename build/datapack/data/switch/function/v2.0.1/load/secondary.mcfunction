@@ -19,6 +19,7 @@ scoreboard players set #5 switch.data 5
 scoreboard players set #6 switch.data 6
 scoreboard players set #8 switch.data 8
 scoreboard players set #10 switch.data 10
+scoreboard players set #11 switch.data 11
 scoreboard players set #12 switch.data 12
 scoreboard players set #15 switch.data 15
 scoreboard players set #16 switch.data 16

@@ -8,6 +8,8 @@
 #define CUBE_AHEAD 3.3
 #define CUBE_PITCH 18.28125
 #define BEAT_TICKS 7.0
+#define PATIENCE 600.0
+#define CURTAIN_TICKS 40.0
 #define HIT_TICK 56.0
 #define CLICK_TICKS 16.0
 #define TURNED_TICK 8.0
@@ -15,6 +17,8 @@
 #define LAND_TICKS 26.0
 #define LIVE_TICKS 80.0
 #define LEAVE_TICKS 6.0
+#define STAY_TICKS 112.0
+#define LOBBY_TICK 688.0
 #define OPEN_TICK 714.0
 #define GROW_TICK 742.0
 #define WELCOME_TICK 770.0
@@ -30,7 +34,6 @@
 #define REST 27.0
 #define FOCAL 0.714
 #define ROOM_LIGHT 0.5
-#define LAST_CUT 688.0
 #define LETTER_LINE 0.0032
 #define SIDE 0
 #define TOP 1
@@ -256,7 +259,7 @@ void main() {
 
     if (memory.place >= GONE) color = vec3(0.0);
     else if (memory.place == 0.0 && memory.tick < TAKE_TICK) color *= step(abs(p.y), 0.5 - BAND_HEIGHT * (1.0 - eased(ramp(0.0, 9.0, memory.tick))));
-    else if (memory.place == LOBBY && memory.tick >= LAND_TICKS) color = finale(p, LAST_CUT + memory.tick, color);
+    else if (memory.place == LOBBY && memory.tick >= LAND_TICKS) color = finale(p, LOBBY_TICK + memory.tick, color);
     else if (memory.place == 0.0 || memory.tick < LAND_TICKS || memory.tick >= LAND_TICKS + LIVE_TICKS) color = cube(p, memory, color);
     fragColor = vec4(color, 1.0);
 }

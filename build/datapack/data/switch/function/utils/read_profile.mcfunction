@@ -23,12 +23,12 @@
 #			switch:player/update_stats_storage/main
 #			switch:player/username_change/check
 #			switch:advancements/update_percentages
-#			switch:welcome/scenes/dodge/start
-#			switch:welcome/scenes/dig/start
-#			switch:welcome/scenes/shoot/start
-#			switch:welcome/scenes/betray/start
-#			switch:welcome/scenes/pillars/start
-#			switch:welcome/scenes/survive/start
+#			switch:welcome/journey/world/1
+#			switch:welcome/journey/world/113
+#			switch:welcome/journey/world/225
+#			switch:welcome/journey/world/337
+#			switch:welcome/journey/world/449
+#			switch:welcome/journey/world/561
 #			switch:competitive/name
 #
 
