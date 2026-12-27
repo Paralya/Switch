@@ -12,6 +12,8 @@ from .scenes.main import SCENES, write_scenes
 # Constants
 LINGER_TICKS: int = 140
 """ Ticks the worlds stay loaded after the last player is gone, longer than any actor stays on stage. """
+STRIP_TICKS: int = 2
+""" Ticks between two strips of chunks. The game freezes until a forced chunk is loaded, and loads the two next to it meanwhile. """
 NOTHING_FONT: str = "welcome/nothing"
 """ Its space goes back by 4 pixels, the padding of a sidebar: a sidebar with that title and no line is 0 pixel wide. """
 
@@ -107,13 +109,21 @@ def write_worlds() -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:welcome"
 	forced: dict[str, str] = {world.map: scene.chunks for world, scene in zip(WORLDS, SCENES, strict=True)}
+	strips: list[str] = [strip for chunks in forced.values() for strip in cut_strips(chunks)]
 
 	write_function(f"{ns}:tick", f"execute if score #welcome_open {ns}.data matches 1.. run function {path}/tick")
-	write_function(f"{path}/open", "\n".join(
-		f"execute in minecraft:overworld run forceload add {chunks}" for chunks in (LOBBY_CHUNKS, *forced.values())
-	))
+	write_function(f"{path}/open", f"""
+scoreboard players set #welcome_strip {ns}.data 0
+execute in minecraft:overworld run forceload add {LOBBY_CHUNKS}
+""")
+	write_function(f"{path}/spread", "\n".join((
+		*(f"execute if score #welcome_strip {ns}.data matches {rank * STRIP_TICKS} in minecraft:overworld run forceload add {strip}"
+			for rank, strip in enumerate(strips)),
+		f"scoreboard players add #welcome_strip {ns}.data 1",
+	)))
 	write_function(f"{path}/tick", f"""
 scoreboard players remove #welcome_open {ns}.data 1
+execute if score #welcome_strip {ns}.data matches ..{(len(strips) - 1) * STRIP_TICKS} run function {path}/spread
 execute if score #welcome_actors {ns}.data matches 1.. run function {path}/scenes/tick
 execute if score #tick {ns}.data matches 10 run function {path}/choice/sweep
 execute if score #welcome_open {ns}.data matches ..0 run function {path}/close
@@ -132,4 +142,14 @@ execute in minecraft:overworld run forceload remove {LOBBY_CHUNKS}
 execute if score #welcome_open {ns}.data matches 1.. in minecraft:overworld run return run forceload add {chunks}
 execute in minecraft:overworld run forceload remove {chunks}
 """)
+
+
+def cut_strips(chunks: str) -> list[str]:
+	""" Areas one chunk wide, from west to east, of an area whose first corner is that of a chunk.
+
+	>>> cut_strips("1984 -6016 2010 -5889")
+	['1984 -6016 1984 -5889', '2000 -6016 2000 -5889']
+	"""
+	west, north, east, south = map(int, chunks.split())
+	return [f"{x} {north} {x} {south}" for x in range(west, east + 1, 16)]
 

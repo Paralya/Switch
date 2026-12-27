@@ -79,9 +79,12 @@ void main() {
 
     if (memory.place == 0.0 && memory.tick > TURNED_TICK && memory.tick < TAKE_TICK) {
         float focal = half_cube() * (FRONT - BORDER) / (8.0 + BORDER);
-        vec3 window = texture(InSampler, vec2(0.5)).rgb;
-        if (focal > 0.2 && focal < 2.0) memory.focal = focal;
-        memory.language = float(window.r > window.b);
+        // The server may have taken the cube away already, on a client whose clock is late
+        if (focal > 0.2 && focal < 2.0) {
+            vec3 window = texture(InSampler, vec2(0.5)).rgb;
+            memory.focal = focal;
+            memory.language = float(window.r > window.b);
+        }
     }
 
     int pixel = int(gl_FragCoord.x);

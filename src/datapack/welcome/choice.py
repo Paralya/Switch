@@ -177,7 +177,7 @@ function {path}/watch with storage {ns}:welcome watch
 	present: str = f"@e[type=mannequin,tag={ns}.welcome.cast,distance=..1]"
 	choosing: str = f"entity @a[scores={{{ns}.welcome=..{DEPARTURE - 1}}}] in minecraft:overworld positioned {CAST_PLACE}"
 	write_function(f"{path}/sweep", f"""
-execute as @e[type=interaction,tag={ns}.welcome.hitbox] at @s unless entity @a[distance=..2] run kill @e[tag={place},distance=..2]
+execute as @e[type=!mannequin,tag={place}] at @s unless entity @a[distance=..2] run kill @s
 execute if {choosing} if loaded ~ ~ ~ unless entity {present} run function {path}/dress
 execute unless {choosing} run kill {present}
 """)
