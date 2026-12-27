@@ -26,7 +26,7 @@ execute if entity @s[tag=!detached,gamemode=!spectator] if score #engine_state {
 
 	# /apply_properties_to_mannequin
 	write_function(f"{path}/apply_properties_to_mannequin", f"""
-data merge entity @s {{Invulnerable:true,Silent:true,hide_description:true,pose:"sleeping",immovable:true}}
+data merge entity @s {{Invulnerable:true,Silent:true,hide_description:true,pose:"sleeping",immovable:true,Tags:["{ns}.new_body"]}}
 data modify entity @s Rotation set from storage {ns}:main Rotation
 
 data modify entity @s profile set from storage {ns}:temp profile
@@ -104,9 +104,13 @@ function {ns}:utils/read_profile
 data modify storage {ns}:main Rotation set from entity @s Rotation
 execute summon mannequin run function {ns}:modes/murder_mystery/apply_properties_to_mannequin
 
-# Drop bow if detective
-execute if data entity @s Inventory[].components."minecraft:custom_data".{ns}.detective_bow run summon item_display ~ ~1 ~ {{item:{{id:"bow",count:1}},Tags:["{ns}.detective_bow"],Glowing:true}}
-execute if data entity @s equipment.offhand.components."minecraft:custom_data".{ns}.detective_bow run summon item_display ~ ~1 ~ {{item:{{id:"bow",count:1}},Tags:["{ns}.detective_bow"],Glowing:true}}
+# Lay the body on the ground below a player killed in the air (an immovable mannequin never falls)
+execute if entity @s[nbt={{OnGround:false}}] rotated ~ 90 run function #bs.raycast:run {{with:{{blocks:true,entities:false,max_distance:128,on_entry_point:"tp @e[type=mannequin,tag={ns}.new_body] ~ ~ ~"}}}}
+
+# Drop bow over the body if detective
+execute if data entity @s Inventory[].components."minecraft:custom_data".{ns}.detective_bow at @e[type=mannequin,tag={ns}.new_body] run summon item_display ~ ~1 ~ {{item:{{id:"bow",count:1}},Tags:["{ns}.detective_bow"],Glowing:true}}
+execute if data entity @s equipment.offhand.components."minecraft:custom_data".{ns}.detective_bow at @e[type=mannequin,tag={ns}.new_body] run summon item_display ~ ~1 ~ {{item:{{id:"bow",count:1}},Tags:["{ns}.detective_bow"],Glowing:true}}
+tag @e[type=mannequin,tag={ns}.new_body] remove {ns}.new_body
 
 # Title & clear
 function {ns}:modes/murder_mystery/translations/kill_player
