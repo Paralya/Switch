@@ -94,21 +94,19 @@ scoreboard players set #world_tour {ns}.community 2147483647
 
 	write_function(f"{ns}:community/format", f"""
 # storage {ns}:community number = #value {ns}.community as text components, digits grouped by thousands
-data modify storage {ns}:community number set value [{{text:""}},{{text:""}},{{text:""}}]
+data modify storage {ns}:community number set value [{{text:""}}]
 execute store result storage {ns}:community digits int 1 run scoreboard players get #value {ns}.community
-execute if score #value {ns}.community matches ..999 run return run data modify storage {ns}:community number[2].text set string storage {ns}:community digits
+execute if score #value {ns}.community matches ..999 run return run data modify storage {ns}:community number[0].text set string storage {ns}:community digits
 
-scoreboard players operation #thousands {ns}.community = #value {ns}.community
-scoreboard players operation #thousands {ns}.community /= #1000 {ns}.data
-execute store result storage {ns}:community digits int 1 run scoreboard players get #thousands {ns}.community
-data modify storage {ns}:community number[0].text set string storage {ns}:community digits
-data modify storage {ns}:community number[1].text set value " "
+data modify storage {ns}:community number append value {{text:" "}}
+data modify storage {ns}:community number append value {{text:""}}
+data modify storage {ns}:community number[2].text set string storage {ns}:community digits -3
+execute if score #value {ns}.community matches ..999999 run return run data modify storage {ns}:community number[0].text set string storage {ns}:community digits 0 -3
 
-# The last three digits of 1000 + units keep their leading zeros
-scoreboard players operation #units {ns}.community = #value {ns}.community
-scoreboard players operation #units {ns}.community %= #1000 {ns}.data
-execute store result storage {ns}:community digits int 1 run scoreboard players add #units {ns}.community 1000
-data modify storage {ns}:community number[2].text set string storage {ns}:community digits 1
+data modify storage {ns}:community number prepend value {{text:" "}}
+data modify storage {ns}:community number prepend value {{text:""}}
+data modify storage {ns}:community number[2].text set string storage {ns}:community digits -6 -3
+data modify storage {ns}:community number[0].text set string storage {ns}:community digits 0 -6
 """)
 	write_function(f"{ns}:community/format_all", "\n".join(f"""
 scoreboard players operation #value {ns}.community = #{o.id} {ns}.community

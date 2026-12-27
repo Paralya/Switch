@@ -4,9 +4,12 @@ from dataclasses import dataclass
 
 # Constants
 REWARDS: tuple[int, ...] = (50, 75, 100, 150, 200, 250, 350, 500, 750)
-""" Sapphires of each tier rank of an objective, the first tier of every objective paying the first value. """
+""" Sapphires of each tier rank of an objective, the tiers past the last value paying it too: more would fill the next tier of Sapphires spent by itself. """
 
-TIER_COLORS: tuple[str, ...] = ("#AAAAAA", "#CD7F32", "#D8D8D8", "#FFD700", "#55FF55", "#55FFFF", "#5577FF", "#C060FF", "#FF5555", "#FF9900")
+TIER_COLORS: tuple[str, ...] = (
+	"#AAAAAA", "#CD7F32", "#D8D8D8", "#FFD700", "#55FF55", "#55FFFF", "#5577FF", "#C060FF", "#FF5555", "#FF9900",
+	"#FF77CC", "#B8FF3D", "#33E6C0", "#8FD3FF", "#FFFFFF",
+)
 """ Color of an objective after N tiers reached (gray, bronze, silver, gold, then gems), on the panel star and the tab titles. """
 
 ANNOUNCE_DELAY_TICKS: int = 600
@@ -28,7 +31,7 @@ class Tier:
 
 	@property
 	def reward(self) -> int:
-		return REWARDS[self.rank - 1]
+		return REWARDS[min(self.rank, len(REWARDS)) - 1]
 
 	@property
 	def color(self) -> str:
@@ -163,9 +166,12 @@ OBJECTIVES: tuple[Objective, ...] = (
 	Objective(
 		id="sapphires_spent", label_fr="Saphirs dépensés", label_en="Sapphires spent",
 		reached_fr="a dépensé {n} Saphirs", reached_en="spent {n} Sapphires",
-		thresholds=(500, 1000, 2500, 5000, 10000, 25000, 50000, 100000),
+		thresholds=(500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 200000, 300000, 400000, 500000, 750000, 1000000),
 		parent="achieve",
-		icons=("lapis_lazuli", "prismarine_shard", "prismarine_crystals", "amethyst_shard", "lapis_block", "amethyst_block", "diamond", "diamond_block"),
+		icons=(
+			"lapis_lazuli", "prismarine_shard", "prismarine_crystals", "amethyst_shard", "lapis_block", "amethyst_block", "diamond", "diamond_block",
+			"echo_shard", "trial_key", "ominous_trial_key", "vault", "ender_chest", "conduit",
+		),
 	),
 )
 

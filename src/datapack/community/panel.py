@@ -11,6 +11,7 @@ from ...resource_pack.intro.text import Glyph, vanilla_glyphs
 from .objectives import OBJECTIVES, TIERS, format_number
 
 # Constants
+MOST_TIERS: int = max(tier.rank for tier in TIERS)
 UUID: str = "20180612-2024-2025-2026-301000000001"
 POSITION: str = "6 71.5 6"
 REACH: int = 24
@@ -23,7 +24,7 @@ SPACES: dict[int, str] = {2 ** bit: chr(0xE001 + bit) for bit in range(8)}
 """ Character of the panel font advancing by each power of two, from 1 to 128 pixels. """
 
 MAX_DIGITS: int = 7
-""" Digits of the largest counter the value column fits, 1 000 000 and up being drawn wider. """
+""" Digits of the largest counter the value column fits, 10 000 000 and up being drawn wider. """
 
 SIGNS: dict[str, int] = {"✔": 8, "✘": 7}
 """ Pixels the done and missing signs advance by in the Unifont. """
@@ -42,19 +43,21 @@ def write_panel() -> None:
 		return sum(glyphs[char].advance for char in text)
 
 	def number(digits: int) -> int:
-		""" Width of a counter of `digits` digits, which community/format splits with one space from 1 000 on. """
+		""" Width of a counter of `digits` digits, grouped by thousands. """
 		return width(format_number(10 ** (digits - 1)))
 
+	star_column: int = width(f"★{MOST_TIERS}") + GAP
 	label_column: int = max(width(o.label_en) for o in OBJECTIVES) + GAP
 	goal_column: int = max(width(f" / {format_number(tier.value)}") for tier in TIERS)
 	def line(digits: int) -> int:
-		return width("★0") + GAP + label_column + number(digits) + goal_column
+		return star_column + label_column + number(digits) + goal_column
 
 	rows: list[str] = [
 		f'{{"nbt":"title","storage":"{ns}:community","interpret":true}}',
 		*(
 			f'"\\n",{{"nbt":"stars.{o.id}","storage":"{ns}:community","interpret":true}}'
-			f',{{"text":"{space(GAP)}{o.label_en}{space(label_column - width(o.label_en))}"}}'
+			f',{{"nbt":"star_pads.{o.id}","storage":"{ns}:community","interpret":true}}'
+			f',{{"text":"{o.label_en}{space(label_column - width(o.label_en))}"}}'
 			f',{{"nbt":"pads.{o.id}","storage":"{ns}:community","interpret":true}}'
 			f',{{"nbt":"values.{o.id}","storage":"{ns}:community","interpret":true,"color":"yellow"}}'
 			f',{{"nbt":"goal.{o.id}","storage":"{ns}:community","interpret":true}}'
@@ -97,7 +100,9 @@ scoreboard players operation #value {ns}.community = #{o.id} {ns}.community
 function {ns}:community/format
 function {ns}:community/panel/pad
 data modify storage {ns}:community values.{o.id} set from storage {ns}:community number
-data modify storage {ns}:community pads.{o.id} set from storage {ns}:community pad""" for o in OBJECTIVES) + f"""
+data modify storage {ns}:community pads.{o.id} set from storage {ns}:community pad
+data modify storage {ns}:community star_pads.{o.id} set value {{text:"{space(star_column - width("★0"))}"}}
+execute if score #tier_{o.id} {ns}.community matches 10.. run data modify storage {ns}:community star_pads.{o.id} set value {{text:"{space(GAP)}"}}""" for o in OBJECTIVES) + f"""
 
 data merge entity {UUID} {{text:[{{"text":"","font":"{ns}:community"}},{",".join(rows)}]}}
 """)
