@@ -53,9 +53,9 @@ execute as @a[tag=!detached,scores={{{ns}.prestige=1..}}] run function {path}/ga
 
 
 def lobby_team(rank: int) -> str:
-	""" Team of the detached players of a rank, 0 being no prestige. """
+	""" Team of the detached players of a rank, 0 being no prestige. The player list sorts teams by name, and the `z` puts the lobby after everyone in game. """
 	ns: str = Mem.ctx.project_id
-	return f"{ns}.detached.prestige.{rank}" if rank else f"{ns}.detached"
+	return f"{ns}.z_lobby.prestige.{rank}" if rank else f"{ns}.z_lobby"
 
 
 def game_team(rank: int) -> str:
