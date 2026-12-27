@@ -18,4 +18,5 @@ time of minecraft:overworld set 6000
 scoreboard players set #engine_state switch.data -1
 schedule clear switch:engine/voting_time/tick
 scoreboard players set #intro_launch switch.data 0
+function switch:maps/preload/release
 

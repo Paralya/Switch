@@ -120,6 +120,7 @@ time of minecraft:overworld set 6000
 scoreboard players set #engine_state {ns}.data -1
 schedule clear {ns}:engine/voting_time/tick
 scoreboard players set #intro_launch {ns}.data 0
+function {ns}:maps/preload/release
 """)
 
 	# /force_start_macro

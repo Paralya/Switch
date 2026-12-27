@@ -7,6 +7,7 @@ from .global_files import (
 	generate_intro_spread_file,
 	generate_load_file,
 	generate_map_usage_file,
+	generate_preload_file,
 	generate_regenerate_every_maps_files,
 	generate_regenerate_map_file,
 	generate_resume_regeneration_file,
@@ -28,6 +29,7 @@ def main() -> None:
 	generate_resume_regeneration_file()
 	generate_spread_one_player_file()
 	generate_intro_spread_file()
+	generate_preload_file()
 
 	# For each map, note what modes use it
 	generate_map_usage_file()

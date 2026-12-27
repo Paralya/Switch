@@ -124,6 +124,31 @@ def map_pools() -> dict[str, dict[str, list[str]]]:
 	return pools
 
 
+def generate_preload_file() -> None:
+	""" Generate the preload/main file, which picks the map of the game about to launch and starts loading it.
+	A mode with a pool per variant chooses its map at the launch, and so does a competitive session, whose host may have banned some.
+	"""
+	ns: str = Mem.ctx.project_id
+	lists: str = "\n".join(
+		f'execute if data storage {ns}:main {{current_game:"{mode_id}"}} run function {ns}:maps/list_maps {{id:"{pool}",maps:{json.dumps(maps)}}}'
+		for mode_id, pools in map_pools().items() if len(pools) == 1
+		for pool, maps in pools.items()
+	)
+	write_function(f"{ns}:maps/preload/main", f"""
+function {ns}:maps/preload/release
+execute if score #state {ns}.competitive matches 2 run return 0
+
+data remove storage {ns}:temp maps_to_choose
+{lists}
+execute unless data storage {ns}:temp maps_to_choose run return 0
+function {ns}:maps/pick
+
+data modify storage {ns}:temp preload set value {{}}
+data modify storage {ns}:temp preload.map set from storage {ns}:main next_map
+function {ns}:maps/preload/start with storage {ns}:temp preload
+""")
+
+
 def generate_map_usage_file() -> None:
 	""" Generate the map_usage file for the survival maps, it shows for each map which modes use it
 	Args:

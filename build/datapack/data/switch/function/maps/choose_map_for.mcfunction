@@ -54,16 +54,8 @@
 
 $execute if score #state switch.competitive matches 2 run return run function switch:competitive/map/choose {id:"$(id)",maps:$(maps)}
 
-## Vérification de la liste des maps
-# Si la liste des maps à charger est vide, absente ou corrompue, la ré-initialiser
-# (le "[0]" garantit une liste avec au moins un élément, sinon maps/load garderait la map du jeu précédent)
-$execute unless data storage switch:maps choose_from.$(id)[0] run data modify storage switch:maps choose_from.$(id) set value $(maps)
-
 ## Chargement de la map
-# Passage en paramètre de la liste des maps à charger
-$data modify storage switch:temp maps_to_choose set from storage switch:maps choose_from.$(id)
-
-# Fonction de chargement de la map
+$function switch:maps/list_maps {id:"$(id)",maps:$(maps)}
 function switch:maps/load
 
 ## Suppression de la map chargée de la liste des maps à charger

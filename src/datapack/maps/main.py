@@ -48,6 +48,27 @@ def main() -> None:
 
 	# /load
 	write_function(f"{path}/load", f"""
+# The map is known since the intro card opened when it was preloaded, see preload/main
+execute unless data storage {ns}:main next_map run function {ns}:maps/pick
+data modify storage {ns}:main map set from storage {ns}:main next_map
+data modify storage {ns}:main previous_map set from storage {ns}:main map
+
+# Load map, whose chunks are then kept by the players placed on it
+function {ns}:maps/load_gamemode
+function {ns}:maps/preload/release
+
+# Log message of which map is loaded
+function {ns}:engine/log_message/map_selected with storage {ns}:main
+
+# Add map to history
+data modify storage {ns}:main history.maps prepend from storage {ns}:main map
+
+# As a new map is loaded, it has not been already regenerated
+scoreboard players reset #already_regenerated {ns}.data
+""")
+
+	# /pick
+	write_function(f"{path}/pick", f"""
 ## Choix d'une map random de la liste maps_to_choose
 ## Avec 5 essaies de choisir une map différente de la précédente
 data modify storage {ns}:main previous_map set from storage {ns}:main map
@@ -59,20 +80,26 @@ function {ns}:maps/find_map
 # Copy map (safety: if find_map could not produce a candidate, fall back to the raw list
 # instead of silently keeping the previous game's map)
 execute unless data storage {ns}:main copy[0] run data modify storage {ns}:main copy set from storage {ns}:temp maps_to_choose
-data modify storage {ns}:main map set from storage {ns}:main copy[0]
-data modify storage {ns}:main previous_map set from storage {ns}:main map
+data modify storage {ns}:main next_map set from storage {ns}:main copy[0]
+""")
 
-# Load map
-function {ns}:maps/load_gamemode
+	# /preload/start: a map being regenerated already keeps its chunks loaded, until it removes them itself
+	write_function(f"{path}/preload/start", f"""
+$execute unless score #rg_$(map) {ns}.data matches 0.. run function {ns}:maps/survival/$(map)/preload
+""")
 
-# Log message of which map is loaded
-function {ns}:engine/log_message/map_selected with storage {ns}:main
+	# /preload/release (also when the launch is given up)
+	write_function(f"{path}/preload/release", f"""
+data remove storage {ns}:main next_map
+scoreboard players set #preload {ns}.data 0
+execute if data storage {ns}:main preloaded run function {ns}:maps/preload/release_area with storage {ns}:main preloaded
+""")
 
-# Add map to history
-data modify storage {ns}:main history.maps prepend from storage {ns}:main map
-
-# As a new map is loaded, it has not been already regenerated
-scoreboard players reset #already_regenerated {ns}.data
+	# /preload/release_area
+	write_function(f"{path}/preload/release_area", f"""
+$schedule clear {ns}:maps/survival/$(map)/preload
+$execute in {ns}:game run forceload remove $(area)
+data remove storage {ns}:main preloaded
 """)
 
 	# /find_map
@@ -127,20 +154,22 @@ execute if data storage {ns}:main copy[0] run function {ns}:maps/storage_map_lis
 
 	write_map_specifics()
 
-	# /choose_map_for
-	write_function(f"{ns}:maps/choose_map_for", f"""
-$execute if score #state {ns}.competitive matches 2 run return run function {ns}:competitive/map/choose {{id:"$(id)",maps:$(maps)}}
-
-## Vérification de la liste des maps
+	# /list_maps
+	write_function(f"{path}/list_maps", f"""
 # Si la liste des maps à charger est vide, absente ou corrompue, la ré-initialiser
 # (le "[0]" garantit une liste avec au moins un élément, sinon maps/load garderait la map du jeu précédent)
 $execute unless data storage {ns}:maps choose_from.$(id)[0] run data modify storage {ns}:maps choose_from.$(id) set value $(maps)
 
-## Chargement de la map
 # Passage en paramètre de la liste des maps à charger
 $data modify storage {ns}:temp maps_to_choose set from storage {ns}:maps choose_from.$(id)
+""")
 
-# Fonction de chargement de la map
+	# /choose_map_for
+	write_function(f"{ns}:maps/choose_map_for", f"""
+$execute if score #state {ns}.competitive matches 2 run return run function {ns}:competitive/map/choose {{id:"$(id)",maps:$(maps)}}
+
+## Chargement de la map
+$function {ns}:maps/list_maps {{id:"$(id)",maps:$(maps)}}
 function {ns}:maps/load
 
 ## Suppression de la map chargée de la liste des maps à charger

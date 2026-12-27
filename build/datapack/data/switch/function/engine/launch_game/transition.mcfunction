@@ -9,4 +9,5 @@
 
 function switch:engine/launch_game/intro/start with storage switch:main
 scoreboard players set #intro_launch switch.data 1
+function switch:maps/preload/main
 

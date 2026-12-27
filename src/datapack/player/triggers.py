@@ -129,8 +129,6 @@ execute unless score @s {ns}.trigger.music matches 0 run function {ns}:player/tr
 execute unless score @s {ns}.trigger.coupdetat matches 0 run function {ns}:player/trigger/coupdetat/main
 execute unless score @s {ns}.trigger.competitive matches 0 run function {ns}:competitive/trigger
 execute if score @s {ns}.trigger.coupdetat_vote matches 1 run function {ns}:player/trigger/coupdetat/player_vote
-
-function {ns}:player/trigger/enable
 """)
 
 	# /trigger/money/main

@@ -136,6 +136,7 @@ function {ns}:engine/launch_game/resolve_group
 	write_function(f"{path}/launch_game/transition", f"""
 function {ns}:engine/launch_game/intro/start with storage {ns}:main
 scoreboard players set #intro_launch {ns}.data 1
+function {ns}:maps/preload/main
 """)
 
 	# /launch_game/intro/start (the card times itself on the client, so the server follows the wall clock to stay with it under lag)

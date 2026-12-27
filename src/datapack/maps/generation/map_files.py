@@ -7,6 +7,14 @@ from stewbeet.core import Mem, write_function
 from .coordinates import create_tp_coords_string_from_view, get_middle_from_start_and_end
 from .shared_memory import SharedMemory
 
+# Constants
+RING_TICKS: int = 3
+""" A map is preloaded ring by ring from its center. Forcing a chunk makes the server wait for it, while the two chunks around it
+on each side load in the background, so every ring is forced on chunks that the ring before it had this long to load. """
+
+MAX_PRELOAD_RINGS: int = 3
+""" As many as the LAUNCH_TICK of the intro card leaves time for, on top of the center: 17 by 17 chunks. """
+
 
 # Functions
 def create_main_file(name: str, tp_coords: str = "", racing_pos: tuple[Any, ...] = ()) -> None:
@@ -82,6 +90,29 @@ def create_teleport_players_file(name: str, view: tuple[float, float, float, flo
 	write_function(path, f"execute in minecraft:overworld run tp @s {x} {y} {z} {yaw} {pitch}")
 
 
+def create_preload_file(name: str, x: int, z: int, max_range: int) -> None:
+	""" Creates the "preload.mcfunction" file, which loads the area the players are spread on while the intro card opens. """
+	ns: str = Mem.ctx.project_id
+	path: str = f"{ns}:maps/survival/{name}/preload"
+
+	# In chunks: the area reaches at most this far from the chunk of its center, and each ring brings two more
+	reach: int = (max_range + 15) // 16
+	last_ring: int = min(MAX_PRELOAD_RINGS, max(0, (reach - 1) // 2))
+	side: int = last_ring * 32
+
+	write_function(path, f"""
+data modify storage {ns}:main preloaded set value {{map:"{name}",area:"{x - side} {z - side} {x + side} {z + side}"}}
+""")
+	for ring in range(last_ring + 1):
+		offsets: range = range(-ring * 32, ring * 32 + 1, 64)
+		for dx, dz in ((dx, dz) for dx in offsets for dz in offsets if max(abs(dx), abs(dz)) == ring * 32):
+			write_function(path, f"execute if score #preload {ns}.data matches {ring} in {ns}:game run forceload add {x + dx} {z + dz}")
+	write_function(path, f"""
+scoreboard players add #preload {ns}.data 1
+execute if score #preload {ns}.data matches ..{last_ring} run schedule function {path} {RING_TICKS}t
+""")
+
+
 def create_spread_players_file(name: str, start_pos: tuple[int, ...], end_pos: tuple[int, ...], paste_start_height: int) -> None:
 	""" Creates the "spread_players.mcfunction" and "spread_one_player.mcfunction" files\n
 	Args:
@@ -98,6 +129,7 @@ def create_spread_players_file(name: str, start_pos: tuple[int, ...], end_pos: t
 	max_height: int = (end_pos[1] - start_pos[1]) + paste_start_height - 10
 	y: int = start_pos[1]
 	dy: int = paste_start_height - 1 - y
+	create_preload_file(name, x, z, maxRange)
 
 	## Spread players file
 	# Create the file

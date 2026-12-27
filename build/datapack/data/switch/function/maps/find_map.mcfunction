@@ -3,7 +3,7 @@
 #
 # @executed	as @n[tag=switch.coupdetat] & in switch:game
 #
-# @within	switch:maps/load
+# @within	switch:maps/pick
 #			switch:maps/find_map
 #
 

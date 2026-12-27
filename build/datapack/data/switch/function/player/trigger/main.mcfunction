@@ -28,5 +28,3 @@ execute unless score @s switch.trigger.coupdetat matches 0 run function switch:p
 execute unless score @s switch.trigger.competitive matches 0 run function switch:competitive/trigger
 execute if score @s switch.trigger.coupdetat_vote matches 1 run function switch:player/trigger/coupdetat/player_vote
 
-function switch:player/trigger/enable
-

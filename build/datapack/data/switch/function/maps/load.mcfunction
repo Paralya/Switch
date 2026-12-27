@@ -7,22 +7,14 @@
 #			switch:competitive/map/choose
 #
 
-## Choix d'une map random de la liste maps_to_choose
-## Avec 5 essaies de choisir une map différente de la précédente
-data modify storage switch:main previous_map set from storage switch:main map
-scoreboard players set #try switch.data 5
-scoreboard players set #modulo_rand switch.data 0
-execute store result score #modulo_rand switch.data run data get storage switch:temp maps_to_choose
-function switch:maps/find_map
-
-# Copy map (safety: if find_map could not produce a candidate, fall back to the raw list
-# instead of silently keeping the previous game's map)
-execute unless data storage switch:main copy[0] run data modify storage switch:main copy set from storage switch:temp maps_to_choose
-data modify storage switch:main map set from storage switch:main copy[0]
+# The map is known since the intro card opened when it was preloaded, see preload/main
+execute unless data storage switch:main next_map run function switch:maps/pick
+data modify storage switch:main map set from storage switch:main next_map
 data modify storage switch:main previous_map set from storage switch:main map
 
-# Load map
+# Load map, whose chunks are then kept by the players placed on it
 function switch:maps/load_gamemode
+function switch:maps/preload/release
 
 # Log message of which map is loaded
 function switch:engine/log_message/map_selected with storage switch:main
