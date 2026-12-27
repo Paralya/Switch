@@ -8,8 +8,10 @@
 
 tag @s add switch.temp
 
+# The color bonus changes the team, so the color of the ray, but not the side in switch.alive
 scoreboard players set #color switch.data 0
 execute store success score #color switch.data if entity @s[team=switch.laser_game.red]
+scoreboard players operation #shooter_side switch.data = @s switch.alive
 
 scoreboard players set @s switch.temp.cooldown -20
 scoreboard players set @s[tag=switch.bonus.fast] switch.temp.cooldown -4

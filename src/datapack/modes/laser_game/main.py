@@ -106,8 +106,10 @@ function {ns}:modes/_common/update_sidebar
 	write_function(f"{path}/shoot", f"""
 tag @s add {ns}.temp
 
+# The color bonus changes the team, so the color of the ray, but not the side in {ns}.alive
 scoreboard players set #color {ns}.data 0
 execute store success score #color {ns}.data if entity @s[team={ns}.laser_game.red]
+scoreboard players operation #shooter_side {ns}.data = @s {ns}.alive
 
 scoreboard players set @s {ns}.temp.cooldown -20
 scoreboard players set @s[tag={ns}.bonus.fast] {ns}.temp.cooldown -4
@@ -122,8 +124,8 @@ tag @s remove {ns}.temp
 
 	# /shoot_hit_entity
 	write_function(f"{path}/shoot_hit_entity", f"""
-execute if score #color {ns}.data matches 0 if entity @s[scores={{{ns}.alive=11}},tag=!global.ignore] run function {ns}:modes/laser_game/shooted_player_red
-execute if score #color {ns}.data matches 1 if entity @s[scores={{{ns}.alive=10}},tag=!global.ignore] run function {ns}:modes/laser_game/shooted_player_blue
+execute if score #shooter_side {ns}.data matches 10 if entity @s[scores={{{ns}.alive=11}},tag=!global.ignore] run function {ns}:modes/laser_game/shooted_player_red
+execute if score #shooter_side {ns}.data matches 11 if entity @s[scores={{{ns}.alive=10}},tag=!global.ignore] run function {ns}:modes/laser_game/shooted_player_blue
 """)
 
 	# /shoot_hit_point
