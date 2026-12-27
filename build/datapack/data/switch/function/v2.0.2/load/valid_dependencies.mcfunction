@@ -1,12 +1,12 @@
 
-#> switch:v2.0.1/load/valid_dependencies
+#> switch:v2.0.2/load/valid_dependencies
 #
-# @within	switch:v2.0.1/load/secondary
-#			switch:v2.0.1/load/valid_dependencies 1t replace [ scheduled ]
+# @within	switch:v2.0.2/load/secondary
+#			switch:v2.0.2/load/valid_dependencies 1t replace [ scheduled ]
 #
 
 # Waiting for a player to get the game version, but stop function if no player found
-execute unless entity @p run return run schedule function switch:v2.0.1/load/valid_dependencies 1t replace
+execute unless entity @p run return run schedule function switch:v2.0.2/load/valid_dependencies 1t replace
 execute store result score #game_version switch.data run data get entity @p DataVersion
 
 # Check if the game version is supported
@@ -45,5 +45,5 @@ execute if score #dependency_error switch.data matches 1 unless score #mgs.major
 execute if score #dependency_error switch.data matches 1 if score #mgs.major load.status matches 5 unless score #mgs.minor load.status matches 6.. run tellraw @a {"text":"- [MC Guns System (v5.6.0+)]","color":"#FFA600","click_event":{"action":"open_url","url":"https://github.com/Stoupy51/MC_Guns_System"}}
 
 # Load Switch
-execute if score #game_version switch.data matches 1.. if score #mcload_error switch.data matches 0 if score #dependency_error switch.data matches 0 run function switch:v2.0.1/load/confirm_load
+execute if score #game_version switch.data matches 1.. if score #mcload_error switch.data matches 0 if score #dependency_error switch.data matches 0 run function switch:v2.0.2/load/confirm_load
 

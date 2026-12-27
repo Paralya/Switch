@@ -1,6 +1,6 @@
 {
 	"values": [
 		"#switch:dependencies",
-		"switch:v2.0.1/load/enumerate"
+		"switch:v2.0.2/load/enumerate"
 	]
 }

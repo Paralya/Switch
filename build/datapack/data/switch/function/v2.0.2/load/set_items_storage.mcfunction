@@ -1,7 +1,7 @@
 
-#> switch:v2.0.1/load/set_items_storage
+#> switch:v2.0.2/load/set_items_storage
 #
-# @within	switch:v2.0.1/load/confirm_load
+# @within	switch:v2.0.2/load/confirm_load
 #
 
 # Items storage

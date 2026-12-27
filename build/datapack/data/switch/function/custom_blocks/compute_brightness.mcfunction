@@ -34,7 +34,7 @@
 #			switch:custom_blocks/ender_stardust_ore/place_secondary
 #			switch:custom_blocks/nether_stardust_ore/place_secondary
 #			switch:custom_blocks/radioactive_waste_barrel/place_secondary
-#			switch:v2.0.1/second_5 [ as @e[type=item_display,tag=switch.custom_block,sort=random,limit=50] & at @s ]
+#			switch:v2.0.2/second_5 [ as @e[type=item_display,tag=switch.custom_block,sort=random,limit=50] & at @s ]
 #
 
 # Reset light score

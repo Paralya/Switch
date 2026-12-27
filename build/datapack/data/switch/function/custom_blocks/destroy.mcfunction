@@ -3,9 +3,9 @@
 #
 # @executed	as @e[type=item_display,tag=...,predicate=!switch:check_vanilla_blocks] & at @s
 #
-# @within	switch:v2.0.1/tick_2 [ as @e[type=item_display,tag=...,predicate=!switch:check_vanilla_blocks] & at @s ]
-#			switch:v2.0.1/second [ as @e[type=#switch:custom_blocks,tag=...,predicate=!switch:advanced_check_vanilla_blocks] & at @s ]
-#			switch:v2.0.1/second_5 [ as @e[type=item_display,tag=switch.custom_block,predicate=!switch:advanced_check_vanilla_blocks] & at @s ]
+# @within	switch:v2.0.2/tick_2 [ as @e[type=item_display,tag=...,predicate=!switch:check_vanilla_blocks] & at @s ]
+#			switch:v2.0.2/second [ as @e[type=#switch:custom_blocks,tag=...,predicate=!switch:advanced_check_vanilla_blocks] & at @s ]
+#			switch:v2.0.2/second_5 [ as @e[type=item_display,tag=switch.custom_block,predicate=!switch:advanced_check_vanilla_blocks] & at @s ]
 #			switch:calls/common_signals/custom_block_destroy [ as @e[tag=switch.custom_block,dx=0,dy=0,dz=0] & at @s ]
 #
 
