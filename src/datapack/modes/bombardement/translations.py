@@ -19,7 +19,7 @@ execute if entity @s[gamemode=!spectator] run tellraw @a[scores={{{ns}.lang=1}},
 
 	# /record_tellraw (macro: the record standing, whose runners_up are listed when someone helped)
 	paralya: str = f'{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}}'
-	helpers: str = f'{{"nbt":"bombardement.runners_up","storage":"{ns}:records","interpret":true,"separator":{{"text":", "}},"color":"gray"}}'
+	helpers: str = f'{{"nbt":"bombardement.runners_up[]","storage":"{ns}:records","interpret":true,"separator":{{"text":", "}},"color":"gray"}}'
 	lines: list[str] = []
 	for lang, new_record, current_record, thanks, end in (
 		(0, "Nouveau record de $(seconds) secondes par $(player)", "Record actuel de $(seconds) secondes détenu par $(player)", ", grâce à ", " !"),

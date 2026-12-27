@@ -4,6 +4,8 @@
 # @within	switch:modes/bombardement/calls/tick
 #
 
+scoreboard players add #bombardement_ticks switch.data 1
+
 # Death system
 execute if score #bombardement_seconds switch.data matches ..-1 in switch:game run tp @a[tag=!detached,gamemode=!spectator,predicate=switch:in_water] 10057 110 2064 180 -30
 execute if score #bombardement_seconds switch.data matches 42.. unless score #test_mode switch.data matches 1 run advancement grant @a[tag=!detached,gamemode=!spectator,predicate=switch:in_water] only switch:visible/75

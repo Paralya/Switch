@@ -41,6 +41,8 @@ execute if data storage {ns}:records bombardement run function {path}/record_tel
 
 	# /tick
 	write_function(f"{path}/tick", f"""
+scoreboard players add #bombardement_ticks {ns}.data 1
+
 # Death system
 execute if score #bombardement_seconds {ns}.data matches ..-1 in {ns}:game run tp @a[tag=!detached,gamemode=!spectator,predicate={ns}:in_water] 10057 110 2064 180 -30
 execute if score #bombardement_seconds {ns}.data matches 42.. unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,gamemode=!spectator,predicate={ns}:in_water] only {ns}:visible/75
