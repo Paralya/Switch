@@ -54,8 +54,6 @@ clear @a[tag={ns}.temp]
 
 function {ns}:modes/spectres_game/death/inventory_filter
 function {ns}:modes/_common/death/global_effects
-execute if entity @a[tag={ns}.temp,scores={{{ns}.temp.spectror=1}}] run scoreboard players set @s {ns}.alive 3
-
 
 function {ns}:modes/spectres_game/translations/death_for_global
 
@@ -101,7 +99,7 @@ execute if score #spectres_game_seconds {ns}.data matches 900 if score #game_sta
 # Cas de fin de partie
 execute if score #game_state {ns}.data matches 1..5 run scoreboard players set #spectres_game_seconds {ns}.data 100000
 
-execute if score #game_state {ns}.data matches 1..5 run function {ns}:modes/_common/recap/show
+execute if score #game_state {ns}.data matches 1..5 run function {path}/recap
 # Cas des vainqueurs
 function {ns}:modes/spectres_game/translations/detect_end
 
@@ -110,6 +108,14 @@ execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,scores={{{n
 execute if score #game_state {ns}.data matches 4 as @a[tag=!detached,scores={{{ns}.temp.spectror=1}},team={ns}.temp.spectre] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 1 unless score #test_mode {ns}.data matches 1 if score #nb_dead_visibles {ns}.data matches 0 as @a[tag=!detached,scores={{{ns}.alive=1..}},team={ns}.temp.visible] run advancement grant @s only {ns}:visible/12
 execute if score #game_state {ns}.data matches 2 unless score #test_mode {ns}.data matches 1 if score #nb_dead_spectres {ns}.data matches 0 as @a[tag=!detached,scores={{{ns}.alive=1..}},team={ns}.temp.spectre] run advancement grant @s only {ns}:visible/12
+""")
+
+	# /recap (the spectror wears their own badge on it, then goes back to the team that the points of a competitive session read)
+	write_function(f"{path}/recap", f"""
+team join {ns}.temp.spectror @a[scores={{{ns}.temp.spectror=1}}]
+function {ns}:modes/_common/recap/show
+team join {ns}.temp.spectre @a[scores={{{ns}.temp.spectror=1}}]
+execute if score #SPECTROR_GAME {ns}.data matches 1 unless score #game_state {ns}.data matches 4 run function {path}/translations/spectror_reveal
 """)
 
 	# /time_up
@@ -334,9 +340,6 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 execute as @a[tag=!detached] at @s run playsound entity.wither.spawn ambient @s ~ ~ ~ 0.25
 
 function {ns}:modes/spectres_game/translations/roles_announcement
-
-## mettre le score {ns}.alive des spectror à 3
-scoreboard players set @a[scores={{{ns}.temp.spectror=1}}] {ns}.alive 3
 """)
 
 	# /roles/main
@@ -346,6 +349,7 @@ scoreboard players add @s {ns}.temp.spectror 0
 
 # Linked marker for offline players
 function {ns}:utils/read_profile
+execute if score @s {ns}.temp.spectror matches 1 run data modify storage {ns}:main spectror set from storage {ns}:temp profile.name
 summon marker 0 9 0 {{Tags:["{ns}.temp.player","{ns}.new"]}}
 scoreboard players operation #player_id {ns}.id = @s {ns}.id
 execute as @e[tag={ns}.new] run function {ns}:modes/spectres_game/roles/marker
@@ -360,8 +364,11 @@ data modify entity @s data.name set from storage {ns}:temp profile.name
 data modify entity @s Tags set from entity @p[tag={ns}.temp] Tags
 execute if entity @p[tag={ns}.temp,team={ns}.temp.spectre] run scoreboard players set @s {ns}.alive 1
 execute if entity @p[tag={ns}.temp,team={ns}.temp.visible] run scoreboard players set @s {ns}.alive 2
-# pour le marker {ns}.alive du spectror, il est programmé dans le fichier seconds
+execute if entity @p[tag={ns}.temp,scores={{{ns}.temp.spectror=1}}] run scoreboard players set @s {ns}.alive 3
 tag @s add {ns}.temp.player
+
+# Whoever dies as they land, before /death/detect moves the markers, is sent back to this one
+tp @s @p[tag={ns}.temp]
 """)
 
 	# /second (translation ref rewritten)
@@ -374,9 +381,7 @@ execute if score #spectres_game_seconds {ns}.data matches 15 run gamerule minecr
 execute if score #spectres_game_seconds {ns}.data matches 0.. run effect give @a[tag=!detached,team={ns}.temp.spectre] resistance infinite 0 true
 execute if score #spectres_game_seconds {ns}.data matches 0 run function {ns}:modes/spectres_game/roles/announcement
 
-## Message Si Spectror
 ## Bruit si Spectror
-execute if score #spectres_game_seconds {ns}.data matches 6 if score #SPECTROR_GAME {ns}.data matches 1 run scoreboard players set @a[scores={{{ns}.temp.spectror=1}}] {ns}.alive 3
 execute if score #spectres_game_seconds {ns}.data matches 6 if score #SPECTROR_GAME {ns}.data matches 1 as @a[tag=!detached] at @s run playsound entity.piglin.angry ambient @s
 
 execute if score #spectres_game_seconds {ns}.data matches 30 as @a[tag=!detached,team={ns}.temp.spectre] at @s run playsound entity.experience_orb.pickup ambient @s
@@ -456,16 +461,19 @@ team modify {ns}.temp.visible color dark_green
 team modify {ns}.temp.spectre color yellow
 team modify {ns}.temp.visible prefix ["",{badge("visible")}," "]
 team modify {ns}.temp.spectre prefix ["",{badge("spectre")}," "]
+team add {ns}.temp.spectror {{"text":"[Spectror]","color":"red"}}
+team modify {ns}.temp.spectror color red
+team modify {ns}.temp.spectror prefix ["",{badge("spectror")}," "]
 scoreboard players set #next_role {ns}.data 0
 scoreboard players set #next_player_id {ns}.data 0
 scoreboard objectives add {ns}.games_not_being_spectre dummy
 function {ns}:modes/spectres_game/percentage/select_roles
-execute as @a[tag=!detached] run function {ns}:modes/spectres_game/roles/main
 
-# Si partie spectror game
+# Si partie spectror game (avant roles/main, dont les markers portent le rôle)
 execute if score #SPECTROR_GAME {ns}.data matches 1 run scoreboard players set @r[team={ns}.temp.visible] {ns}.temp.spectror 1
 execute if score #SPECTROR_GAME {ns}.data matches 1 run team join {ns}.temp.spectre @a[scores={{{ns}.temp.spectror=1}}]
 execute if score #SPECTROR_GAME {ns}.data matches 1 run scoreboard players set @a[scores={{{ns}.temp.spectror=1}}] {ns}.alive 3
+execute as @a[tag=!detached] run function {ns}:modes/spectres_game/roles/main
 
 # Give items
 execute as @a[tag=!detached] at @s run function {ns}:modes/spectres_game/give_items
@@ -491,6 +499,7 @@ effect give @a[tag=!detached] slowness 8 255 true
 	write_function(f"{path}/stop", f"""
 team remove {ns}.temp.visible
 team remove {ns}.temp.spectre
+team remove {ns}.temp.spectror
 scoreboard objectives remove {ns}.temp.cooldown
 function {ns}:modes/_common/recap/stop
 scoreboard objectives remove {ns}.temp.spectror
@@ -535,11 +544,9 @@ function {ns}:utils/on_death_run_function {{function:"{ns}:modes/spectres_game/d
 execute if score #spectres_game_seconds {ns}.data matches 1..900 as @e[type=marker,tag={ns}.temp.player,tag=!{ns}.player_dead] run function {ns}:modes/spectres_game/death/detect
 execute if score #spectres_game_seconds {ns}.data matches 1..900 as @e[type=marker,tag={ns}.player_dead] run function {ns}:modes/spectres_game/death/for_global
 
-# Si un joueur casse la crying obsidienne executer une fonction
+# Si un joueur casse la crying obsidienne, supprimer le bloc lâché avant qu'il soit ramassable (et reposable) puis exécuter une fonction
+execute at @a[tag=!detached,scores={{{ns}.temp.break_obsidian=1..}}] as @e[type=item,distance=..16] if items entity @s contents crying_obsidian run kill @s
 execute as @a[tag=!detached,scores={{{ns}.temp.break_obsidian=1..}}] run function {ns}:modes/spectres_game/obsidian_effect
-
-# Clear les crying obsidiennes des inventaires
-clear @a[tag=!detached] crying_obsidian
 
 # Obsidienne poulet (posée dès que le poulet touche le sol)
 execute as @e[tag={ns}.task_obsidian] at @s unless block ~ ~-1 ~ #minecraft:air run function {ns}:modes/spectres_game/place_obsidian_from_chicken

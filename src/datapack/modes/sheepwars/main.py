@@ -309,10 +309,10 @@ execute if entity @s[team={ns}.temp.blue] run item replace entity @s armor.feet 
 		KitItem(slot="hotbar.0", item='stone_sword[unbreakable={},can_break={blocks:"#realistic_explosion:all"},tooltip_display={"hidden_components":["minecraft:can_break"]}]'),
 		KitItem(slot="hotbar.1", item='bow[unbreakable={},enchantments={infinity:1},can_break={blocks:"#realistic_explosion:all"},tooltip_display={"hidden_components":["minecraft:can_break"]}]'),
 		KitItem(slot="inventory.0", item="arrow"),
-		# Kit Better Bow (kit =2)
+		# Kit Better Bow (kit = 2)
 		KitItem(slot="hotbar.1", cond=f"if score @s {ns}.sheepwars.kit matches 2",
 			item=f'bow[unbreakable={{}},enchantments={{infinity:1}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},item_model="{ns}:stardust_bow"]'),
-		# Kit Better Sword (kit =3): the sword gains attack damage with each upgrade level
+		# Kit Better Sword (kit = 3): the sword gains attack damage with each upgrade level
 		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 unless score @s {ns}.sheepwars.kit_sword matches 1..",
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.42,operation:"add_value"}}]]'),
 		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 1",
@@ -323,7 +323,7 @@ execute if entity @s[team={ns}.temp.blue] run item replace entity @s armor.feet 
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.48,operation:"add_value"}}]]'),
 		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 4",
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.50,operation:"add_value"}}]]'),
-		# Kit Builder (kit =5)
+		# Kit Builder (kit = 5)
 		KitItem(slot="hotbar.2", item='bricks[can_break={blocks:"#realistic_explosion:all"}]',
 			cond=f"if score @s {ns}.sheepwars.kit matches 5",
 			count=ScoreCount(objective=f"{ns}.sheepwars.kit_builder", counts=(5, 6, 7, 9, 10), first_unless=True, last_open=False)),
@@ -364,7 +364,7 @@ execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_
 execute if score @s {ns}.sheepwars.kit matches 6 if score @s {ns}.sheepwars.kit_mobility matches 3.. run effect give @s jump_boost infinite 1 true
 
 ## Not an Item based kit
-# Kit More Sheep (kit =4) / Kit Armored Sheep (kit =7)
+# Kit More Sheep (kit = 4) / Kit Armored Sheep (kit = 7)
 execute if score @s {ns}.sheepwars.kit matches 4 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=7274751]
 execute if score @s {ns}.sheepwars.kit matches 7 run item replace entity @s armor.legs with leather_leggings[unbreakable={{}},dyed_color=3552822]
 
