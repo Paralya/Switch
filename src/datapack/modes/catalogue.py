@@ -503,8 +503,8 @@ MODES: tuple[ModeSpec, ...] = (
 		),
 		accent="#1fb6ff",
 		rules=Localized(
-			fr=("Tout le monde saute en même temps", "Visez l'eau entourée de blocs", "Le PvP est activé"),
-			en=("Everyone jumps at the same time", "Aim for water surrounded by blocks", "PvP is on"),
+			fr=("Tout le monde saute en même temps", "Visez l'eau entourée de blocs"),
+			en=("Everyone jumps at the same time", "Aim for water surrounded by blocks"),
 		),
 	),
 	ModeSpec(

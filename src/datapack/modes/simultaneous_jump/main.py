@@ -19,6 +19,7 @@ def write_mode():
 	# /death
 	write_function(f"{path}/death", f"""
 function {ns}:translations/common/death_missed_jump
+scoreboard players set @s {ns}.temp.streak 0
 function {path}/teleport
 """)
 
@@ -32,9 +33,11 @@ scoreboard players operation @s {ns}.temp.color = #position {ns}.data
 	write_function(f"{path}/done", f"""
 function {ns}:modes/_common/place_wool_count_sides
 
-execute unless score #test_mode {ns}.data matches 1 if score #points {ns}.data matches 5 on attacker run advancement grant @s only {ns}:visible/44
+execute unless score #points {ns}.data matches 5 run scoreboard players set @s {ns}.temp.streak 0
+execute if score #points {ns}.data matches 5 run scoreboard players add @s {ns}.temp.streak 1
+execute unless score #test_mode {ns}.data matches 1 if score @s {ns}.temp.streak matches 2 run advancement grant @s only {ns}:visible/44
 execute if score #points {ns}.data matches 5 run setblock ~ ~ ~ emerald_block
-function {ns}:modes/_common/firework
+execute if score #points {ns}.data matches 5 run function {ns}:modes/_common/firework
 
 execute if score #points {ns}.data matches 5 run scoreboard players set #points {ns}.data 6
 execute if score #points {ns}.data matches 6 run scoreboard players add @s {ns}.temp.nb_de_a_coudre 1
@@ -88,6 +91,7 @@ function {ns}:utils/set_dynamic_time
 ## Téléportation des joueurs
 function {ns}:maps/choose_map_for {{id:"simultaneous_jump", maps:["de_a_coudre_1","mlg_a_coudre_1"]}}
 
+gamerule minecraft:pvp false
 gamerule minecraft:show_death_messages false
 gamerule minecraft:keep_inventory true
 
@@ -99,6 +103,7 @@ scoreboard players set #detect_end {ns}.data 0
 scoreboard objectives add {ns}.temp.color dummy
 scoreboard objectives add {ns}.temp.points dummy {{"text":"Points","color":"red"}}
 scoreboard objectives add {ns}.temp.nb_de_a_coudre dummy
+scoreboard objectives add {ns}.temp.streak dummy
 scoreboard objectives setdisplay sidebar {ns}.temp.points
 
 ## Order selection for the color
@@ -115,6 +120,7 @@ execute as @a[tag=!detached] run gamemode adventure @s
 scoreboard objectives remove {ns}.temp.color
 scoreboard objectives remove {ns}.temp.points
 scoreboard objectives remove {ns}.temp.nb_de_a_coudre
+scoreboard objectives remove {ns}.temp.streak
 """)
 
 	# /teleport

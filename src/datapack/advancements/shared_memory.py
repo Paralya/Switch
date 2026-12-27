@@ -73,7 +73,7 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:iron_axe"}	5	41	ArtiGrrr	hard	Vengeur	Tuez son meurtrier en temps que ninja dans une partie de Traitors Game	Kill your murderer as a ninja in Traitors Game
 {"id": "minecraft:dragon_head"}	39	42	ArtiGrrr	hard	Xenophobe	Eliminer tous les joueurs d'une même couleur en Layers 4 Teams	Eliminate all players of the same color in Layers 4 Teams
 {"id": "minecraft:obsidian"}	33	43	ArtiGrrr	medium	Avide	Détruisez 5 blocs d'obsidienne en une partie de Rush The Point	Destroy 5 obsidian blocks in a game of Rush The Point
-{"id": "minecraft:emerald_block"}	38	44	Xiaojuun	medium	C'est tout naturel	Poussez un joueur vers un dé à coudre en Simultaneous Jump	Push a player towards a hole in Simultaneous Jump
+{"id": "minecraft:emerald_block"}	38	44	Xiaojuun	medium	C'est tout naturel	Réussissez 2 dés à coudre d'affilée en Simultaneous Jump	Complete 2 holes in a row in Simultaneous Jump
 {"id": "minecraft:mutton"}	11	45	Lawtank	easy	Humm Charal !	Tuez 10 moutons en une partie de SheepWars	Kill 10 sheep in one game of SheepWars
 {"id": "minecraft:red_wool"}	45	46	Stoupy	easy	Automutilation	Se tuer soi-même avec un mouton en SheepWars	Kill yourself with a sheep in SheepWars
 {"id": "minecraft:packed_ice"}	13	47	luigimario12	easy	Il a rien compris lui	Courir 500 blocs en une partie de Pitchout	Run 500 blocks in one game of Pitchout
