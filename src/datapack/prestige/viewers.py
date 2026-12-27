@@ -2,9 +2,9 @@
 # Imports
 from stewbeet import Mem, write_function
 
-from ...resource_pack.prestige.effects import BACK_EFFECT, OPENING_EFFECT, PULL_EFFECT, stage_effect_path
-from .definitions import RANKS, REVEAL_TICK
-from .shots import SHOTS
+from ...resource_pack.prestige.effects import BACK_EFFECT, OPENING_EFFECT, PULL_EFFECT, STAGE_EFFECTS
+from .definitions import REVEAL_TICK
+from .shots import shots
 
 # Constants
 SEAT: dict[str, str] = {
@@ -22,7 +22,7 @@ def write_viewers() -> None:
 	seat: str = f"{ns}:prestige seat"
 
 	# /seat
-	first_view: str = " ".join(map(str, SHOTS[0].pose(REVEAL_TICK)))
+	first_view: str = " ".join(map(str, shots(0)[0].pose(REVEAL_TICK)))
 	remembered: str = "\n".join(f"data modify storage {seat}.{key} set from entity @s {source}" for key, source in SEAT.items())
 	write_function(f"{path}/seat", f"""
 posteffect remove @s {ns}:{PULL_EFFECT}
@@ -40,10 +40,10 @@ execute in minecraft:overworld run tp @s {first_view}
 """)
 	write_function(f"{path}/keep_seat", f"$data modify storage {ns}:prestige seats.i$(id) set from storage {seat}")
 
-	# /title (macro: rank)
+	# /title (macro: effect)
 	write_function(f"{path}/title", f"""
 posteffect remove @a[tag={ns}.prestige.seated] {ns}:{OPENING_EFFECT}
-$posteffect add @a[tag={ns}.prestige.seated] {ns}:{stage_effect_path("$(rank)")}
+$posteffect add @a[tag={ns}.prestige.seated] {ns}:$(effect)
 """)
 
 	# /return
@@ -85,6 +85,6 @@ tag @s remove {ns}.prestige.hero
 function {path}/return
 function {path}/remove_effects
 """)
-	effects: list[str] = [PULL_EFFECT, OPENING_EFFECT, BACK_EFFECT, *(stage_effect_path(rank) for rank in RANKS)]
+	effects: list[str] = [PULL_EFFECT, OPENING_EFFECT, BACK_EFFECT, *STAGE_EFFECTS]
 	write_function(f"{path}/remove_effects", "\n".join(f"posteffect remove @s {ns}:{effect}" for effect in effects))
 

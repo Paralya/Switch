@@ -23,13 +23,19 @@ PULL_EFFECT: str = "prestige/pull"
 OPENING_EFFECT: str = "prestige/opening"
 BACK_EFFECT: str = "prestige/back"
 
+STAGE_EFFECT: str = "prestige/stage_"
+MIXED_EFFECT: str = "prestige/mixed_"
+""" Followed by a level, the highest one of the ceremony. The second is for heroes of several levels, and its title names none. """
+
+STAGE_EFFECTS: tuple[str, ...] = tuple(f"{effect}{rank}" for effect in (STAGE_EFFECT, MIXED_EFFECT) for rank in RANKS)
+
 BADGE_SIDE: int = 32
 """ Pixels of the square each badge is centred in, so that they all share one scale. """
 
 
 # Functions
 def write_effects(glyphs: dict[str, Glyph]) -> None:
-	""" Register the three shaders, and one stage chain per level. """
+	""" Register the three shaders, and the stage chains of each level. """
 	ns: str = Mem.ctx.project_id
 	numbers: str = "\n".join(f"#define {name} {float(value)}" for name, value in vars(definitions).items() if isinstance(value, int | float))
 	accents: str = ", ".join(glsl_vec3(hex_floats(level.accent)) for level in LEVELS)
@@ -47,12 +53,18 @@ const vec3 ACCENTS[] = vec3[]({accents});
 	timed_post_effect(PULL_EFFECT, f"{ns}:post/prestige_pull", {})
 	timed_post_effect(BACK_EFFECT, f"{ns}:post/prestige_back", {})
 
-	for rank, level in zip(RANKS, LEVELS, strict=True):
-		Mem.ctx.assets[ns].textures[f"effect/{stage_effect_path(rank)}"] = Texture(text_texture((f"PRESTIGE {level.numeral}",), glyphs))
+	mixed_title: str = f"{MIXED_EFFECT}title"
+	titles: dict[str, str] = {mixed_title: "PRESTIGE", **{f"{STAGE_EFFECT}{rank}": f"PRESTIGE {LEVELS[rank - 1].numeral}" for rank in RANKS}}
+	for name, title in titles.items():
+		Mem.ctx.assets[ns].textures[f"effect/{name}"] = Texture(text_texture((title,), glyphs))
 
 	# The title comes long after the opening, which is the same for every level
-	chains: list[tuple[str, int, int]] = [(OPENING_EFFECT, SEAT_TICK, 1), *((stage_effect_path(rank), ORBIT_TICK, rank) for rank in RANKS)]
-	for effect, start, rank in chains:
+	chains: list[tuple[str, int, int, str]] = [
+		(OPENING_EFFECT, SEAT_TICK, 1, mixed_title),
+		*((f"{STAGE_EFFECT}{rank}", ORBIT_TICK, rank, f"{STAGE_EFFECT}{rank}") for rank in RANKS),
+		*((f"{MIXED_EFFECT}{rank}", ORBIT_TICK, rank, mixed_title) for rank in RANKS),
+	]
+	for effect, start, rank, title in chains:
 		timed_post_effect(
 			effect, f"{ns}:post/prestige_stage",
 			{"StageConfig": [
@@ -63,20 +75,11 @@ const vec3 ACCENTS[] = vec3[]({accents});
 			inputs=[
 				{"sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": True},
 				{"sampler_name": "Bloom", "target": "blur", "bilinear": True},
-				{"sampler_name": "Text", "location": f"{ns}:{stage_effect_path(rank)}", "width": TEXT_WIDTH, "height": LINE_HEIGHT},
+				{"sampler_name": "Text", "location": f"{ns}:{title}", "width": TEXT_WIDTH, "height": LINE_HEIGHT},
 			],
 			pre_passes=blur_passes(f"{ns}:post/bright"),
 			targets=BLUR_TARGETS,
 		)
-
-
-def stage_effect_path(rank: int | str) -> str:
-	""" Path of the chain of a level under the project namespace, also the path of its title texture.
-
-	>>> stage_effect_path(3)
-	'prestige/stage_3'
-	"""
-	return f"prestige/stage_{rank}"
 
 
 def write_subtitle_font() -> None:

@@ -6,7 +6,8 @@ The only blocks placed are lights, in the empty air of the climb.
 # Imports
 from stewbeet import Mem, write_function
 
-from .definitions import CONVERGE_TICK, IMPLODE_TICK, LIFT_PUSH, LIFT_RAMP, LOOK_TOP
+from .definitions import CONVERGE_TICK, IMPLODE_TICK, LIFT_PUSH, LIFT_RAMP
+from .formation import APART_TICK, GROUPS
 
 # Constants
 RELIC_SLOTS: int = 24
@@ -15,7 +16,6 @@ RELIC_SLOTS: int = 24
 GEMS: int = 12
 """ Sapphires flying with the purchases, then as many turning around the badge. """
 
-BADGE_PLACE: str = f"~ ~{LOOK_TOP} ~"
 BADGE_TILT: int = 24
 """ Degrees the badge leans back, toward the last camera above it. """
 
@@ -23,8 +23,9 @@ BADGE_SPIN: int = 57
 BADGE_BRAKE: int = 3
 """ Degrees the badge turns at the tick of the impact, and how much less at each next one, until it faces the audience. """
 
-CLIMB_AIR: str = "~ ~6 ~ ~ ~22 ~"
-""" Blocks lit around the climbing hero, from right above the roof of the spawn: a mannequin is drawn black where there is no light. """
+CLIMB_AIR: tuple[str, ...] = tuple(f"~{x} ~6 ~ ~{x} ~22 ~" for x in (0, -10, -5, 5, 10))
+""" Columns lit along the climb, from right above the roof of the spawn: a mannequin is drawn black where there is no light.
+A hero alone only gets the first one. """
 
 CROWD: tuple[tuple[int, int], ...] = (
 	(0, 6), (6, 0), (-6, 0), (5, 3), (-5, 3), (2, 6), (6, -2), (-3, 6), (7, 1), (-7, 1), (5, -3), (0, 8),
@@ -47,7 +48,7 @@ def write_stage() -> None:
 
 	body, crowd, relics, badge, gems = (stage_entity(tag) for tag in ("body", "crowd", "relic", "badge", "gem"))
 	write_function(f"{path}/tick", f"""
-execute at {body} as {crowd} run rotate @s facing ~ ~1.5 ~
+execute at @n[type=mannequin,tag={ns}.prestige.body,distance=..48] as {crowd} run rotate @s facing ~ ~1.5 ~
 execute if score #lift_left {ns}.data matches 1.. run function {path}/lift
 execute if score #ceremony_applied {ns}.data matches 0 run return run function {path}/spin with storage {ns}:prestige stage
 
@@ -65,15 +66,26 @@ scoreboard players remove #lift_left {ns}.data 1
 execute if score #lift_left {ns}.data matches {LIFT_RAMP}.. run scoreboard players add #lift_speed {ns}.data {LIFT_PUSH}
 execute unless score #lift_left {ns}.data matches {LIFT_RAMP}.. run scoreboard players remove #lift_speed {ns}.data {LIFT_PUSH}
 execute store result storage {ns}:prestige stage.lift double 0.00001 run scoreboard players get #lift_speed {ns}.data
-function {path}/climb with storage {ns}:prestige stage
+execute if score #lift_left {ns}.data matches {2 * LIFT_RAMP - APART_TICK}.. run return run function {path}/climb with storage {ns}:prestige stage
+{for_each_hero(f"{path}/climb_apart")}
 """)
 	write_function(f"{path}/climb", "\n".join(f"$execute as {riser} at @s run tp @s ~ ~$(lift) ~" for riser in (body, relics)))
+	write_function(f"{path}/climb_apart", f"""
+$data modify storage {ns}:prestige stage.slot set value $(slot)
+$execute store result storage {ns}:prestige stage.x double $(slope_x) run scoreboard players get #lift_speed {ns}.data
+$execute store result storage {ns}:prestige stage.z double $(slope_z) run scoreboard players get #lift_speed {ns}.data
+function {path}/climb_beside with storage {ns}:prestige stage
+""")
+	write_function(f"{path}/climb_beside", "\n".join(
+		f"$execute as {stage_entity(tag, slot='$(slot)')} at @s run tp @s ~$(x) ~$(lift) ~$(z)" for tag in ("body", "relic")
+	))
 
 	# /clear (a mannequin would fall on its side for a second before it disappears, so that happens in the void)
+	unlit: str = "\n".join(f"fill {column} air replace light" for column in CLIMB_AIR)
 	write_function(f"{path}/clear", f"""
 execute as @e[type=mannequin,tag={ns}.prestige.stage,distance=..100] at @s run tp @s ~ ~-500 ~
 kill @e[tag={ns}.prestige.stage]
-fill {CLIMB_AIR} air replace light
+{unlit}
 data modify storage {ns}:prestige stage set value {{spin:3}}
 scoreboard players set #lift_left {ns}.data 0
 scoreboard players set #lift_speed {ns}.data 0
@@ -83,25 +95,48 @@ scoreboard players set #lift_speed {ns}.data 0
 def write_set(path: str) -> None:
 	""" Write what is there when the curtain rises. """
 	ns: str = Mem.ctx.project_id
-	hero: str = f"@a[tag={ns}.prestige.hero,limit=1]"
 	crowd_lines: str = "\n".join(
 		f"execute positioned ~{x} ~1 ~{z} as @a[tag={ns}.prestige.seated,tag=!{ns}.prestige.standing,limit=1] run function {path}/stand {{tag:\"crowd\"}}"
 		for x, z in CROWD
 	)
 	# /prepare (before the viewers come: a client keeps the light its chunks had when it was sent them)
+	lit: str = "\n".join(
+		f"{f'execute if score #heroes {ns}.data matches 2.. run ' if index else ''}fill {column} light[level=15] replace air"
+		for index, column in enumerate(CLIMB_AIR)
+	)
 	write_function(f"{path}/prepare", f"""
 function {path}/clear
-fill {CLIMB_AIR} light[level=15] replace air
+{lit}
 """)
 	write_function(f"{path}/build", f"""
-execute as {hero} run function {path}/stand {{tag:"body"}}
-data modify storage {ns}:prestige ceremony.name set from entity {stage_entity("body")} profile.name
+scoreboard players set #wealth {ns}.data 0
+scoreboard players set #upgrades {ns}.data 0
+{for_each_hero(f"{path}/place")}
 {crowd_lines}
 tag @a remove {ns}.prestige.standing
+""")
+
+	# /place (macro: a hero of the ceremony), then /set_down (as this hero, at their place)
+	entry: str = f"storage {ns}:prestige ceremony.heroes[{{slot:$(slot)}}]"
+	write_function(f"{path}/place", f"""
+$execute positioned ~$(x) ~ ~$(z) as @a[tag={ns}.prestige.hero,scores={{{ns}.prestige.slot=$(slot)}},limit=1] run function {path}/set_down
+$data modify {entry}.name set from entity {stage_entity("body", slot="$(slot)")} profile.name
+$function {path}/word with {entry}
+""")
+	write_function(f"{path}/word", f"""
+$data modify {entry}.reached set value {{text:"$(name) ",extra:[{{text:"$(rank)",color:"gold"}}]}}
+""")
+	write_function(f"{path}/set_down", f"""
+function {path}/stand {{tag:"body"}}
+scoreboard players operation #wealth {ns}.data += @s {ns}.money
 
 # What the hero owns, folded inside them until the relics function
-execute as {hero} run function {ns}:prestige/take_stock
+function {ns}:prestige/take_stock
+scoreboard players operation #upgrades {ns}.data += #owned {ns}.data
 {relic_lines()}
+
+scoreboard players operation #slot {ns}.data = @s {ns}.prestige.slot
+execute as @e[tag={ns}.prestige.stage,distance=..8] unless score @s {ns}.prestige.slot matches 1.. run scoreboard players operation @s {ns}.prestige.slot = #slot {ns}.data
 """)
 	# /stand (as a player, macro: tag): a mannequin with their skin, which a player head carries over
 	newest: str = "@n[type=mannequin,distance=..0.1]"
@@ -117,17 +152,18 @@ item replace entity {newest} weapon.mainhand with air
 
 
 def write_downfall(path: str) -> None:
-	""" Write the first half of the show: what the hero owns flies out of the roof, climbs with them, and falls back into them. """
+	""" Write the first half of the show: what the heroes own flies out of the roof, climbs with them, and falls back into them. """
 	ns: str = Mem.ctx.project_id
-	relics: str = stage_entity("relic")
+	body, relics = stage_entity("body"), stage_entity("relic")
 	write_function(f"{path}/relics", f"""
 execute as {relics} run data merge entity @s {ease(24, scale=(1.4, 1.4, 1.4), translation=(5, 8.5, 0))}
 particle end_rod ~ ~2 ~ 0.3 1.5 0.3 0.12 60 force {viewers()}
 """)
+	# /take_off (macro: a formation)
 	write_function(f"{path}/take_off", f"""
 scoreboard players set #lift_left {ns}.data {2 * LIFT_RAMP}
 data modify storage {ns}:prestige stage.spin set value 6
-execute as {relics} run data merge entity @s {ease(16, scale=(0.5, 0.5, 0.5), translation=(2.4, 0, 0))}
+$execute as {relics} run data merge entity @s {ease(16, scale=("$(relic)",) * 3, translation=("$(relic_orbit)", 0, 0))}
 particle end_rod ~ ~0.2 ~ 0.6 0.1 0.6 0.2 60 force {viewers()}
 """)
 	write_function(f"{path}/converge", f"""
@@ -136,39 +172,59 @@ data modify storage {ns}:prestige stage.spin set value 17
 """)
 	write_function(f"{path}/implode", f"""
 kill {relics}
-particle reverse_portal ~ ~1 ~ 0.3 0.6 0.3 0.4 120 force {viewers()}
+execute at {body} run particle reverse_portal ~ ~1 ~ 0.3 0.6 0.3 0.4 120 force {viewers()}
 """)
 
 
 def write_rebirth(path: str) -> None:
-	""" Write the second half: the impact, the badge of the new level, and the fireworks. """
+	""" Write the second half: the impact, the badge of each new level, and the fireworks. """
 	ns: str = Mem.ctx.project_id
-	body, badge, gems = (stage_entity(tag) for tag in ("body", "badge", "gem"))
+	badge, gems = stage_entity("badge"), stage_entity("gem")
+	badge_place: str = "~ ~$(badge_height) ~"
 
 	# At yaw 0 an item display shows its back to the south, and the audience is in the north
 	first_yaw: int = -sum(range(BADGE_SPIN, 0, -BADGE_BRAKE)) % 360
 	gem_lines: str = "\n".join(
-		f"summon item_display {BADGE_PLACE} {display_nbt('gem', f'{ns}:sapphire', scale=(0, 0, 0), rotation=f'{360 // GEMS * index}f,0f')}"
+		f"$summon item_display {badge_place} {display_nbt('gem', f'{ns}:sapphire', scale=(0, 0, 0), rotation=f'{360 // GEMS * index}f,0f')}"
 		for index in range(GEMS)
 	)
 	write_function(f"{path}/impact", f"""
-tp {body} ~ ~ ~ 180 -30
-attribute {body} scale base set 1.3
-
-$summon item_display {BADGE_PLACE} {display_nbt("badge", f"{ns}:prestige/badge_$(rank)", scale=(0.1, 0.1, 0.1), rotation=f"{first_yaw}f,{BADGE_TILT}f")}
-{gem_lines}
 scoreboard players set #badge_spin {ns}.data {BADGE_SPIN}
-
-particle item{{item:{{id:"stone",components:{{"minecraft:item_model":"{ns}:sapphire"}}}}}} ~ ~1.2 ~ 0.2 0.4 0.2 0.45 260 force {viewers()}
-particle end_rod ~ ~1.2 ~ 0.3 0.5 0.3 0.35 160 force {viewers()}
+{for_each_hero(f"{path}/crown")}
+""")
+	at_body: str = f"$execute at {stage_entity('body', slot='$(slot)')} run"
+	write_function(f"{path}/crown", f"""
+$execute as {stage_entity("body", slot="$(slot)")} run function {path}/rise
+{at_body} function {path}/show_badge {{rank:$(rank),badge_height:$(badge_height),shards:$(shards),sparks:$(sparks)}}
 """)
 
-	# /unfold (the tick after: a display snaps to its first pose before it can ease to another)
+	# /rise (as the body of a hero, whose name tells them apart in a group)
+	write_function(f"{path}/rise", f"""
+rotate @s 180 -30
+attribute @s scale base set 1.3
+execute if score #heroes {ns}.data matches 2.. run data modify entity @s CustomName set from entity @s profile.name
+execute if score #heroes {ns}.data matches 2.. run data modify entity @s CustomNameVisible set value true
+""")
+	write_function(f"{path}/show_badge", f"""
+$summon item_display {badge_place} {display_nbt("badge", f"{ns}:prestige/badge_$(rank)", scale=(0.1, 0.1, 0.1), rotation=f"{first_yaw}f,{BADGE_TILT}f")}
+{gem_lines}
+$particle item{{item:{{id:"stone",components:{{"minecraft:item_model":"{ns}:sapphire"}}}}}} ~ ~1.2 ~ 0.2 0.4 0.2 0.45 $(shards) force {viewers()}
+$particle end_rod ~ ~1.2 ~ 0.3 0.5 0.3 0.35 $(sparks) force {viewers()}
+""")
+
+	# /unfold (macro: a formation; the tick after, as a display snaps to its first pose before it can ease to another)
+	large, final, gem = (("$(badge_overshoot)",) * 3, ("$(badge)",) * 3, ("$(gem)",) * 3)
 	write_function(f"{path}/unfold", f"""
-execute as {badge} run data merge entity @s {ease(9, scale=(8.4, 8.4, 8.4))}
-execute as {gems} run data merge entity @s {ease(24, scale=(0.6, 0.6, 0.6), translation=(4.4, 0, 0))}
+$execute as {badge} run data merge entity @s {ease(9, scale=large)}
+$execute as {gems} run data merge entity @s {ease(24, scale=gem, translation=("$(gem_orbit)", 0, 0))}
 """)
-	write_function(f"{path}/settle", f"execute as {badge} run data merge entity @s {ease(12, scale=(7.4, 7.4, 7.4))}")
+	write_function(f"{path}/settle", f"$execute as {badge} run data merge entity @s {ease(12, scale=final)}")
+
+	# /forfeit (macro: slot; at the impact, for a hero who left, whose upgrades and Sapphires are untouched)
+	write_function(f"{path}/forfeit", f"""
+$execute as {stage_entity("body", slot="$(slot)")} at @s run tp @s ~ ~-500 ~
+$data remove storage {ns}:prestige ceremony.heroes[{{slot:$(slot)}}]
+""")
 
 	# /fireworks (macro: accent)
 	write_function(f"{path}/fireworks", "\n".join(
@@ -198,10 +254,22 @@ def viewers() -> str:
 	return f"@a[tag={Mem.ctx.project_id}.prestige.seated]"
 
 
-def stage_entity(tag: str) -> str:
-	""" Selector of the entities of the stage wearing a tag, from the spawn or the top of the climb. The body is a single mannequin. """
-	kind: str = {"body": "type=mannequin,limit=1", "crowd": "type=mannequin"}.get(tag, "type=item_display")
-	return f"@e[{kind},tag={Mem.ctx.project_id}.prestige.{tag},distance=..48]"
+def for_each_hero(function: str) -> str:
+	""" Calls of a macro with what `ceremony.heroes` holds of each hero. A slot that nobody has gives no arguments, so nothing runs. """
+	heroes: str = f"storage {Mem.ctx.project_id}:prestige ceremony.heroes"
+	return "\n".join(f"function {function} with {heroes}[{{slot:{slot}}}]" for slot in GROUPS)
+
+
+def stage_entity(tag: str, slot: str = "") -> str:
+	""" Selector of the entities of the stage wearing a tag, from the spawn or the top of the climb.
+
+	Args:
+		slot: Hero they belong to, a body being then the only one selected. Those of every hero by default.
+	"""
+	ns: str = Mem.ctx.project_id
+	mannequin: bool = tag in ("body", "crowd")
+	owner: str = f",scores={{{ns}.prestige.slot={slot}}}{',limit=1' if mannequin else ''}" if slot else ""
+	return f"@e[type={'mannequin' if mannequin else 'item_display'},tag={ns}.prestige.{tag},distance=..48{owner}]"
 
 
 def display_nbt(tag: str, model: str, scale: tuple[float, float, float], rotation: str) -> str:
@@ -217,16 +285,16 @@ def transformation(scale: tuple[float, float, float]) -> str:
 	return f"{{translation:[0f,0f,0f],scale:{floats(scale)},left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]}}"
 
 
-def ease(duration: int, scale: tuple[float, float, float], translation: tuple[float, float, float] = (0, 0, 0)) -> str:
+def ease(duration: int, scale: tuple[float | str, ...], translation: tuple[float | str, ...] = (0, 0, 0)) -> str:
 	""" NBT moving a display from its current pose to another over `duration` ticks. """
 	return f"{{start_interpolation:-1,interpolation_duration:{duration},transformation:{{scale:{floats(scale)},translation:{floats(translation)}}}}}"
 
 
-def floats(values: tuple[float, ...]) -> str:
-	""" An NBT list of floats.
+def floats(values: tuple[float | str, ...]) -> str:
+	""" An NBT list of floats, a string being a macro argument.
 
-	>>> floats((1, 0.5))
-	'[1f,0.5f]'
+	>>> floats((1, 0.5, "$(size)"))
+	'[1f,0.5f,$(size)f]'
 	"""
-	return f"[{','.join(f'{round(value, 4):g}f' for value in values)}]"
+	return f"[{','.join(f'{value}f' if isinstance(value, str) else f'{round(value, 4):g}f' for value in values)}]"
 
