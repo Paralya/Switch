@@ -1,7 +1,7 @@
-JUMPS: list[tuple[int, str, str, str, tuple[int, int, int], tuple[int, int, int, int]]] = [
+JUMPS: list[tuple[int, str, str, str, tuple[int, int, int], tuple[int, int, int, float]]] = [
 	(1, "green", "Green Jump", "green", (-5, 71, -10), (-8, 81, -22, 2)),
 	(2, "white", "White Jump", "white", (6, 71, -10), (22, 88, 0, 2)),
-	(3, "blue", "Blue Jump", "blue", (0, 76, -28), (0, 82, -39, 2)),
+	(3, "blue", "Blue Jump", "blue", (0, 76, -28), (0, 82, -39, 1.5)),
 	(4, "yellow", "Yellow Jump", "yellow", (11, 75, 23), (63, 88, 10, 2)),
 	(5, "red", "Red Jump", "red", (-14, 74, 13), (-26, 91, 15, 2)),
 	(6, "brown", "Brown Jump", "#8B4513", (-36, 72, -14), (-20, 75, -78, 2)),
