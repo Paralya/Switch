@@ -56,7 +56,7 @@ stopsound @a[tag=!detached]
 scoreboard objectives remove {ns}.temp.old_x
 scoreboard objectives remove {ns}.temp.old_z
 scoreboard objectives remove {ns}.temp.time_since_movement
-execute in {ns}:game run forceload remove 4093 -9985 4157 -9855
+execute unless score #rg_block_party {ns}.data matches 1.. in {ns}:game run forceload remove 4093 -9985 4157 -9855
 """)
 
 	# /tick

@@ -23,9 +23,6 @@ function switch:utils/reset_players
 worldborder set 59999968
 worldborder center 0 0
 scoreboard objectives setdisplay list switch.stats.wins
-execute unless score #dont_regenerate switch.data matches 1 unless score #already_regenerated switch.data matches 1 run function switch:maps/regenerate_map
-scoreboard players reset #dont_regenerate switch.data
-
 scoreboard objectives setdisplay sidebar
 scoreboard players reset #disable switch.data
 scoreboard players reset * switch.alive
@@ -34,6 +31,10 @@ function switch:utils/reset_gamerules
 function switch:engine/signals/stop
 execute as @a[tag=!detached] run function #cinemalya:v1/stop {with:{restore:false}}
 execute as @e[type=!player,tag=!detached,tag=!global.ignore.kill,tag=!smithed.strict] run function switch:utils/safe_kill
+
+# After the mode's own stop, which may unload chunks that the rebuild of the map needs until its end
+execute unless score #dont_regenerate switch.data matches 1 unless score #already_regenerated switch.data matches 1 run function switch:maps/regenerate_map
+scoreboard players reset #dont_regenerate switch.data
 
 # Update the stats of the minigame
 execute if score #test_mode switch.data matches 1.. run return 1

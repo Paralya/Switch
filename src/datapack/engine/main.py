@@ -241,9 +241,6 @@ function {ns}:utils/reset_players
 worldborder set 59999968
 worldborder center 0 0
 scoreboard objectives setdisplay list {ns}.stats.wins
-execute unless score #dont_regenerate {ns}.data matches 1 unless score #already_regenerated {ns}.data matches 1 run function {ns}:maps/regenerate_map
-scoreboard players reset #dont_regenerate {ns}.data
-
 scoreboard objectives setdisplay sidebar
 scoreboard players reset #disable {ns}.data
 scoreboard players reset * {ns}.alive
@@ -252,6 +249,10 @@ function {ns}:utils/reset_gamerules
 function {ns}:engine/signals/stop
 execute as @a[tag=!detached] run function #cinemalya:v1/stop {{with:{{restore:false}}}}
 execute as @e[type=!player,tag=!detached,tag=!global.ignore.kill,tag=!smithed.strict] run function {ns}:utils/safe_kill
+
+# After the mode's own stop, which may unload chunks that the rebuild of the map needs until its end
+execute unless score #dont_regenerate {ns}.data matches 1 unless score #already_regenerated {ns}.data matches 1 run function {ns}:maps/regenerate_map
+scoreboard players reset #dont_regenerate {ns}.data
 
 # Update the stats of the minigame
 execute if score #test_mode {ns}.data matches 1.. run return 1
