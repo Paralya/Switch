@@ -37,6 +37,16 @@ $team modify {ns}.$(team).red prefix ["",{badge("red")}," "]
 $team modify {ns}.$(team).blue prefix ["",{badge("blue")}," "]
 """)
 
+	# /setup_teams_green_yellow {team} (likewise, for the games with up to four camps)
+	write_function(f"{path}/setup_teams_green_yellow", f"""
+$team add {ns}.$(team).green {{"text":"[Green]","color":"green"}}
+$team add {ns}.$(team).yellow {{"text":"[Yellow]","color":"yellow"}}
+$team modify {ns}.$(team).green color green
+$team modify {ns}.$(team).yellow color yellow
+$team modify {ns}.$(team).green prefix ["",{badge("green")}," "]
+$team modify {ns}.$(team).yellow prefix ["",{badge("yellow")}," "]
+""")
+
 	# /detect_2team_state (shared red/blue "who's left standing" check for the 2-team elimination modes
 	# layers_2_teams / sheepwars: #game_state = 1 red wins, 2 blue wins, 3 nobody left; ends the timer)
 	write_function(f"{path}/detect_2team_state", f"""

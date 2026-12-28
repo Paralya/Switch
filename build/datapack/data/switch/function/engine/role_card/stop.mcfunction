@@ -9,6 +9,8 @@
 #			switch:engine/role_card/traitors_game/floupy 96t replace [ scheduled ]
 #			switch:engine/role_card/protect_the_king/red_king 96t replace [ scheduled ]
 #			switch:engine/role_card/protect_the_king/blue_king 96t replace [ scheduled ]
+#			switch:engine/role_card/protect_the_king/green_king 96t replace [ scheduled ]
+#			switch:engine/role_card/protect_the_king/yellow_king 96t replace [ scheduled ]
 #			switch:engine/role_card/beat_the_kings/civil 96t replace [ scheduled ]
 #			switch:engine/role_card/beat_the_kings/king 96t replace [ scheduled ]
 #			switch:engine/role_card/murder_mystery/innocent 96t replace [ scheduled ]

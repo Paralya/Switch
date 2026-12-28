@@ -12,7 +12,7 @@
 #			switch:modes/layers_2_teams/team_and_give {deal:"equal",roles:2}
 #			switch:modes/layers_4_teams/team_and_give {deal:"equal",roles:4}
 #			switch:modes/panic_chase/roles {deal:"small",roles:6}
-#			switch:modes/protect_the_king/roles {deal:"equal",roles:2}
+#			switch:modes/protect_the_king/roles {deal:"equal",roles:$(teams)}
 #			switch:modes/rush_the_point/roles/main {deal:"equal",roles:2}
 #			switch:modes/sheepwars/team_and_give {deal:"equal",roles:2}
 #			switch:modes/spectres_game/percentage/follow_group {deal:"small",roles:3}

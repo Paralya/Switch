@@ -63,6 +63,12 @@ class VariantSpec:
 	description: Localized
 	""" Two lines pitching the variant, shown in the vote lore. """
 
+	min_players: int | None = None
+	""" Smallest player count that offers the variant, ex: 12, or None for the mode's. """
+
+	max_players: int | None = None
+	""" Largest player count that offers the variant, or None for the mode's. """
+
 	def display_name(self, lang: str) -> str:
 		""" The variant name in the given language, falling back to French.
 
@@ -130,7 +136,8 @@ class ModeSpec:
 	""" Roles announced on a personal card, the mode calling each card function when it hands the role out. """
 
 	variants: tuple[VariantSpec, ...] = ()
-	""" Ways to play this mode. With two or more, the mode is voted alone and a second vote picks the variant, whose bounds are the mode's. """
+	""" Ways to play this mode, which share its stats, rating and history. With two or more, the mode is voted alone, then a second vote picks one of the variants open to the players present.
+	The first one must suit any player count the mode accepts: it is also what a mode plays when it is started without a vote. """
 
 	@property
 	def vote_group(self) -> str:

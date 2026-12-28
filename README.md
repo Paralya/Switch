@@ -134,7 +134,8 @@ Le reste vient de plugins StewBeet : headers, constantes de scoreboard, dépenda
 | Je veux modifier...                                                     | Fichier                                                                               |
 |-------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
 | 🗳️ La liste des mini-jeux votables, descriptions, temps estimé, auteurs | `src/datapack/modes/catalogue.py` (`MODES`)                                           |
-| 🧩 Les groupes de vote (variantes sous une même entrée)                 | `src/datapack/modes/catalogue.py` (`GROUPS`)                                          |
+| 🧩 Les groupes de vote (plusieurs jeux sous une même entrée)            | `src/datapack/modes/catalogue.py` (`GROUPS`)                                          |
+| 🔀 Les variantes d'un même jeu, départagées par un second vote          | `src/datapack/modes/catalogue.py` (`variants` du mode)                                |
 | 🎮 La logique d'un mini-jeu                                             | `src/datapack/modes/<mode>/main.py`                                                   |
 | 🌐 Les messages FR/EN d'un mini-jeu                                     | `src/datapack/modes/<mode>/translations.py`                                           |
 | 📜 Les advancements, prédicats, loot tables, structures d'un mini-jeu   | `src/datapack/modes/<mode>/resources.py`                                              |

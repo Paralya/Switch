@@ -208,8 +208,8 @@ def variant_entry(mode: ModeSpec, variant: VariantSpec, index: int) -> JsonDict:
 		JsonDict: The entry, whose "id" is the mode id and whose "variant" is handed to the mode
 	"""
 	return {
-		"min_players": mode.min_players,
-		"max_players": storage_max_players(mode.max_players),
+		"min_players": mode.min_players if variant.min_players is None else variant.min_players,
+		"max_players": storage_max_players(mode.max_players if variant.max_players is None else variant.max_players),
 		"id": mode.id,
 		"variant": variant.id,
 		"name_fr": f"{mode.name_fr} ({variant.name_fr})",

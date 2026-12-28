@@ -76,7 +76,7 @@ execute as {players}] run scoreboard players operation @s {key} -= @s {ns}.temp.
 
 		"teams": sides_rule(ns, *(
 			Side(players=tuple(f"team={ns}.{team}" for team in teams)) for teams in (
-				("temp.red", "temp.red_king"), ("temp.blue", "temp.blue_king"), ("temp.green",), ("temp.yellow",),
+				("temp.red", "temp.red_king"), ("temp.blue", "temp.blue_king"), ("temp.green", "temp.green_king"), ("temp.yellow", "temp.yellow_king"),
 				("rush_the_point.red",), ("rush_the_point.blue",), ("glassrunner.red",), ("glassrunner.blue",),
 			)
 		)),

@@ -58,13 +58,13 @@ execute if score #value switch.competitive matches 91 run return run function sw
 execute if score #value switch.competitive matches 92 run return run function switch:competitive/config/raise_vote
 execute if score #value switch.competitive matches 93 run return run function switch:competitive/config/raise_options
 execute if score #value switch.competitive matches 94 run return run function switch:competitive/config/raise_size
-execute if score #value switch.competitive matches 100..143 run return run function switch:competitive/config/toggle_game
-execute if score #value switch.competitive matches 200..243 run return run function switch:competitive/config/game_maps
+execute if score #value switch.competitive matches 100..145 run return run function switch:competitive/config/toggle_game
+execute if score #value switch.competitive matches 200..245 run return run function switch:competitive/config/game_maps
 execute if score #value switch.competitive matches 300..399 run return run function switch:competitive/config/load_profile
 execute if score #value switch.competitive matches 400..499 run return run function switch:competitive/config/ask_delete
 execute if score #value switch.competitive matches 500..599 run return run function switch:competitive/config/overwrite_profile
 execute if score #value switch.competitive matches 600..699 run return run function switch:competitive/config/delete_profile
-execute if score #value switch.competitive matches 1000..44999 run return run function switch:competitive/config/toggle_map
+execute if score #value switch.competitive matches 1000..46999 run return run function switch:competitive/config/toggle_map
 execute if score #value switch.competitive matches 200000..299999 run return run function switch:competitive/group/remove_by_host
 execute if score #value switch.competitive matches 300000..399999 run return run function switch:competitive/group/add_by_host
 

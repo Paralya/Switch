@@ -264,19 +264,46 @@ MODES: tuple[ModeSpec, ...] = (
 		min_players=2, max_players=UNLIMITED,
 		estimated_time="1-4 mins", inspiration="Charlemagne", suggested_by="Stoupy", developed_by="Stoupy",
 		description=Localized(
-			fr=("Tuez le roi ennemi ou", "protégez le vôtre !"),
-			en=("Kill the enemy king or", "protect your own!"),
+			fr=("Tuez les rois ennemis", "et protégez le vôtre !"),
+			en=("Kill the enemy kings", "and protect your own!"),
 		),
 		accent="#f5c542",
 		rules=Localized(
-			fr=("Deux équipes, un roi chacune", "Protégez le vôtre", "Tuez le roi ennemi pour gagner"),
-			en=("Two teams, one king each", "Protect yours", "Kill the enemy king to win"),
+			fr=("Chaque équipe a un roi à protéger", "Un roi mort élimine toute son équipe", "Le dernier roi en vie gagne"),
+			en=("Each team has a king to protect", "A dead king takes his whole team out", "The last king alive wins"),
 		),
 		roles=(
 			RoleSpec(id="red_king", name=Localized(fr=("Roi rouge",), en=("Red King",)), color="#ff5555",
 				goal=Localized(fr=("Restez en vie, votre équipe vous protège",), en=("Stay alive, your team protects you",))),
 			RoleSpec(id="blue_king", name=Localized(fr=("Roi bleu",), en=("Blue King",)), color="#5f7fff",
 				goal=Localized(fr=("Restez en vie, votre équipe vous protège",), en=("Stay alive, your team protects you",))),
+			RoleSpec(id="green_king", name=Localized(fr=("Roi vert",), en=("Green King",)), color="#55ff55",
+				goal=Localized(fr=("Restez en vie, votre équipe vous protège",), en=("Stay alive, your team protects you",))),
+			RoleSpec(id="yellow_king", name=Localized(fr=("Roi jaune",), en=("Yellow King",)), color="#ffff55",
+				goal=Localized(fr=("Restez en vie, votre équipe vous protège",), en=("Stay alive, your team protects you",))),
+		),
+		variants=(
+			VariantSpec(
+				id="2_teams", name_fr="2 équipes", name_en="2 Teams", estimated_time="1-4 mins",
+				description=Localized(
+					fr=("Rouges contre bleus,", "un roi de chaque côté."),
+					en=("Red against blue,", "one king on each side."),
+				),
+			),
+			VariantSpec(
+				id="3_teams", name_fr="3 équipes", name_en="3 Teams", min_players=12, estimated_time="2-6 mins",
+				description=Localized(
+					fr=("Rouges, bleus et verts,", "le dernier roi en vie gagne."),
+					en=("Red, blue and green,", "the last king alive wins."),
+				),
+			),
+			VariantSpec(
+				id="4_teams", name_fr="4 équipes", name_en="4 Teams", min_players=16, estimated_time="2-8 mins",
+				description=Localized(
+					fr=("Rouges, bleus, verts et jaunes,", "le dernier roi en vie gagne."),
+					en=("Red, blue, green and yellow,", "the last king alive wins."),
+				),
+			),
 		),
 	),
 	ModeSpec(

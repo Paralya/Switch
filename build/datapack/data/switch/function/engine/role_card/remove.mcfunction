@@ -23,6 +23,10 @@ posteffect remove @s switch:role/protect_the_king/red_king_fr
 posteffect remove @s switch:role/protect_the_king/red_king_en
 posteffect remove @s switch:role/protect_the_king/blue_king_fr
 posteffect remove @s switch:role/protect_the_king/blue_king_en
+posteffect remove @s switch:role/protect_the_king/green_king_fr
+posteffect remove @s switch:role/protect_the_king/green_king_en
+posteffect remove @s switch:role/protect_the_king/yellow_king_fr
+posteffect remove @s switch:role/protect_the_king/yellow_king_en
 posteffect remove @s switch:role/beat_the_kings/civil_fr
 posteffect remove @s switch:role/beat_the_kings/civil_en
 posteffect remove @s switch:role/beat_the_kings/king_fr

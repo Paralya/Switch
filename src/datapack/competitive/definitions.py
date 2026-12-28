@@ -222,7 +222,7 @@ def map_label(name: str) -> str:
 
 
 def session_entries() -> list[JsonDict]:
-	""" Every game a session can offer, a mode with variants giving one entry per variant.
+	""" Every game a session can offer, a mode with variants giving one entry per variant, with the map pool `<mode>_<variant>` if there is one or else those of the mode.
 
 	An entry holds what the vote and the launch read from a "selections" entry, plus its key in the profiles, its point rule and its maps.
 	"""
@@ -234,8 +234,8 @@ def session_entries() -> list[JsonDict]:
 			**{field: base[field] for field in ("id", "variant", "name_fr", "lore_fr", "lore_en", "index") if field in base},
 			**{f"display_name_{lang}": {"text": name, "color": "yellow"} for lang, name in names.items()},
 			**({f"mention_{lang}": text for lang, text in MENTION.items()} if mode.id in SQUAD_GAMES else {}),
-			"min_players": mode.min_players,
-			"max_players": NO_LIMIT if mode.max_players is None else mode.max_players,
+			"min_players": base["min_players"],
+			"max_players": NO_LIMIT if base["max_players"] == -1 else base["max_players"],
 			"rule": RULE_OF_MODE[mode.id],
 			"maps": [{"pool": pool, "id": name, "label": map_label(name)} for pool in pool_ids for name in pools[mode.id][pool]],
 		}
@@ -246,12 +246,11 @@ def session_entries() -> list[JsonDict]:
 		if not mode.variants:
 			entries.append(entry(mode, mode_entry(mode, index), mode.id, names, list(pools[mode.id])))
 			continue
-		entries += [
-			entry(
-				mode, variant_entry(mode, variant, index), f"{mode.id}_{variant.id}",
-				{lang: f"{name} ({variant.display_name(lang)})" for lang, name in names.items()}, [f"{mode.id}_{variant.id}"],
-			)
-			for variant in mode.variants
-		]
+		for variant in mode.variants:
+			key: str = f"{mode.id}_{variant.id}"
+			entries.append(entry(
+				mode, variant_entry(mode, variant, index), key, {lang: f"{name} ({variant.display_name(lang)})" for lang, name in names.items()},
+				[key] if key in pools[mode.id] else list(pools[mode.id]),
+			))
 	return entries
 

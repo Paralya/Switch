@@ -2,7 +2,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
-from ..emit import badge, write_modes_calls
+from ..emit import write_modes_calls
 from .translations import write_translations
 
 
@@ -109,12 +109,7 @@ scoreboard objectives setdisplay list {ns}.health
 
 # Choix des teams + give d'items
 function {ns}:modes/_common/setup_teams_red_blue {{team:"temp"}}
-team add {ns}.temp.green {{"text":"[Green]","color":"green"}}
-team add {ns}.temp.yellow {{"text":"[Yellow]","color":"yellow"}}
-team modify {ns}.temp.green color green
-team modify {ns}.temp.yellow color yellow
-team modify {ns}.temp.green prefix ["",{badge("green")}," "]
-team modify {ns}.temp.yellow prefix ["",{badge("yellow")}," "]
+function {ns}:modes/_common/setup_teams_green_yellow {{team:"temp"}}
 team modify {ns}.temp.red nametagVisibility hideForOtherTeams
 team modify {ns}.temp.blue nametagVisibility hideForOtherTeams
 team modify {ns}.temp.green nametagVisibility hideForOtherTeams

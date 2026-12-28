@@ -5,6 +5,7 @@
 #
 # @within	switch:modes/_common/process_end/winner_by_health [ as @a[tag=!detached] ]
 #			switch:modes/creeper_apocalypse/process_end [ as @a[tag=!detached] ]
+#			switch:modes/protect_the_king/king_fallen
 #			switch:utils/classic_death
 #
 

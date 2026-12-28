@@ -34,8 +34,12 @@ execute if data storage switch:main {current_game:"layers_4_teams"} run team mod
 execute if data storage switch:main {current_game:"murder_mystery"} run team modify switch.temp.murder_mystery collisionRule always
 execute if data storage switch:main {current_game:"protect_the_king"} run team modify switch.temp.blue collisionRule always
 execute if data storage switch:main {current_game:"protect_the_king"} run team modify switch.temp.blue_king collisionRule always
+execute if data storage switch:main {current_game:"protect_the_king"} run team modify switch.temp.green collisionRule always
+execute if data storage switch:main {current_game:"protect_the_king"} run team modify switch.temp.green_king collisionRule always
 execute if data storage switch:main {current_game:"protect_the_king"} run team modify switch.temp.red collisionRule always
 execute if data storage switch:main {current_game:"protect_the_king"} run team modify switch.temp.red_king collisionRule always
+execute if data storage switch:main {current_game:"protect_the_king"} run team modify switch.temp.yellow collisionRule always
+execute if data storage switch:main {current_game:"protect_the_king"} run team modify switch.temp.yellow_king collisionRule always
 execute if data storage switch:main {current_game:"race"} run team modify switch.temp.1 collisionRule always
 execute if data storage switch:main {current_game:"race"} run team modify switch.temp.10 collisionRule always
 execute if data storage switch:main {current_game:"race"} run team modify switch.temp.11 collisionRule always
