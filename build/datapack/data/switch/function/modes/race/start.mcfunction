@@ -18,9 +18,6 @@ gamerule minecraft:fall_damage false
 
 function switch:modes/race/translations/start
 
-# Tell map loading that it's race game mode
-scoreboard players set #is_race switch.data 1
-
 # Setup starting variables
 scoreboard players set #can_vote switch.data 1
 scoreboard players set #remaining_time switch.data 608

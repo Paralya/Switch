@@ -399,9 +399,10 @@ scoreboard players reset #can_vote {ns}.data
 
 	# /give_items
 	write_function(f"{path}/give_items", f"""
-# Load map checkpoints
-kill @e[type=marker,tag={ns}.selected_map]
+# Place the players on the start line again, and the checkpoints with #is_race, which another mode on this map must not see
+scoreboard players set #is_race {ns}.data 1
 function {ns}:maps/load_gamemode
+scoreboard players set #is_race {ns}.data 0
 
 # Summon vehicles or give items depending on the map type
 scoreboard players set #lock_model shopping_kart.data 1
@@ -995,9 +996,6 @@ function {ns}:utils/set_dynamic_time
 gamerule minecraft:fall_damage false
 
 function {ns}:modes/race/translations/start
-
-# Tell map loading that it's race game mode
-scoreboard players set #is_race {ns}.data 1
 
 # Setup starting variables
 scoreboard players set #can_vote {ns}.data 1
