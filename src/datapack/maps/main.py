@@ -99,6 +99,7 @@ execute if data storage {ns}:main preloaded run function {ns}:maps/preload/relea
 	write_function(f"{path}/preload/release_area", f"""
 $schedule clear {ns}:maps/survival/$(map)/preload
 $execute in {ns}:game run forceload remove $(area)
+$execute in {ns}:game run forceload remove $(camera)
 data remove storage {ns}:main preloaded
 """)
 

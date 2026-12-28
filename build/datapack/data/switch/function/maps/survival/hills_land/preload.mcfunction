@@ -5,7 +5,9 @@
 #			switch:maps/survival/hills_land/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"hills_land",area:"6915 -5375 7107 -5183"}
+data modify storage switch:main preloaded set value {map:"hills_land",area:"6915 -5375 7107 -5183",camera:"6968 -5304"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6968 -5304
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 7011 -5279
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6979 -5311

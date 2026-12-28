@@ -5,7 +5,9 @@
 #			switch:maps/survival/mushroom_plains/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"mushroom_plains",area:"-1971 -3971 -1907 -3907"}
+data modify storage switch:main preloaded set value {map:"mushroom_plains",area:"-1971 -3971 -1907 -3907",camera:"-1957 -3884"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -1957 -3884
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -1939 -3939
 execute if score #preload switch.data matches 1 in switch:game run forceload add -1971 -3971

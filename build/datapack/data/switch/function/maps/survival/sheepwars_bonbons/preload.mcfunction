@@ -5,7 +5,9 @@
 #			switch:maps/survival/sheepwars_bonbons/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"sheepwars_bonbons",area:"-9990 2025 -9926 2089"}
+data modify storage switch:main preloaded set value {map:"sheepwars_bonbons",area:"-9990 2025 -9926 2089",camera:"-9937 2088"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -9937 2088
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -9958 2057
 execute if score #preload switch.data matches 1 in switch:game run forceload add -9990 2025

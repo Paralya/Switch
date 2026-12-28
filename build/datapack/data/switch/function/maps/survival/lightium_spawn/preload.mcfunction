@@ -5,7 +5,9 @@
 #			switch:maps/survival/lightium_spawn/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"lightium_spawn",area:"-9967 -1967 -9903 -1903"}
+data modify storage switch:main preloaded set value {map:"lightium_spawn",area:"-9967 -1967 -9903 -1903",camera:"-9927 -1946"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -9927 -1946
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -9935 -1935
 execute if score #preload switch.data matches 1 in switch:game run forceload add -9967 -1967

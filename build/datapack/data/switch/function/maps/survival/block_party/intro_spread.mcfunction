@@ -6,6 +6,10 @@
 # @within	switch:maps/intro_spread
 #
 
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in switch:game run forceload add 4036 -9922
+schedule function switch:maps/survival/block_party/release_camera 195t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned 4036.05 43.21 -9921.27 rotated 249.32 2.55 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Block Party",subtitle:"👉 You 👈",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}

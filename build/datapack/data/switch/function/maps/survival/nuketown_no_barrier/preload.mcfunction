@@ -5,7 +5,9 @@
 #			switch:maps/survival/nuketown_no_barrier/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"nuketown_no_barrier",area:"6007 -9986 6199 -9794"}
+data modify storage switch:main preloaded set value {map:"nuketown_no_barrier",area:"6007 -9986 6199 -9794",camera:"6087 -9895"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6087 -9895
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6103 -9890
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6071 -9922

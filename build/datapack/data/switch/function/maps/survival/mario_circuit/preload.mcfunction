@@ -5,7 +5,9 @@
 #			switch:maps/survival/mario_circuit/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"mario_circuit",area:"6950 -5853 7078 -5725"}
+data modify storage switch:main preloaded set value {map:"mario_circuit",area:"6950 -5853 7078 -5725",camera:"7068 -5837"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 7068 -5837
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 7014 -5789
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6982 -5821

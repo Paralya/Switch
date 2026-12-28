@@ -6,6 +6,10 @@
 # @within	switch:maps/intro_spread
 #
 
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in switch:game run forceload add 244 -3945
+schedule function switch:maps/survival/boat_race_1/release_camera 195t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned 244.61 205.14 -3944.27 rotated 46.89 33.85 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"FriendsCube Boat Race",subtitle:"Stoupy, TheFRcRaZy, Jugou2",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}

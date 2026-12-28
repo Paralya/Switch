@@ -6,6 +6,10 @@
 # @within	switch:maps/intro_spread
 #
 
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in switch:game run forceload add -11777 -5962
+schedule function switch:maps/survival/ctf_mountains_castles/release_camera 195t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -11776.86 192.74 -5961.9 rotated 61.13 21.26 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Vale Castle",subtitle:"Empire War Network, Stoupy",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}

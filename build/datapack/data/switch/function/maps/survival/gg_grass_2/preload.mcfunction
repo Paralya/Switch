@@ -5,7 +5,9 @@
 #			switch:maps/survival/gg_grass_2/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"gg_grass_2",area:"10021 8023 10021 8023"}
+data modify storage switch:main preloaded set value {map:"gg_grass_2",area:"10021 8023 10021 8023",camera:"10029 8004"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 10029 8004
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 10021 8023
 

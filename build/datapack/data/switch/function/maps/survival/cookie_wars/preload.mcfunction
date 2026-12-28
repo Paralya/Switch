@@ -5,7 +5,9 @@
 #			switch:maps/survival/cookie_wars/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"cookie_wars",area:"-7896 -1896 -7704 -1704"}
+data modify storage switch:main preloaded set value {map:"cookie_wars",area:"-7896 -1896 -7704 -1704",camera:"-7752 -1771"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -7752 -1771
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -7800 -1800
 execute if score #preload switch.data matches 1 in switch:game run forceload add -7832 -1832

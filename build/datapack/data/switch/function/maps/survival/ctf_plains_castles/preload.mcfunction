@@ -5,7 +5,9 @@
 #			switch:maps/survival/ctf_plains_castles/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"ctf_plains_castles",area:"-11925 -3982 -11733 -3790"}
+data modify storage switch:main preloaded set value {map:"ctf_plains_castles",area:"-11925 -3982 -11733 -3790",camera:"-11889 -3830"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -11889 -3830
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -11829 -3886
 execute if score #preload switch.data matches 1 in switch:game run forceload add -11861 -3918

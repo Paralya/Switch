@@ -5,7 +5,9 @@
 #			switch:maps/survival/clock_circuit/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"clock_circuit",area:"6048 -5073 6176 -4945"}
+data modify storage switch:main preloaded set value {map:"clock_circuit",area:"6048 -5073 6176 -4945",camera:"6085 -5073"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6085 -5073
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6112 -5009
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6080 -5041

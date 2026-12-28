@@ -5,7 +5,9 @@
 #			switch:maps/survival/shoot_da_sheep/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"shoot_da_sheep",area:"10020 6020 10020 6020"}
+data modify storage switch:main preloaded set value {map:"shoot_da_sheep",area:"10020 6020 10020 6020",camera:"10012 6003"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 10012 6003
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 10020 6020
 

@@ -5,7 +5,9 @@
 #			switch:maps/survival/competitive_palace/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"competitive_palace",area:"-59 -2067 69 -1939"}
+data modify storage switch:main preloaded set value {map:"competitive_palace",area:"-59 -2067 69 -1939",camera:"0 -1946"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 0 -1946
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 5 -2003
 execute if score #preload switch.data matches 1 in switch:game run forceload add -27 -2035

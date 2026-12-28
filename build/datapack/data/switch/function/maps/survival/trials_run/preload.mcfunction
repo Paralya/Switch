@@ -5,7 +5,9 @@
 #			switch:maps/survival/trials_run/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"trials_run",area:"4054 8054 4246 8246"}
+data modify storage switch:main preloaded set value {map:"trials_run",area:"4054 8054 4246 8246",camera:"4079 8203"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 4079 8203
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 4150 8150
 execute if score #preload switch.data matches 1 in switch:game run forceload add 4118 8118

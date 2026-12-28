@@ -5,7 +5,9 @@
 #			switch:maps/survival/void_desert/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"void_desert",area:"2018 8018 2082 8082"}
+data modify storage switch:main preloaded set value {map:"void_desert",area:"2018 8018 2082 8082",camera:"2070 8006"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 2070 8006
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 2050 8050
 execute if score #preload switch.data matches 1 in switch:game run forceload add 2018 8018

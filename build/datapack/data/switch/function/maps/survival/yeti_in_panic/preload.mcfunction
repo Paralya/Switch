@@ -5,7 +5,9 @@
 #			switch:maps/survival/yeti_in_panic/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"yeti_in_panic",area:"4006 -11997 4070 -11933"}
+data modify storage switch:main preloaded set value {map:"yeti_in_panic",area:"4006 -11997 4070 -11933",camera:"4003 -11947"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 4003 -11947
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 4038 -11965
 execute if score #preload switch.data matches 1 in switch:game run forceload add 4006 -11997

@@ -5,7 +5,9 @@
 #			switch:maps/survival/lost_graveyard_remastered/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"lost_graveyard_remastered",area:"2011 10003 2139 10131"}
+data modify storage switch:main preloaded set value {map:"lost_graveyard_remastered",area:"2011 10003 2139 10131",camera:"2007 10045"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 2007 10045
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 2075 10067
 execute if score #preload switch.data matches 1 in switch:game run forceload add 2043 10035

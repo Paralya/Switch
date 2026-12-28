@@ -5,7 +5,9 @@
 #			switch:maps/survival/eternal_void/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"eternal_void",area:"8018 -7982 8082 -7918"}
+data modify storage switch:main preloaded set value {map:"eternal_void",area:"8018 -7982 8082 -7918",camera:"8070 -7994"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 8070 -7994
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 8050 -7950
 execute if score #preload switch.data matches 1 in switch:game run forceload add 8018 -7982

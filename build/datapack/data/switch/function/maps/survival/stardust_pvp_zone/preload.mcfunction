@@ -5,7 +5,9 @@
 #			switch:maps/survival/stardust_pvp_zone/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"stardust_pvp_zone",area:"-3950 -9939 -3758 -9747"}
+data modify storage switch:main preloaded set value {map:"stardust_pvp_zone",area:"-3950 -9939 -3758 -9747",camera:"-3887 -9799"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -3887 -9799
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -3854 -9843
 execute if score #preload switch.data matches 1 in switch:game run forceload add -3886 -9875

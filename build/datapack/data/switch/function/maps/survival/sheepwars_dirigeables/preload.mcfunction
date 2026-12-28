@@ -5,7 +5,9 @@
 #			switch:maps/survival/sheepwars_dirigeables/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"sheepwars_dirigeables",area:"-9978 -7980 -9914 -7916"}
+data modify storage switch:main preloaded set value {map:"sheepwars_dirigeables",area:"-9978 -7980 -9914 -7916",camera:"-9911 -7944"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -9911 -7944
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -9946 -7948
 execute if score #preload switch.data matches 1 in switch:game run forceload add -9978 -7980

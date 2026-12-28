@@ -5,7 +5,9 @@
 #			switch:maps/survival/stardust_prison/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"stardust_prison",area:"-1998 -9975 -1870 -9847"}
+data modify storage switch:main preloaded set value {map:"stardust_prison",area:"-1998 -9975 -1870 -9847",camera:"-1907 -9861"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -1907 -9861
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -1934 -9911
 execute if score #preload switch.data matches 1 in switch:game run forceload add -1966 -9943

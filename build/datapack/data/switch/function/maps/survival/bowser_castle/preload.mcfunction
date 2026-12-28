@@ -5,7 +5,9 @@
 #			switch:maps/survival/bowser_castle/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"bowser_castle",area:"-5983 -1973 -5791 -1781"}
+data modify storage switch:main preloaded set value {map:"bowser_castle",area:"-5983 -1973 -5791 -1781",camera:"-5927 -1870"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -5927 -1870
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -5887 -1877
 execute if score #preload switch.data matches 1 in switch:game run forceload add -5919 -1909

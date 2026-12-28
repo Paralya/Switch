@@ -5,7 +5,9 @@
 #			switch:maps/survival/city_race/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"city_race",area:"6406 -5871 6598 -5679"}
+data modify storage switch:main preloaded set value {map:"city_race",area:"6406 -5871 6598 -5679",camera:"6411 -5806"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6411 -5806
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6502 -5775
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6470 -5807

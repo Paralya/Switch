@@ -5,7 +5,9 @@
 #			switch:maps/survival/ctf_nether/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"ctf_nether",area:"-11995 -9921 -11803 -9729"}
+data modify storage switch:main preloaded set value {map:"ctf_nether",area:"-11995 -9921 -11803 -9729",camera:"-11944 -9796"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -11944 -9796
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -11899 -9825
 execute if score #preload switch.data matches 1 in switch:game run forceload add -11931 -9857

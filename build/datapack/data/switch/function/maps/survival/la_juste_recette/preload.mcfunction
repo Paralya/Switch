@@ -5,7 +5,9 @@
 #			switch:maps/survival/la_juste_recette/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"la_juste_recette",area:"30 -7970 94 -7906"}
+data modify storage switch:main preloaded set value {map:"la_juste_recette",area:"30 -7970 94 -7906",camera:"28 -7988"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 28 -7988
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 62 -7938
 execute if score #preload switch.data matches 1 in switch:game run forceload add 30 -7970

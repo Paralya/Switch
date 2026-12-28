@@ -5,7 +5,9 @@
 #			switch:maps/survival/new_grounds/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"new_grounds",area:"-5985 14 -5921 78"}
+data modify storage switch:main preloaded set value {map:"new_grounds",area:"-5985 14 -5921 78",camera:"-5935 62"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -5935 62
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -5953 46
 execute if score #preload switch.data matches 1 in switch:game run forceload add -5985 14

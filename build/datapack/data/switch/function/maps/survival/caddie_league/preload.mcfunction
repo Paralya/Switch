@@ -5,7 +5,9 @@
 #			switch:maps/survival/caddie_league/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"caddie_league",area:"-3889 6032 -3697 6224"}
+data modify storage switch:main preloaded set value {map:"caddie_league",area:"-3889 6032 -3697 6224",camera:"-3850 6061"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -3850 6061
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -3793 6128
 execute if score #preload switch.data matches 1 in switch:game run forceload add -3825 6096

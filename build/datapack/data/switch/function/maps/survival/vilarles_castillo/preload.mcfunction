@@ -5,7 +5,9 @@
 #			switch:maps/survival/vilarles_castillo/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"vilarles_castillo",area:"-7975 -7977 -7847 -7849"}
+data modify storage switch:main preloaded set value {map:"vilarles_castillo",area:"-7975 -7977 -7847 -7849",camera:"-7947 -7834"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -7947 -7834
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -7911 -7913
 execute if score #preload switch.data matches 1 in switch:game run forceload add -7943 -7945

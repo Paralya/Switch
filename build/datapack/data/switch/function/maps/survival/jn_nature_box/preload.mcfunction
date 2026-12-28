@@ -5,7 +5,9 @@
 #			switch:maps/survival/jn_nature_box/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"jn_nature_box",area:"32 10003 160 10131"}
+data modify storage switch:main preloaded set value {map:"jn_nature_box",area:"32 10003 160 10131",camera:"29 10024"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 29 10024
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 96 10067
 execute if score #preload switch.data matches 1 in switch:game run forceload add 64 10035

@@ -90,8 +90,9 @@ def create_teleport_players_file(name: str, view: tuple[float, float, float, flo
 	write_function(path, f"execute in minecraft:overworld run tp @s {x} {y} {z} {yaw} {pitch}")
 
 
-def create_preload_file(name: str, x: int, z: int, max_range: int) -> None:
-	""" Creates the "preload.mcfunction" file, which loads the area the players are spread on while the intro card opens. """
+def create_preload_file(name: str, x: int, z: int, max_range: int, camera: str) -> None:
+	""" Creates the "preload.mcfunction" file, which loads the column of the `camera` that opens the intro
+	and the area the players are spread on while the intro card opens. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:maps/survival/{name}/preload"
 
@@ -101,7 +102,9 @@ def create_preload_file(name: str, x: int, z: int, max_range: int) -> None:
 	side: int = last_ring * 32
 
 	write_function(path, f"""
-data modify storage {ns}:main preloaded set value {{map:"{name}",area:"{x - side} {z - side} {x + side} {z + side}"}}
+data modify storage {ns}:main preloaded set value {{map:"{name}",area:"{x - side} {z - side} {x + side} {z + side}",camera:"{camera}"}}
+
+execute if score #preload {ns}.data matches 0 in {ns}:game run forceload add {camera}
 """)
 	for ring in range(last_ring + 1):
 		offsets: range = range(-ring * 32, ring * 32 + 1, 64)
@@ -113,8 +116,8 @@ execute if score #preload {ns}.data matches ..{last_ring} run schedule function 
 """)
 
 
-def create_spread_players_file(name: str, start_pos: tuple[int, ...], end_pos: tuple[int, ...], paste_start_height: int) -> None:
-	""" Creates the "spread_players.mcfunction" and "spread_one_player.mcfunction" files\n
+def create_spread_players_file(name: str, start_pos: tuple[int, ...], end_pos: tuple[int, ...], paste_start_height: int, camera: str) -> None:
+	""" Creates the "spread_players.mcfunction" and "spread_one_player.mcfunction" files, and "preload.mcfunction"\n
 	Args:
 		name (str)					: The name of the map start_pos (tuple)			: The start position of the regeneration area end_pos (tuple)				: The end position of the regeneration area paste_start_height (int)	: The height where the map is pasted
 	"""
@@ -129,7 +132,7 @@ def create_spread_players_file(name: str, start_pos: tuple[int, ...], end_pos: t
 	max_height: int = (end_pos[1] - start_pos[1]) + paste_start_height - 10
 	y: int = start_pos[1]
 	dy: int = paste_start_height - 1 - y
-	create_preload_file(name, x, z, maxRange)
+	create_preload_file(name, x, z, maxRange, camera)
 
 	## Spread players file
 	# Create the file

@@ -5,7 +5,9 @@
 #			switch:maps/survival/cluedo_camping/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"cluedo_camping",area:"-3976 -7985 -3912 -7921"}
+data modify storage switch:main preloaded set value {map:"cluedo_camping",area:"-3976 -7985 -3912 -7921",camera:"-3984 -7984"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -3984 -7984
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -3944 -7953
 execute if score #preload switch.data matches 1 in switch:game run forceload add -3976 -7985

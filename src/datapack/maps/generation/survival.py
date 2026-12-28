@@ -1,11 +1,14 @@
 """ Declare a survival map, regenerated with /clone or /fill. """
 # Imports
+import math
+
 import stouputils as stp
 from stewbeet.core import Mem, write_function
 
 from ....resource_pack.intro.bars import HOLD_EFFECT
 from .coordinates import (
 	calculate_divider,
+	camera_column,
 	create_splitted_coordinates,
 	create_tp_coords_string_from_view,
 	get_middle_from_start_and_end,
@@ -47,12 +50,24 @@ def write_map_intro_spread(namespace: str, view: tuple[float, float, float, floa
 	"""
 	# The dimension MUST be explicit: the cinematic spectate entity is summoned in the execution dimension and the players are released at its position when the cinematic ends, so running this from a server context (schedule/tick) would drop every player in the overworld copy.
 	ns: str = Mem.ctx.project_id
-	write_function(f"{ns}:maps/survival/{namespace}/intro_spread", f"""
+	path: str = f"{ns}:maps/survival/{namespace}"
+	write_function(f"{path}/intro_spread", f"""
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in {ns}:game run forceload add {camera_column(view)}
+schedule function {path}/release_camera {MAP_TITLE_TICKS}t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in {ns}:game positioned {view[0]} {view[1]} {view[2]} rotated {view[3]} {view[4]} run function #cinemalya:v1/intro {{with:{{selector:"@a[tag=!detached]",display_time:{MAP_TITLE_TICKS},duration:{TRAVEL_TICKS},arc_height:20.0,title:"{name}",subtitle:"{credits}",particle:"minecraft:glow",voice_groups_of:{VOICE_GROUP_SIZE},voice_groups_from:{VOICE_GROUPS_FROM}}}}}
 posteffect add @a[tag=!detached] {ns}:{HOLD_EFFECT}
 tag @a[tag=!detached] add {ns}.in_map_intro
+""")
+
+	# A map being regenerated and a race with a checkpoint there keep the chunk for themselves
+	x, z = (math.floor(each) // 16 * 16 for each in (view[0], view[2]))
+	write_function(f"{path}/release_camera", f"""
+execute if score #rg_{namespace} {ns}.data matches 0.. run return 0
+execute in {ns}:game unless entity @e[type=marker,tag={ns}.checkpoint,x={x},y=-64,z={z},dx=15,dy=384,dz=15] run forceload remove {x} {z}
 """)
 
 
@@ -147,7 +162,7 @@ kill @s
 	write_last_lines_of_regenerate(name, namespace, base_condition, splitted_coordinates, (x, y, z), i, divider, "[/clone]")
 
 	# Write the spread_players file
-	create_spread_players_file(namespace, start_pos, end_pos, paste_start_height)
+	create_spread_players_file(namespace, start_pos, end_pos, paste_start_height, camera_column(view))
 
 	# Write the intro_spread file
 	write_map_intro_spread(namespace, view, name, credits)
@@ -239,7 +254,7 @@ kill @s
 	write_last_lines_of_regenerate(name, namespace, base_condition, splitted_coordinates, (x, y, z), i, divider, "[/fill]")
 
 	# Write the spread_players file
-	create_spread_players_file(namespace, start_pos, end_pos, paste_start_height = y)
+	create_spread_players_file(namespace, start_pos, end_pos, paste_start_height = y, camera = camera_column(view))
 
 	# Write the intro_spread file
 	write_map_intro_spread(namespace, view, name, credits)

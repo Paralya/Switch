@@ -6,6 +6,10 @@
 # @within	switch:maps/intro_spread
 #
 
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in switch:game run forceload add -3913 8105
+schedule function switch:maps/survival/nuketown/release_camera 195t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -3912.83 117.13 8105.28 rotated 243.59 15.91 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Nuketown",subtitle:"Qiuye, Cube Horizon",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}

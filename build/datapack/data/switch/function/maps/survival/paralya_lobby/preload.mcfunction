@@ -5,7 +5,9 @@
 #			switch:maps/survival/paralya_lobby/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"paralya_lobby",area:"-9996 -5996 -9804 -5804"}
+data modify storage switch:main preloaded set value {map:"paralya_lobby",area:"-9996 -5996 -9804 -5804",camera:"-9858 -5864"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -9858 -5864
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -9900 -5900
 execute if score #preload switch.data matches 1 in switch:game run forceload add -9932 -5932

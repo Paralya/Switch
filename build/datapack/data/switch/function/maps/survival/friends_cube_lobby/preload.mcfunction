@@ -5,7 +5,9 @@
 #			switch:maps/survival/friends_cube_lobby/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"friends_cube_lobby",area:"-3992 4008 -3928 4072"}
+data modify storage switch:main preloaded set value {map:"friends_cube_lobby",area:"-3992 4008 -3928 4072",camera:"-3968 4065"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -3968 4065
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -3960 4040
 execute if score #preload switch.data matches 1 in switch:game run forceload add -3992 4008

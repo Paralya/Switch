@@ -5,7 +5,9 @@
 #			switch:maps/survival/pillars_of_fortune/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"pillars_of_fortune",area:"10018 -11982 10082 -11918"}
+data modify storage switch:main preloaded set value {map:"pillars_of_fortune",area:"10018 -11982 10082 -11918",camera:"10070 -11994"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 10070 -11994
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 10050 -11950
 execute if score #preload switch.data matches 1 in switch:game run forceload add 10018 -11982

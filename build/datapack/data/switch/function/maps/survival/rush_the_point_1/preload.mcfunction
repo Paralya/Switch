@@ -5,7 +5,9 @@
 #			switch:maps/survival/rush_the_point_1/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"rush_the_point_1",area:"-1996 4004 -1804 4196"}
+data modify storage switch:main preloaded set value {map:"rush_the_point_1",area:"-1996 4004 -1804 4196",camera:"-1861 4062"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -1861 4062
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -1900 4100
 execute if score #preload switch.data matches 1 in switch:game run forceload add -1932 4068

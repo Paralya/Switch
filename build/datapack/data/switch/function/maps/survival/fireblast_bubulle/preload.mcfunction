@@ -5,7 +5,9 @@
 #			switch:maps/survival/fireblast_bubulle/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"fireblast_bubulle",area:"12005 -9994 12069 -9930"}
+data modify storage switch:main preloaded set value {map:"fireblast_bubulle",area:"12005 -9994 12069 -9930",camera:"12021 -9967"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 12021 -9967
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 12037 -9962
 execute if score #preload switch.data matches 1 in switch:game run forceload add 12005 -9994

@@ -5,7 +5,9 @@
 #			switch:maps/survival/warden_forest/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"warden_forest",area:"4015 2015 4143 2143"}
+data modify storage switch:main preloaded set value {map:"warden_forest",area:"4015 2015 4143 2143",camera:"4078 2034"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 4078 2034
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 4079 2079
 execute if score #preload switch.data matches 1 in switch:game run forceload add 4047 2047

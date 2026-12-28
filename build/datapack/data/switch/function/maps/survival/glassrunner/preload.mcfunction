@@ -5,7 +5,9 @@
 #			switch:maps/survival/glassrunner/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"glassrunner",area:"-3846 -1846 -3654 -1654"}
+data modify storage switch:main preloaded set value {map:"glassrunner",area:"-3846 -1846 -3654 -1654",camera:"-3747 -1763"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -3747 -1763
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -3750 -1750
 execute if score #preload switch.data matches 1 in switch:game run forceload add -3782 -1782

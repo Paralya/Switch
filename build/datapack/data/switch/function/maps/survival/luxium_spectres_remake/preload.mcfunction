@@ -5,7 +5,9 @@
 #			switch:maps/survival/luxium_spectres_remake/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"luxium_spectres_remake",area:"-9979 4021 -9915 4085"}
+data modify storage switch:main preloaded set value {map:"luxium_spectres_remake",area:"-9979 4021 -9915 4085",camera:"-9903 4069"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -9903 4069
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -9947 4053
 execute if score #preload switch.data matches 1 in switch:game run forceload add -9979 4021

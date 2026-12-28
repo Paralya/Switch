@@ -5,7 +5,9 @@
 #			switch:maps/survival/jn_countries_castle/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"jn_countries_castle",area:"-1972 10028 -1908 10092"}
+data modify storage switch:main preloaded set value {map:"jn_countries_castle",area:"-1972 10028 -1908 10092",camera:"-1967 10105"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -1967 10105
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -1940 10060
 execute if score #preload switch.data matches 1 in switch:game run forceload add -1972 10028

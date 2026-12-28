@@ -5,7 +5,9 @@
 #			switch:maps/survival/flamingosaurus_mariokart/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"flamingosaurus_mariokart",area:"6576 -5450 6768 -5258"}
+data modify storage switch:main preloaded set value {map:"flamingosaurus_mariokart",area:"6576 -5450 6768 -5258",camera:"6555 -5580"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6555 -5580
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6672 -5354
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6640 -5386

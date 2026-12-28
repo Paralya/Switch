@@ -5,7 +5,9 @@
 #			switch:maps/survival/minigolf/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"minigolf",area:"10019 8006 10147 8134"}
+data modify storage switch:main preloaded set value {map:"minigolf",area:"10019 8006 10147 8134",camera:"10082 8068"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 10082 8068
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 10083 8070
 execute if score #preload switch.data matches 1 in switch:game run forceload add 10051 8038

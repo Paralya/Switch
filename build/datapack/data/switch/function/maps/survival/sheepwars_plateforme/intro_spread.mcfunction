@@ -6,6 +6,10 @@
 # @within	switch:maps/intro_spread
 #
 
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in switch:game run forceload add -9981 59
+schedule function switch:maps/survival/sheepwars_plateforme/release_camera 195t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -9980.36 143.02 59.82 rotated 224.84 29.75 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Sheepwars Plateforme",subtitle:"Team Sylnia",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}

@@ -5,7 +5,9 @@
 #			switch:maps/survival/smithed_summit_2024/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"smithed_summit_2024",area:"6206 8235 6398 8427"}
+data modify storage switch:main preloaded set value {map:"smithed_summit_2024",area:"6206 8235 6398 8427",camera:"6272 8353"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6272 8353
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6302 8331
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6270 8299

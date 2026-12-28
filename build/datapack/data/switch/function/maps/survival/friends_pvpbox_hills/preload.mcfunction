@@ -5,7 +5,9 @@
 #			switch:maps/survival/friends_pvpbox_hills/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"friends_pvpbox_hills",area:"2013 4013 2077 4077"}
+data modify storage switch:main preloaded set value {map:"friends_pvpbox_hills",area:"2013 4013 2077 4077",camera:"2059 4010"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 2059 4010
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 2045 4045
 execute if score #preload switch.data matches 1 in switch:game run forceload add 2013 4013

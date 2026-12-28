@@ -5,7 +5,9 @@
 #			switch:maps/survival/plains_routine/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"plains_routine",area:"6709 -5621 6837 -5493"}
+data modify storage switch:main preloaded set value {map:"plains_routine",area:"6709 -5621 6837 -5493",camera:"6707 -5497"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6707 -5497
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6773 -5557
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6741 -5589

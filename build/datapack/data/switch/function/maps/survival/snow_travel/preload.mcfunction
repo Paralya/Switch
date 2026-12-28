@@ -5,7 +5,9 @@
 #			switch:maps/survival/snow_travel/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"snow_travel",area:"-5992 -3993 -5800 -3801"}
+data modify storage switch:main preloaded set value {map:"snow_travel",area:"-5992 -3993 -5800 -3801",camera:"-5877 -3874"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -5877 -3874
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -5896 -3897
 execute if score #preload switch.data matches 1 in switch:game run forceload add -5928 -3929

@@ -5,7 +5,9 @@
 #			switch:maps/survival/operation_pigclaw/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"operation_pigclaw",area:"6160 6160 6352 6352"}
+data modify storage switch:main preloaded set value {map:"operation_pigclaw",area:"6160 6160 6352 6352",camera:"6241 6413"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6241 6413
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6256 6256
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6224 6224

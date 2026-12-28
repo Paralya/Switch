@@ -5,7 +5,9 @@
 #			switch:maps/survival/rainbow_road/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"rainbow_road",area:"-5971 -5963 -5907 -5899"}
+data modify storage switch:main preloaded set value {map:"rainbow_road",area:"-5971 -5963 -5907 -5899",camera:"-5909 -5903"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -5909 -5903
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -5939 -5931
 execute if score #preload switch.data matches 1 in switch:game run forceload add -5971 -5963

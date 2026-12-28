@@ -5,7 +5,9 @@
 #			switch:maps/survival/nether_storm/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"nether_storm",area:"10023 4005 10087 4069"}
+data modify storage switch:main preloaded set value {map:"nether_storm",area:"10023 4005 10087 4069",camera:"10018 4025"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 10018 4025
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 10055 4037
 execute if score #preload switch.data matches 1 in switch:game run forceload add 10023 4005

@@ -5,7 +5,9 @@
 #			switch:maps/survival/friends_pvpbox_end/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"friends_pvpbox_end",area:"13 4013 77 4077"}
+data modify storage switch:main preloaded set value {map:"friends_pvpbox_end",area:"13 4013 77 4077",camera:"42 4065"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 42 4065
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 45 4045
 execute if score #preload switch.data matches 1 in switch:game run forceload add 13 4013

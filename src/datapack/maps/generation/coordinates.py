@@ -1,5 +1,7 @@
 """ Coordinate helpers shared by the map generation files. """
 # Imports
+import math
+
 from stewbeet.core import Mem
 
 from .shared_memory import SharedMemory
@@ -90,6 +92,11 @@ def create_tp_coords_string_from_view(view: tuple[float, float, float, float, fl
 	"""
 	x, y, z = view[:3]
 	return f"[{round(x)}.5d, {round(y)}.5d, {round(z)}.5d]"
+
+
+def camera_column(view: tuple[float, float, float, float, float]) -> str:
+	""" The column of the camera that opens the intro of a map, as /forceload takes it. """
+	return f"{math.floor(view[0])} {math.floor(view[2])}"
 
 
 def create_splitted_coordinates(start_pos: tuple[int, ...], end_pos: tuple[int, ...], divider: int) -> list[list[int]]:

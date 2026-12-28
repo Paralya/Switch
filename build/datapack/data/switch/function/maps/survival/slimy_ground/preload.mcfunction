@@ -5,7 +5,9 @@
 #			switch:maps/survival/slimy_ground/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"slimy_ground",area:"6018 -7982 6082 -7918"}
+data modify storage switch:main preloaded set value {map:"slimy_ground",area:"6018 -7982 6082 -7918",camera:"6070 -7994"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6070 -7994
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6050 -7950
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6018 -7982

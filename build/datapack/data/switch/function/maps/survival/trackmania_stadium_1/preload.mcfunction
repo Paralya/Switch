@@ -5,7 +5,9 @@
 #			switch:maps/survival/trackmania_stadium_1/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"trackmania_stadium_1",area:"-3849 -5922 -3657 -5730"}
+data modify storage switch:main preloaded set value {map:"trackmania_stadium_1",area:"-3849 -5922 -3657 -5730",camera:"-3651 -5901"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -3651 -5901
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -3753 -5826
 execute if score #preload switch.data matches 1 in switch:game run forceload add -3785 -5858

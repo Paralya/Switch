@@ -6,6 +6,10 @@
 # @within	switch:maps/intro_spread
 #
 
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in switch:game run forceload add -7971 6042
+schedule function switch:maps/survival/survival_boat/release_camera 195t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -7970.2 115.97 6042.34 rotated -64.0 -11.0 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Survival Boat",subtitle:"Unknown",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}

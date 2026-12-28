@@ -6,6 +6,10 @@
 # @within	switch:maps/intro_spread
 #
 
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in switch:game run forceload add 6089 -1937
+schedule function switch:maps/survival/mlg_a_coudre_1/release_camera 195t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned 6089.27 217.57 -1936.89 rotated 107.48 35.42 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"MLG à coudre 1",subtitle:"Stoupy, Jugou2",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}

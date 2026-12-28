@@ -5,7 +5,9 @@
 #			switch:maps/survival/jn_sakura_pvpbox/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"jn_sakura_pvpbox",area:"-5982 10018 -5918 10082"}
+data modify storage switch:main preloaded set value {map:"jn_sakura_pvpbox",area:"-5982 10018 -5918 10082",camera:"-5922 10084"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -5922 10084
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -5950 10050
 execute if score #preload switch.data matches 1 in switch:game run forceload add -5982 10018

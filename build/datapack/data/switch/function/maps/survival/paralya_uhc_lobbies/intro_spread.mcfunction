@@ -6,6 +6,10 @@
 # @within	switch:maps/intro_spread
 #
 
+# No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
+execute in switch:game run forceload add -9973 -3940
+schedule function switch:maps/survival/paralya_uhc_lobbies/release_camera 195t
+
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -9972.67 153.62 -3939.72 rotated 237.16 11.62 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Paralya UHC Lobbies",subtitle:"Unknown, Stoupy",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}

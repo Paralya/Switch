@@ -5,7 +5,9 @@
 #			switch:maps/survival/coupdetat/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"coupdetat",area:"-3988 2011 -3988 2011"}
+data modify storage switch:main preloaded set value {map:"coupdetat",area:"-3988 2011 -3988 2011",camera:"-3991 2015"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add -3991 2015
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add -3988 2011
 

@@ -5,7 +5,9 @@
 #			switch:maps/survival/adraik_big_ball/preload 3t [ scheduled ]
 #
 
-data modify storage switch:main preloaded set value {map:"adraik_big_ball",area:"6007 2006 6199 2198"}
+data modify storage switch:main preloaded set value {map:"adraik_big_ball",area:"6007 2006 6199 2198",camera:"6148 2070"}
+
+execute if score #preload switch.data matches 0 in switch:game run forceload add 6148 2070
 
 execute if score #preload switch.data matches 0 in switch:game run forceload add 6103 2102
 execute if score #preload switch.data matches 1 in switch:game run forceload add 6071 2070
