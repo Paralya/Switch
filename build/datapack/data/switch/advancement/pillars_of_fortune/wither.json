@@ -1,0 +1,12 @@
+{
+	"criteria": {
+		"killed": {"trigger": "minecraft:entity_killed_player","conditions": {"entity": {"type": "minecraft:entity_properties","entity": "this","predicate": {"entity_type": "minecraft:wither"}}}},
+		"withered": {"trigger": "minecraft:entity_hurt_player","conditions": {"damage": {"type": {"tags": [{"id": "#switch:wither","expected": true}]}}}}
+	},
+	"requirements": [
+		["killed","withered"]
+	],
+	"rewards": {
+		"function": "switch:modes/pillars_of_fortune/wither"
+	}
+}

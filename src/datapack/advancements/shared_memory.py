@@ -115,6 +115,10 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:netherite_sword"}	65	85	Stoupy	hard	Même pas mal	Tuer 5 joueurs sans mourir une seule fois entre temps en One Shot	Kill 5 players in a row without dying in One Shot
 {"id": "minecraft:fire_charge"}	81	86	Stoupy	easy	Rocket Jump	Se propulser en tirant une boule de feu sous ses pieds en Fireblast	Launch yourself by shooting a fireball at your feet in Fireblast
 {"id": "minecraft:rabbit_foot"}	58	87	Stoupy	medium	La totale	Ramasser les 3 bonus différents en une partie de Fireblast	Collect the 3 different power-ups in one game of Fireblast
+{"id": "minecraft:white_harness"}	85	88	Xiaojuun	hard	Covoiturage	Être 4 joueurs sur le même Happy Ghast en Pillars of Fortune	Ride the same Happy Ghast with 3 other players in Pillars of Fortune
+{"id": "minecraft:wither_skeleton_skull"}	75	89	Xiaojuun	medium	Cadeau empoisonné	Mourir à cause du Wither ou de son effet en Pillars of Fortune	Die because of the Wither or its effect in Pillars of Fortune
+{"id": "minecraft:clock"}	56	90	Xiaojuun	easy	Parti trop tôt	Mourir dans les 10 secondes après le premier item en Pillars of Fortune	Die within 10 seconds of the first item in Pillars of Fortune
+{"id": "minecraft:skeleton_skull"}	84	91	Blazy	medium	Chasseur de têtes	Tuer 3 joueurs en une partie de Pillars of Fortune	Kill 3 players in one game of Pillars of Fortune
 
 """
 

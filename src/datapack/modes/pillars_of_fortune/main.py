@@ -5,6 +5,10 @@ from stewbeet import Mem, write_function
 from ..emit import write_modes_calls, write_time_xp_bar
 from .translations import write_translations
 
+# Constants
+FIRST_ITEM: int = 3
+""" Seconds before the first random item, and between two of them. """
+
 
 def write_mode():
 	ns: str = Mem.ctx.project_id
@@ -170,9 +174,9 @@ function {path}/xp_bar
 execute if score #pillars_of_fortune_seconds {ns}.data matches 1 as @a[tag=!detached,gamemode=survival,predicate={ns}:has_vehicle] run ride @s dismount
 execute if score #pillars_of_fortune_seconds {ns}.data matches 1 run kill @e[tag={ns}.pillars_of_fortune]
 
-# Give random item every 3 seconds
+# Give random item every {FIRST_ITEM} seconds
 scoreboard players operation #temp {ns}.data = #pillars_of_fortune_seconds {ns}.data
-scoreboard players operation #temp {ns}.data %= #3 {ns}.data
+scoreboard players operation #temp {ns}.data %= #{FIRST_ITEM} {ns}.data
 execute if score #pillars_of_fortune_seconds {ns}.data matches 1.. if score #temp {ns}.data matches 0 as @a[tag=!detached,gamemode=survival] run loot give @s loot {ns}:random/vanilla
 
 # Forbidden effects
@@ -187,9 +191,19 @@ execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. run scorebo
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 55 run function {path}/swap/start
 execute if score #pillars_of_fortune_seconds {ns}.data matches 180.. if score #swap {ns}.data matches 55 run give @a[tag=!detached,gamemode=survival] pale_oak_planks 16
 
+# Advancement for the four riders of a happy ghast
+execute unless score #test_mode {ns}.data matches 1 as @a[tag=!detached,gamemode=survival,predicate={ns}:has_vehicle] on vehicle if entity @s[type=happy_ghast] run function {path}/carpool
+
 # Title action bar
 function {ns}:modes/_common/compute_mins_secs
 function {translations}/second
+""")
+
+	# /carpool (as a happy ghast)
+	write_function(f"{path}/carpool", f"""
+scoreboard players set #riders {ns}.data 0
+execute on passengers if entity @s[type=player] run scoreboard players add #riders {ns}.data 1
+execute if score #riders {ns}.data matches 4.. on passengers if entity @s[type=player] run advancement grant @s only {ns}:visible/88
 """)
 
 	# /start (brace-heavy: plain string, translation ref rewritten)
@@ -260,6 +274,10 @@ scoreboard players add #pillars_of_fortune_ticks {ns}.data 1
 execute in {ns}:game run spawnpoint @a[tag=!detached] 0 70 0
 function {ns}:utils/on_death_run_function {{function:"{ns}:utils/classic_death"}}
 
+## Advancements, before the end of the game stops this function from being called
+execute unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.temp.kills=3..}}] only {ns}:visible/91
+execute unless score #test_mode {ns}.data matches 1 if score #pillars_of_fortune_seconds {ns}.data matches {FIRST_ITEM}..{FIRST_ITEM + 9} run advancement grant @a[tag=!detached,scores={{{ns}.temp.deaths=1..}}] only {ns}:visible/90
+
 ## Don't move and make pillars
 execute if score #pillars_of_fortune_seconds {ns}.data matches ..0 as @a[tag=!detached,gamemode=survival,predicate=!{ns}:has_vehicle] at @s run ride @s mount @e[tag={ns}.pillars_of_fortune,sort=nearest,limit=1]
 execute if score #pillars_of_fortune_seconds {ns}.data matches ..0 at @e[tag={ns}.pillars_of_fortune] run fill ~ 110 ~ ~ ~-2 ~ bedrock
@@ -271,6 +289,12 @@ execute if score #pillars_of_fortune_seconds {ns}.data matches ..0 at @e[tag={ns
 function {ns}:modes/_common/count_survivors
 execute if score #pillars_of_fortune_seconds {ns}.data matches 1.. if score #remaining_players {ns}.data matches ..1 run function {path}/process_end
 execute if score #remaining_time {ns}.data matches ..0 run function {path}/process_end
+""")
+
+	# /wither (hurt by the effect or killed by the mob, the death being counted before)
+	write_function(f"{path}/wither", f"""
+advancement revoke @s only {ns}:pillars_of_fortune/wither
+execute unless score #test_mode {ns}.data matches 1 if data storage {ns}:main {{current_game:"{mode}"}} if score @s {ns}.temp.deaths matches 1.. run advancement grant @s only {ns}:visible/89
 """)
 
 	# /xp_bar

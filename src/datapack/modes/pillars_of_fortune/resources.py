@@ -1,7 +1,10 @@
 
 # Imports
 import stouputils as stp
-from stewbeet import Item, JsonDict, LootTable, Mem
+from beet import Advancement, DamageTypeTag
+from stewbeet import Item, JsonDict, LootTable, Mem, set_json_encoder
+
+from ...definitions.predicates import entity_properties
 
 # Constants
 ITEMS_LINK: str = "https://raw.githubusercontent.com/misode/mcmeta/VERSION-summary/registries/data.min.json"
@@ -70,4 +73,21 @@ def write_resources() -> None:
 			continue
 		loot_table["pools"][0]["entries"].append({"type": "minecraft:loot_table", "value": f"{ns}:i/{item}"})
 	Mem.ctx.data[ns].loot_tables["random/all"] = LootTable(stp.json_dump(loot_table, max_level=-1))
+
+	# The Wither itself, a fall it caused included, or the effect, which a wither rose gives without any killer
+	Mem.ctx.data[ns].damage_type_tags["wither"] = set_json_encoder(DamageTypeTag({"values": ["minecraft:wither"]}))
+	Mem.ctx.data[ns].advancements["pillars_of_fortune/wither"] = set_json_encoder(Advancement({
+		"criteria": {
+			"killed": {
+				"trigger": "minecraft:entity_killed_player",
+				"conditions": {"entity": entity_properties({"entity_type": "minecraft:wither"})},
+			},
+			"withered": {
+				"trigger": "minecraft:entity_hurt_player",
+				"conditions": {"damage": {"type": {"tags": [{"id": f"#{ns}:wither","expected": True}]}}},
+			},
+		},
+		"requirements": [["killed", "withered"]],
+		"rewards": {"function": f"{ns}:modes/pillars_of_fortune/wither"},
+	}))
 

@@ -10,6 +10,10 @@ scoreboard players add #pillars_of_fortune_ticks switch.data 1
 execute in switch:game run spawnpoint @a[tag=!detached] 0 70 0
 function switch:utils/on_death_run_function {function:"switch:utils/classic_death"}
 
+## Advancements, before the end of the game stops this function from being called
+execute unless score #test_mode switch.data matches 1 run advancement grant @a[tag=!detached,scores={switch.temp.kills=3..}] only switch:visible/91
+execute unless score #test_mode switch.data matches 1 if score #pillars_of_fortune_seconds switch.data matches 3..12 run advancement grant @a[tag=!detached,scores={switch.temp.deaths=1..}] only switch:visible/90
+
 ## Don't move and make pillars
 execute if score #pillars_of_fortune_seconds switch.data matches ..0 as @a[tag=!detached,gamemode=survival,predicate=!switch:has_vehicle] at @s run ride @s mount @e[tag=switch.pillars_of_fortune,sort=nearest,limit=1]
 execute if score #pillars_of_fortune_seconds switch.data matches ..0 at @e[tag=switch.pillars_of_fortune] run fill ~ 110 ~ ~ ~-2 ~ bedrock

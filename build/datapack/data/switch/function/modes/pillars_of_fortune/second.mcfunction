@@ -30,6 +30,9 @@ execute if score #pillars_of_fortune_seconds switch.data matches 180.. run score
 execute if score #pillars_of_fortune_seconds switch.data matches 180.. if score #swap switch.data matches 55 run function switch:modes/pillars_of_fortune/swap/start
 execute if score #pillars_of_fortune_seconds switch.data matches 180.. if score #swap switch.data matches 55 run give @a[tag=!detached,gamemode=survival] pale_oak_planks 16
 
+# Advancement for the four riders of a happy ghast
+execute unless score #test_mode switch.data matches 1 as @a[tag=!detached,gamemode=survival,predicate=switch:has_vehicle] on vehicle if entity @s[type=happy_ghast] run function switch:modes/pillars_of_fortune/carpool
+
 # Title action bar
 function switch:modes/_common/compute_mins_secs
 function switch:modes/pillars_of_fortune/translations/second
