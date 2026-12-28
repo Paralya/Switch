@@ -4,7 +4,7 @@ from stewbeet import Mem, write_function
 
 from ..prestige.definitions import BONUS_PERCENT
 from ..sounds.time_up import write_time_up_sounds
-from .launch_game import write_launch_game
+from .launch_game.main import write_launch_game
 from .log_message import write_log_message
 from .role_card import write_role_cards
 from .signals import write_signals

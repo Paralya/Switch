@@ -1,20 +1,17 @@
 """ The rainbow tower of Guy Shooter: a climber feints the archers, jumps past a window and gets shot down to the ice like the others.
 
-The arrows are real ones: the game makes them fly, hit and stick. None may hit a target block, which would move a piston of the map.
+No arrow may hit a target block, which would move a piston of the map.
 """
 # Imports
 from dataclasses import dataclass
-from math import hypot, log
 from re import finditer
 
-from stewbeet import Mem
-
+from .archery import arrow, draw, loose
 from .cast import AIRDOX, BOMBY, ENLANIEL, JULDRAGONNE, KCHOUKY, MIZANATHOS, TREEKOZ, XIAOJUUUN, Regular
 from .curve import Key, flight
 from .physics import Box
 from .player import AHEAD, Blow, Floor, Move, Place, Script, Take, record
-from .scene import Act, Actor, Prop, Scene
-from .stage import lay
+from .scene import Act, Actor, Scene
 
 # Constants
 FLOORS: dict[int, tuple[str, str]] = {
@@ -43,8 +40,6 @@ AUDIENCE: str = "@a[distance=..64]"
 
 FLIGHT: int = 5
 """ Ticks an arrow takes from the ramp to the tower. """
-DRAW: dict[int, str] = {0: "drawn_bow_0", 13: "drawn_bow_1", 18: "drawn_bow"}
-""" The looks of a bow that is being drawn, and the tick at which each of them comes. """
 HIT: int = 68
 """ An arrow finds Airdox, who teased the archers. """
 NEXT: int = 77
@@ -95,21 +90,13 @@ def actors() -> tuple[Actor, ...]:
 
 def shoot(name: str, takes: dict[str, Take]) -> tuple[Act, ...]:
 	""" What an archer does for each of their arrows: draw the bow, then let go. """
-	ns: str = Mem.ctx.project_id
 	acts: list[Act] = []
 	for shot in SHOTS:
 		if shot.archer != name:
 			continue
-		for delay, look in DRAW.items():
-			drawn: str = f'crossbow[charged_projectiles=[{{id:"arrow"}}],item_model="{ns}:welcome/{look}"]'
-			acts.append(Act(shot.drawn + delay, f"item replace entity @s weapon.mainhand with {drawn}"))
 
-		hand: Key = takes[name].path[shot.tick]
 		goal: Place = body(takes[shot.goal].path[shot.tick + FLIGHT]) if isinstance(shot.goal, str) else shot.goal
-		acts.append(Act(shot.tick, f"""
-item replace entity @s weapon.mainhand with bow
-{lay(arrow((hand.x, hand.y + 1.5, hand.z), goal))}
-playsound minecraft:entity.arrow.shoot ambient {AUDIENCE} ~ ~ ~ 2 1.2"""))
+		acts += (*draw(shot.drawn), loose(shot.tick, takes[name].path[shot.tick], goal, sound="2 1.2"))
 	return tuple(acts)
 
 
@@ -132,23 +119,6 @@ damage @s 1"""))
 
 def body(key: Key) -> Place:
 	return key.x, key.y + 0.9, key.z
-
-
-def arrow(start: Place, goal: Place) -> Prop:
-	""" An arrow that leaves a bow at full draw and flies through a place. The game moves it from there.
-
-	It goes 3 blocks per tick, then loses 1% of its speed and 0.05 block of its height at each.
-
-	>>> arrow((0, 0, 0), (0, 2, 15)).nbt
-	'Motion:[0.000d,0.500d,2.958d],crit:1b,damage:0.1d,pickup:0b'
-	"""
-	x, y, z = (there - here for here, there in zip(start, goal, strict=True))
-	fall: float = 0
-	for _ in range(4):
-		way: float = hypot(x, y + fall, z)
-		fall = 5 * (log(1 - way / 300, 0.99) - way / 3)
-	speed: str = ",".join(f"{3 * side / hypot(x, y + fall, z):.3f}d" for side in (x, y + fall, z))
-	return Prop(*start, f"Motion:[{speed}],crit:1b,damage:0.1d,pickup:0b", entity="arrow")
 
 
 # Scripts

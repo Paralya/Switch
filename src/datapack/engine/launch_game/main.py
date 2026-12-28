@@ -1,24 +1,10 @@
+
 # Imports
-from stewbeet import Mem, write_advancement, write_function
+from stewbeet import Mem, write_function
 
-from ...resource_pack.ambiance import AMBIANCES, ambiance_effect_path
-from ...resource_pack.intro.bars import CLOSE_EFFECT
-from ...resource_pack.intro.card import intro_effect_path
-from ...resource_pack.intro.shader import INTRO_TICKS, LAUNCH_TICK, REVEAL_TICK, RULE_TICKS, TITLE_TICK
-from ..modes.catalogue import DISABLED_MODES, MODES
-from ..modes.definitions import LANG_PRETEXT
-from ..sounds.countdown import write_countdown_sounds
-from ..utils.timeline import timeline_start, write_timeline
-
-# Constants
-INTRO_SOUNDS: dict[str, str] = {
-	"title":  "minecraft:item.mace.smash_ground_heavy ambient @s ~ ~ ~ 0.8 1",
-	"rule":   "minecraft:ui.button.click ambient @s ~ ~ ~ 0.5 1.4",
-	"reveal": "minecraft:item.trident.riptide_1 ambient @s ~ ~ ~ 0.5 1.4",
-}
-""" What `playsound` takes for each sound of the card played while the map's cinematic holds the players.
-Cinemalya keeps their body far from the camera they hear from, where a function can find them: these sounds wait for the player's own tick.
-"""
+from ...sounds.countdown import write_countdown_sounds
+from .group import write_group
+from .intro import write_intro
 
 
 def write_launch_game() -> None:
@@ -149,128 +135,6 @@ scoreboard players set #intro_launch {ns}.data 1
 function {ns}:maps/preload/main
 """)
 
-	# /launch_game/intro/start (the card times itself on the client, so the server follows the wall clock to stay with it under lag)
-	card_adds: str = "\n".join(
-		f"$posteffect add @a[tag=!detached,scores={{{ns}.lang={score}}}] {ns}:{intro_effect_path('$(current_game)', lang)}"
-		for score, lang in enumerate(LANG_PRETEXT)
-	)
-	rule_counts: str = "\n".join(
-		f'execute if data storage {ns}:main {{current_game:"{mode.id}"}} run scoreboard players set #intro_rules {ns}.data {len(mode.rules.fr)}'
-		for mode in MODES if mode.rules.fr
-	)
-	write_function(f"{path}/launch_game/intro/start", f"""
-{card_adds}
-# Build Battle has no camera flight, which is what opens the bars
-execute unless data storage {ns}:main {{current_game:"build_battle"}} run posteffect add @a[tag=!detached] {ns}:{CLOSE_EFFECT}
-execute as @a[tag=!detached] at @s run playsound minecraft:entity.ender_dragon.flap ambient @s ~ ~ ~ 1 0.6
-
-scoreboard players set #intro_rules {ns}.data 0
-{rule_counts}
-scoreboard players set #intro_launch {ns}.data 0
-{timeline_start("intro")}
-stopwatch create {ns}:intro
-stopwatch restart {ns}:intro
-""")
-
-	# /launch_game/intro/sound (as a player in their own tick, when the server has just put them back on the camera they hear from)
-	write_advancement(f"{ns}:engine/intro_sound", {
-		"criteria": {"requirement": {
-			"trigger": "minecraft:tick",
-			"conditions": {"player": {
-				"type": "minecraft:entity_scores",
-				"entity": "this",
-				"scores": {f"{ns}.intro_sound": {"min": 1}},
-			}},
-		}},
-		"rewards": {"function": f"{path}/launch_game/intro/sound"},
-	})
-	write_function(f"{path}/launch_game/intro/sound", "\n".join((
-		f"advancement revoke @s only {ns}:engine/intro_sound",
-		*(f"execute if score @s {ns}.intro_sound matches {score} run playsound {sound}" for score, sound in enumerate(INTRO_SOUNDS.values(), 1)),
-		f"scoreboard players reset @s {ns}.intro_sound",
-	)))
-
-	# /launch_game/intro/tick
-	ask_sound: dict[str, str] = {
-		name: f"scoreboard players set @a[tag=!detached] {ns}.intro_sound {score}" for score, name in enumerate(INTRO_SOUNDS, 1)
-	}
-	rule_events: list[tuple[int, str]] = [
-		(tick, f"execute if score #intro_rules {ns}.data matches {index + 1}.. run {ask_sound['rule']}")
-		for index, tick in enumerate(RULE_TICKS)
-	]
-	write_timeline("intro", f"{path}/launch_game/intro", sorted([
-		(LAUNCH_TICK, f"execute if score #intro_launch {ns}.data matches 1 run function {ns}:engine/launch_game/launch"),
-		(TITLE_TICK, ask_sound["title"]),
-		*rule_events,
-		(REVEAL_TICK, ask_sound["reveal"]),
-		(INTRO_TICKS + 20, "\n".join((
-			f"execute as @a run function {ns}:engine/launch_game/intro/remove",
-			f"scoreboard players set #intro_active {ns}.data 0",
-			*(
-				f'execute if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"{mode.id}"}} run posteffect add @a[tag=!detached] {ns}:{ambiance_effect_path(mode.ambiance)}'
-				for mode in MODES if mode.ambiance
-			),
-		))),
-	]), stopwatch=True)
-
-	# /launch_game/intro/remove (as a player: `posteffect clear` would also take off the effects of other packs)
-	write_function(f"{path}/launch_game/intro/remove", "\n".join(
-		f"posteffect remove @s {ns}:{intro_effect_path(mode.id, lang)}" for mode in (*MODES, *DISABLED_MODES) for lang in LANG_PRETEXT
-	))
-
-	# /ambiance/remove (as a player who leaves the game or starts one, which can cut a map intro short)
-	write_function(f"{ns}:engine/ambiance/remove", "\n".join((
-		*(f"posteffect remove @s {ns}:{ambiance_effect_path(ambiance)}" for ambiance in AMBIANCES),
-		f"function {ns}:maps/leave_intro",
-	)))
-
-	# /launch_game/resolve_group
-	write_function(f"{path}/launch_game/resolve_group", f"""
-# The winning option is a group: remember it and fetch its games
-data modify storage {ns}:main current_group set from storage {ns}:main current_game
-scoreboard players operation #group_index {ns}.data = #game_1 {ns}.data
-function {ns}:engine/launch_game/resolve_group_macro with storage {ns}:main
-
-# Keep only the games matching the current player count
-scoreboard players set #player_count {ns}.data 0
-execute store result score #player_count {ns}.data if entity @a[tag=!detached]
-data modify storage {ns}:main group_pool_filtered set value []
-execute if data storage {ns}:main group_pool[0] run function {ns}:engine/launch_game/filter_pool with storage {ns}:main group_pool[0]
-
-# Safety: if no game matches the player count, keep them all
-execute unless data storage {ns}:main group_pool_filtered[0] run data modify storage {ns}:main group_pool_filtered set from storage {ns}:main groups_games_copy
-
-# If several games remain, start a second vote between them, else launch the only game
-execute store result score #pool_size {ns}.data if data storage {ns}:main group_pool_filtered[]
-execute if score #pool_size {ns}.data matches 2.. run return run function {ns}:engine/voting_time/group_vote
-data modify storage {ns}:main current_game set from storage {ns}:main group_pool_filtered[0].id
-data modify storage {ns}:main current_game_name set from storage {ns}:main group_pool_filtered[0].name_fr
-data modify storage {ns}:main current_variant set from storage {ns}:main group_pool_filtered[0].variant
-function {ns}:engine/launch_game/transition
-""")
-
-	# /launch_game/resolve_group_macro
-	write_function(f"{path}/launch_game/resolve_group_macro", f"""
-$data modify storage {ns}:main current_group_name set from storage {ns}:main groups[{{id:"$(current_group)"}}].name_fr
-$data modify storage {ns}:main group_pool set from storage {ns}:main groups_games.$(current_group)
-data modify storage {ns}:main groups_games_copy set from storage {ns}:main group_pool
-""")
-
-	# /launch_game/filter_pool
-	write_function(f"{path}/launch_game/filter_pool", f"""
-# Keep the game if the player count fits its bounds (max_players -1 = no limit)
-scoreboard players set #keep {ns}.data 1
-$scoreboard players set #pool_min {ns}.data $(min_players)
-$scoreboard players set #pool_max {ns}.data $(max_players)
-execute if score #player_count {ns}.data < #pool_min {ns}.data run scoreboard players set #keep {ns}.data 0
-execute unless score #pool_max {ns}.data matches -1 if score #player_count {ns}.data > #pool_max {ns}.data run scoreboard players set #keep {ns}.data 0
-execute if score #keep {ns}.data matches 1 run data modify storage {ns}:main group_pool_filtered append from storage {ns}:main group_pool[0]
-
-# Continue loop until the list is empty
-data remove storage {ns}:main group_pool[0]
-execute if data storage {ns}:main group_pool[0] run function {ns}:engine/launch_game/filter_pool with storage {ns}:main group_pool[0]
-""")
-
 	# /launch_game/current_game_index (used by /rating)
 	write_function(f"{path}/launch_game/current_game_index", f"""
 $execute store result score #current_game_index {ns}.data run data get storage {ns}:main minigames[{{id:"$(current_game)"}}].index
@@ -314,4 +178,7 @@ scoreboard players set @a[tag=!detached,scores={{{ns}.win_streak=..-6}}] {ns}.wi
 # Depending on the game, add a score
 function {ns}:engine/launch_game/add_played_stat with storage {ns}:main
 """)
+
+	write_intro()
+	write_group()
 

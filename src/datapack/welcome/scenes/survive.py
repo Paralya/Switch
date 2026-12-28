@@ -6,13 +6,12 @@ The player runs away from the three of them, to two archers who come to help.
 from stewbeet import Mem
 
 from ...utils.score import Cue
+from .archery import draw, loose
 from .cast import ARTIGRRR, ENLANIEL, MIZANATHOS, RAGIEL, TREEKOZ, Regular
 from .curve import Key, flight
 from .physics import Box
 from .player import AHEAD, Blow, Floor, Move, Place, Script, Take, record
-from .scene import Act, Actor, Prop, Scene
-from .shoot import DRAW, arrow
-from .stage import lay
+from .scene import Act, Actor, Scene
 
 # Constants
 FLOOR: float = 120
@@ -123,17 +122,8 @@ def sound(name: str) -> str:
 
 def shoot(archer: Take, target: Take, tick: int) -> tuple[Act, ...]:
 	""" The bow is drawn during `DRAW_TICKS`, then lets a real arrow go. """
-	hand, goal = archer.path[tick], target.path[tick + ARROW_TICKS]
-	shot: Prop = arrow((hand.x, hand.y + 1.5, hand.z), (goal.x, goal.y + 1.2, goal.z))
-	return (
-		*(Act(tick - DRAW_TICKS + delay, f"""
-item replace entity @s weapon.mainhand with \
-crossbow[charged_projectiles=[{{id:"arrow"}}],item_model="{Mem.ctx.project_id}:welcome/{look}"]""") for delay, look in DRAW.items()),
-		Act(tick, f"""
-item replace entity @s weapon.mainhand with bow
-{lay(shot)}
-playsound minecraft:entity.arrow.shoot ambient {AUDIENCE} ~ ~ ~ 0.6"""),
-	)
+	goal: Key = target.path[tick + ARROW_TICKS]
+	return (*draw(tick - DRAW_TICKS), loose(tick, archer.path[tick], (goal.x, goal.y + 1.2, goal.z), sound="0.6"))
 
 
 # Scripts

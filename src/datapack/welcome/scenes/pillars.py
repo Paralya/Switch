@@ -8,6 +8,7 @@ from stewbeet import Mem
 from ...utils.score import Cue
 from .cast import AIRDOX, ARTIGRRR, REDEMOLES, THITANAS, TREEKOZ
 from .curve import Key, flight
+from .items import ARROW, WIND_CHARGE, fly, hold, shape
 from .physics import Block, Box
 from .player import Blow, Floor, Move, Place, Script, Take, record
 from .scene import Act, Actor, Prop, Scene
@@ -215,10 +216,6 @@ transformation:{{translation:[0f,15.5f,0f],left_rotation:[0f,0f,0f,1f],right_rot
 		entity="item_display")
 
 
-def hold(tick: int, item: str) -> Act:
-	return Act(tick, f"item replace entity @s weapon.mainhand with {item}")
-
-
 def bow(tick: int, *, is_drawn: bool) -> Act:
 	model: str = f"{Mem.ctx.project_id}:welcome/drawn_bow" if is_drawn else "minecraft:bow"
 	return hold(tick, f'crossbow[charged_projectiles=[{{id:"arrow"}}],item_model="{model}"]')
@@ -239,31 +236,6 @@ ride @e[type=item_display,tag={ns}.welcome.prop,distance=..0.1,limit=1] mount @s
 		change(GIFT_TICK, shape(1.7, 0.95)),
 		change(TAKEN_TICK - 3, shape(0.3, -0.8)),
 		Act(TAKEN_TICK, "execute on passengers run kill @s"),
-	)
-
-
-def shape(size: float, height: float = 0) -> str:
-	still: str = "left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f]"
-	return f"transformation:{{translation:[0f,{height}f,0f],{still},scale:[{size}f,{size}f,{size}f]}}"
-
-
-ARROW: str = """
-item:{id:"arrow"},transformation:{translation:[0f,0f,0f],scale:[1.3f,1.3f,1.3f],\
-left_rotation:{axis:[0f,1f,0f],angle:1.5708f},right_rotation:{axis:[0f,0f,1f],angle:0.7854f}},Rotation:[-51f,-10f]""".strip()
-WIND_CHARGE: str = f'item:{{id:"wind_charge"}},billboard:"center",{shape(0.9)}'
-
-
-def fly(tick: int, length: int, start: Place, end: Place, nbt: str) -> tuple[Act, Act]:
-	""" An item that somebody shoots or throws, and that stays where it ends.
-
-	Args:
-		length: Ticks it takes.
-	"""
-	x, y, z = start
-	flying: str = f"@e[type=item_display,tag={Mem.ctx.project_id}.welcome.prop,distance=..0.5]"
-	return (
-		Act(tick, lay(Prop(x, y, z, f"teleport_duration:{length},{nbt}", entity="item_display"))),
-		Act(tick + 1, f"execute positioned {x} {y} {z} run tp {flying} {end[0]} {end[1]} {end[2]}"),
 	)
 
 
