@@ -4,13 +4,9 @@
 # @within	switch:second
 #
 
-# Hold the countdown while the intro cinematic still holds the players: the wall clock that drives
-# this signal keeps counting under lag while the cinematic (map title, then travel) only advances
-# per tick, so without this gate a mode's negative "seconds" countdown could arm its end-detection
-# while every player is still riding the cinematic in spectator (game ends on start). Gating on the
-# live cameras of the games' dimension (capped to the intro window in GAME ticks) releases the very
-# second players land, and never delays the maps that have no intro cinematic (kart_racer_relai, build_battle)
-execute if score #game_ticks switch.data matches ..264 if score #entities cinemalya.data matches 1.. in switch:game if entity @e[type=item_display,tag=cinemalya.cinematic,distance=0..] run return 1
+# No second passes for the mode until the map intro has set its players down.
+# Never read the cameras for it: no selector finds them until their chunk is loaded, which takes a while on a map nobody played yet
+execute if entity @a[tag=!detached,tag=switch.in_map_intro] run return 1
 execute if score #landing switch.data matches 1.. if score #game_ticks switch.data matches 5.. run function switch:engine/landing/second
 
 # Once the game is over the mode's second no longer runs, see process_end/stage

@@ -1,5 +1,5 @@
 
-#> switch:maps/remove_bars
+#> switch:maps/leave_intro
 #
 # @executed	as @a
 #
@@ -10,4 +10,5 @@
 posteffect remove @s switch:intro/bars_close
 posteffect remove @s switch:intro/bars
 posteffect remove @s switch:intro/bars_open
+tag @s remove switch.in_map_intro
 

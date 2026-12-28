@@ -221,7 +221,7 @@ stopwatch restart {ns}:intro
 	# /ambiance/remove (as a player who leaves the game or starts one, which can cut a map intro short)
 	write_function(f"{ns}:engine/ambiance/remove", "\n".join((
 		*(f"posteffect remove @s {ns}:{ambiance_effect_path(ambiance)}" for ambiance in AMBIANCES),
-		f"function {ns}:maps/remove_bars",
+		f"function {ns}:maps/leave_intro",
 	)))
 
 	# /launch_game/resolve_group

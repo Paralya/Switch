@@ -105,12 +105,11 @@ execute store success score #had_bars {ns}.data run posteffect remove @s {ns}:{H
 execute if score #had_bars {ns}.data matches 1 run posteffect add @s {ns}:{OPEN_EFFECT}
 """, tags=["cinemalya:v1/signals/on_waypoint"])
 
-	# /remove_bars (Cinemalya fires it as the player on the tick their gamemode is restored)
-	write_function(
-		f"{ns}:maps/remove_bars",
-		"\n".join(f"posteffect remove @s {ns}:{effect}" for effect in (CLOSE_EFFECT, HOLD_EFFECT, OPEN_EFFECT)),
-		tags=["cinemalya:v1/signals/on_finish"],
-	)
+	# /leave_intro (Cinemalya fires it as the player on the tick their gamemode is restored)
+	write_function(f"{ns}:maps/leave_intro", "\n".join((
+		*(f"posteffect remove @s {ns}:{effect}" for effect in (CLOSE_EFFECT, HOLD_EFFECT, OPEN_EFFECT)),
+		f"tag @s remove {ns}.in_map_intro",
+	)), tags=["cinemalya:v1/signals/on_finish"])
 
 	# /check_movement (Cinemalya fires it as each player it sets down, whose body is back on them)
 	write_function(f"{ns}:maps/check_movement", "gamerule minecraft:player_movement_check true", tags=["cinemalya:v1/signals/on_finish"])

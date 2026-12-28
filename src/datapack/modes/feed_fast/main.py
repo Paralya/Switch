@@ -91,7 +91,7 @@ function {ns}:utils/set_dynamic_time
 ## Placement de la map et des joueurs + give d'items
 scoreboard players set #dont_regenerate {ns}.data 1
 scoreboard players set #do_spreadplayers {ns}.data 1
-function {ns}:maps/choose_map_for {{id:"feed_fast", maps:["mushroom_plains","friends_pvpbox_ice","friends_pvpbox_hills","friends_pvpbox_end","kart_racer_relai","nature_house"]}}
+function {ns}:maps/choose_map_for {{id:"feed_fast", maps:["mushroom_plains","friends_pvpbox_ice","friends_pvpbox_hills","friends_pvpbox_end","nature_house"]}}
 
 gamerule minecraft:show_death_messages false
 gamerule minecraft:keep_inventory true
@@ -100,8 +100,6 @@ execute if data storage {ns}:records feed_fast run function {translations}/recor
 
 scoreboard players set #remaining_time {ns}.data 43
 scoreboard players set #feed_fast_seconds {ns}.data -3
-execute if data storage {ns}:main {{map:"kart_racer_relai"}} run scoreboard players set #feed_fast_seconds {ns}.data -10
-execute if data storage {ns}:main {{map:"kart_racer_relai"}} run scoreboard players set #remaining_time {ns}.data 50
 scoreboard players set #feed_fast_ticks {ns}.data 0
 scoreboard players set #process_end {ns}.data 0
 

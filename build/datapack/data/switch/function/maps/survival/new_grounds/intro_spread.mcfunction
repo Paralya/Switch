@@ -10,4 +10,5 @@
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -5934.44 118.22 62.48 rotated 128.08 19.39 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"New Grounds",subtitle:"Unknown",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
+tag @a[tag=!detached] add switch.in_map_intro
 

@@ -10,4 +10,5 @@
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -3912.83 117.13 8105.28 rotated 243.59 15.91 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Nuketown",subtitle:"Qiuye, Cube Horizon",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
+tag @a[tag=!detached] add switch.in_map_intro
 

@@ -10,4 +10,5 @@
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -1847.26 114.7 8047.07 rotated 60.38 -5.03 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Hider Mansion",subtitle:"?, Oraclette, math730 (Survisland)",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
+tag @a[tag=!detached] add switch.in_map_intro
 

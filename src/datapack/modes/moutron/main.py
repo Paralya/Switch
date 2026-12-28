@@ -115,7 +115,7 @@ scoreboard players add #moutron_seconds {ns}.data 1
 
 # Summon sheeps at max speed
 execute if score #moutron_seconds {ns}.data matches -7 run scoreboard players set #next_model {ns}.data 0
-execute if score #moutron_seconds {ns}.data matches -7 as @a[tag=!detached] at @s run function {path}/summon_kart
+execute if score #moutron_seconds {ns}.data matches -7 as @a[tag=!detached,gamemode=!spectator] at @s run function {path}/summon_kart
 execute if score #moutron_seconds {ns}.data matches ..-1 run scoreboard players operation @e[tag=shopping_kart.kart] shopping_kart.engine = #default_max_engine shopping_kart.data
 
 # Start countdown

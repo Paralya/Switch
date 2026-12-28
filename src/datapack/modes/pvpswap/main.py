@@ -76,7 +76,7 @@ execute as @a[tag=!detached] run gamemode survival @s
 effect give @a[tag=!detached] blindness 10 255 true
 effect give @a[tag=!detached] weakness 10 255 true
 function {ns}:modes/_common/pvp_arena/start_common
-function {ns}:maps/choose_map_for {{id:"pvpswap", maps:["kart_racer_relai","nuketown_no_barrier","sky_island_tower","floating_island","paralya_lobby","jn_nature_box"]}}
+function {ns}:maps/choose_map_for {{id:"pvpswap", maps:["nuketown_no_barrier","sky_island_tower","floating_island","paralya_lobby","jn_nature_box"]}}
 
 gamerule minecraft:natural_health_regeneration false
 
@@ -84,8 +84,6 @@ function {ns}:translations/modes_pvpswap_start
 
 scoreboard players set #remaining_time {ns}.data 903
 scoreboard players set #pvpswap_seconds {ns}.data -3
-execute if data storage {ns}:main {{map:"kart_racer_relai"}} run scoreboard players set #pvpswap_seconds {ns}.data -10
-execute if data storage {ns}:main {{map:"kart_racer_relai"}} run scoreboard players set #remaining_time {ns}.data 910
 scoreboard players set #pvpswap_ticks {ns}.data 0
 scoreboard players set #process_end {ns}.data 0
 scoreboard objectives setdisplay list {ns}.health

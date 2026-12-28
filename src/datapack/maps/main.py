@@ -156,6 +156,10 @@ execute if data storage {ns}:main copy[0] run function {ns}:maps/storage_map_lis
 
 	# /list_maps
 	write_function(f"{path}/list_maps", f"""
+# Le monde garde la liste d'une version à l'autre : la ré-initialiser quand les maps du mode ont changé, sinon une map retirée serait encore tirée
+$execute store success score #new_pool {ns}.data run data modify storage {ns}:maps pools.$(id) set value $(maps)
+$execute if score #new_pool {ns}.data matches 1 run data remove storage {ns}:maps choose_from.$(id)
+
 # Si la liste des maps à charger est vide, absente ou corrompue, la ré-initialiser
 # (le "[0]" garantit une liste avec au moins un élément, sinon maps/load garderait la map du jeu précédent)
 $execute unless data storage {ns}:maps choose_from.$(id)[0] run data modify storage {ns}:maps choose_from.$(id) set value $(maps)

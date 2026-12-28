@@ -10,4 +10,5 @@
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -3983.05 113.26 -7983.94 rotated -48.03 10.19 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Cluedo Camping",subtitle:"Remelta, Fhara (Survisland)",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
+tag @a[tag=!detached] add switch.in_map_intro
 

@@ -1,9 +1,9 @@
 
 #> switch:modes/moutron/summon_kart
 #
-# @executed	as @a[tag=!detached] & at @s
+# @executed	as @a[tag=!detached,gamemode=!spectator] & at @s
 #
-# @within	switch:modes/moutron/second [ as @a[tag=!detached] & at @s ]
+# @within	switch:modes/moutron/second [ as @a[tag=!detached,gamemode=!spectator] & at @s ]
 #
 
 # Tag the current player to ride the new kart

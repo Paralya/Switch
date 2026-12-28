@@ -10,4 +10,5 @@
 gamerule minecraft:player_movement_check false
 execute in switch:game positioned -5987.55 112.27 6034.3 rotated -120.51 1.25 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Ghost Town",subtitle:"FanSarwet46",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
+tag @a[tag=!detached] add switch.in_map_intro
 

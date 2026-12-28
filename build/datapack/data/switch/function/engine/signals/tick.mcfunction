@@ -4,7 +4,7 @@
 # @within	switch:tick
 #
 
-# Count real game ticks since the game started (gates the per-second signal, see signals/second)
+# Count real game ticks since the game started
 scoreboard players add #game_ticks switch.data 1
 execute if score #state switch.competitive matches 2 run function switch:competitive/points/tick
 

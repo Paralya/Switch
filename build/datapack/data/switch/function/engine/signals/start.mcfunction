@@ -9,7 +9,7 @@
 
 execute if score #state switch.competitive matches 2 unless data storage switch:main {current_game:"_coupdetat"} run function switch:competitive/points/begin
 
-# Reset the game tick counter (drives the intro grace of the per-second signal, see signals/second)
+# Reset the game tick counter
 scoreboard players set #game_ticks switch.data 0
 scoreboard players set #remaining_players switch.data 0
 

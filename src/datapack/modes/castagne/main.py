@@ -76,7 +76,7 @@ function {ns}:translations/common/actionbar_time_pvp19
 	write_function(f"{path}/start", f"""
 execute as @a[tag=!detached] run gamemode survival @s
 function {ns}:modes/_common/pvp_arena/start_common
-function {ns}:maps/choose_map_for {{id:"castagne", maps:["kart_racer_relai","nuketown_no_barrier","sky_island_tower","floating_island","paralya_lobby","jn_nature_box","adraik_big_ball"]}}
+function {ns}:maps/choose_map_for {{id:"castagne", maps:["nuketown_no_barrier","sky_island_tower","floating_island","paralya_lobby","jn_nature_box","adraik_big_ball"]}}
 
 gamerule minecraft:natural_health_regeneration false
 gamerule minecraft:fall_damage false
@@ -85,8 +85,6 @@ function {translations}/start
 
 scoreboard players set #remaining_time {ns}.data 903
 scoreboard players set #castagne_seconds {ns}.data -3
-execute if data storage {ns}:main {{map:"kart_racer_relai"}} run scoreboard players set #castagne_seconds {ns}.data -10
-execute if data storage {ns}:main {{map:"kart_racer_relai"}} run scoreboard players set #remaining_time {ns}.data 910
 scoreboard players set #castagne_ticks {ns}.data 0
 scoreboard players set #process_end {ns}.data 0
 scoreboard objectives setdisplay list {ns}.health

@@ -14,10 +14,10 @@
 #			switch:maps/preload/main {id:"rush_the_point",maps:["rush_the_point_1"]}
 #			switch:maps/preload/main {id:"spleef",maps:["spleef_1"]}
 #			switch:maps/preload/main {id:"de_a_coudre",maps:["de_a_coudre_1"]}
-#			switch:maps/preload/main {id:"feed_fast",maps:["mushroom_plains", "friends_pvpbox_ice", "friends_pvpbox_hills", "friends_pvpbox_end", "kart_racer_relai", "nature_house"]}
+#			switch:maps/preload/main {id:"feed_fast",maps:["mushroom_plains", "friends_pvpbox_ice", "friends_pvpbox_hills", "friends_pvpbox_end", "nature_house"]}
 #			switch:maps/preload/main {id:"mlg_a_coudre",maps:["mlg_a_coudre_1"]}
 #			switch:maps/preload/main {id:"protect_the_king",maps:["traitor_original", "mushroom_plains", "baby_park", "snow_travel", "cathedrale_liege", "jayl_dark_forest", "operation_pigclaw", "dark_forest_hills", "paralya_lobby_noel", "zonweeb_highschool", "hider_mansion", "nuketown_no_barrier", "lightium_spawn", "paralya_lobby", "stardust_spawn", "stardust_boss_zone", "stardust_boss_zone_nether", "stardust_pvp_zone", "jn_biomes_relief"]}
-#			switch:maps/preload/main {id:"castagne",maps:["kart_racer_relai", "nuketown_no_barrier", "sky_island_tower", "floating_island", "paralya_lobby", "jn_nature_box", "adraik_big_ball"]}
+#			switch:maps/preload/main {id:"castagne",maps:["nuketown_no_barrier", "sky_island_tower", "floating_island", "paralya_lobby", "jn_nature_box", "adraik_big_ball"]}
 #			switch:maps/preload/main {id:"layers_2_teams",maps:["layers_2_teams"]}
 #			switch:maps/preload/main {id:"layers_4_teams",maps:["layers_4_teams"]}
 #			switch:maps/preload/main {id:"thunder_spear",maps:["adraik_big_ball", "vilarles_castillo", "zonweeb_highschool", "stardust_pvp_zone", "sudoku_craft"]}
@@ -49,6 +49,10 @@
 # @args		id (string)
 #			maps (list)
 #
+
+# Le monde garde la liste d'une version à l'autre : la ré-initialiser quand les maps du mode ont changé, sinon une map retirée serait encore tirée
+$execute store success score #new_pool switch.data run data modify storage switch:maps pools.$(id) set value $(maps)
+$execute if score #new_pool switch.data matches 1 run data remove storage switch:maps choose_from.$(id)
 
 # Si la liste des maps à charger est vide, absente ou corrompue, la ré-initialiser
 # (le "[0]" garantit une liste avec au moins un élément, sinon maps/load garderait la map du jeu précédent)
