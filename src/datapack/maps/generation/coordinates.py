@@ -46,17 +46,9 @@ def convert_tick_to_strings(tick: int, name: str) -> tuple[str, str]:
 
 
 def calculate_divider(start_pos: tuple[int, ...], end_pos: tuple[int, ...]) -> int:
-	""" Calculates the divider of the regeneration area depending on the area
-	The more the area is big, the more the divider is big
-	The divider is calculated so that the area is divided into 3200 blocks
-
-	Args:
-		start_pos (tuple)	: The start position of the regeneration area end_pos (tuple)		: The end position of the regeneration area
-	Returns:
-		(int)				: The divider
-	"""
+	""" Number of slices a layer of the area is regenerated in, 4 at least. """
 	area: int = (end_pos[0] - start_pos[0]) * (end_pos[2] - start_pos[2])
-	return (area // SharedMemory.BLOCKS_PER_DIVISION + 2)
+	return area // SharedMemory.BLOCKS_PER_DIVISION + 4
 
 
 def get_middle_from_start_and_end(start_pos: tuple[int, ...], end_pos: tuple[int, ...], paste_start_height: int = 0) -> tuple[int, int, int]:
@@ -120,6 +112,8 @@ def create_splitted_coordinates(start_pos: tuple[int, ...], end_pos: tuple[int, 
 		# Calculate x2, z1 and z2
 		x2 = c1[1]
 		z1 = round(c1[0] + d*(i+1))
+		if i < divider - 1:
+			z1 -= 1  # The column where the next slice starts
 		z2 = c1[3]
 
 		# Append the coordinates to the list

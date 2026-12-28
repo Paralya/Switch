@@ -6,16 +6,25 @@
 
 execute store result entity @s Pos[1] double 1 run scoreboard players get #rg_gg_volcano_y switch.data
 
-execute if score #rg_gg_volcano_mod switch.data matches 0 at @s in switch:game run particle cloud 10134 ~0.5 8023 10 0 11 0 250 force
-execute if score #rg_gg_volcano_mod switch.data matches 0 at @s run clone from minecraft:overworld 10124 ~ 8001 10144 ~ 8046 to switch:game 10124 ~0 8001 strict replace force
+execute if score #rg_gg_volcano_mod switch.data matches 0 at @s in switch:game run particle cloud 10127 ~0.5 8023 3 0 11 0 250 force
+execute if score #rg_gg_volcano_mod switch.data matches 0 at @s run clone from minecraft:overworld 10124 ~ 8001 10131 ~ 8046 to switch:game 10124 ~0 8001 strict replace force
 
-execute if score #rg_gg_volcano_mod switch.data matches 1 at @s in switch:game run particle cloud 10154 ~0.5 8023 10 0 11 0 250 force
-execute if score #rg_gg_volcano_mod switch.data matches 1 at @s run clone from minecraft:overworld 10144 ~ 8001 10164 ~ 8046 to switch:game 10144 ~0 8001 strict replace force
+execute if score #rg_gg_volcano_mod switch.data matches 1 at @s in switch:game run particle cloud 10135 ~0.5 8023 3 0 11 0 250 force
+execute if score #rg_gg_volcano_mod switch.data matches 1 at @s run clone from minecraft:overworld 10132 ~ 8001 10139 ~ 8046 to switch:game 10132 ~0 8001 strict replace force
+
+execute if score #rg_gg_volcano_mod switch.data matches 2 at @s in switch:game run particle cloud 10143 ~0.5 8023 3 0 11 0 250 force
+execute if score #rg_gg_volcano_mod switch.data matches 2 at @s run clone from minecraft:overworld 10140 ~ 8001 10147 ~ 8046 to switch:game 10140 ~0 8001 strict replace force
+
+execute if score #rg_gg_volcano_mod switch.data matches 3 at @s in switch:game run particle cloud 10151 ~0.5 8023 3 0 11 0 250 force
+execute if score #rg_gg_volcano_mod switch.data matches 3 at @s run clone from minecraft:overworld 10148 ~ 8001 10155 ~ 8046 to switch:game 10148 ~0 8001 strict replace force
+
+execute if score #rg_gg_volcano_mod switch.data matches 4 at @s in switch:game run particle cloud 10160 ~0.5 8023 4 0 11 0 250 force
+execute if score #rg_gg_volcano_mod switch.data matches 4 at @s run clone from minecraft:overworld 10156 ~ 8001 10164 ~ 8046 to switch:game 10156 ~0 8001 strict replace force
 
 scoreboard players add #rg_gg_volcano_mod switch.data 1
-execute if score #rg_gg_volcano_mod switch.data matches 2 in switch:game run kill @e[type=item,x=10144,y=84,z=8023,distance=..1000]
-execute if score #rg_gg_volcano_mod switch.data matches 2 run scoreboard players add #rg_gg_volcano_y switch.data 1
-execute if score #rg_gg_volcano_mod switch.data matches 2 run scoreboard players set #rg_gg_volcano_mod switch.data 0
+execute if score #rg_gg_volcano_mod switch.data matches 5 in switch:game run kill @e[type=item,x=10144,y=84,z=8023,distance=..1000]
+execute if score #rg_gg_volcano_mod switch.data matches 5 run scoreboard players add #rg_gg_volcano_y switch.data 1
+execute if score #rg_gg_volcano_mod switch.data matches 5 run scoreboard players set #rg_gg_volcano_mod switch.data 0
 
 kill @s
 

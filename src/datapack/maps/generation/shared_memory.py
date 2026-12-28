@@ -7,6 +7,5 @@ survival_maps: list[str] = []
 class SharedMemory:
 	PRINT_PROGRESS: bool = False        # If True, details about the files generation will be printed
 	NB_SPREAD_PLAYERS: int = 24         # Number of times to try to spread the players
-	BLOCKS_PER_DIVISION: int = 3200     # Number of blocks per division (for the /clone in calculate_divider())
-	DOOR_BLOCKS_PER_SECOND: int = 5000  # Number of door blocks per second (for the /clone in calculate_divider())
+	BLOCKS_PER_DIVISION: int = 1600     # Most blocks a /clone copies in a tick, but for the rounding (see calculate_divider())
 

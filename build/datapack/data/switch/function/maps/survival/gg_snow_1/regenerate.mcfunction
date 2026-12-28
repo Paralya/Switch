@@ -9,26 +9,38 @@
 
 scoreboard players add #rg_gg_snow_1 switch.data 1
 execute if score #rg_gg_snow_1 switch.data matches 1 run data modify storage switch:maps to_regenerate.gg_snow_1 set value 2b
-execute if score #rg_gg_snow_1 switch.data matches 1 in minecraft:overworld run forceload add 10042 8001 10062 8046
-execute if score #rg_gg_snow_1 switch.data matches 1 in switch:game run forceload add 10042 8001 10062 8046
-execute if score #rg_gg_snow_1 switch.data matches 1 in minecraft:overworld run forceload add 10062 8001 10082 8046
-execute if score #rg_gg_snow_1 switch.data matches 1 in switch:game run forceload add 10062 8001 10082 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in minecraft:overworld run forceload add 10042 8001 10049 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in switch:game run forceload add 10042 8001 10049 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in minecraft:overworld run forceload add 10050 8001 10057 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in switch:game run forceload add 10050 8001 10057 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in minecraft:overworld run forceload add 10058 8001 10065 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in switch:game run forceload add 10058 8001 10065 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in minecraft:overworld run forceload add 10066 8001 10073 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in switch:game run forceload add 10066 8001 10073 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in minecraft:overworld run forceload add 10074 8001 10082 8046
+execute if score #rg_gg_snow_1 switch.data matches 1 in switch:game run forceload add 10074 8001 10082 8046
 
 execute if score #rg_gg_snow_1 switch.data matches 1 run scoreboard players set #rg_gg_snow_1_y switch.data 84
 execute if score #rg_gg_snow_1 switch.data matches 1 run scoreboard players set #rg_gg_snow_1_mod switch.data 0
-execute if score #rg_gg_snow_1 switch.data matches ..106 summon marker run function switch:maps/survival/gg_snow_1/regeneration_on_marker
+execute if score #rg_gg_snow_1 switch.data matches ..265 summon marker run function switch:maps/survival/gg_snow_1/regeneration_on_marker
 
-execute if score #rg_gg_snow_1 switch.data matches 107.. in switch:game run kill @e[type=item,x=10062,y=84,z=8023,distance=..1000]
-execute if score #rg_gg_snow_1 switch.data matches 107.. run data remove storage switch:maps to_regenerate.gg_snow_1
+execute if score #rg_gg_snow_1 switch.data matches 266.. in switch:game run kill @e[type=item,x=10062,y=84,z=8023,distance=..1000]
+execute if score #rg_gg_snow_1 switch.data matches 266.. run data remove storage switch:maps to_regenerate.gg_snow_1
 
-execute if score #rg_gg_snow_1 switch.data matches 107.. in minecraft:overworld run forceload remove 10042 8001 10062 8046
-execute if score #rg_gg_snow_1 switch.data matches 107.. in switch:game run forceload remove 10042 8001 10062 8046
-execute if score #rg_gg_snow_1 switch.data matches 107.. in minecraft:overworld run forceload remove 10062 8001 10082 8046
-execute if score #rg_gg_snow_1 switch.data matches 107.. in switch:game run forceload remove 10062 8001 10082 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in minecraft:overworld run forceload remove 10042 8001 10049 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in switch:game run forceload remove 10042 8001 10049 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in minecraft:overworld run forceload remove 10050 8001 10057 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in switch:game run forceload remove 10050 8001 10057 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in minecraft:overworld run forceload remove 10058 8001 10065 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in switch:game run forceload remove 10058 8001 10065 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in minecraft:overworld run forceload remove 10066 8001 10073 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in switch:game run forceload remove 10066 8001 10073 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in minecraft:overworld run forceload remove 10074 8001 10082 8046
+execute if score #rg_gg_snow_1 switch.data matches 266.. in switch:game run forceload remove 10074 8001 10082 8046
 
-execute if score #rg_gg_snow_1 switch.data matches 107.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Snow Cloud","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"5","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
-execute if score #rg_gg_snow_1 switch.data matches 107.. run function switch:engine/log_message/apply {message:"Map `Snow Cloud` just regenerated!"}
+execute if score #rg_gg_snow_1 switch.data matches 266.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"Snow Cloud","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"13","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
+execute if score #rg_gg_snow_1 switch.data matches 266.. run function switch:engine/log_message/apply {message:"Map `Snow Cloud` just regenerated!"}
 
-execute if score #rg_gg_snow_1 switch.data matches 107.. run scoreboard players reset #rg_gg_snow_1 switch.data
+execute if score #rg_gg_snow_1 switch.data matches 266.. run scoreboard players reset #rg_gg_snow_1 switch.data
 execute if score #rg_gg_snow_1 switch.data matches 1.. run schedule function switch:maps/survival/gg_snow_1/regenerate 1t
 
