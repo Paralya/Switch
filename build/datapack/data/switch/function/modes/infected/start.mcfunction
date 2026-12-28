@@ -49,7 +49,7 @@ team modify switch.temp.zombie friendlyFire false
 # Whatever its name says, pushOwnTeam stops teammates from pushing each other
 team modify switch.temp.zombie collisionRule pushOwnTeam
 team modify switch.temp.human nametagVisibility never
-team modify switch.temp.zombie nametagVisibility never
+team modify switch.temp.zombie nametagVisibility hideForOtherTeams
 
 # Empty everyone's locator bar: the whole mode is about not knowing where the others are
 execute as @a[tag=!detached] run attribute @s waypoint_receive_range base set 0

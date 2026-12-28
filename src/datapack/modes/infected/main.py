@@ -226,7 +226,7 @@ team modify {ns}.temp.zombie friendlyFire false
 # Whatever its name says, pushOwnTeam stops teammates from pushing each other
 team modify {ns}.temp.zombie collisionRule pushOwnTeam
 team modify {ns}.temp.human nametagVisibility never
-team modify {ns}.temp.zombie nametagVisibility never
+team modify {ns}.temp.zombie nametagVisibility hideForOtherTeams
 
 # Empty everyone's locator bar: the whole mode is about not knowing where the others are
 execute as @a[tag=!detached] run attribute @s waypoint_receive_range base set 0
@@ -559,7 +559,6 @@ execute if data storage {ns}:main {{map:"old_japan_apocalypse"}} run tp @s 4086 
 execute if data storage {ns}:main {{map:"lost_graveyard_remastered"}} run tp @s 2009 116 10058 90 0
 scoreboard players set @s[team={ns}.temp.human] {ns}.temp.kills 0
 function {ns}:modes/infected/death/zombie_give
-effect give @s blindness 10 0 true
 effect give @s regeneration 10 255 true
 """)
 
