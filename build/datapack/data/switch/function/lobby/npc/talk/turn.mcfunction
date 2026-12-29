@@ -11,7 +11,7 @@
 #			switch:lobby/npc/ofchara/shop/open
 #
 
-scoreboard players set @s switch.npc.tick -1
+function switch:lobby/npc/talk/start
 scoreboard players set @s switch.npc.choice 0
 playsound ui.button.click ambient @s ~ ~ ~ 0.25 1.6
 playsound block.respawn_anchor.charge ambient @s ~ ~ ~ 0.3 1.2

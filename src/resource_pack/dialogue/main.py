@@ -1,8 +1,5 @@
 """ Fonts of the dialogue box of the lobby: the pictures all characters share, those of each one, and the default font lowered to each row of text. """
 # Imports
-import functools
-import math
-
 import stouputils as stp
 from beet import Font, Texture
 from beet.contrib.vanilla import Vanilla
@@ -13,31 +10,24 @@ from ...datapack.lobby.npc.definitions import NPCS, Npc
 from ..intro.text import Glyph
 from .layout import (
 	ARROW,
+	BARS,
 	BLINK,
 	BOX,
 	BOX_ASCENT,
-	BOX_HEIGHT,
-	BOX_WIDTH,
-	CLOSE_TICKS,
-	CLOSING,
 	FACE,
-	LIFTS,
-	MARKERS,
-	OPEN_TICKS,
-	OPENING,
+	FACE_INSIDE,
 	OWN,
+	POINTS,
 	ROW_HEIGHT,
 	ROWS,
 	SHARED,
 	SPACES,
 	STILL,
-	TAB,
 	TALK,
 	TEXT_Y,
-	TURN,
 	Strip,
 )
-from .panel import EDGE, HEAT, arrow, marker, panel, turn
+from .panel import EDGE, HEAT, arrow, bar, panel, point
 
 type Point = tuple[int, int]
 
@@ -52,12 +42,11 @@ SCALE: int = 5
 def write_dialogue_box(glyphs: dict[str, Glyph]) -> None:
 	ns: str = Mem.ctx.project_id
 	pictures: dict[str, list[Image.Image]] = {
-		BOX.name: [panel(tick) for tick in range(BOX.frames)],
-		TURN.name: [turn(tick) for tick in range(TURN.frames)],
-		ARROW.name: [arrow(frame) for frame in range(ARROW.frames)],
-		MARKERS[0].name: [marker(frame) for frame in range(MARKERS[0].frames)],
+		ARROW.name: [arrow()],
+		BARS[0].name: [bar()],
+		POINTS[0].name: [point()],
 	}
-	write_font("box", SHARED, pictures)
+	write_font("marks", SHARED, pictures)
 	for npc in NPCS:
 		write_font(npc.key, OWN, draw_npc(npc, glyphs))
 
@@ -81,16 +70,15 @@ def write_font(name: str, strips: tuple[Strip, ...], pictures: dict[str, list[Im
 		{"type": "space", "advances": {char: advance for advance, char in SPACES.items()}},
 		*({
 			"type": "bitmap", "file": f"{ns}:font/dialogue/{name}/{strip.name}.png", "height": strip.height, "ascent": BOX_ASCENT - strip.y,
-			"chars": [strip.chars(frame) for frame in range(strip.frames)],
+			"chars": [strip.char(frame) for frame in range(strip.frames)],
 		} for strip in strips),
 	]}))
 
 
 def sheet(strip: Strip, frames: list[Image.Image]) -> Image.Image:
-	""" The pictures one under the other, each part keeping its full width thanks to a last column too faint to be drawn. """
+	""" The pictures one under the other, which keep their full width thanks to a last column too faint to be drawn. """
 	image: Image.Image = Image.new("RGBA", (strip.width, strip.height * strip.frames))
-	for part in range(1, strip.parts + 1):
-		image.paste((0, 0, 0, 1), (part * strip.width // strip.parts - 1, 0, part * strip.width // strip.parts, image.height))
+	image.paste((0, 0, 0, 1), (strip.width - 1, 0, strip.width, image.height))
 	for index, frame in enumerate(frames):
 		image.alpha_composite(frame, (0, index * strip.height))
 	return image
@@ -100,34 +88,16 @@ def draw_npc(npc: Npc, glyphs: dict[str, Glyph]) -> dict[str, list[Image.Image]]
 	skin: Image.Image = Image.open(f"{stp.get_root_path(__file__, go_up=3)}/assets/textures/npc/{npc.key}.png").convert("RGBA")
 	head: Image.Image = skin.crop((8, 8, 16, 16))
 	head.alpha_composite(skin.crop((40, 8, 48, 16)))
-	faces: dict[int, Image.Image] = {STILL: face(head, {}, 0), BLINK: face(head, npc.blink, 0)}
-	for index, lift in enumerate(LIFTS):
-		faces[TALK + 2 * index] = face(head, {}, lift)
-		faces[TALK + 2 * index + 1] = face(head, npc.mouth, lift)
+	faces: dict[int, Image.Image] = {STILL: face(head, {}), BLINK: face(head, npc.blink), TALK: face(head, npc.mouth)}
 
-	tab: Image.Image = name_tab(npc.name, glyphs)
-	def whole(tick: int, flash: float = 0) -> Image.Image:
-		""" The box with its character, on the canvas of its opening. """
-		canvas: Image.Image = Image.new("RGBA", (OPENING.width, OPENING.height))
-		for picture, x, y in ((panel(tick, flash), 0, 0), (faces[STILL], FACE.x, FACE.y), (tab, TAB.x, TAB.y)):
-			canvas.alpha_composite(picture, (x - OPENING.x, y - OPENING.y))
-		return canvas
-
-	lit: Image.Image = whole(0, flash=1)
-	return {
-		TAB.name: [tab],
-		FACE.name: [faces[frame] for frame in range(FACE.frames)],
-		OPENING.name: [twisted(whole(tick), smooth((tick + 1) / (OPEN_TICKS + 1))) for tick in range(OPEN_TICKS)],
-		CLOSING.name: [twisted(lit, 1 - smooth((tick + 1) / (CLOSE_TICKS + 1))) for tick in range(CLOSE_TICKS)],
-	}
+	box: Image.Image = Image.new("RGBA", (BOX.width, BOX.height))
+	for picture, x, y in ((panel(), 0, 0), (faces[STILL], FACE.x, FACE.y), (name_tab(npc.name, glyphs), 4, -6)):
+		box.alpha_composite(picture, (x - BOX.x, y - BOX.y))
+	return {BOX.name: [box], FACE.name: [faces[frame] for frame in range(FACE.frames)]}
 
 
-def face(head: Image.Image, changed: dict[Point, str], lift: int) -> Image.Image:
-	""" A head in its frame.
-
-	Args:
-		lift: Pixels it goes up by.
-	"""
+def face(head: Image.Image, changed: dict[Point, str]) -> Image.Image:
+	""" A head in its frame. """
 	head = head.copy()
 	for place, color in changed.items():
 		head.putpixel(place, ImageColor.getrgb(color))
@@ -139,15 +109,15 @@ def face(head: Image.Image, changed: dict[Point, str], lift: int) -> Image.Image
 	draw.rectangle((2, 2, FACE.width - 3, FACE.height - 3), fill=HEAT[2])
 
 	inside: Image.Image = Image.new("RGBA", (8 * SCALE, 8 * SCALE), FACE_BACK)
-	inside.paste(head.resize(inside.size, Image.Resampling.NEAREST), (0, -lift))
-	image.paste(inside, (3, 3))
+	inside.alpha_composite(head.resize(inside.size, Image.Resampling.NEAREST))
+	image.paste(inside, (FACE_INSIDE[0], FACE_INSIDE[0]))
 	return image
 
 
 def name_tab(name: str, glyphs: dict[str, Glyph]) -> Image.Image:
-	image: Image.Image = Image.new("RGBA", (TAB.width, TAB.height))
-	draw = ImageDraw.Draw(image)
 	right: int = sum(glyphs[char].advance for char in name) + 11
+	image: Image.Image = Image.new("RGBA", (right + 1, 15))
+	draw = ImageDraw.Draw(image)
 	draw.rounded_rectangle((0, 0, right, 14), 1, fill=EDGE)
 	draw.rectangle((1, 1, right - 1, 13), fill=HEAT[2])
 	draw.rectangle((2, 2, right - 2, 12), fill=FACE_BACK)
@@ -157,34 +127,4 @@ def name_tab(name: str, glyphs: dict[str, Glyph]) -> Image.Image:
 		image.paste(ImageColor.getrgb(NAME_COLOR), (x, 11 - glyph.ascent), glyph.image)
 		x += glyph.advance
 	return image
-
-
-def smooth(x: float) -> float:
-	return x * x * (3 - 2 * x)
-
-
-def twisted(canvas: Image.Image, opened: float) -> Image.Image:
-	""" The box partly swallowed by its own centre, 1 being fully open. """
-	image: Image.Image = Image.new("RGBA", canvas.size)
-	source, target = canvas.load(), image.load()
-	assert source is not None and target is not None
-	for place, origin in twist(opened):
-		target[place] = source[origin]
-	return image
-
-
-@functools.cache
-def twist(opened: float) -> list[tuple[Point, Point]]:
-	""" Where each pixel of the opening comes from: the closer to the centre, the more it shrinks and turns. """
-	center_x, center_y = BOX_WIDTH // 2 - OPENING.x, BOX_HEIGHT // 2 - OPENING.y
-	moves: list[tuple[Point, Point]] = []
-	for y in range(OPENING.height):
-		for x in range(OPENING.width):
-			far: float = math.hypot(x - center_x, y - center_y) + 1e-6
-			reach: float = far / max(opened ** (1 + 14 / (far + 14)), 1e-3)
-			angle: float = math.atan2(y - center_y, x - center_x) - (1 - opened) * 3.2 * math.exp(-far / 60)
-			origin: Point = round(center_x + reach * math.cos(angle)), round(center_y + reach * math.sin(angle))
-			if 0 <= origin[0] < OPENING.width and 0 <= origin[1] < OPENING.height:
-				moves.append(((x, y), origin))
-	return moves
 

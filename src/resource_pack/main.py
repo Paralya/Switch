@@ -16,6 +16,7 @@ from .shaders import write_shaders
 from .sky.shader import write_sky_shader
 from .sounds import write_sounds
 from .suggestion_page import write_suggestion_page
+from .text_shader import write_text_shader
 from .textures import write_textures
 from .welcome.effects import write_welcome_effects
 
@@ -39,6 +40,7 @@ def load_resource_pack_json() -> None:
 	write_dialogue_box(glyphs)
 	write_effects(glyphs)
 	write_badges()
+	write_text_shader()
 	write_subtitle_font()
 	write_thaw_effects()
 	write_banner_looks()

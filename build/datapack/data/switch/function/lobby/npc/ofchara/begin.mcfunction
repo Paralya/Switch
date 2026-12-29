@@ -8,7 +8,6 @@
 
 function switch:lobby/npc/ofchara/thinking/open
 scoreboard players set @s switch.npc.tick -21
-scoreboard players set @s switch.npc.phase -1
 
 playsound entity.villager.ambient ambient @s ~ ~ ~
 playsound entity.breeze.slide ambient @s ~ ~ ~ 0.35 1.5

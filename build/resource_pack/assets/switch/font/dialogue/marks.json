@@ -1,0 +1,12 @@
+{
+	"providers": [
+		{"type": "space","advances": {"": 1,"": 2,"": 4,"": 8,"": 16,"": 32,"": 64,"": 128,"": 256,"": -1,"": -2,"": -4,"": -8,"": -16,"": -32,"": -64,"": -128,"": -256}},
+		{"type": "bitmap","file": "switch:font/dialogue/marks/arrow.png","height": 7,"ascent": -29,"chars": [""]},
+		{"type": "bitmap","file": "switch:font/dialogue/marks/bar.png","height": 11,"ascent": 5,"chars": [""]},
+		{"type": "bitmap","file": "switch:font/dialogue/marks/bar.png","height": 11,"ascent": -6,"chars": [""]},
+		{"type": "bitmap","file": "switch:font/dialogue/marks/bar.png","height": 11,"ascent": -17,"chars": [""]},
+		{"type": "bitmap","file": "switch:font/dialogue/marks/point.png","height": 7,"ascent": 3,"chars": [""]},
+		{"type": "bitmap","file": "switch:font/dialogue/marks/point.png","height": 7,"ascent": -8,"chars": [""]},
+		{"type": "bitmap","file": "switch:font/dialogue/marks/point.png","height": 7,"ascent": -19,"chars": [""]}
+	]
+}

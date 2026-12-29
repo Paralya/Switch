@@ -4,7 +4,7 @@ import colorsys
 from itertools import product
 
 import stouputils as stp
-from beet import FragmentShader, ItemModel, Model, Texture
+from beet import ItemModel, Model, Texture
 from PIL import Image
 from stewbeet import Mem
 
@@ -22,31 +22,7 @@ SLIDE_TICKS: int = 48
 SLIDE_FRAMES: int = 24
 """ Ticks the colours take to go around once, and frames an item shows of it, each one melting into the next. """
 
-TEXT_FSH: str = f"""#version 330
-#extension GL_ARB_separate_shader_objects : require
-
-#ifdef AFFECTED_BY_FOG_AND_LIGHT
-#include <minecraft:fog.glsl>
-#endif
-
-#include <minecraft:globals.glsl>
-#include <minecraft:dynamictransforms.glsl>
-#include <minecraft:oit.glsl>
-
-uniform sampler2D Sampler0;
-
-#ifdef AFFECTED_BY_FOG_AND_LIGHT
-layout(location = 0) in float sphericalVertexDistance;
-layout(location = 1) in float cylindricalVertexDistance;
-#endif
-
-layout(location = 2) in vec4 vertexColor;
-layout(location = 3) in vec2 texCoord0;
-
-#ifndef OIT_ALPHA_ONLY
-layout(location = 0) out vec4 fragColor;
-#endif
-
+SLIDE_GLSL: str = f"""
 const ivec4 SLIDING = ivec4({", ".join(map(str, (*SLIDING_BITS, SLIDING_ALPHA)))});
 const float SLIDES_PER_DAY = {24000 // SLIDE_TICKS}.0;
 """ + """
@@ -61,45 +37,12 @@ vec4 slide(vec4 texel) {
     vec3 wheel = clamp(abs(mod(hue - 6.0 * fract(GameTime * SLIDES_PER_DAY) + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
     return vec4(value - chroma + chroma * wheel, 1.0);
 }
-
-vec4 calculateFinalColor(vec4 color) {
-    #ifdef AFFECTED_BY_FOG_AND_LIGHT
-    color = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
-    #endif
-
-    #ifdef OIT_ACCUMULATE
-    color = sampleColorForAccumulation(color);
-    #endif
-
-    return color;
-}
-
-void main() {
-    #ifdef IS_GRAYSCALE
-    vec4 texColor = texture(Sampler0, texCoord0).rrrr;
-    #else
-    vec4 texColor = slide(texture(Sampler0, texCoord0));
-    #endif
-
-    vec4 color = texColor * vertexColor * ColorModulator;
-
-    if (color.a < 0.1) {
-        discard;
-    }
-
-    #ifdef OIT_ALPHA_ONLY
-    executeAlphaOnlyPhase(gl_FragCoord.z, color.a);
-    #else
-    fragColor = calculateFinalColor(color);
-    #endif
-}
 """
-""" The `core/text` of Minecraft 26.4 with `slide`: rebase it on the new vanilla file at each update. """
 
 
 # Functions
 def write_badges() -> None:
-	""" Register the badge of each level as an item, thick like a sword in the hand, and the shader that moves the last one in a text. """
+	""" Register the badge of each level as an item, thick like a sword in the hand. """
 	assets = Mem.ctx.assets[Mem.ctx.project_id]
 	for rank in RANKS:
 		badge: Image.Image = Image.open(f"{stp.get_root_path(__file__, go_up=3)}/assets/textures/switch_badges/prestige_{rank}.png").convert("RGBA")
@@ -110,8 +53,6 @@ def write_badges() -> None:
 		assets.textures[f"item/{name}"] = sliding_texture(square)
 		assets.models[f"item/{name}"] = Model({"parent": "minecraft:item/generated", "textures": {"layer0": model}})
 		assets.item_models[name] = ItemModel({"model": {"type": "minecraft:model", "model": model}})
-
-	Mem.ctx.assets["minecraft"].fragment_shaders["core/text"] = FragmentShader(TEXT_FSH)
 
 
 def sliding_texture(picture: Image.Image) -> Texture:

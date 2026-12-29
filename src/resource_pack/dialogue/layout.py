@@ -5,6 +5,7 @@ Each piece brings the pen back to the left edge of the box, so that nothing move
 """
 # Imports
 from dataclasses import dataclass
+from enum import IntEnum
 
 # Constants
 BOX_WIDTH: int = 250
@@ -21,22 +22,46 @@ ROW_WIDTHS: tuple[int, ...] = (186, 186, 166)
 CHOICE_INDENT: int = 9
 """ Pixels before the text of a choice, for its marker. """
 
-LOOP_TICKS: int = 152
+LOOP_TICKS: int = 160
+CLOCK_TICKS: int = 64
+""" The moves of the box at rest come back after a loop, and a start is told by its game time modulo the clock: both divide the day of the shaders. """
 OPEN_TICKS: int = 12
 CLOSE_TICKS: int = 10
 TURN_TICKS: int = 16
-""" Pictures of the box at rest, of its opening, of its closing, and of the flash when a page turns: one a tick. """
+""" How long the box opens, closes, and flashes when a page turns. """
 
 STILL, BLINK, TALK = 0, 1, 2
-""" Pictures of a face: at rest, eyes closed, then the first of those that talk. """
-LIFTS: tuple[int, ...] = (-1, 0, 1)
-""" Pixels a talking face goes up by, each with the mouth closed, then open. """
+""" Pictures of a face: at rest, eyes closed, mouth open. """
+FACE_INSIDE: tuple[int, int] = (3, 43)
+""" First pixel of a face inside its frame, and the one after the last, on both axes. """
+
+MOTION_RED: int = 0xFD
+MOTION_GREEN: int = 0x10
 
 SPACES: dict[int, str] = {sign * 2 ** bit: chr(first + bit) for sign, first in ((1, 0xE001), (-1, 0xE011)) for bit in range(9)}
 """ Characters that move the pen by a power of two, right then left. """
 
 
 # Classes
+class Motion(IntEnum):
+	""" What the shader of the texts does with a picture, told by its colour. """
+	REST = 0
+	OPEN = 1
+	TURN = 2
+	CLOSE = 3
+	NOD = 4
+	BOB = 5
+	NUDGE = 6
+
+	def color(self, start: int = 0) -> str:
+		""" The colour that asks for it.
+
+		Args:
+			start: Game time it started at, modulo CLOCK_TICKS.
+		"""
+		return f"#{MOTION_RED:02X}{MOTION_GREEN + self:02X}{start:02X}"
+
+
 @dataclass(frozen=True)
 class Strip:
 	""" Pictures that take turns at one place of the box. """
@@ -49,16 +74,13 @@ class Strip:
 	""" From the top left corner of the box. """
 	width: int
 	height: int
-	parts: int = 1
-	""" Characters side by side in a picture: the game draws none over 256 pixels, and packs small ones better. """
 
-	def chars(self, frame: int) -> str:
-		start: int = self.first + frame * self.parts
-		return "".join(map(chr, range(start, start + self.parts)))
+	def char(self, frame: int) -> str:
+		return chr(self.first + frame)
 
 	def text(self, frame: int) -> str:
 		""" Characters that draw a picture and bring the pen back. """
-		return move(self.x) + move(-1).join(self.chars(frame)) + move(-self.x - self.width - 1)
+		return move(self.x) + self.char(frame) + move(-self.x - self.width - 1)
 
 
 # Functions
@@ -68,20 +90,19 @@ def move(pixels: int) -> str:
 
 
 # Strips
-BOX: Strip = Strip(name="box", first=0xE100, frames=LOOP_TICKS, x=0, y=0, width=BOX_WIDTH, height=BOX_HEIGHT, parts=2)
-TURN: Strip = Strip(name="turn", first=0xE300, frames=TURN_TICKS, x=0, y=0, width=BOX_WIDTH, height=BOX_HEIGHT, parts=2)
-ARROW: Strip = Strip(name="arrow", first=0xE340, frames=3, x=BOX_WIDTH - 21, y=BOX_HEIGHT - 16, width=11, height=9)
-MARKERS: tuple[Strip, ...] = tuple(
-	Strip(name="marker", first=0xE350 + 4 * row, frames=3, x=TEXT_X - 4, y=TEXT_Y + ROW_HEIGHT * row - 2, width=188, height=11) for row in range(ROWS)
+ARROW: Strip = Strip(name="arrow", first=0xE100, frames=1, x=BOX_WIDTH - 21, y=BOX_HEIGHT - 15, width=11, height=7)
+BARS: tuple[Strip, ...] = tuple(
+	Strip(name="bar", first=0xE110 + row, frames=1, x=TEXT_X - 4, y=TEXT_Y + ROW_HEIGHT * row - 2, width=188, height=11) for row in range(ROWS)
 )
-""" The bar behind the choice pointed at, on each row. """
-SHARED: tuple[Strip, ...] = (BOX, TURN, ARROW, *MARKERS)
+POINTS: tuple[Strip, ...] = tuple(
+	Strip(name="point", first=0xE120 + row, frames=1, x=TEXT_X, y=TEXT_Y + ROW_HEIGHT * row, width=4, height=7) for row in range(ROWS)
+)
+""" The bar behind the choice pointed at and the point before it, on each row. """
+SHARED: tuple[Strip, ...] = (ARROW, *BARS, *POINTS)
 
-TAB: Strip = Strip(name="tab", first=0xE400, frames=1, x=4, y=-6, width=128, height=24)
-""" Its last rows are empty: the game refuses a character that starts higher over its line than it is tall. """
-FACE: Strip = Strip(name="face", first=0xE410, frames=TALK + 2 * len(LIFTS), x=5, y=8, width=46, height=46)
-OPENING: Strip = Strip(name="opening", first=0xE420, frames=OPEN_TICKS, x=-10, y=-30, width=270, height=110, parts=2)
-CLOSING: Strip = Strip(name="closing", first=0xE440, frames=CLOSE_TICKS, x=-10, y=-30, width=270, height=110, parts=2)
-OWN: tuple[Strip, ...] = (TAB, FACE, OPENING, CLOSING)
+BOX: Strip = Strip(name="box", first=0xE200, frames=1, x=-3, y=-30, width=256, height=110)
+""" The box with its character and its name, and room around it to twist when it opens: the game draws no character over 256 pixels. """
+FACE: Strip = Strip(name="face", first=0xE210, frames=3, x=5, y=8, width=46, height=46)
+OWN: tuple[Strip, ...] = (BOX, FACE)
 """ Those each character of the lobby has a version of, in a font of their own. """
 

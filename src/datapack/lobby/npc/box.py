@@ -1,12 +1,23 @@
 """ What the action bar of a dialogue holds: the pictures of the box and the rows of text, as text components. """
 # Imports
 import json
-import math
 from itertools import groupby
 
 from stewbeet import JsonDict, Mem
 
-from ....resource_pack.dialogue.layout import BOX_WIDTH, CHOICE_INDENT, LIFTS, ROW_WIDTHS, ROWS, TAB, TALK, TEXT_X, Strip, move
+from ....resource_pack.dialogue.layout import (
+	BARS,
+	BOX,
+	BOX_WIDTH,
+	CHOICE_INDENT,
+	POINTS,
+	ROW_WIDTHS,
+	ROWS,
+	TEXT_X,
+	Motion,
+	Strip,
+	move,
+)
 from ...player.columns import text_width
 from .definitions import GRAY, WHITE, Npc, Page, Words
 
@@ -60,35 +71,30 @@ def choice_rows(page: Page, lang: int, pointed: int) -> list[JsonDict]:
 		row, text = ROWS - len(page.choices) + index, choice.texts[lang]
 		assert text_width(text) <= ROW_WIDTHS[0] - CHOICE_INDENT, f"'{text}' is too long for a choice"
 		if index == pointed:
-			pieces.append(stored("box", f"markers[{row}]"))
+			pieces.extend((picture("marks", BARS[row]), picture("marks", POINTS[row], motion=Motion.NUDGE)))
 		pieces.extend(row_text(row, TEXT_X + CHOICE_INDENT, [(letter, WHITE if index == pointed else GRAY) for letter in text]))
 	return pieces
 
 
 def still_box(npc: Npc) -> list[JsonDict]:
-	return [stored("box", "box"), picture(npc.key, TAB, 0), stored(npc.key, "face")]
+	return [picture(npc.key, BOX, motion=Motion.REST), stored(npc.key, "face")]
 
 
-def talking_face(tick: int) -> int:
-	""" The head nods while the mouth opens and closes. """
-	return TALK + 2 * LIFTS.index(round(1.4 * math.sin(0.9 * tick))) + (tick % 6 < 3)
-
-
-def picture(font: str, strip: Strip, frame: int) -> JsonDict:
-	return drawn(font) | {"text": strip.text(frame)}
+def picture(font: str, strip: Strip, frame: int = 0, motion: Motion | None = None) -> JsonDict:
+	return drawn(font) | {"text": strip.text(frame), "color": "#FFFFFF" if motion is None else motion.color()}
 
 
 def stored(font: str, key: str) -> JsonDict:
-	""" A picture that follows the loop of the box. """
-	return drawn(font) | {"nbt": f"now.{key}", "storage": f"{Mem.ctx.project_id}:npc", "interpret": True}
+	""" A picture the server chose this tick, with its colour: one given here would replace it. """
+	return drawn(font) | {"nbt": key, "storage": f"{Mem.ctx.project_id}:npc", "interpret": True}
 
 
 def spaces(pixels: int) -> JsonDict:
-	return drawn("box") | {"text": move(pixels)}
+	return drawn("marks") | {"text": move(pixels)}
 
 
 def drawn(font: str) -> JsonDict:
-	return {"font": f"{Mem.ctx.project_id}:dialogue/{font}", "color": "#FFFFFF", "shadow_color": 0}
+	return {"font": f"{Mem.ctx.project_id}:dialogue/{font}", "shadow_color": 0}
 
 
 def actionbar(*pieces: JsonDict) -> str:

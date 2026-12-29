@@ -8,6 +8,6 @@
 #
 
 scoreboard players set @s switch.npc.page 7
-scoreboard players set @s switch.npc.tick -1
+function switch:lobby/npc/talk/start
 playsound entity.enderman.teleport ambient @s ~ ~ ~ 0.3 1.2
 
