@@ -27,4 +27,5 @@ execute if score #players_in_lobby switch.data matches 1.. if block 27 80 102 li
 
 # NPCs
 execute if score #players_in_lobby switch.data matches 1.. positioned -22 69.8 3 run function switch:lobby/npc/ofchara/tick
+function switch:lobby/npc/talks
 

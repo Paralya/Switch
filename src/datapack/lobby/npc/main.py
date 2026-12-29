@@ -2,10 +2,13 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from .talk import write_talks
+
 
 def write_npc() -> None:
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:lobby/npc"
+	write_talks()
 
 	# /tick (generic body-locked NPC look-at logic, macro)
 	write_function(f"{path}/tick", f"""
@@ -50,11 +53,5 @@ execute unless entity 20180612-2024-2025-2026-300000000002 run function {ns}:lob
 
 # Tick function
 execute as 20180612-2024-2025-2026-300000000002 at @s run function {ns}:lobby/npc/tick {{facing:"@p[gamemode=!spectator,distance=..5]"}}
-""")
-
-	# /ofchara/on_right_click
-	write_function(f"{path}/ofchara/on_right_click", """
-# Playsound
-playsound entity.villager.ambient ambient @s ^ ^ ^1
 """)
 

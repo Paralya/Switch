@@ -3,6 +3,7 @@
 from .ambiance import write_ambiances
 from .banners import write_banner_looks
 from .competitive import write_thaw_effects
+from .dialogue.main import write_dialogue_box
 from .intro.bars import write_cinema_bars
 from .intro.card import write_intro_effects
 from .intro.role import write_role_effects
@@ -21,7 +22,7 @@ from .welcome.effects import write_welcome_effects
 
 def load_resource_pack_json() -> None:
 	""" Build the hand-authored resource pack content explicitly in Python (sounds.json,
-		GLSL shaders, tooltip textures, lobby inventory overlay, lobby jump icons, page of a suggestion). Binary warden sound overrides are co-located in the
+		GLSL shaders, tooltip textures, lobby inventory overlay, lobby jump icons, page of a suggestion, dialogue box). Binary warden sound overrides are co-located in the
 		warden_escape mode (registered from its resources.py). """
 	write_sounds()
 	write_shaders()
@@ -35,6 +36,7 @@ def load_resource_pack_json() -> None:
 	write_lobby_gui()
 	write_jump_icons()
 	write_suggestion_page()
+	write_dialogue_box(glyphs)
 	write_effects(glyphs)
 	write_badges()
 	write_subtitle_font()
