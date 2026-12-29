@@ -167,7 +167,8 @@ kill @e[type=item,distance=0..]
 # Player tick to change Warden Sus
 execute as @a[tag=!detached,gamemode=adventure] at @s run function {path}/player_tick
 
-# Infinite snowball
+# Infinite snowball, in a slot a sword coming back from the offhand leaves first
+execute as @a[tag=!detached] if items entity @s hotbar.1 *[custom_data~{{{ns}:{{stardust_sword:true}}}}] run item replace entity @s hotbar.0 from entity @s hotbar.1
 item replace entity @a[tag=!detached] hotbar.1 with snowball 16
 execute unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.temp.snowballs_shot=42..}}] only {ns}:visible/72
 

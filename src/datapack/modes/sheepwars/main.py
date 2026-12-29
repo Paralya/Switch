@@ -296,6 +296,10 @@ execute if score @s {ns}.sheepwars.kit matches 8.. run scoreboard players remove
 
 	# /team_and_give: the starter kit; the kit upgrades replace the base weapons in the same slot, or add the Builder's bricks and tnt.
 	# All the armour and attribute lines stay raw: never remapped.
+	placeable: str = (
+		'can_break={blocks:"#realistic_explosion:all"},can_place_on={blocks:"#realistic_explosion:all"},'
+		'tooltip_display={"hidden_components":["minecraft:can_break","minecraft:can_place_on"]}'
+	)
 	Kit("sheepwars", pre=f"""
 # Starter kit
 clear @s
@@ -324,10 +328,10 @@ execute if entity @s[team={ns}.temp.blue] run item replace entity @s armor.feet 
 		KitItem(slot="hotbar.0", cond=f"if score @s {ns}.sheepwars.kit matches 3 if score @s {ns}.sheepwars.kit_sword matches 4",
 			item=f'stone_sword[unbreakable={{}},can_break={{blocks:"#realistic_explosion:all"}},tooltip_display={{"hidden_components":["minecraft:can_break"]}},attribute_modifiers=[{{type:"attack_damage",slot:"mainhand",id:"{ns}.attack_damage",amount:0.50,operation:"add_value"}}]]'),
 		# Kit Builder (kit = 5)
-		KitItem(slot="hotbar.2", item='bricks[can_break={blocks:"#realistic_explosion:all"}]',
+		KitItem(slot="hotbar.2", item=f"bricks[{placeable}]",
 			cond=f"if score @s {ns}.sheepwars.kit matches 5",
 			count=ScoreCount(objective=f"{ns}.sheepwars.kit_builder", counts=(5, 6, 7, 9, 10), first_unless=True, last_open=False)),
-		KitItem(slot="hotbar.3", item='tnt[can_break={blocks:"#realistic_explosion:all"}]',
+		KitItem(slot="hotbar.3", item=f"tnt[{placeable}]",
 			cond=f"if score @s {ns}.sheepwars.kit matches 5",
 			count=ScoreCount(objective=f"{ns}.sheepwars.kit_builder", counts=(2, 2, 3, 3, 4), first_unless=True, last_open=False)),
 	), post=f"""

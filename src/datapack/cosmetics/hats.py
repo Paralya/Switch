@@ -21,8 +21,9 @@ HATS: list[JsonDict] = [
 HATLESS_MODES: tuple[str, ...] = (
 	"beat_the_kings", "capture_the_flag", "laser_game", "pillars_of_fortune", "protect_the_king", "rush_the_flag", "rush_the_point", "traitors_game",
 	"cigogne", "one_shot", "spectres_game",
+	"minigolf",
 )
-""" Modes that give a helmet, then the ones that make players invisible: a hat there would hide a team or give a player away. """
+""" Modes that give a helmet, the ones that make players invisible, then the one whose players ride a ball: a hat there would hide a team, give a player away or look silly. """
 
 
 # Functions

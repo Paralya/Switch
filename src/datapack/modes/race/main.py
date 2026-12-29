@@ -1011,6 +1011,10 @@ function {ns}:modes/_common/racing_start_setup
 scoreboard players set #dont_regenerate {ns}.data 1
 execute unless data storage {ns}:main {{current_variant:"boat"}} run function {ns}:maps/choose_map_for {{id:"race_kart", maps:["bowser_castle","snow_travel","mario_circuit","plains_routine","sakura_land","hills_land","airship_fortress","dk_mountain","clock_circuit"]}}
 execute if data storage {ns}:main {{current_variant:"boat"}} run function {ns}:maps/choose_map_for {{id:"race_boat", maps:["boat_race_1","boat_race_2"]}}
+
+# Keep the start line loaded: the intro camera can fly too far from it, and a kart summoned on unloaded ground is never set up
+execute at @a[tag=!detached,tag=!{ns}.watcher] run forceload add ~ ~
+execute at @a[tag=!detached,tag=!{ns}.watcher] run summon marker ~ ~ ~ {{Tags:["{ns}.start_line"]}}
 schedule function {ns}:modes/race/give_items 1s
 schedule function {ns}:modes/race/post_load 9s
 
@@ -1029,6 +1033,7 @@ execute if score #squads {ns}.competitive matches 1 run function {path}/turn/beg
 	write_function(f"{path}/stop", f"""
 execute at @e[tag={ns}.checkpoint] run forceload remove ~ ~
 execute at @e[tag={ns}.effect_block] run forceload remove ~ ~
+execute at @e[type=marker,tag={ns}.start_line] run forceload remove ~ ~
 
 # Safe kill karts and checkpoints
 execute as @e[tag={ns}.vehicle] run function {ns}:utils/safe_kill
