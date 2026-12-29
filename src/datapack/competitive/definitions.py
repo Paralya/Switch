@@ -170,6 +170,9 @@ SETTINGS: tuple[Setting, ...] = (
 OFF_BY_DEFAULT: tuple[str, ...] = ("traitors_game", "glassrunner", "infected", "panic_chase", "capture_the_flag", "build_battle", "fish_fight")
 """ Games whose rules, length or maps suit a session badly, which the host can still switch on. """
 
+BANNED_BY_DEFAULT: dict[str, tuple[str, ...]] = {"traitors_game": ("la_fromagerie",)}
+""" Maps of each pool left out of a session, which the host can still put back. """
+
 PALACE: str = "competitive_palace"
 """ The map of a session, one of those of the games: its original is in the overworld, and the players are on its copy in {ns}:game. """
 PALACE_Z: int = -2000

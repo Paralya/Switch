@@ -2,7 +2,7 @@
 # Imports
 from stewbeet import JsonDict, Mem, write_function
 
-from .definitions import MAX_PROFILES, OFF_BY_DEFAULT, SETTINGS, Trigger
+from .definitions import BANNED_BY_DEFAULT, MAX_PROFILES, OFF_BY_DEFAULT, SETTINGS, Trigger
 from .texts import LIGHT_RED, as_macro, button, dialog, dumps, per_lang, tell, write_dialog
 
 # Constants
@@ -145,7 +145,11 @@ function {ns}:competitive/dialog/home/main
 """)
 	write_function(f"{path}/load_rank", f"$data modify {store} config set from {store} profiles[$(rank)].config")
 
-	default: JsonDict = {"settings": {setting.key: setting.default for setting in SETTINGS}, "off": dict.fromkeys(OFF_BY_DEFAULT, 1), "banned": {}}
+	default: JsonDict = {
+		"settings": {setting.key: setting.default for setting in SETTINGS},
+		"off": dict.fromkeys(OFF_BY_DEFAULT, 1),
+		"banned": {pool: dict.fromkeys(maps, 1) for pool, maps in BANNED_BY_DEFAULT.items()},
+	}
 	write_function(f"{path}/default", f"data modify {store} config set value {dumps(default)}")
 
 
