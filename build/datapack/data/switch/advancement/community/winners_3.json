@@ -14,8 +14,5 @@
 	"requirements": [
 		["requirement"]
 	],
-	"rewards": {
-		"function": "switch:advancements/community/100"
-	},
 	"parent": "switch:community/winners_2"
 }

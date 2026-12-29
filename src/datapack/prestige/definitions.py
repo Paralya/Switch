@@ -9,23 +9,42 @@ PRESTIGE_COST: int = 5000
 BONUS_PERCENT: int = 20
 """ Added to every Sapphire gain, per prestige. """
 
-SEAT_TICK: int = 22
-""" Ticks of the ceremony, from the moment the screens are sucked in. The viewers reach the stage at this one, behind a black screen. """
-REVEAL_TICK: int = 48
-ORBIT_TICK: int = 150
-CONVERGE_TICK: int = 200
-IMPLODE_TICK: int = 230
-IMPACT_TICK: int = 244
-TITLE_TICK: int = 262
-LANDING_TICK: int = 268
-""" The title falls onto the screen from the first of these ticks to the second. """
-FADE_TICK: int = 380
-RETURN_TICK: int = 402
-END_TICK: int = 424
+LIGHT_TICKS: int = 20
+LOAD_TICKS: int = 40
+""" Players of another dimension reach the lobby LIGHT_TICKS after its lights, as a client keeps those its chunks came with.
+They then have LOAD_TICKS to load it before the first screen effect, which a change of dimension would start over. """
 
-BEAT_TICKS: tuple[int, ...] = (60, 78, 96, 114, 132)
-BEAT_REACHES: tuple[int, ...] = (12, 32, 62, 110, 320)
+CALL_TICK: int = 1
+""" Ticks of the ceremony. The screens start to be sucked in at this one. """
+SEAT_TICK: int = 22
+""" The viewers reach the stage, behind a black screen. """
+REVEAL_TICK: int = 34
+
+BEAT_STEP: int = 19
+BEAT_REACHES: tuple[int, ...] = (12, 40, 110, 320)
+BEAT_TICKS: tuple[int, ...] = tuple(REVEAL_TICK + 10 + BEAT_STEP * beat for beat in range(len(BEAT_REACHES)))
 """ Heartbeats of the opening, and how many blocks around the spawn each one lights. """
+
+ORBIT_TICK: int = BEAT_TICKS[-1] + BEAT_STEP
+CONVERGE_TICK: int = ORBIT_TICK + 50
+IMPLODE_TICK: int = ORBIT_TICK + 80
+IMPACT_TICK: int = ORBIT_TICK + 94
+TITLE_TICK: int = IMPACT_TICK + 18
+LANDING_TICK: int = TITLE_TICK + 6
+""" The title falls onto the screen from the first of these ticks to the second. """
+CODA_TICK: int = LANDING_TICK + 50
+CODA_TICKS: int = 62
+CODA_RANK: int = 6
+""" From this level on a ceremony plays its coda, a jingle and the line of the bonus, which lasts CODA_TICKS from CODA_TICK on.
+The levels under it, which more players reach, do without, and end as much sooner. """
+BONUS_TICK: int = CODA_TICK + 18
+""" The bonus of the level is written under the badge. """
+
+PAUSE_TICKS: int = 20
+""" How long the badge holds still once all is said. """
+FADE_TICK: int = CODA_TICK + CODA_TICKS + PAUSE_TICKS
+RETURN_TICK: int = FADE_TICK + 16
+END_TICK: int = RETURN_TICK + 16
 
 BEAM_TICK: int = LANDING_TICK + 4
 BEAM_STEP: int = 2
@@ -33,6 +52,15 @@ BEAM_STEP: int = 2
 
 SPAWN: tuple[float, float, float] = (0.5, 69, 0.5)
 """ Where the hero stands at first: the spawn of the lobby, under the open roof of its kiosk. """
+
+MAX_HEROES: int = 4
+""" Players who reach the same level together and share one ceremony. The others get the next one, right after. """
+
+GROUPS: range = range(1, MAX_HEROES + 1)
+""" Every number of heroes a ceremony may have. """
+
+HERO_GAP: float = 1.4
+""" Blocks between two heroes, side by side from west to east: they all pass through the open roof, and face the last camera. """
 
 LIFT_RAMP: int = 40
 LIFT_PUSH: int = 1250
@@ -46,6 +74,18 @@ LOOK_TOP: float = 4.4
 
 SUBTITLE_DROP: int = 48
 """ GUI pixels from the line of an action bar down to the lower cinema bar, where the chat covers nothing. """
+
+ENTITY_LAG: int = 2
+""" Ticks a client takes to show what an entity was told, where a screen effect follows the clock at once. """
+
+CUT_TICKS: int = 5
+""" How long the screen stays black after a cut: a mannequin sent elsewhere slides there in three ticks, after ENTITY_LAG. """
+
+GIFT_LANDING: int = BEAT_TICKS[1] - ENTITY_LAG
+GIFT_TICK: int = GIFT_LANDING - 9
+GIFT_HELD: tuple[float, float, float] = (0, 1.22, -0.72)
+GIFT_FALLEN: tuple[float, float, float] = (0, 0.32, -0.72)
+""" Prestige I: the hero holds one Sapphire out above the spawn and lets go of it at GIFT_TICK. It is seen landing on the second heartbeat. """
 
 
 # Classes
@@ -83,4 +123,13 @@ def lifted(tick: float) -> float:
 	"""
 	ramps: float = min(max((tick - ORBIT_TICK) / LIFT_RAMP, 0), 2)
 	return LIFT_HEIGHT / 2 * (ramps**2 if ramps < 1 else 2 - (2 - ramps) ** 2)
+
+
+def row(heroes: int) -> list[float]:
+	""" How many blocks east of the middle each hero of a group stands.
+
+	>>> row(1), row(2)
+	([0.0], [-0.7, 0.7])
+	"""
+	return [round((index - (heroes - 1) / 2) * HERO_GAP, 2) for index in range(heroes)]
 

@@ -6,7 +6,11 @@
 # @within	switch:engine/signals/start [ in switch:game ]
 #
 
+data remove storage switch:maps intro_spots
+execute as @a[tag=!detached] run function switch:maps/intro_spot/remember
+
 # Launch the intro spread for the survival maps
+
 execute if data storage switch:main {map:"switch_space"} run function switch:maps/survival/switch_space/intro_spread
 execute if data storage switch:main {map:"competitive_palace"} run function switch:maps/survival/competitive_palace/intro_spread
 execute if data storage switch:main {map:"laser_game"} run function switch:maps/survival/laser_game/intro_spread

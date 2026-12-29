@@ -4,9 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute as @a[tag=switch.prestige.seated] at @s run playsound entity.warden.heartbeat ambient @s ~ ~ ~ 1 0.8
-execute as @a[tag=switch.prestige.seated] at @s run playsound entity.breeze.wind_burst ambient @s ~ ~ ~ 0.4 0.5
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.didgeridoo ambient @s ~ ~ ~ 1 0.7937
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.harp ambient @s ~ ~ ~ 0.5 0.7937
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 1 run execute if score #heroes switch.data matches 2 run function #cinemalya:v1/launch_path {with:{gamemode:"none",duration:103,tags:["switch.prestige.stage", "switch.prestige.shot_1"],waypoints:[{args:[1.15, 70.95, -1.75, 19.08, 26.26, 4]},{args:[1.15, 70.95, -1.75, 19.08, 26.26, 4]},{args:[1.15, 70.95, -1.75, 19.0, 26.18, 4]},{args:[1.15, 70.96, -1.8, 18.48, 25.66, 4]},{args:[1.14, 70.96, -1.9, 17.4, 24.54, 4]},{args:[1.13, 70.96, -2.07, 15.86, 22.9, 4]},{args:[1.12, 70.97, -2.31, 14.07, 20.93, 4]},{args:[1.11, 70.99, -2.61, 12.25, 18.85, 4]},{args:[1.09, 71.01, -2.98, 10.55, 16.85, 4]},{args:[1.07, 71.03, -3.4, 9.04, 15.02, 4]},{args:[1.06, 71.06, -3.88, 7.76, 13.43, 4]},{args:[1.04, 71.1, -4.4, 6.68, 12.07, 4]},{args:[1.03, 71.14, -4.95, 5.78, 10.93, 4]},{args:[1.01, 71.19, -5.54, 5.04, 9.98, 4]},{args:[1.0, 71.24, -6.13, 4.43, 9.2, 4]},{args:[0.99, 71.29, -6.74, 3.93, 8.54, 4]},{args:[0.97, 71.33, -7.33, 3.52, 8.01, 4]},{args:[0.96, 71.38, -7.91, 3.18, 7.57, 4]},{args:[0.95, 71.43, -8.45, 2.91, 7.2, 4]},{args:[0.94, 71.47, -8.96, 2.69, 6.91, 4]},{args:[0.93, 71.51, -9.4, 2.51, 6.68, 4]},{args:[0.92, 71.54, -9.77, 2.37, 6.5, 4]},{args:[0.92, 71.56, -10.06, 2.27, 6.37, 4]},{args:[0.92, 71.58, -10.26, 2.21, 6.28, 4]},{args:[0.91, 71.59, -10.34, 2.18, 6.25, 4]},{args:[0.91, 71.59, -10.35, 2.18, 6.25, 4]},{args:[0.91, 71.59, -10.35, 2.18, 6.25, 4]}]}}
 scoreboard players add #ceremony_step switch.data 1
 

@@ -4,6 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute if score #level switch.data matches 5.. run execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.bell ambient @s ~ ~ ~ 0.9 1.1892
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 5 run execute as @e[type=mannequin,tag=switch.prestige.body,distance=..48] at @s run rotate @s 194 18
 scoreboard players add #ceremony_step switch.data 1
 

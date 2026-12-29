@@ -3,7 +3,7 @@
 #
 # @executed	as @a[tag=switch.prestige.hero]
 #
-# @within	switch:prestige/ceremony/step_68 [ as @a[tag=switch.prestige.hero] ]
+# @within	switch:prestige/ceremony/step_487 [ as @a[tag=switch.prestige.hero] ]
 #
 
 tag @s remove switch.prestige.pending

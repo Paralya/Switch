@@ -182,8 +182,8 @@ bossbar set {ns}:community/{o}/fr name [{{"text":"★ ","color":"gold"}},{{"text
 bossbar set {ns}:community/{o}/en name [{{"text":"★ ","color":"gold"}},{{"text":"Community goal: {objective.label_en} ","color":"white"}},{value}]
 execute store result bossbar {ns}:community/{o}/fr value run scoreboard players get #{o} {ns}.community
 execute store result bossbar {ns}:community/{o}/en value run scoreboard players get #{o} {ns}.community
-bossbar set {ns}:community/{o}/fr players @a[scores={{{ns}.lang=0}}]
-bossbar set {ns}:community/{o}/en players @a[scores={{{ns}.lang=1}}]
+bossbar set {ns}:community/{o}/fr players @a[scores={{{ns}.lang=0}},tag=!{ns}.prestige.seated]
+bossbar set {ns}:community/{o}/en players @a[scores={{{ns}.lang=1}},tag=!{ns}.prestige.seated]
 bossbar set {ns}:community/{o}/fr visible true
 bossbar set {ns}:community/{o}/en visible true
 """)

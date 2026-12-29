@@ -4,6 +4,7 @@
 # @within	switch:modes/_coupdetat/xp_bar {points_score:"#coupdetat_ticks",levels_score:"#remaining_seconds"}
 #			switch:modes/beat_the_kings/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/boat_race/xp_bar {points_score:"#boat_race_seconds",levels_score:"#remaining_time"}
+#			switch:modes/build_battle/xp_bar_rating {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/castagne/xp_bar {points_score:"#castagne_seconds",levels_score:"#remaining_time"}
 #			switch:modes/cigogne/xp_bar {points_score:"#cigogne_seconds",levels_score:"#remaining_time"}
 #			switch:modes/coin_chaser/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
@@ -14,6 +15,7 @@
 #			switch:modes/infected/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/minigolf/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/mlg_a_coudre/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
+#			switch:modes/moutron/xp_bar {points_score:"#moutron_seconds",levels_score:"#moutron_seconds"}
 #			switch:modes/one_shot/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/panic_chase/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/pillars_of_fortune/xp_bar {points_score:"#pillars_of_fortune_seconds",levels_score:"#remaining_time"}

@@ -6,8 +6,9 @@
 # @within	switch:modes/build_battle/building_time/second
 #
 
-# Change game state
+# Change game state, with two seconds left to end the game if no builder is there to be rated
 scoreboard players set #build_battle_state switch.data 2
+scoreboard players set #remaining_time switch.data 2
 schedule function switch:modes/build_battle/rating_time/find_player 1t replace
 execute as @a[tag=!detached] at @s run playsound block.anvil.destroy ambient @s
 clear @a[tag=!detached]

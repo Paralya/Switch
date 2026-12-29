@@ -4,10 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute as @a[tag=switch.prestige.seated] at @s run playsound entity.warden.heartbeat ambient @s ~ ~ ~ 1 0.8
-execute as @a[tag=switch.prestige.seated] at @s run playsound entity.breeze.wind_burst ambient @s ~ ~ ~ 0.4 0.5
-execute as @a[tag=switch.prestige.seated] at @s run playsound item.bundle.drop_contents ambient @s ~ ~ ~ 1 0.8
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.didgeridoo ambient @s ~ ~ ~ 1 0.7937
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.harp ambient @s ~ ~ ~ 0.55 0.7937
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 2 run execute if score #heroes switch.data matches 1 run function #cinemalya:v1/launch_path {with:{gamemode:"none",duration:103,tags:["switch.prestige.stage", "switch.prestige.shot_1"],waypoints:[{args:[0.5, 118.0, -55.5, -0.0, 39.4, 4]},{args:[0.5, 118.0, -55.5, -0.0, 39.4, 4]},{args:[0.54, 117.92, -55.4, 0.04, 39.4, 4]},{args:[0.72, 117.57, -54.97, 0.23, 39.4, 4]},{args:[1.03, 116.96, -54.23, 0.56, 39.4, 4]},{args:[1.45, 116.12, -53.2, 1.02, 39.4, 4]},{args:[1.96, 115.07, -51.91, 1.59, 39.4, 4]},{args:[2.53, 113.83, -50.39, 2.28, 39.4, 4]},{args:[3.14, 112.43, -48.66, 3.07, 39.4, 4]},{args:[3.77, 110.9, -46.76, 3.95, 39.39, 4]},{args:[4.39, 109.25, -44.7, 4.91, 39.39, 4]},{args:[4.98, 107.52, -42.52, 5.94, 39.4, 4]},{args:[5.52, 105.72, -40.24, 7.03, 39.41, 4]},{args:[6.0, 103.88, -37.89, 8.16, 39.42, 4]},{args:[6.41, 102.02, -35.49, 9.32, 39.46, 4]},{args:[6.71, 100.16, -33.07, 10.49, 39.51, 4]},{args:[6.93, 98.31, -30.65, 11.65, 39.6, 4]},{args:[7.03, 96.5, -28.25, 12.8, 39.72, 4]},{args:[7.03, 94.74, -25.9, 13.9, 39.9, 4]},{args:[6.93, 93.04, -23.6, 14.94, 40.14, 4]},{args:[6.73, 91.41, -21.39, 15.9, 40.47, 4]},{args:[6.45, 89.87, -19.27, 16.75, 40.89, 4]},{args:[6.09, 88.44, -17.26, 17.47, 41.44, 4]},{args:[5.67, 87.1, -15.38, 18.03, 42.12, 4]},{args:[5.21, 85.88, -13.64, 18.41, 42.96, 4]},{args:[5.09, 85.59, -13.23, 18.47, 43.19, 4]},{args:[5.09, 85.59, -13.23, 18.47, 43.19, 4]}]}}
 scoreboard players add #ceremony_step switch.data 1
 

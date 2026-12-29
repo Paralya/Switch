@@ -3,8 +3,8 @@
 #
 # @executed	in switch:build_battle
 #
-# @within	switch:modes/build_battle/rating_time/next_rating
-#			switch:modes/build_battle/rating_time/start 1t replace [ scheduled ]
+# @within	switch:modes/build_battle/rating_time/start 1t replace [ scheduled ]
+#			switch:modes/build_battle/rating_time/time_up
 #
 
 # Execute as a random player that has not been rated yet

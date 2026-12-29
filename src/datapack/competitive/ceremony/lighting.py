@@ -9,6 +9,7 @@ from itertools import product
 
 from stewbeet import Mem, write_function
 
+from ...utils.rotation import multiplied, rotated
 from ..definitions import PALACE_Z
 from .definitions import COLUMNS, FULL_ACTS, OPENING_END, ORIGIN, REVEAL_TICK, Act, Show
 from .displays import LIT, floats, stage_entity, tags
@@ -118,22 +119,4 @@ def quad_pose(fan: float, turn: float) -> str:
 		f"transformation:{{translation:{floats(*shift)},scale:{floats(8 * BEAM_WIDTH, 4 * BEAM_LENGTH, 1)},"
 		f"left_rotation:{floats(*rotation)},right_rotation:{floats(0, 0, 0, 1)}}}"
 	)
-
-
-type Quaternion = tuple[float, float, float, float]
-
-
-def multiplied(a: Quaternion, b: Quaternion) -> Quaternion:
-	""" The rotation that turns by `b`, then by `a`. """
-	return (
-		a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
-		a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
-		a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
-		a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
-	)
-
-
-def rotated(point: tuple[float, float, float], rotation: Quaternion) -> tuple[float, float, float]:
-	x, y, z, _ = multiplied(multiplied(rotation, (*point, 0)), (-rotation[0], -rotation[1], -rotation[2], rotation[3]))
-	return x, y, z
 

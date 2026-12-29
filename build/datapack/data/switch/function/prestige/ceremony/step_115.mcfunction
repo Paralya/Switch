@@ -4,8 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-function switch:prestige/ceremony/subtitle/recap
-function switch:prestige/ceremony/clean
-
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 4 run function switch:prestige/stage/collapse/rise_0_3
 scoreboard players add #ceremony_step switch.data 1
 

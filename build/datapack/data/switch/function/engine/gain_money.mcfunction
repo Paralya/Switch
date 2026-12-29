@@ -5,6 +5,7 @@
 #
 # @within	switch:engine/add_money
 #			switch:player/tick
+#			switch:community/receive_all
 #
 
 scoreboard players operation #bonus switch.money = @s switch.prestige

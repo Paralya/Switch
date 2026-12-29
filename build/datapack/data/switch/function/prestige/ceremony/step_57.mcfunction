@@ -4,7 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.harp ambient @s ~ ~ ~ 0.9 1.1892
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.snare ambient @s ~ ~ ~ 0.5 0.9439
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 10 run function switch:prestige/stage/depths/flood
 scoreboard players add #ceremony_step switch.data 1
 

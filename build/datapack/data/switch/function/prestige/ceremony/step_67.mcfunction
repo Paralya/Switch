@@ -4,8 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute as @a[tag=switch.prestige.seated] at @s run playsound item.trident.thunder ambient @s ~ ~ ~ 0.7 0.8
-execute as @a[tag=switch.prestige.seated] at @s run playsound item.totem.use ambient @s ~ ~ ~ 0.6 1
-execute as @a[tag=switch.prestige.seated] at @s run playsound switch:explosion ambient @s ~ ~ ~ 0.7 0.5
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 9 run execute as @e[type=mannequin,tag=switch.prestige.body,distance=..48] at @s run rotate @s 180 -28
 scoreboard players add #ceremony_step switch.data 1
 

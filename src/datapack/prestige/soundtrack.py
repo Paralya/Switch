@@ -3,7 +3,18 @@
 from stewbeet import Mem
 
 from ..utils.score import Cue, Part, note_pitch, play, score_events
-from .definitions import BEAT_TICKS, CONVERGE_TICK, IMPACT_TICK, IMPLODE_TICK, LANDING_TICK, ORBIT_TICK, REVEAL_TICK
+from .definitions import (
+	BEAT_TICKS,
+	BONUS_TICK,
+	CODA_RANK,
+	CODA_TICK,
+	CONVERGE_TICK,
+	IMPACT_TICK,
+	IMPLODE_TICK,
+	LANDING_TICK,
+	ORBIT_TICK,
+	REVEAL_TICK,
+)
 
 # Constants
 SILENCE_TICK: int = IMPLODE_TICK + 8
@@ -15,11 +26,10 @@ BEAM_NOTES: tuple[str, ...] = ("D6", "E6", "F#6", "G6", "A6", "B6", "C#7", "D7",
 SCORE: tuple[Part, ...] = (
 	# D minor, one arpeggio per heartbeat
 	*(Part(instrument="didgeridoo", volume=1, start=beat, step=1, notes="D2") for beat in BEAT_TICKS),
-	Part(instrument="harp", volume=0.5, start=BEAT_TICKS[0], step=3, notes="D4 A4 D5"),
-	Part(instrument="harp", volume=0.55, start=BEAT_TICKS[1], step=3, notes="D4 A4 F5"),
-	Part(instrument="harp", volume=0.6, start=BEAT_TICKS[2], step=3, notes="Bb3 F4 Bb4 D5"),
-	Part(instrument="harp", volume=0.65, start=BEAT_TICKS[3], step=3, notes="G4 Bb4 D5 F5"),
-	Part(instrument="harp", volume=0.7, start=BEAT_TICKS[4], step=3, notes="A3 E4 A4 C#5 E5"),
+	Part(instrument="harp", volume=0.5, start=BEAT_TICKS[0], step=3, notes="D4 A4 D5 F5"),
+	Part(instrument="harp", volume=0.57, start=BEAT_TICKS[1], step=3, notes="Bb3 F4 Bb4 D5"),
+	Part(instrument="harp", volume=0.64, start=BEAT_TICKS[2], step=3, notes="G4 Bb4 D5 F5"),
+	Part(instrument="harp", volume=0.7, start=BEAT_TICKS[3], step=3, notes="A3 E4 A4 C#5 E5"),
 
 	# Dm, Bb, Gm then A, faster and faster
 	Part(instrument="harp", volume=0.7, start=ORBIT_TICK, step=4, notes="D4 F4 A4 D5 A4 Bb3 F4 Bb4 D5 Bb4 G4 Bb4 D5 F5 D5"),
@@ -38,12 +48,12 @@ SCORE: tuple[Part, ...] = (
 	Part(instrument="bass", volume=1, start=LANDING_TICK + 28, step=10, notes="G1 A1 D2"),
 	Part(instrument="basedrum", volume=1, start=LANDING_TICK, step=16, notes="F#3 F#3"),
 	Part(instrument="basedrum", volume=1, start=LANDING_TICK + 28, step=10, notes="F#3 F#3 F#3"),
-	Part(instrument="bell", volume=0.6, start=LANDING_TICK + 50, step=3, notes="D6 F#6 A6 D7 F#7 D7 A6 D7"),
+	Part(instrument="bell", volume=0.6, start=CODA_TICK, step=3, notes="D6 F#6 A6 D7 F#7 D7 A6 D7"),
 
 	# The arpeggio of the first heartbeat again, now in D major
-	Part(instrument="harp", volume=0.6, start=IMPACT_TICK + 100, step=4, notes="D4 A4 D5 F#5 A4 D5 F#5"),
-	Part(instrument="harp", volume=0.5, start=IMPACT_TICK + 132, step=1, notes="D4 A4 D5 F#5"),
-	Part(instrument="bass", volume=0.8, start=IMPACT_TICK + 100, step=32, notes="D2 D2"),
+	Part(instrument="harp", volume=0.6, start=CODA_TICK + 26, step=4, notes="D4 A4 D5 F#5 A4 D5 F#5"),
+	Part(instrument="harp", volume=0.5, start=CODA_TICK + 58, step=1, notes="D4 A4 D5 F#5"),
+	Part(instrument="bass", volume=0.8, start=CODA_TICK + 26, step=32, notes="D2 D2"),
 )
 
 EFFECTS: tuple[Cue, ...] = (
@@ -58,18 +68,28 @@ EFFECTS: tuple[Cue, ...] = (
 	Cue(tick=IMPACT_TICK, sound="item.trident.thunder", volume=0.7, pitch=0.8),
 	Cue(tick=IMPACT_TICK, sound="item.totem.use", volume=0.6),
 	Cue(tick=LANDING_TICK, sound="item.mace.smash_ground_heavy", pitch=0.7),
-	Cue(tick=IMPACT_TICK + 92, sound="entity.player.levelup", volume=0.8),
+	Cue(tick=BONUS_TICK, sound="entity.player.levelup", volume=0.8),
 )
 
 
 # Functions
 def soundtrack_events() -> list[tuple[int, str]]:
-	""" Commands of each tick of the ceremony that plays a sound. """
-	impact = Cue(tick=IMPACT_TICK, sound=f"{Mem.ctx.project_id}:explosion", volume=0.7, pitch=0.5)
+	""" Commands of each tick of the ceremony that plays a sound. Only the levels that have a coda hear it. """
+	ns: str = Mem.ctx.project_id
+	impact = Cue(tick=IMPACT_TICK, sound=f"{ns}:explosion", volume=0.7, pitch=0.5)
+	coda: str = f"execute if score #level {ns}.data matches {CODA_RANK}.. run "
 	return [
-		*score_events(listeners(), [*EFFECTS, impact, *(cue for part in SCORE for cue in part.cues())]),
+		*(
+			(tick, sounds if tick < CODA_TICK else "\n".join(coda + sound for sound in sounds.splitlines()))
+			for tick, sounds in score_events(listeners(), [*EFFECTS, impact, *(cue for part in SCORE for cue in part.cues())])
+		),
 		(SILENCE_TICK, f"stopsound {listeners()}"),
 	]
+
+
+def cue_events(*cues: Cue) -> list[tuple[int, str]]:
+	""" Tick and command of each sound an opening adds to the soundtrack. """
+	return [(cue.tick, play(listeners(), cue.sound, cue.volume, cue.pitch)) for cue in cues]
 
 
 def beam_sound(index: int) -> str:

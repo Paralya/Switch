@@ -1,41 +1,46 @@
-""" Screen effects of the prestige ceremony, `/posteffect` chains one after the other, and the badges its stage shows.
+""" Screen effects of the prestige ceremony, `/posteffect` chains one after the other.
 
 `pull` sucks the screen in, `opening` and `stage` show the lobby, and `back` opens on the place the player left.
 The clock of `opening` runs late by however long the client takes to load the lobby, so `stage` replaces it while the screen is black.
 """
 # Imports
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
+from itertools import product
 
-import stouputils as stp
-from beet import Font, FragmentShader, ItemModel, Model, Texture
+from beet import Font, FragmentShader, Texture
 from beet.contrib.vanilla import Vanilla
-from PIL import Image
-from stewbeet import POST_SHADER_HEADER, Mem, post_uniform, timed_post_effect
+from stewbeet import POST_SHADER_HEADER, JsonDict, Mem, post_uniform, screen_vertex_shader, timed_post_effect
 
 from ...datapack.prestige import definitions
-from ...datapack.prestige.definitions import BEAT_REACHES, BEAT_TICKS, LEVELS, ORBIT_TICK, RANKS, SEAT_TICK, SPAWN, SUBTITLE_DROP
+from ...datapack.prestige.definitions import (
+	BEAT_REACHES,
+	BEAT_TICKS,
+	END_TICK,
+	GIFT_HELD,
+	GROUPS,
+	LEVELS,
+	ORBIT_TICK,
+	RANKS,
+	SEAT_TICK,
+	SPAWN,
+	SUBTITLE_DROP,
+)
+from ...datapack.prestige.openings import OPENINGS
+from ...datapack.prestige.shots import SETTLE
+from ...datapack.utils.camera import WAYPOINT_TICKS, Shot
 from ..intro.card import BLUR_TARGETS, blur_passes, hex_floats
 from ..intro.text import LINE_HEIGHT, TEXT_GLSL, TEXT_WIDTH, Glyph, text_texture
-from .effect_glsl import BACK_FSH, PULL_FSH, STAGE_FSH
+from ..sky.noise_glsl import NOISE_GLSL
+from .effect_glsl import BACK_FSH, ELAPSED_GLSL, LOOK_GLSL, PULL_FSH, STAGE_HEAD, STAGE_MAIN, STEADY_FSH
 
 # Constants
 PULL_EFFECT: str = "prestige/pull"
-OPENING_EFFECT: str = "prestige/opening"
 BACK_EFFECT: str = "prestige/back"
-
-STAGE_EFFECT: str = "prestige/stage_"
-MIXED_EFFECT: str = "prestige/mixed_"
-""" Followed by a level, the highest one of the ceremony. The second is for heroes of several levels, and its title names none. """
-
-STAGE_EFFECTS: tuple[str, ...] = tuple(f"{effect}{rank}" for effect in (STAGE_EFFECT, MIXED_EFFECT) for rank in RANKS)
-
-BADGE_SIDE: int = 32
-""" Pixels of the square each badge is centred in, so that they all share one scale. """
 
 
 # Functions
 def write_effects(glyphs: dict[str, Glyph]) -> None:
-	""" Register the three shaders, and the stage chains of each level. """
+	""" Register the shaders, and the two chains of each level. A level has its own stage shader, for its cameras, its light, its lens and its paint. """
 	ns: str = Mem.ctx.project_id
 	numbers: str = "\n".join(f"#define {name} {float(value)}" for name, value in vars(definitions).items() if isinstance(value, int | float))
 	accents: str = ", ".join(glsl_vec3(hex_floats(level.accent)) for level in LEVELS)
@@ -45,41 +50,90 @@ def write_effects(glyphs: dict[str, Glyph]) -> None:
 
 {numbers}
 const vec3 SPAWN = {glsl_vec3(SPAWN)};
+const vec3 GIFT_HELD = {glsl_vec3(GIFT_HELD)};
 const vec2 BEATS[] = vec2[]({", ".join(f"vec2({tick}, {reach})" for tick, reach in zip(BEAT_TICKS, BEAT_REACHES, strict=True))});
 const vec3 ACCENTS[] = vec3[]({accents});
 """
-	for name, source in {"pull": PULL_FSH, "stage": TEXT_GLSL + STAGE_FSH, "back": BACK_FSH}.items():
+	stage_head: str = ELAPSED_GLSL + TEXT_GLSL + NOISE_GLSL + STAGE_HEAD
+	shaders: dict[str, str] = {
+		"steady": STEADY_FSH, "pull": ELAPSED_GLSL + PULL_FSH, "back": ELAPSED_GLSL + BACK_FSH,
+		**{
+			f"stage_{rank}": "".join((
+				f"#define DRAINED {float(opening.drained)}\n", look_glsl((*opening.shots, SETTLE)),
+				stage_head, opening.light, opening.lens, opening.paint, opening.after, STAGE_MAIN,
+			))
+			for rank, opening in OPENINGS.items()
+		},
+	}
+	for name, source in shaders.items():
 		Mem.ctx.assets[ns].fragment_shaders[f"post/prestige_{name}"] = FragmentShader(header + source)
-	timed_post_effect(PULL_EFFECT, f"{ns}:post/prestige_pull", {})
-	timed_post_effect(BACK_EFFECT, f"{ns}:post/prestige_back", {})
+	steady_effect(PULL_EFFECT, "pull")
+	steady_effect(BACK_EFFECT, "back")
 
-	mixed_title: str = f"{MIXED_EFFECT}title"
-	titles: dict[str, str] = {mixed_title: "PRESTIGE", **{f"{STAGE_EFFECT}{rank}": f"PRESTIGE {LEVELS[rank - 1].numeral}" for rank in RANKS}}
-	for name, title in titles.items():
-		Mem.ctx.assets[ns].textures[f"effect/{name}"] = Texture(text_texture((title,), glyphs))
+	# Ahead of a lagging server, a client waits for the next effect on the black screen that ends each one
+	for rank, level in zip(RANKS, LEVELS, strict=True):
+		title: str = f"prestige/title_{rank}"
+		Mem.ctx.assets[ns].textures[f"effect/{title}"] = Texture(text_texture((f"PRESTIGE {level.numeral}",), glyphs))
+		for heroes, (effect_path, start, end) in product(GROUPS, ((opening_effect_path, SEAT_TICK, ORBIT_TICK), (stage_effect_path, ORBIT_TICK, END_TICK))):
+			steady_effect(
+				effect_path(rank, heroes), f"stage_{rank}",
+				{"StageConfig": [
+					post_uniform("Accent", "vec3", hex_floats(level.accent)),
+					post_uniform("Start", "float", float(start)),
+					post_uniform("End", "float", float(end)),
+					post_uniform("Rank", "float", float(rank)),
+					post_uniform("Heroes", "float", float(heroes)),
+				]},
+				[
+					{"sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": True},
+					{"sampler_name": "Bloom", "target": "blur", "bilinear": True},
+					{"sampler_name": "Text", "location": f"{ns}:{title}", "width": TEXT_WIDTH, "height": LINE_HEIGHT},
+				],
+			)
 
-	# The title comes long after the opening, which is the same for every level
-	chains: list[tuple[str, int, int, str]] = [
-		(OPENING_EFFECT, SEAT_TICK, 1, mixed_title),
-		*((f"{STAGE_EFFECT}{rank}", ORBIT_TICK, rank, f"{STAGE_EFFECT}{rank}") for rank in RANKS),
-		*((f"{MIXED_EFFECT}{rank}", ORBIT_TICK, rank, mixed_title) for rank in RANKS),
-	]
-	for effect, start, rank, title in chains:
-		timed_post_effect(
-			effect, f"{ns}:post/prestige_stage",
-			{"StageConfig": [
-				post_uniform("Accent", "vec3", hex_floats(LEVELS[rank - 1].accent)),
-				post_uniform("Start", "float", float(start)),
-				post_uniform("Rank", "float", float(rank)),
-			]},
-			inputs=[
-				{"sampler_name": "Depth", "target": "minecraft:main", "use_depth_buffer": True},
-				{"sampler_name": "Bloom", "target": "blur", "bilinear": True},
-				{"sampler_name": "Text", "location": f"{ns}:{title}", "width": TEXT_WIDTH, "height": LINE_HEIGHT},
-			],
-			pre_passes=blur_passes(f"{ns}:post/bright"),
-			targets=BLUR_TARGETS,
+
+def steady_effect(effect: str, shader: str, uniforms: JsonDict | None = None, inputs: Iterable[JsonDict] = ()) -> None:
+	""" Register an effect that never goes back: a lagging server sets the clock of its players back, which would play a moment twice. """
+	ns: str = Mem.ctx.project_id
+	memory: JsonDict = {"width": 2, "height": 1}
+	passes: list[JsonDict] = [
+		{"vertex_shader": screen_vertex_shader(), "fragment_shader": f"{ns}:post/{name}", "inputs": [source], "output": output}
+		for name, source, output in (
+			("prestige_steady", {"sampler_name": "Memory", "target": "memory"}, "memory_next"),
+			("copy", {"sampler_name": "In", "target": "memory_next"}, "memory"),
 		)
+	]
+	timed_post_effect(
+		effect, f"{ns}:post/prestige_{shader}", uniforms or {},
+		inputs=[{"sampler_name": "Memory", "target": "memory_next"}, *inputs],
+		pre_passes=[*passes, *(blur_passes(f"{ns}:post/bright") if inputs else [])],
+		targets={"memory": {**memory, "persistent": True, "clear_color": 0}, "memory_next": memory, **(BLUR_TARGETS if inputs else {})},
+	)
+
+
+def opening_effect_path(rank: int | str, heroes: int | str) -> str:
+	""" Path of the chain a level shows for a number of heroes until the cut of ORBIT_TICK, under the project namespace. """
+	return f"prestige/opening_{rank}_{heroes}"
+
+
+def stage_effect_path(rank: int | str, heroes: int | str) -> str:
+	""" Path of the chain a level shows for a number of heroes from the cut of ORBIT_TICK, under the project namespace.
+
+	>>> stage_effect_path(3, 1)
+	'prestige/stage_3_1'
+	"""
+	return f"prestige/stage_{rank}_{heroes}"
+
+
+def look_glsl(shots: Sequence[Shot]) -> str:
+	""" GLSL constants telling what the camera looks at along these shots, every WAYPOINT_TICKS ticks. """
+	ticks: range = range(shots[0].launch_tick, shots[-1].end + WAYPOINT_TICKS, WAYPOINT_TICKS)
+	looks: str = ", ".join(glsl_vec3(next((shot for shot in reversed(shots) if shot.start <= tick), shots[0]).target(tick)) for tick in ticks)
+	return f"""
+const float LOOK_START = {float(ticks[0])};
+const float LOOK_STEP = {float(WAYPOINT_TICKS)};
+const vec3 LOOKS[] = vec3[]({looks});
+{LOOK_GLSL}"""
 
 
 def write_subtitle_font() -> None:
@@ -93,18 +147,4 @@ def write_subtitle_font() -> None:
 
 def glsl_vec3(values: Iterable[float]) -> str:
 	return f"vec3({', '.join(str(float(value)) for value in values)})"
-
-
-def write_badge_items() -> None:
-	""" Register the badge of each level as an item, thick like a sword in the hand. """
-	assets = Mem.ctx.assets[Mem.ctx.project_id]
-	for rank in RANKS:
-		badge: Image.Image = Image.open(f"{stp.get_root_path(__file__, go_up=3)}/assets/textures/switch_badges/prestige_{rank}.png").convert("RGBA")
-		square: Image.Image = Image.new("RGBA", (BADGE_SIDE, BADGE_SIDE))
-		square.paste(badge, ((BADGE_SIDE - badge.width) // 2, (BADGE_SIDE - badge.height) // 2))
-		name: str = f"prestige/badge_{rank}"
-		model: str = f"{Mem.ctx.project_id}:item/{name}"
-		assets.textures[f"item/{name}"] = Texture(square)
-		assets.models[f"item/{name}"] = Model({"parent": "minecraft:item/generated", "textures": {"layer0": model}})
-		assets.item_models[name] = ItemModel({"model": {"type": "minecraft:model", "model": model}})
 

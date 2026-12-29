@@ -4,6 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-stopsound @a[tag=switch.prestige.seated]
+execute as @a[tag=switch.prestige.seated] at @s run playsound block.end_portal.spawn ambient @s ~ ~ ~ 0.5 0.6
 scoreboard players add #ceremony_step switch.data 1
 

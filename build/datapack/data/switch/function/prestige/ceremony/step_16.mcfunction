@@ -4,6 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.harp ambient @s ~ ~ ~ 0.6 1.5874
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 3 run tag @e[type=item_display,tag=switch.prestige.relic,distance=..48] add switch.prestige.anchored
 scoreboard players add #ceremony_step switch.data 1
 

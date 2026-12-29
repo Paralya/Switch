@@ -10,9 +10,35 @@
 			"width": 1,
 			"height": 1
 		},
-		"swap": {}
+		"swap": {},
+		"memory": {
+			"width": 2,
+			"height": 1,
+			"persistent": true,
+			"clear_color": 0
+		},
+		"memory_next": {
+			"width": 2,
+			"height": 1
+		}
 	},
 	"passes": [
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/prestige_steady",
+			"inputs": [
+				{"sampler_name": "Memory","target": "memory"}
+			],
+			"output": "memory_next"
+		},
+		{
+			"vertex_shader": "minecraft:core/screentriangle",
+			"fragment_shader": "switch:post/copy",
+			"inputs": [
+				{"sampler_name": "In","target": "memory_next"}
+			],
+			"output": "memory"
+		},
 		{
 			"vertex_shader": "minecraft:core/screentriangle",
 			"fragment_shader": "switch:post/clock",
@@ -34,7 +60,8 @@
 			"fragment_shader": "switch:post/prestige_pull",
 			"inputs": [
 				{"sampler_name": "Clock","target": "clock_next"},
-				{"sampler_name": "In","target": "minecraft:main"}
+				{"sampler_name": "In","target": "minecraft:main"},
+				{"sampler_name": "Memory","target": "memory_next"}
 			],
 			"output": "swap",
 			"uniforms": {}

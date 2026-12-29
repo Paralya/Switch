@@ -8,6 +8,9 @@
 
 scoreboard players add #build_battle_seconds switch.data 1
 
+# Prepare each plot once its chunks are loaded, those of the players who arrive while the others build included
+execute if score #build_battle_state switch.data matches ..1 as @e[type=marker,tag=switch.build_battle_marker,tag=!switch.plot_ready] at @s if loaded ~ ~ ~ if loaded ~47 ~ ~47 run function switch:modes/build_battle/preparation/prepare_plot
+
 # Second loop for the preparation time
 execute if score #build_battle_state switch.data matches 0 run function switch:modes/build_battle/preparation/second
 

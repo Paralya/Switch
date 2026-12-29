@@ -3,19 +3,23 @@
 #
 # @executed	in minecraft:overworld & positioned 0.5 69 0.5
 #
-# @within	switch:prestige/ceremony/step_0 [ in minecraft:overworld & positioned 0.5 69 0.5 ]
+# @within	switch:prestige/ceremony/step_2 [ in minecraft:overworld & positioned 0.5 69 0.5 ]
 #
 
 scoreboard players set #wealth switch.data 0
 scoreboard players set #upgrades switch.data 0
-function switch:prestige/stage/place with storage switch:prestige ceremony.heroes[{slot:1}]
-function switch:prestige/stage/place with storage switch:prestige ceremony.heroes[{slot:2}]
-function switch:prestige/stage/place with storage switch:prestige ceremony.heroes[{slot:3}]
-function switch:prestige/stage/place with storage switch:prestige ceremony.heroes[{slot:4}]
-function switch:prestige/stage/place with storage switch:prestige ceremony.heroes[{slot:5}]
-function switch:prestige/stage/place with storage switch:prestige ceremony.heroes[{slot:6}]
-function switch:prestige/stage/place with storage switch:prestige ceremony.heroes[{slot:7}]
-function switch:prestige/stage/place with storage switch:prestige ceremony.heroes[{slot:8}]
+data modify storage switch:prestige ceremony.heroes set value []
+execute if score #heroes switch.data matches 1 positioned ~0 ~ ~ rotated 0 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=1},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 2 positioned ~-0.7 ~ ~ rotated 0 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=1},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 2 positioned ~0.7 ~ ~ rotated 90 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=2},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 3 positioned ~-1.4 ~ ~ rotated 0 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=1},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 3 positioned ~0 ~ ~ rotated 90 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=2},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 3 positioned ~1.4 ~ ~ rotated 180 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=3},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 4 positioned ~-2.1 ~ ~ rotated 0 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=1},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 4 positioned ~-0.7 ~ ~ rotated 90 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=2},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 4 positioned ~0.7 ~ ~ rotated 180 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=3},limit=1] run function switch:prestige/stage/set_down
+execute if score #heroes switch.data matches 4 positioned ~2.1 ~ ~ rotated 270 0 as @a[tag=switch.prestige.hero,scores={switch.prestige.slot=4},limit=1] run function switch:prestige/stage/set_down
+
 execute positioned ~0 ~1 ~6 as @a[tag=switch.prestige.seated,tag=!switch.prestige.standing,limit=1] run function switch:prestige/stage/stand {tag:"crowd"}
 execute positioned ~6 ~1 ~0 as @a[tag=switch.prestige.seated,tag=!switch.prestige.standing,limit=1] run function switch:prestige/stage/stand {tag:"crowd"}
 execute positioned ~-6 ~1 ~0 as @a[tag=switch.prestige.seated,tag=!switch.prestige.standing,limit=1] run function switch:prestige/stage/stand {tag:"crowd"}

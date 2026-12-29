@@ -3,7 +3,7 @@
 import json
 import math
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 type Point = tuple[float, float, float]
 
@@ -38,9 +38,25 @@ class Shot:
 
 	def pose(self, tick: int) -> list[float]:
 		""" World position, yaw and pitch of the camera. """
-		eye, target = self.move(tick, min(max((tick - self.start) / (self.end - self.start), 0), 1))
+		eye, target = self.offsets(tick)
 		x, y, z = (there - here for here, there in zip(eye, target, strict=True))
 		yaw: float = math.degrees(math.atan2(-x, z))
 		pitch: float = -math.degrees(math.atan2(y, math.hypot(x, z)))
 		return [round(value, 2) for value in (*(origin + offset for origin, offset in zip(self.origin, eye, strict=True)), yaw, pitch)]
+
+	def target(self, tick: int) -> list[float]:
+		""" World position of what the camera looks at. """
+		return [round(origin + offset, 2) for origin, offset in zip(self.origin, self.offsets(tick)[1], strict=True)]
+
+	def offsets(self, tick: int) -> tuple[Point, Point]:
+		return self.move(tick, min(max((tick - self.start) / (self.end - self.start), 0), 1))
+
+	def farther(self, blocks: float) -> Shot:
+		""" The same move, some blocks farther from what it looks at. """
+		def step_back(tick: float, part: float) -> tuple[Point, Point]:
+			(x, y, z), target = self.move(tick, part)
+			back: float = blocks / math.dist((x, y, z), target)
+			return (x + (x - target[0]) * back, y + (y - target[1]) * back, z + (z - target[2]) * back), target
+
+		return replace(self, move=step_back)
 

@@ -14,8 +14,5 @@
 	"requirements": [
 		["requirement"]
 	],
-	"rewards": {
-		"function": "switch:advancements/community/150"
-	},
 	"parent": "switch:community/deaths_3"
 }

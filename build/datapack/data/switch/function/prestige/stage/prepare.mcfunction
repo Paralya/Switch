@@ -7,9 +7,5 @@
 #
 
 function switch:prestige/stage/clear
-fill ~0 ~6 ~ ~0 ~22 ~ light[level=15] replace air
-execute if score #heroes switch.data matches 2.. run fill ~-10 ~6 ~ ~-10 ~22 ~ light[level=15] replace air
-execute if score #heroes switch.data matches 2.. run fill ~-5 ~6 ~ ~-5 ~22 ~ light[level=15] replace air
-execute if score #heroes switch.data matches 2.. run fill ~5 ~6 ~ ~5 ~22 ~ light[level=15] replace air
-execute if score #heroes switch.data matches 2.. run fill ~10 ~6 ~ ~10 ~22 ~ light[level=15] replace air
+fill ~ ~6 ~ ~ ~22 ~ light[level=15] replace air
 

@@ -8,7 +8,7 @@
 #			switch:modes/block_party/record_save
 #			switch:modes/bombardement/record_runner_up
 #			switch:modes/bombardement/record_save
-#			switch:modes/build_battle/rating_time/save_build [ as @p[scores={switch.temp.to_rate=2}] ]
+#			switch:modes/build_battle/rating_time/choose_player
 #			switch:modes/capture_the_flag/roles/main
 #			switch:modes/feed_fast/record_holder
 #			switch:modes/minigolf/record_save

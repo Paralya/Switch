@@ -3,9 +3,9 @@
 #
 # @executed	in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~
 #
-# @within	switch:prestige/ceremony/step_70 with storage switch:prestige ceremony [ in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~ ]
-#			switch:prestige/ceremony/step_88 with storage switch:prestige ceremony [ in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~ ]
-#			switch:prestige/ceremony/step_95 with storage switch:prestige ceremony [ in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~ ]
+# @within	switch:prestige/ceremony/step_499 with storage switch:prestige ceremony [ in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~ ]
+#			switch:prestige/ceremony/step_540 with storage switch:prestige ceremony [ in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~ ]
+#			switch:prestige/ceremony/step_552 with storage switch:prestige ceremony [ in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~ ]
 #
 # @args		accent (unknown)
 #

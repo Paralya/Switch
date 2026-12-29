@@ -4,8 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-tag @e[type=item_display,tag=switch.prestige.camera] remove switch.prestige.camera
-tag @e[type=item_display,tag=switch.prestige.shot_3] add switch.prestige.camera
-
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 6 run execute as @a[tag=switch.prestige.seated] at @s run playsound block.lava.ambient ambient @s ~ ~ ~ 0.9 0.6
 scoreboard players add #ceremony_step switch.data 1
 

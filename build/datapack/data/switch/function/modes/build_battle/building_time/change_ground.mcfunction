@@ -1,9 +1,10 @@
 
 #> switch:modes/build_battle/building_time/change_ground
 #
-# @executed	as @e[type=marker,tag=switch.build_battle_marker,sort=random,limit=5] & at @s
+# @executed	as @e[type=marker,tag=...] & at @s
 #
-# @within	switch:modes/build_battle/tick_marker
+# @within	switch:modes/build_battle/preparation/prepare_plot
+#			switch:modes/build_battle/tick_marker
 #
 
 # Clone the block below to avoid this function to run again

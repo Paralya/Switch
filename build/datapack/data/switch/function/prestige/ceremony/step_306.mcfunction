@@ -1,0 +1,9 @@
+
+#> switch:prestige/ceremony/step_306
+#
+# @within	switch:prestige/ceremony/tick
+#
+
+execute in minecraft:overworld positioned 0.5 69 0.5 unless score #level switch.data matches 3 unless score #level switch.data matches 5 unless score #level switch.data matches 6 unless score #level switch.data matches 7 unless score #level switch.data matches 8 unless score #level switch.data matches 9 unless score #level switch.data matches 10 run execute if score #heroes switch.data matches 4 run function #cinemalya:v1/launch_path {with:{gamemode:"none",duration:103,tags:["switch.prestige.stage", "switch.prestige.shot_2"],waypoints:[{args:[-2.4, 77.51, 2.93, -130.0, 62.0, 4]},{args:[-2.4, 77.51, 2.93, -130.0, 62.0, 4]},{args:[-2.91, 77.19, 2.6, -121.58, 59.24, 4]},{args:[-3.49, 76.95, 2.01, -110.79, 55.69, 4]},{args:[-3.89, 76.93, 1.31, -100.47, 52.3, 4]},{args:[-4.12, 77.13, 0.55, -90.65, 49.08, 4]},{args:[-4.18, 77.56, -0.22, -81.3, 46.01, 4]},{args:[-4.09, 78.21, -0.95, -72.45, 43.1, 4]},{args:[-3.87, 79.09, -1.62, -64.08, 40.35, 4]},{args:[-3.56, 80.19, -2.22, -56.19, 37.76, 4]},{args:[-3.18, 81.52, -2.72, -48.79, 35.33, 4]},{args:[-2.75, 83.08, -3.13, -41.87, 33.06, 4]},{args:[-2.31, 84.75, -3.45, -35.44, 30.95, 4]},{args:[-1.87, 86.26, -3.69, -29.5, 29.0, 4]},{args:[-1.44, 87.6, -3.85, -24.04, 27.21, 4]},{args:[-1.04, 88.75, -3.96, -19.07, 25.57, 4]},{args:[-0.68, 89.73, -4.02, -14.58, 24.1, 4]},{args:[-0.35, 90.54, -4.05, -10.57, 22.79, 4]},{args:[-0.06, 91.16, -4.05, -7.06, 21.63, 4]},{args:[0.18, 91.6, -4.03, -4.02, 20.63, 4]},{args:[0.38, 91.87, -4.0, -1.47, 19.8, 4]},{args:[0.55, 91.95, -3.98, 0.59, 19.12, 4]},{args:[0.67, 91.9, -3.95, 2.17, 18.6, 4]},{args:[0.75, 91.86, -3.93, 3.26, 18.24, 4]},{args:[0.8, 91.84, -3.91, 3.86, 18.04, 4]},{args:[0.81, 91.84, -3.91, 4.0, 18.0, 4]},{args:[0.81, 91.84, -3.91, 4.0, 18.0, 4]}]}}
+scoreboard players add #ceremony_step switch.data 1
+

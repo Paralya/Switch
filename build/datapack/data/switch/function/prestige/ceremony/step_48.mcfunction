@@ -4,6 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.basedrum ambient @s ~ ~ ~ 1 0.5
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 8 run function switch:prestige/stage/constellation/sit
 scoreboard players add #ceremony_step switch.data 1
 

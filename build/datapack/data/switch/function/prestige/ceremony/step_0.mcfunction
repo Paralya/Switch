@@ -4,10 +4,8 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute as @a[tag=switch.prestige.viewer,tag=switch.jump_timing,tag=!switch.prestige.hero,nbt={OnGround:false}] run function switch:prestige/ceremony/viewer/leave
-execute as @a[tag=switch.prestige.viewer] at @s run function switch:prestige/ceremony/viewer/seat
-posteffect add @a[tag=switch.prestige.seated] switch:prestige/opening
-execute in minecraft:overworld positioned 0.5 69 0.5 run function switch:prestige/stage/build
+execute as @a[tag=switch.prestige.viewer] at @s unless dimension minecraft:overworld run function switch:prestige/ceremony/viewer/seat
+execute in minecraft:overworld run tp @a[tag=switch.prestige.seated] 0.5 69 0.5 0 0
 
 scoreboard players add #ceremony_step switch.data 1
 

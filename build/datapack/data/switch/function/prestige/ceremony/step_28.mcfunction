@@ -4,8 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-function switch:prestige/ceremony/viewer/title with storage switch:prestige ceremony
-execute in minecraft:overworld positioned 0.5 69 0.5 run function switch:prestige/stage/take_off with storage switch:prestige formation
-
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 5 run function switch:prestige/stage/chains/hold_2
 scoreboard players add #ceremony_step switch.data 1
 

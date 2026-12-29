@@ -4,9 +4,6 @@
 # @within	switch:prestige/ceremony/tick
 #
 
-execute as @a[tag=switch.prestige.seated] at @s run playsound entity.warden.heartbeat ambient @s ~ ~ ~ 1 0.8
-execute as @a[tag=switch.prestige.seated] at @s run playsound entity.breeze.wind_burst ambient @s ~ ~ ~ 0.4 0.5
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.didgeridoo ambient @s ~ ~ ~ 1 0.7937
-execute as @a[tag=switch.prestige.seated] at @s run playsound block.note_block.harp ambient @s ~ ~ ~ 0.65 1.0595
+execute in minecraft:overworld positioned 0.5 69 0.5 if score #level switch.data matches 4 run execute if score #heroes switch.data matches 1 run function #cinemalya:v1/launch_path {with:{gamemode:"none",duration:103,tags:["switch.prestige.stage", "switch.prestige.shot_1"],waypoints:[{args:[2.5, 81.0, -6.5, 15.95, 51.03, 4]},{args:[2.5, 81.0, -6.5, 15.95, 51.03, 4]},{args:[2.56, 81.09, -6.63, 16.13, 50.76, 4]},{args:[2.82, 81.46, -7.19, 16.8, 49.66, 4]},{args:[3.26, 82.12, -8.17, 17.63, 48.05, 4]},{args:[3.81, 83.04, -9.52, 18.28, 46.28, 4]},{args:[4.44, 84.2, -11.22, 18.58, 44.62, 4]},{args:[5.09, 85.59, -13.23, 18.47, 43.19, 4]},{args:[5.71, 87.21, -15.53, 17.99, 42.06, 4]},{args:[6.25, 89.02, -18.08, 17.19, 41.19, 4]},{args:[6.67, 91.02, -20.85, 16.12, 40.56, 4]},{args:[6.94, 93.18, -23.79, 14.86, 40.12, 4]},{args:[7.05, 95.46, -26.87, 13.45, 39.82, 4]},{args:[6.96, 97.86, -30.05, 11.94, 39.62, 4]},{args:[6.69, 100.31, -33.27, 10.39, 39.51, 4]},{args:[6.25, 102.8, -36.5, 8.83, 39.44, 4]},{args:[5.65, 105.27, -39.66, 7.31, 39.41, 4]},{args:[4.93, 107.67, -42.7, 5.86, 39.4, 4]},{args:[4.13, 109.95, -45.57, 4.5, 39.39, 4]},{args:[3.29, 112.06, -48.2, 3.28, 39.39, 4]},{args:[2.48, 113.94, -50.53, 2.22, 39.4, 4]},{args:[1.74, 115.53, -52.48, 1.34, 39.4, 4]},{args:[1.13, 116.77, -54.0, 0.66, 39.4, 4]},{args:[0.7, 117.61, -55.02, 0.21, 39.4, 4]},{args:[0.51, 117.98, -55.48, 0.01, 39.4, 4]},{args:[0.5, 118.0, -55.5, -0.0, 39.4, 4]},{args:[0.5, 118.0, -55.5, -0.0, 39.4, 4]}]}}
 scoreboard players add #ceremony_step switch.data 1
 

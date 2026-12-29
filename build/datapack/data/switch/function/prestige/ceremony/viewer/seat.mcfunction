@@ -4,9 +4,9 @@
 # @executed	as @a[tag=switch.prestige.viewer] & at @s
 #
 # @within	switch:prestige/ceremony/step_0 [ as @a[tag=switch.prestige.viewer] & at @s ]
+#			switch:prestige/ceremony/step_2 [ as @a[tag=...] & at @s ]
 #
 
-posteffect remove @s switch:prestige/pull
 function #cinemalya:v1/stop {with:{restore:true}}
 ride @s dismount
 
@@ -23,5 +23,4 @@ function switch:prestige/ceremony/viewer/keep_seat with storage switch:prestige 
 tag @s add switch.prestige.seated
 attribute @s waypoint_receive_range base set 0
 gamemode spectator @s
-execute in minecraft:overworld run tp @s 2.68 81.25 -6.88 16.44 50.26
 

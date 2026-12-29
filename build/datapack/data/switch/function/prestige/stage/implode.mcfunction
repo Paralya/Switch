@@ -3,7 +3,7 @@
 #
 # @executed	in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~
 #
-# @within	switch:prestige/ceremony/step_63 [ in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~ ]
+# @within	switch:prestige/ceremony/step_472 [ in minecraft:overworld & positioned 0.5 69 0.5 & positioned ~ ~20 ~ ]
 #
 
 kill @e[type=item_display,tag=switch.prestige.relic,distance=..48]

@@ -12,6 +12,9 @@ execute unless score #squads switch.competitive matches 1 run tag @s remove swit
 # A player who left during a prestige ceremony comes back in the middle of its stage: the rest runs from where they were before it
 execute if entity @s[tag=switch.prestige.viewer] run return run function switch:prestige/ceremony/viewer/rejoin
 
+# Before the effects are taken off, which also takes off the tag
+execute if entity @s[tag=switch.in_map_intro] if score #engine_state switch.data matches 3 if score @s switch.last_total_games = total_games switch.last_total_games run function switch:maps/intro_spot/rejoin
+
 # A post effect is saved with the player, so leaving during a card or a game would bring it back
 function switch:engine/launch_game/intro/remove
 function switch:engine/role_card/remove

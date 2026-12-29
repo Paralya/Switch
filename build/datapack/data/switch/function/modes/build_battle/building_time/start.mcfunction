@@ -13,6 +13,9 @@ execute as @a[tag=!detached] run attribute @s minecraft:gravity base reset
 execute as @a[tag=!detached] run gamemode creative @s
 clear @a[tag=!detached]
 
+# The same score holds the vote for more time, where a vote for theme 1 would be a yes
+scoreboard players reset * switch.temp.theme_vote
+
 # Get most voted word
 scoreboard players operation #max switch.data = #vote_theme_1 switch.data
 scoreboard players operation #max switch.data > #vote_theme_2 switch.data

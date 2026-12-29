@@ -4,7 +4,8 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:prestige/ceremony/viewer/leave
-#			switch:prestige/ceremony/step_114 [ as @a[tag=switch.prestige.seated] & at @s ]
+#			switch:prestige/ceremony/step_566 [ as @a[tag=switch.prestige.seated] & at @s ]
+#			switch:prestige/ceremony/step_578 [ as @a[tag=switch.prestige.seated] & at @s ]
 #
 
 execute unless entity @s[tag=switch.prestige.seated] run return fail

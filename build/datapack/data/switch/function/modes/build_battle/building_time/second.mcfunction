@@ -13,7 +13,7 @@ scoreboard players operation #minute switch.data = #remaining_time switch.data
 scoreboard players operation #second switch.data %= #60 switch.data
 scoreboard players operation #minute switch.data /= #60 switch.data
 
-# When 1m30 remains, the players can vote to increase the time for 5 minutes (if 75% of the players vote yes), voting time is 30 seconds
+# When 1m30 remains, the players can vote to increase the time by 2 minutes (if 75% of the players vote yes), voting time is 30 seconds
 execute if score #remaining_time switch.data matches 90 run scoreboard players set @a[tag=!detached] switch.temp.theme_vote 0
 execute if score #remaining_time switch.data matches 90 run scoreboard players enable @a[tag=!detached] switch.temp.theme_vote
 execute if score #remaining_time switch.data matches 90 as @a[tag=!detached] at @s run playsound block.note_block.pling ambient @s

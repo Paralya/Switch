@@ -2,9 +2,8 @@
 # Imports
 from stewbeet import Mem, write_function
 
-from ...resource_pack.prestige.effects import BACK_EFFECT, OPENING_EFFECT, PULL_EFFECT, STAGE_EFFECTS
-from .definitions import REVEAL_TICK
-from .shots import shots
+from ...resource_pack.prestige.effects import BACK_EFFECT, PULL_EFFECT, opening_effect_path, stage_effect_path
+from .definitions import GROUPS, RANKS
 
 # Constants
 SEAT: dict[str, str] = {
@@ -21,11 +20,9 @@ def write_viewers() -> None:
 	path: str = f"{ns}:prestige/ceremony/viewer"
 	seat: str = f"{ns}:prestige seat"
 
-	# /seat
-	first_view: str = " ".join(map(str, shots(0)[0].pose(REVEAL_TICK)))
+	# /seat (everyone's before anyone is moved: a player takes those who watch through their eyes along to another dimension)
 	remembered: str = "\n".join(f"data modify storage {seat}.{key} set from entity @s {source}" for key, source in SEAT.items())
 	write_function(f"{path}/seat", f"""
-posteffect remove @s {ns}:{PULL_EFFECT}
 function #cinemalya:v1/stop {{with:{{restore:true}}}}
 ride @s dismount
 
@@ -36,14 +33,15 @@ function {path}/keep_seat with storage {seat}
 tag @s add {ns}.prestige.seated
 attribute @s waypoint_receive_range base set 0
 gamemode spectator @s
-execute in minecraft:overworld run tp @s {first_view}
 """)
 	write_function(f"{path}/keep_seat", f"$data modify storage {ns}:prestige seats.i$(id) set from storage {seat}")
 
-	# /title (macro: effect)
+	# /opening and /title (macro: rank and count, the number of heroes)
+	opening, stage = (effect("$(rank)", "$(count)") for effect in (opening_effect_path, stage_effect_path))
+	write_function(f"{path}/opening", f"$posteffect add @a[tag={ns}.prestige.seated] {ns}:{opening}")
 	write_function(f"{path}/title", f"""
-posteffect remove @a[tag={ns}.prestige.seated] {ns}:{OPENING_EFFECT}
-$posteffect add @a[tag={ns}.prestige.seated] {ns}:$(effect)
+$posteffect remove @a[tag={ns}.prestige.seated] {ns}:{opening}
+$posteffect add @a[tag={ns}.prestige.seated] {ns}:{stage}
 """)
 
 	# /return
@@ -85,6 +83,11 @@ tag @s remove {ns}.prestige.hero
 function {path}/return
 function {path}/remove_effects
 """)
-	effects: list[str] = [PULL_EFFECT, OPENING_EFFECT, BACK_EFFECT, *STAGE_EFFECTS]
+
+	# /remove_effects (of any ceremony, as a viewer may come back during another one)
+	effects: list[str] = [
+		PULL_EFFECT, BACK_EFFECT,
+		*(effect(rank, heroes) for rank in RANKS for heroes in GROUPS for effect in (opening_effect_path, stage_effect_path)),
+	]
 	write_function(f"{path}/remove_effects", "\n".join(f"posteffect remove @s {ns}:{effect}" for effect in effects))
 

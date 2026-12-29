@@ -10,20 +10,19 @@
 place template switch:temp
 
 # Add a sign with the player's name
-execute as @p[scores={switch.temp.to_rate=2}] run function switch:utils/read_profile
 setblock ~19 ~29 ~19 barrier
 data modify storage switch:main input set value {theme:"",username:""}
 data modify storage switch:main input.theme set from storage switch:main current_theme.en
-data modify storage switch:main input.username set from storage switch:temp profile.name
+data modify storage switch:main input.username set from storage switch:main build_battle_builder
 function switch:modes/build_battle/rating_time/macro_sign with storage switch:main input
 
-# Check if the current player is the best so far
+# Check if the current build is the best so far
 scoreboard players set #max switch.data 0
 scoreboard players operation #max switch.data > @a[tag=!detached] switch.temp.points
 scoreboard players set #best switch.data 0
-execute as @p[scores={switch.temp.to_rate=2}] if score #max switch.data = @s switch.temp.points run scoreboard players set #best switch.data 1
+execute if score #build_points switch.data >= #max switch.data run scoreboard players set #best switch.data 1
 
-# If player is not the best, remove the marker
+# If it is not the best, remove the marker
 execute if score #best switch.data matches 0 run forceload remove ~-16 ~-16 ~48 ~48
 execute if score #best switch.data matches 0 run kill @s
 

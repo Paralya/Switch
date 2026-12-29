@@ -1,10 +1,10 @@
 
 #> switch:modes/build_battle/preparation/summon_marker
 #
-# @executed	in switch:build_battle
+# @executed	as @a[tag=!detached]
 #
-# @within	switch:modes/build_battle/joined
-#			switch:modes/build_battle/preparation/main [ as @a[tag=!detached] ]
+# @within	switch:modes/build_battle/preparation/main [ as @a[tag=!detached] ]
+#			switch:modes/build_battle/joined
 #
 
 # Get coordinates of marker

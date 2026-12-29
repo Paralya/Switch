@@ -12,6 +12,9 @@
 # An operator who attaches everybody leaves a new player in the welcome
 execute unless score @s switch.lang matches 0.. run return fail
 
+# A player of the running game would lose their team and items, and the end of the map intro would still put them back in play
+execute if score #engine_state switch.data matches 3 unless entity @s[tag=detached] run return fail
+
 execute if score #state switch.competitive matches 2.. unless entity @s[team=switch.tutorial] unless score @s switch.competitive.group matches 1.. run return run function switch:competitive/spectate
 execute unless entity @s[team=switch.tutorial] run tag @s remove detached
 execute unless entity @s[team=switch.tutorial] run team leave @s

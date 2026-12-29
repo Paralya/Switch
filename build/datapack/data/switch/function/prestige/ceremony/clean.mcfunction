@@ -3,7 +3,8 @@
 #
 # @within	switch:engine/stop
 #			switch:prestige/ceremony/main
-#			switch:prestige/ceremony/step_115
+#			switch:prestige/ceremony/step_573
+#			switch:prestige/ceremony/step_579
 #
 
 scoreboard players set #ceremony_active switch.data 0
