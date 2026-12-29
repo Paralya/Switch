@@ -4,7 +4,15 @@
 # @executed	as @a[sort=random] & at @s
 #
 # @within	switch:player/trigger/main
+#			switch:player/trigger/succes/main
 #
+
+# The player whose advancements are shown, the viewer when that player left
+execute if score @s switch.trigger.succes matches 1 run scoreboard players operation @s switch.succes_of = @s switch.id
+scoreboard players operation #player_id switch.id = @s switch.succes_of
+tag @a remove switch.succes_shown
+tag @a[predicate=switch:has_same_id] add switch.succes_shown
+execute unless entity @a[tag=switch.succes_shown] run tag @s add switch.succes_shown
 
 scoreboard players operation #succes_view switch.data = @s switch.trigger.succes
 scoreboard players set @s switch.trigger.succes 0

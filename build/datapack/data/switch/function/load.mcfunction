@@ -26,6 +26,7 @@ scoreboard objectives add switch.death deathCount
 scoreboard objectives add switch.kill playerKillCount
 scoreboard objectives add switch.last_death dummy
 scoreboard objectives add switch.next_boom dummy
+scoreboard objectives add switch.succes_of dummy
 
 scoreboard objectives add switch.trigger.lang trigger
 scoreboard objectives add switch.trigger.help trigger

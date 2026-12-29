@@ -148,7 +148,8 @@ def write_choice_line(path: str, shop_name: str, upgrade_id: str, data: JsonDict
 	price: int = choice["price"]
 	texts: dict[str, str] = TEXTS[lang_id]
 
-	sell: list[JsonDict] = [{
+	# The gray [+] keeps the [-] away from the place of the button that was clicked to buy
+	sell: list[JsonDict] = [{"text": " [+]", "color": "gray"}, {
 		"text": " [-]", "color": "red",
 		"click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {counter + SELL_OFFSET}"},
 		"hover_event": {"action": "show_text", "value": [{"text": f"{SELL_TEXT[lang_id]} {int(price * REFUND_PERCENTAGE)}", "color": "yellow"}, get_money()[lang_id]]},

@@ -155,7 +155,9 @@ def sell_message(data: JsonDict, upgrade_name: str, lang_id: str) -> str:
 
 
 def level_tellraw(data: JsonDict, level: int, upgrade_name: str, lang_id: str, buy_text: str, counter: int) -> list[JsonDict]:
-	""" The shop line of an upgrade for a player at `level`: the picture of that level from data["icons"] (the last one past its end), name, stars, then the sell [-] and buy [+] buttons.
+	""" The shop line of an upgrade for a player at `level`: the picture of that level from data["icons"] (the last one past its end), name, stars, then the buy [+] and sell [-] buttons.
+
+	The [+] comes first and always shows, so that it stays under the mouse of a player who clicks it several times.
 
 	Args:
 		level:    Levels the player owns, from 0 to len(data["upgrades"]) for the maxed out line.
@@ -173,23 +175,23 @@ def level_tellraw(data: JsonDict, level: int, upgrade_name: str, lang_id: str, b
 	else:
 		tellraw_json.append({"text": STAR * len(upgrades), "color": "yellow"})
 
+	if price > 0:
+		hover_text: str = upgrades[level]["hover_text"].get(lang_id, upgrades[level]["hover_text"]["en"])
+		tellraw_json.append({
+			"text": " [+]", "color": "green",
+			"click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {counter}"},
+			"hover_event": {"action": "show_text", "value": [
+				{"text":f"{hover_text}\n","color":"green"},
+				{"text":buy_text.replace("X", str(price)), "color":"yellow"},
+				get_money()[lang_id]
+			]}
+		})
+	else:
+		tellraw_json.append({"text":" [+]","color":"gray"})
+
 	if level > 0:
 		previous: JsonDict = upgrades[level - 1]
 		downgrade_hover_text: str = previous["hover_text"].get(lang_id, previous["hover_text"].get("en", "")).replace("->", "<-")
 		append_sell_button(tellraw_json, downgrade_hover_text, SELL_TEXT[lang_id], int(previous["price"] * REFUND_PERCENTAGE), counter + SELL_OFFSET, lang_id)
-
-	if price <= 0:
-		tellraw_json.append({"text":" [+]","color":"gray"})
-		return tellraw_json
-	hover_text: str = upgrades[level]["hover_text"].get(lang_id, upgrades[level]["hover_text"]["en"])
-	tellraw_json.append({
-		"text": " [+]", "color": "green",
-		"click_event": {"action": "run_command", "command": f"/trigger {ns}.trigger.shop set {counter}"},
-		"hover_event": {"action": "show_text", "value": [
-			{"text":f"{hover_text}\n","color":"green"},
-			{"text":buy_text.replace("X", str(price)), "color":"yellow"},
-			get_money()[lang_id]
-		]}
-	})
 	return tellraw_json
 
