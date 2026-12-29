@@ -7,8 +7,7 @@ A player whose `switch.id` is at most that number receives the advancement and i
 from beet import Advancement
 from stewbeet import Mem, set_json_encoder, write_function
 
-from ..advancements.utils import reward_function
-from .objectives import OBJECTIVES, REWARDS, TIER_COLORS, TIERS, Objective, format_number
+from .objectives import OBJECTIVES, TIER_COLORS, TIERS, Objective, format_number
 
 # Constants
 NEVER: int = 2147483647
@@ -47,37 +46,95 @@ $data modify storage {ns}:community pending append from storage {ns}:community t
 execute store result storage {ns}:community pending[-1].frozen int 1 run scoreboard players get #next_id {ns}.id
 """)
 
-	# /announce_ready, in the lobby or 30 seconds into a game: one chat message per tier, and the advancement to its online players
-	write_function(f"{ns}:community/announce_ready", f"""
-function {ns}:community/announce with storage {ns}:community ready[0]
-data remove storage {ns}:community ready[0]
-execute if data storage {ns}:community ready[0] run function {ns}:community/announce_ready
-""")
-	see_tiers: str = f'"click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set 401"}}'
-	write_function(f"{ns}:community/announce", f"""
-$scoreboard players set #frozen_$(id) {ns}.community $(frozen)
-
-$tellraw @a[scores={{{ns}.lang=0}}] [{{"text":"★ ","color":"gold"}},{{"text":"La communauté $(fr) !","color":"yellow"}},{{"text":"\\nLes $(frozen) premiers inscrits reçoivent ","color":"gray"}},{{"text":"$(reward) Saphirs","color":"aqua"}},{{"text":". ","color":"gray"}},{{"text":"[Voir les paliers]","color":"light_purple",{see_tiers},"hover_event":{{"action":"show_text","value":"Ouvrir les objectifs communautaires"}}}}]
-$tellraw @a[scores={{{ns}.lang=1}}] [{{"text":"★ ","color":"gold"}},{{"text":"The community $(en)!","color":"yellow"}},{{"text":"\\nThe first $(frozen) registered players receive ","color":"gray"}},{{"text":"$(reward) Sapphires","color":"aqua"}},{{"text":". ","color":"gray"}},{{"text":"[See the tiers]","color":"light_purple",{see_tiers},"hover_event":{{"action":"show_text","value":"Open the community goals"}}}}]
-
-# The advancement toast plays the challenge sound for those who receive it
-$execute as @a[scores={{{ns}.lang=0..}}] unless score @s {ns}.id matches ..$(frozen) at @s run playsound minecraft:ui.toast.challenge_complete master @s
-$execute as @a if score @s {ns}.id matches ..$(frozen) run advancement grant @s only {ns}:community/$(id)
-""")
-
-	# /grant, at each login: the tiers announced while the player was away
-	write_function(f"{ns}:community/grant", "\n".join(
-		f"execute if score @s {ns}.id <= #frozen_{tier.id} {ns}.community run advancement grant @s only {ns}:community/{tier.id}"
-		for tier in TIERS
-	))
-
-	for money in sorted(set(REWARDS)):
-		reward_function(f"community/{money}", money)
+	write_announcements()
 	write_advancements()
 
 
+def write_announcements() -> None:
+	""" Write what gives the tiers to the players, each of them reading a single line however many tiers they get. """
+	ns: str = Mem.ctx.project_id
+
+	# /announce_ready, in the lobby or 30 seconds into a game
+	write_function(f"{ns}:community/announce_ready", f"""
+data modify storage {ns}:community announced set from storage {ns}:community ready
+function {ns}:community/open_ready
+execute as @a[scores={{{ns}.lang=0..}}] at @s run function {ns}:community/announce
+""")
+	write_function(f"{ns}:community/open_ready", f"""
+function {ns}:community/open with storage {ns}:community ready[0]
+data remove storage {ns}:community ready[0]
+execute if data storage {ns}:community ready[0] run function {ns}:community/open_ready
+""")
+	write_function(f"{ns}:community/open", f"$scoreboard players set #frozen_$(id) {ns}.community $(frozen)")
+
+	# /announce, whose players registered after the tiers fell read them without a reward
+	write_function(f"{ns}:community/announce", f"""
+data modify storage {ns}:community start set value {{fr:"La communauté ",en:"The community "}}
+execute if function {ns}:community/receive_all run return 1
+
+data modify storage {ns}:community told set from storage {ns}:community announced
+function {ns}:community/tell
+playsound minecraft:ui.toast.challenge_complete master @s
+""")
+
+	# /grant, at each login: the tiers announced while the player was away
+	write_function(f"{ns}:community/grant", f"""
+data modify storage {ns}:community start set value {{fr:"En votre absence, la communauté ",en:"While you were away, the community "}}
+function {ns}:community/receive_all
+""")
+
+	# /receive_all, which fails when the player already has every tier open to them
+	write_function(f"{ns}:community/receive_all", f"""
+data modify storage {ns}:community told set value []
+scoreboard players set #add {ns}.money 0
+""" + "\n".join(
+		f"execute if score @s {ns}.id <= #frozen_{tier.id} {ns}.community unless entity @s[advancements={{{ns}:community/{tier.id}=true}}] "
+		f"run function {ns}:community/receive with storage {ns}:community tiers.{tier.id}"
+		for tier in TIERS
+	) + f"""
+execute unless data storage {ns}:community told[0] run return fail
+
+function {ns}:engine/gain_money
+function {ns}:community/tell
+playsound entity.player.levelup ambient @s ^ ^ ^ .2
+function {ns}:stats/util_update_player
+execute if score @s {ns}.money matches 400.. run advancement grant @s only {ns}:visible/3
+return 1
+""")
+	write_function(f"{ns}:community/receive", f"""
+$advancement grant @s only {ns}:community/$(id)
+$scoreboard players add #add {ns}.money $(reward)
+$data modify storage {ns}:community told append from storage {ns}:community tiers.$(id)
+""")
+
+	# /tell, the tiers of storage switch:community told in one line: the only one by its name, several by their count with their names on hover
+	def line(lang: str, hover: str, end: str, reserved: str) -> str:
+		player: str = f"@s[scores={{{ns}.lang={('fr', 'en').index(lang)}}}]"
+		sapphire: str = f'{{"nbt":"Sapphire{lang.upper()}","storage":"{ns}:main","interpret":true}}'
+		start: str = (
+			f'{{"text":"★ ","color":"gold","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set 401"}},'
+			f'"hover_event":{{"action":"show_text","value":[{{"text":"{hover}\\n★ ","color":"yellow"}},'
+			f'{{"nbt":"told[].{lang}","storage":"{ns}:community","interpret":true,"separator":"\\n★ "}}]}}}},'
+			f'{{"nbt":"start.{lang}","storage":"{ns}:community","interpret":true,"color":"yellow"}},'
+			f'{{"nbt":"what.{lang}","storage":"{ns}:community","interpret":true,"color":"yellow"}}'
+		)
+		return f"""
+execute if score #add {ns}.money matches 1.. run tellraw {player} [{start},{{"text":"{end}","color":"yellow"}},{{"text":"+","color":"aqua"}},{{"score":{{"name":"#add","objective":"{ns}.money"}},"color":"aqua"}},{sapphire},{{"text":" (total ","color":"gray"}},{{"score":{{"name":"@s","objective":"{ns}.money"}},"color":"gray"}},{sapphire},{{"text":")","color":"gray"}}]
+execute if score #add {ns}.money matches 0 run tellraw {player} [{start},{{"text":"{end}","color":"yellow"}},{{"text":"{reserved}","color":"gray"}}]"""
+
+	write_function(f"{ns}:community/tell", f"""
+execute store result score #count {ns}.community run data get storage {ns}:community told
+data modify storage {ns}:community what set from storage {ns}:community told[0]
+execute store result storage {ns}:community count int 1 run scoreboard players get #count {ns}.community
+execute if score #count {ns}.community matches 2.. run function {ns}:community/tell_count with storage {ns}:community
+""" + line("fr", "La communauté :", " ! ", "(réservé aux joueurs déjà inscrits)") + line("en", "The community:", "! ", "(for the players already registered)"))
+	write_function(f"{ns}:community/tell_count", f"""
+$data modify storage {ns}:community what set value {{fr:"a atteint $(count) objectifs",en:"reached $(count) goals"}}
+""")
+
+
 def tier_table() -> str:
-	""" SNBT of storage switch:community tiers, the arguments of community/announce for each tier. """
+	""" SNBT of storage switch:community tiers, the arguments of community/open and community/receive for each tier. """
 	entries: str = ",".join(
 		f'{tier.id}:{{id:"{tier.id}",fr:"{tier.reached_fr}",en:"{tier.reached_en}",reward:{tier.reward},frozen:0}}'
 		for tier in TIERS
@@ -184,7 +241,6 @@ def write_advancements() -> None:
 			},
 			"criteria": {"requirement": {"trigger": "minecraft:impossible"}},
 			"requirements": [["requirement"]],
-			"rewards": {"function": f"{ns}:advancements/community/{tier.reward}"},
 			"parent": f"{ns}:community/{objective.id}_{tier.rank - 1}" if tier.rank > 1 else f"{ns}:community/{objective.parent}",
 		}), max_level=2)
 
