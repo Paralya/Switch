@@ -27,6 +27,7 @@ layout(location = 6) in vec2 texCoordGlint;
 #endif
 layout(location = 7) in vec3 vPos;      // fragment world-space position (camera-relative space)
 layout(location = 8) in vec4 vNearPos;  // fragment position on the camera near plane, before perspective divide
+layout(location = 9) flat in vec4 vTint;
 
 #ifndef OIT_ALPHA_ONLY
 layout(location = 0) out vec4 fragColor;
@@ -136,6 +137,42 @@ vec4 computeBlackHole() {
     return finalColor;
 }
 
+const vec3  BORDER_COLOR = vec3(46, 155, 255) / 255.;
+const float BORDER_FADE  = 40.;
+
+// Opacity across a stripe and the gap that follows it, two pixels each
+const float BORDER_STRIPE[8] = float[](.94, .88, .73, .35, 0., 0., 0., 0.);
+
+float borderStripe(float pixel) {
+    return BORDER_STRIPE[int(mod(pixel, 16.)) / 2];
+}
+
+// Stripes that slide along the walls, under a wave of light that climbs them
+vec4 computeBorder() {
+    float ticks = GameTime * 24000.;
+    vec3 world  = vPos + mod(vec3(CameraBlockPos), 16.) - CameraOffset;
+
+    // x + z runs along the four walls without a break at the corners
+    vec2 pixel    = floor(vec2(world.x + world.z, world.y) * 8.);
+    float slide   = pixel.x - pixel.y + floor(ticks / 2.);
+    float stripe  = mix(borderStripe(slide), borderStripe(slide + 1.), fract(ticks / 2.));
+
+    // Stripes thinner than the pixels of the screen melt into their mean opacity instead of flickering
+    stripe = mix(stripe, .36, smoothstep(3., 9., fwidth((world.x + world.z - world.y) * 8.)));
+
+    float crest   = pow(.5 + .5 * cos(6.2831853 * (pixel.y / 128. - ticks / 64.)), 6.);
+    float opacity = max(stripe * (.8 + .25 * crest), .055 + .51 * crest);
+    if (opacity < .1) discard;
+
+    vec3 bytes = round(vTint.rgb * 255.);
+    float born = dot(bytes, vec3(65536., 256., 1.));
+    float age  = mod(ticks - born + 12000., 24000.) - 12000.;
+    float fade = born < 24000. ? smoothstep(0., BORDER_FADE, age) : 1.;
+    if (fade == 0.) discard;
+
+    return vec4(mix(BORDER_COLOR, vec3(1.), .5 * crest * step(.01, stripe)), min(opacity, 1.) * fade);
+}
+
 // Effect dispatch: effect textures are solid-color markers whose RGB is a fixed
 // signature ("SWI" in ASCII) and whose alpha encodes the effect ID. Requiring all
 // 4 channels prevents random pixels of regular textures from triggering an effect.
@@ -160,7 +197,7 @@ vec4 calculateFinalColor(vec4 color) {
     color.rgb += glintColor.rgb * glintColor.rgb;
     #endif
 
-    color = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
+    color = apply_fog(color, fog_spherical_distance(vPos), fog_cylindrical_distance(vPos), FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
 
     #ifdef OIT_ACCUMULATE
     color = sampleColorForAccumulation(color);
@@ -190,7 +227,8 @@ void main() {
     }
     #endif
 
-    color *= vertexColor * ColorModulator;
+    IF_EFFECT(253) color = computeBorder();
+    else color *= vertexColor * ColorModulator;
 
     #ifdef GLINT
     color.a = max(color.a, GlintAlpha);

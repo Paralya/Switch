@@ -1,0 +1,11 @@
+{
+	"textures": {
+		"wall": "switch:item/border"
+	},
+	"elements": [
+		{"from": [0,8,0],"to": [16,24,0],"faces": {"north": {"uv": [0,0,16,16],"texture": "#wall","tintindex": 0},"south": {"uv": [0,0,16,16],"texture": "#wall","tintindex": 0}}},
+		{"from": [0,8,16],"to": [16,24,16],"faces": {"north": {"uv": [0,0,16,16],"texture": "#wall","tintindex": 0},"south": {"uv": [0,0,16,16],"texture": "#wall","tintindex": 0}}},
+		{"from": [0,8,0],"to": [0,24,16],"faces": {"west": {"uv": [0,0,16,16],"texture": "#wall","tintindex": 0},"east": {"uv": [0,0,16,16],"texture": "#wall","tintindex": 0}}},
+		{"from": [16,8,0],"to": [16,24,16],"faces": {"west": {"uv": [0,0,16,16],"texture": "#wall","tintindex": 0},"east": {"uv": [0,0,16,16],"texture": "#wall","tintindex": 0}}}
+	]
+}

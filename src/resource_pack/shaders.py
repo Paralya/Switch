@@ -4,9 +4,10 @@ from beet import FragmentShader, VertexShader
 from stewbeet.core import Mem
 
 from .black_hole import BLACK_HOLE_GLSL
+from .border import BORDER_GLSL
 
 # GLSL shaders inlined as Python strings (only .png/.ogg/.nbt binaries stay as files).
-# core/item is the vanilla 26.4 shader plus the black hole (effect id 254) and SHINE_TINT: rebase it on the new vanilla file at each update.
+# core/item is the vanilla 26.4 shader plus the black hole (effect id 254), the border (253), SHINE_TINT and a fog per pixel: rebase it at each update.
 
 ITEM_FSH = """#version 330
 #extension GL_ARB_separate_shader_objects : require
@@ -37,11 +38,12 @@ layout(location = 6) in vec2 texCoordGlint;
 #endif
 layout(location = 7) in vec3 vPos;      // fragment world-space position (camera-relative space)
 layout(location = 8) in vec4 vNearPos;  // fragment position on the camera near plane, before perspective divide
+layout(location = 9) flat in vec4 vTint;
 
 #ifndef OIT_ALPHA_ONLY
 layout(location = 0) out vec4 fragColor;
 #endif
-""" + BLACK_HOLE_GLSL + """
+""" + BLACK_HOLE_GLSL + BORDER_GLSL + """
 // Effect dispatch: effect textures are solid-color markers whose RGB is a fixed
 // signature ("SWI" in ASCII) and whose alpha encodes the effect ID. Requiring all
 // 4 channels prevents random pixels of regular textures from triggering an effect.
@@ -66,7 +68,7 @@ vec4 calculateFinalColor(vec4 color) {
     color.rgb += glintColor.rgb * glintColor.rgb;
     #endif
 
-    color = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
+    color = apply_fog(color, fog_spherical_distance(vPos), fog_cylindrical_distance(vPos), FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
 
     #ifdef OIT_ACCUMULATE
     color = sampleColorForAccumulation(color);
@@ -96,7 +98,8 @@ void main() {
     }
     #endif
 
-    color *= vertexColor * ColorModulator;
+    IF_EFFECT(253) color = computeBorder();
+    else color *= vertexColor * ColorModulator;
 
     #ifdef GLINT
     color.a = max(color.a, GlintAlpha);
@@ -149,6 +152,7 @@ layout(location = 6) out vec2 texCoordGlint;
 #endif
 layout(location = 7) out vec3 vPos;
 layout(location = 8) out vec4 vNearPos;
+layout(location = 9) flat out vec4 vTint;
 
 // Red and green of the tint of a face that shines by itself, whose blue is the share of its light that depends on no direction
 const vec2 SHINE_TINT = vec2(254., 253.);
@@ -182,6 +186,7 @@ void main() {
     vPos = Position;
     // Kept as a vec4: the perspective divide must happen after interpolation to stay linear.
     vNearPos = inverse(ProjMat * ModelViewMat) * gl_Position.xyww;
+    vTint = Color;
 }
 """
 

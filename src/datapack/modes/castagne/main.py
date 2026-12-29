@@ -70,6 +70,8 @@ execute if score #castagne_seconds {ns}.data matches 15 run gamerule minecraft:f
 # Actionbar
 function {ns}:modes/_common/compute_mins_secs
 function {ns}:translations/common/actionbar_time_pvp19
+
+function {ns}:border/second
 """)
 
 	# /start
@@ -77,6 +79,7 @@ function {ns}:translations/common/actionbar_time_pvp19
 execute as @a[tag=!detached] run gamemode survival @s
 function {ns}:modes/_common/pvp_arena/start_common
 function {ns}:maps/choose_map_for {{id:"castagne", maps:["nuketown_no_barrier","sky_island_tower","floating_island","paralya_lobby","jn_nature_box","adraik_big_ball"]}}
+function {ns}:border/start {{after:120,last:10}}
 
 gamerule minecraft:natural_health_regeneration false
 gamerule minecraft:fall_damage false

@@ -17,3 +17,5 @@ execute if score #beat_the_kings_seconds switch.data matches 30 as @a[tag=!detac
 function switch:modes/_common/compute_mins_secs
 function switch:modes/beat_the_kings/translations/second
 
+function switch:border/second
+

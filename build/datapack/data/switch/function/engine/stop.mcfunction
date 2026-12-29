@@ -22,6 +22,7 @@ scoreboard players set #set_spec switch.data 1
 function switch:utils/reset_players
 worldborder set 59999968
 worldborder center 0 0
+function switch:border/stop
 scoreboard objectives setdisplay list switch.stats.wins
 scoreboard objectives setdisplay sidebar
 scoreboard players reset #disable switch.data

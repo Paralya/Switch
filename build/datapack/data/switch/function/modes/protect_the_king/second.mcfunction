@@ -19,3 +19,5 @@ execute if score #protect_the_king_seconds switch.data matches 5 as @a[tag=!deta
 function switch:modes/_common/compute_mins_secs
 function switch:translations/common/actionbar_time_pvp19
 
+function switch:border/second
+

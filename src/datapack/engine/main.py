@@ -241,6 +241,7 @@ scoreboard players set #set_spec {ns}.data 1
 function {ns}:utils/reset_players
 worldborder set 59999968
 worldborder center 0 0
+function {ns}:border/stop
 scoreboard objectives setdisplay list {ns}.stats.wins
 scoreboard objectives setdisplay sidebar
 scoreboard players reset #disable {ns}.data

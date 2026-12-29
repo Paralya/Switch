@@ -4,6 +4,7 @@ import stouputils as stp
 from stewbeet import Context, Mem, write_load_file, write_tick_file
 
 from .datapack.advancements.main import main as automatic_advancements
+from .datapack.border.main import main as border
 from .datapack.community.main import main as community
 from .datapack.competitive.main import main as competitive
 from .datapack.cosmetics.main import main as cosmetics
@@ -54,6 +55,7 @@ def beet_default(ctx: Context) -> None:
 	devtools()
 	memory_mine()
 	generate_survival_maps()
+	border()
 	automatic_advancements()
 	community()
 	cosmetics()

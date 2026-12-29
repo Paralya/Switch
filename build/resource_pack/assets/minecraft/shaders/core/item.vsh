@@ -36,6 +36,7 @@ layout(location = 6) out vec2 texCoordGlint;
 #endif
 layout(location = 7) out vec3 vPos;
 layout(location = 8) out vec4 vNearPos;
+layout(location = 9) flat out vec4 vTint;
 
 // Red and green of the tint of a face that shines by itself, whose blue is the share of its light that depends on no direction
 const vec2 SHINE_TINT = vec2(254., 253.);
@@ -69,4 +70,5 @@ void main() {
     vPos = Position;
     // Kept as a vec4: the perspective divide must happen after interpolation to stay linear.
     vNearPos = inverse(ProjMat * ModelViewMat) * gl_Position.xyww;
+    vTint = Color;
 }

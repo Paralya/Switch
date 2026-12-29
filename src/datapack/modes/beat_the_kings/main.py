@@ -34,6 +34,7 @@ function {ns}:utils/set_dynamic_time
 ## Placement de la map et des joueurs
 scoreboard players set #do_spreadplayers {ns}.data 1
 function {ns}:maps/choose_map_for {{id:"{mode}", maps:["traitor_original","mushroom_plains","dark_forest_hills","zonweeb_highschool","hider_mansion","nuketown_no_barrier"]}}
+function {ns}:border/start {{after:180,last:15}}
 
 gamerule minecraft:mob_griefing true
 gamerule minecraft:natural_health_regeneration false
@@ -122,6 +123,8 @@ execute if score #beat_the_kings_seconds {ns}.data matches 30 as @a[tag=!detache
 # Remaining time
 function {ns}:modes/_common/compute_mins_secs
 function {translations}/second
+
+function {ns}:border/second
 """)
 
 	# /detect_end

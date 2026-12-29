@@ -15,7 +15,7 @@ from .coordinates import (
 )
 from .map_files import create_main_file, create_spread_players_file, create_teleport_players_file
 from .regeneration import write_first_lines_of_regenerate, write_last_lines_of_regenerate
-from .shared_memory import generated_maps, survival_maps
+from .shared_memory import generated_maps, map_areas, survival_maps
 
 # Constants
 MAP_TITLE_TICKS: int = 195
@@ -170,6 +170,7 @@ kill @s
 	# Add the map to the list of the generated maps and return
 	generated_maps.append(namespace)
 	survival_maps.append(namespace)
+	map_areas[namespace] = (start_pos[0], minY, start_pos[2]), (end_pos[0], maxY, end_pos[2])
 
 
 # Create the function that generates a folder for a gamemode with regeneration using the fill command
@@ -261,4 +262,5 @@ kill @s
 
 	# Add the map to the list of the generated maps and return
 	generated_maps.append(namespace)
+	map_areas[namespace] = (start_pos[0], start_pos[1], start_pos[2]), (end_pos[0], end_pos[1], end_pos[2])
 

@@ -16,3 +16,5 @@ scoreboard players reset @a[scores={switch.temp.playerKill=1..}] switch.temp.pla
 # Glowing
 execute if score #cigogne_seconds switch.data matches 180.. run effect give @a[tag=!detached,gamemode=!spectator] glowing infinite 255 true
 
+function switch:border/second
+

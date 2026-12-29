@@ -14,3 +14,5 @@ execute if score #castagne_seconds switch.data matches 15 run gamerule minecraft
 function switch:modes/_common/compute_mins_secs
 function switch:translations/common/actionbar_time_pvp19
 
+function switch:border/second
+
