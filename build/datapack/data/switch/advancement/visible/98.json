@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:lightning_rod"},
+		"title": {"text": "King of the Pillars","color": "#FFE60A"},
+		"description": {"text": "Reach layer 314, 5 blocks below the height limit, in Pillars of Fortune","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/easy"
+	},
+	"parent": "switch:visible/90"
+}

@@ -146,6 +146,14 @@ execute if score #random {ns}.data matches 12 run effect give @s speed 10 0 true
 
 # on reset le score d'axolo_killed
 scoreboard players set @s {ns}.temp.axolotl_killed 0
+
+execute unless score #test_mode {ns}.data matches 1 run advancement grant @s only {ns}:visible/95
+""")
+
+	# /fish_kill
+	write_function(f"{path}/fish_kill", f"""
+advancement revoke @s only {ns}:fish_fight/fish_kill
+execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"{mode}"}} run advancement grant @s only {ns}:visible/96
 """)
 
 	# /death

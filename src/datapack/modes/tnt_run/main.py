@@ -95,6 +95,8 @@ execute if score @s {ns}.temp.blocks >= @s {ns}.temp.dash_next run function {pat
 	# /dash/use (as a player with a charge, at @s: consume it, zero the client velocity with a teleport in place, then launch at the fixed speed)
 	write_function(f"{path}/dash/use", f"""
 scoreboard players remove @s {ns}.temp.dashes 1
+scoreboard players add @s {ns}.temp.dashes_used 1
+execute unless score #test_mode {ns}.data matches 1 if score @s {ns}.temp.dashes_used matches 5.. run advancement grant @s only {ns}:visible/94
 
 tp @s @s
 data modify storage {ns}:main Rotation set from entity @s Rotation
@@ -167,6 +169,7 @@ gamerule minecraft:block_drops false
 # Dash system objectives and per-player reset
 scoreboard objectives add {ns}.temp.blocks dummy
 scoreboard objectives add {ns}.temp.dashes dummy
+scoreboard objectives add {ns}.temp.dashes_used dummy
 scoreboard objectives add {ns}.temp.dash_next dummy
 scoreboard objectives add {ns}.temp.dash_gap dummy
 scoreboard players set @a[tag=!detached] {ns}.temp.blocks 0
@@ -183,6 +186,7 @@ scoreboard players set #process_end {ns}.data 0
 	write_function(f"{path}/stop", f"""
 scoreboard objectives remove {ns}.temp.blocks
 scoreboard objectives remove {ns}.temp.dashes
+scoreboard objectives remove {ns}.temp.dashes_used
 scoreboard objectives remove {ns}.temp.dash_next
 scoreboard objectives remove {ns}.temp.dash_gap
 """)

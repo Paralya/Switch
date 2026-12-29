@@ -1,0 +1,8 @@
+{
+	"criteria": {
+		"requirement": {"trigger": "minecraft:player_killed_entity","conditions": {"entity": {"type": "minecraft:entity_properties","entity": "this","predicate": {"entity_type": "minecraft:player"}},"killing_blow": {"tags": [{"id": "#minecraft:is_projectile","expected": true}]}}}
+	},
+	"rewards": {
+		"function": "switch:modes/thunder_spear/arrow_kill"
+	}
+}

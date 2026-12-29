@@ -16,10 +16,7 @@ kill @e[type=item,distance=0..]
 
 # Auto reload system
 item replace entity @a[tag=!detached] inventory.0 with arrow 1
-scoreboard players add @a[tag=!detached] switch.temp.reload 1
-execute as @a[scores={switch.temp.reload=40..}] if items entity @s hotbar.0 *[!custom_data] run item replace entity @s hotbar.0 with crossbow[charged_projectiles=[{id:"minecraft:arrow"}]]
-execute as @a[scores={switch.temp.reload=40..}] if items entity @s weapon.offhand *[!custom_data] run item replace entity @s weapon.offhand with crossbow[charged_projectiles=[{id:"minecraft:arrow"}]]
-scoreboard players reset @a[scores={switch.temp.reload=40..}] switch.temp.reload
+execute as @a[tag=!detached,gamemode=survival] run function switch:modes/thunder_spear/reload
 
 # Keep reloading the grappling hook
 execute as @a[tag=!detached] if items entity @s weapon.offhand *[custom_data~{grappling_hook:1b}] run item modify entity @s weapon.offhand {"type":"minecraft:set_components","components":{"minecraft:charged_projectiles":[{"id":"minecraft:arrow"}]}}

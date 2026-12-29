@@ -7,6 +7,7 @@
 #
 
 execute as @a[tag=!detached] run gamemode survival @s
+tag @a remove switch.went_below
 effect give @a[tag=!detached] weakness 5 255 true
 effect give @a[tag=!detached] saturation 5 255 true
 effect give @a[tag=!detached] resistance 5 255 true

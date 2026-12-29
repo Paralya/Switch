@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:tropical_fish"},
+		"title": {"text": "Arête mortelle","color": "#FFE60A"},
+		"description": {"text": "Beat a player to death with your fish, without knocking them into the void, in Fish Fight","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/hard"
+	},
+	"parent": "switch:visible/95"
+}

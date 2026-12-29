@@ -7,6 +7,8 @@
 #
 
 scoreboard players remove @s switch.temp.dashes 1
+scoreboard players add @s switch.temp.dashes_used 1
+execute unless score #test_mode switch.data matches 1 if score @s switch.temp.dashes_used matches 5.. run advancement grant @s only switch:visible/94
 
 tp @s @s
 data modify storage switch:main Rotation set from entity @s Rotation

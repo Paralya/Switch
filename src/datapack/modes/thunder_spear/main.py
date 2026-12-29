@@ -1,9 +1,21 @@
 
 # Imports
+import math
+from itertools import pairwise
+
 from stewbeet import Mem, write_function
 
 from ..emit import write_modes_calls, write_time_xp_bar
 from .translations import write_translations
+
+# Constants
+RELOAD_TICKS: int = 40
+""" Ticks from a shot to the crossbow being loaded again. """
+GAUGE_STEPS: int = 30
+""" Steps of the font `mgs:gauge` of MC Guns System, whose resource pack ships with this one: an empty gauge, then one glyph a step. """
+GAUGE_FIRST_CHAR: int = 0xE000
+GAUGE_COLOR: str = "#c77e36"
+""" Color of a reload in MC Guns System. """
 
 
 def write_mode():
@@ -16,6 +28,12 @@ def write_mode():
 	write_modes_calls(mode, targets={"joined": f"{ns}:modes/thunder_spear/give_and_teleport"})
 	write_translations()
 
+
+	# /arrow_kill
+	write_function(f"{path}/arrow_kill", f"""
+advancement revoke @s only {ns}:thunder_spear/arrow_kill
+execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"{mode}"}} run advancement grant @s only {ns}:visible/92
+""")
 
 	# /explode_arrow
 	write_function(f"{path}/explode_arrow", f"""
@@ -47,9 +65,8 @@ scoreboard players add @s {ns}.temp.kills 0
 
 # Give items
 item replace entity @s hotbar.0 with crossbow[charged_projectiles=[{{id:"minecraft:arrow"}}]]
-loot replace entity @s weapon.offhand loot grappling_hook:v1.4.0/items/normal_grappling_hook
-item modify entity @s weapon.offhand {ns}:unbreakable
-scoreboard players set @s {ns}.temp.reload -60
+loot replace entity @s hotbar.1 loot grappling_hook:v1.4.0/items/normal_grappling_hook
+item modify entity @s hotbar.1 {ns}:unbreakable
 
 # Teleport player
 function {ns}:maps/spread_one_player
@@ -81,6 +98,33 @@ execute if score #process_end {ns}.data matches 1 run tag @a remove {ns}.winner
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
+""")
+
+	# /reload
+	empty: str = "crossbow[!custom_data,charged_projectiles=[]]"
+	load: str = "\n".join(
+		f"execute if score @s {ns}.temp.reload matches {RELOAD_TICKS}.. if items entity @s {slot} {empty} "
+		f'run item replace entity @s {slot} with crossbow[charged_projectiles=[{{id:"minecraft:arrow"}}]]'
+		for slot in ("hotbar.0", "hotbar.1", "weapon.offhand")
+	)
+	ticks_to_reach: list[int] = [math.ceil(step * RELOAD_TICKS / GAUGE_STEPS) for step in range(GAUGE_STEPS + 1)]
+	gauge: str = "\n".join(
+		f"execute if score @s {ns}.temp.reload matches {first if step else ''}..{following - 1} run return run title @s actionbar "
+		f'{{"text":"{chr(GAUGE_FIRST_CHAR + step)}","font":"mgs:gauge","color":"{GAUGE_COLOR}","shadow_color":0}}'
+		for step, (first, following) in enumerate(pairwise(ticks_to_reach))
+	)
+	write_function(f"{path}/reload", f"""
+scoreboard players set #empty {ns}.data 0
+execute if items entity @s container.* {empty} run scoreboard players set #empty {ns}.data 1
+execute if items entity @s weapon.offhand {empty} run scoreboard players set #empty {ns}.data 1
+
+# Take the gauge off as soon as the crossbow is loaded
+execute if score #empty {ns}.data matches 0 if score @s {ns}.temp.reload matches 1.. run title @s actionbar ""
+execute if score #empty {ns}.data matches 0 run return run scoreboard players set @s {ns}.temp.reload 0
+
+scoreboard players add @s {ns}.temp.reload 1
+{load}
+{gauge}
 """)
 
 	# /second
@@ -143,10 +187,7 @@ kill @e[type=item,distance=0..]
 
 # Auto reload system
 item replace entity @a[tag=!detached] inventory.0 with arrow 1
-scoreboard players add @a[tag=!detached] {ns}.temp.reload 1
-execute as @a[scores={{{ns}.temp.reload=40..}}] if items entity @s hotbar.0 *[!custom_data] run item replace entity @s hotbar.0 with crossbow[charged_projectiles=[{{id:"minecraft:arrow"}}]]
-execute as @a[scores={{{ns}.temp.reload=40..}}] if items entity @s weapon.offhand *[!custom_data] run item replace entity @s weapon.offhand with crossbow[charged_projectiles=[{{id:"minecraft:arrow"}}]]
-scoreboard players reset @a[scores={{{ns}.temp.reload=40..}}] {ns}.temp.reload
+execute as @a[tag=!detached,gamemode=survival] run function {path}/reload
 
 # Keep reloading the grappling hook
 execute as @a[tag=!detached] if items entity @s weapon.offhand *[custom_data~{{grappling_hook:1b}}] run item modify entity @s weapon.offhand {{"type":"minecraft:set_components","components":{{"minecraft:charged_projectiles":[{{"id":"minecraft:arrow"}}]}}}}

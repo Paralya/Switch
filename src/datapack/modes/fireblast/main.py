@@ -111,10 +111,10 @@ scoreboard players remove #remaining_time {ns}.data 1
 # Give fireball stick
 execute if score #fireblast_seconds {ns}.data matches 0 run give @a[tag=!detached,gamemode=adventure] warped_fungus_on_a_stick[item_name={{"text":"Fireball Wand","color":"red"}},lore=[[{{"text":"[Cooldown: 2.5s]","color":"gray","italic":true}}]],item_model="{ns}:fireball_wand"]
 
-# Every 12 seconds, summon a power up (unless there are already 5 not taken)
+# Every 6 seconds, summon a power up (unless there are already 10 not taken)
 scoreboard players operation #power_up {ns}.data = #fireblast_seconds {ns}.data
-scoreboard players operation #power_up {ns}.data %= #12 {ns}.data
-execute if score #power_up {ns}.data matches 10 run function {path}/summon_power_up
+scoreboard players operation #power_up {ns}.data %= #6 {ns}.data
+execute if score #power_up {ns}.data matches 4 run function {path}/summon_power_up
 """)
 
 	# /start
@@ -157,9 +157,9 @@ scoreboard objectives remove {ns}.temp.propelled_from
 
 	# /summon_power_up
 	write_function(f"{path}/summon_power_up", f"""
-# Stop if the number of power-ups already summoned is >= 5
+# Stop if the number of power-ups already summoned is >= 10
 execute store result score #count {ns}.data if entity @e[type=item,tag={ns}.fireblast.power_up]
-execute if score #count {ns}.data matches 5.. run return fail
+execute if score #count {ns}.data matches 10.. run return fail
 
 # Pick a random power-up type
 execute store result score #random {ns}.data run random value 1..3
@@ -184,6 +184,7 @@ execute as @a[tag=!detached,gamemode=!spectator,scores={{{ns}.right_click=1..}},
 execute as @a[tag=!detached,gamemode=!spectator,scores={{{ns}.right_click=1..}},nbt={{SelectedItem:{{components:{{}}}}}}] unless score @s {ns}.temp.cooldown matches 1.. at @s run function {path}/fireball/right_click
 execute as @e[type=armor_stand,tag={ns}.fireball,predicate=!{ns}:has_vehicle] at @s run function {path}/explode_tnt
 execute as @a[scores={{{ns}.temp.propelled=1..}}] run function {path}/propel/rise
+execute unless score #test_mode {ns}.data matches 1 as @e[type=fireball] run function {path}/fireball/returned
 scoreboard players remove @a[scores={{{ns}.temp.cooldown=1..}}] {ns}.temp.cooldown 1
 execute as @a[tag=!detached,gamemode=!spectator] run function {path}/xp_bar
 
@@ -237,6 +238,7 @@ function {translations}/fireball_no_cooldown
 	write_function(f"{path}/fireball/right_click", f"""
 execute anchored eyes run summon fireball ~ ~1 ~ {{Tags:["{ns}.new"],ExplosionPower:0b,NoGravity:true,Passengers:[{{id:"armor_stand",Tags:["{ns}.fireball"],NoGravity:true,Silent:true,Invulnerable:true,Marker:true,Invisible:true}}]}}
 execute if entity @s[x_rotation=45..90] run function {path}/propel/sign_shot
+scoreboard players operation @e[type=fireball,tag={ns}.new] {ns}.id = @s {ns}.id
 
 function {ns}:modes/_common/fireball/aim_and_launch
 playsound entity.ghast.shoot ambient @s
@@ -246,6 +248,12 @@ execute if score @s {ns}.temp.reload_boost matches 1.. run scoreboard players se
 execute unless score @s {ns}.temp.reload_boost matches 1.. run scoreboard players set @s[gamemode=!creative] {ns}.temp.cooldown 50
 """)
 
+
+	# /fireball/returned (as a fireball: summoned without an owner, it gets the player who hits it back)
+	write_function(f"{path}/fireball/returned", f"""
+scoreboard players operation #player_id {ns}.id = @s {ns}.id
+execute on origin unless score @s {ns}.id = #player_id {ns}.id run advancement grant @s only {ns}:visible/93
+""")
 
 	# /propel/sign_shot: a shot downwards carries the id of its shooter
 	write_function(f"{path}/propel/sign_shot", f"""

@@ -48,10 +48,15 @@ function {path}/death
 function {path}/give_items
 """)
 
-	# /long_shot
-	write_function(f"{path}/long_shot", f"""
-advancement revoke @s only {ns}:one_shot/long_shot
-execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"one_shot"}} run advancement grant @s only {ns}:visible/84
+	# /long_shot, /falling_shot and /killed_player
+	for kill, number, condition in (
+		("long_shot", 84, ""),
+		("falling_shot", 99, ""),
+		("killed_player", 101, f"if score @s {ns}.temp.since_death matches ..20 "),
+	):
+		write_function(f"{path}/{kill}", f"""
+advancement revoke @s only {ns}:one_shot/{kill}
+execute {condition}unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"one_shot"}} run advancement grant @s only {ns}:visible/{number}
 """)
 
 	# /no_drop
@@ -126,6 +131,7 @@ execute if score #squads {ns}.competitive matches 1 run function {path}/raise_go
 scoreboard objectives add {ns}.temp.kills playerKillCount {{"text":"[Goal: ","color":"gold","extra":[{{"score":{{"name":"#goal","objective":"{ns}.data"}}}}," Kills]"]}}
 scoreboard objectives setdisplay sidebar {ns}.temp.kills
 scoreboard objectives add {ns}.temp.streak playerKillCount
+scoreboard objectives add {ns}.temp.since_death minecraft.custom:minecraft.time_since_death
 
 scoreboard players set #remaining_time {ns}.data 591
 scoreboard players set #one_shot_seconds {ns}.data -1
@@ -153,6 +159,7 @@ execute as @a[tag=!detached] run function {path}/respawn/main
 scoreboard objectives remove {ns}.temp.damages
 scoreboard objectives remove {ns}.temp.kills
 scoreboard objectives remove {ns}.temp.streak
+scoreboard objectives remove {ns}.temp.since_death
 """)
 
 	# /tick

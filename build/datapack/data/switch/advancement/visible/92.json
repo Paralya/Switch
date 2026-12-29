@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:spectral_arrow"},
+		"title": {"text": "Pas besoin d'exploser","color": "#FFE60A"},
+		"description": {"text": "Kill a player by hitting them with the arrow, not its explosion, in Thunder Spear","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/medium"
+	},
+	"parent": "switch:visible/67"
+}

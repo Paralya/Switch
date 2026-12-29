@@ -4,9 +4,9 @@
 # @within	switch:modes/fireblast/second
 #
 
-# Stop if the number of power-ups already summoned is >= 5
+# Stop if the number of power-ups already summoned is >= 10
 execute store result score #count switch.data if entity @e[type=item,tag=switch.fireblast.power_up]
-execute if score #count switch.data matches 5.. run return fail
+execute if score #count switch.data matches 10.. run return fail
 
 # Pick a random power-up type
 execute store result score #random switch.data run random value 1..3

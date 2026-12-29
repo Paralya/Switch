@@ -21,6 +21,7 @@ gamerule minecraft:block_drops false
 # Dash system objectives and per-player reset
 scoreboard objectives add switch.temp.blocks dummy
 scoreboard objectives add switch.temp.dashes dummy
+scoreboard objectives add switch.temp.dashes_used dummy
 scoreboard objectives add switch.temp.dash_next dummy
 scoreboard objectives add switch.temp.dash_gap dummy
 scoreboard players set @a[tag=!detached] switch.temp.blocks 0

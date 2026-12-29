@@ -22,9 +22,9 @@ execute if score #process_end {ns}.data matches 1 unless score #remaining_player
 	# /second
 	write_function(f"{path}/second", f"""
 # French
-execute if score #thunder_spear_seconds {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["",{{"nbt":"ParalyaAstuceFR","storage":"{ns}:main","interpret":true}},{{"text":" Scrollez dans votre hotbar pour utiliser le grappin en seconde main !"}}]
+execute if score #thunder_spear_seconds {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["",{{"nbt":"ParalyaAstuceFR","storage":"{ns}:main","interpret":true}},{{"text":" Le grappin est dans le deuxième slot de votre hotbar !"}}]
 
 # English
-execute if score #thunder_spear_seconds {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["",{{"nbt":"ParalyaAstuceEN","storage":"{ns}:main","interpret":true}},{{"text":" Scroll through your hotbar to use the grappling hook in your offhand!"}}]
+execute if score #thunder_spear_seconds {ns}.data matches 0 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["",{{"nbt":"ParalyaAstuceEN","storage":"{ns}:main","interpret":true}},{{"text":" The grappling hook is in the second slot of your hotbar!"}}]
 """)
 

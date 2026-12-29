@@ -145,4 +145,14 @@ execute if entity @s[advancements={switch:visible/88=true}] run function switch:
 execute if entity @s[advancements={switch:visible/89=true}] run function switch:advancements/_pre_macro {id:"89"}
 execute if entity @s[advancements={switch:visible/90=true}] run function switch:advancements/_pre_macro {id:"90"}
 execute if entity @s[advancements={switch:visible/91=true}] run function switch:advancements/_pre_macro {id:"91"}
+execute if entity @s[advancements={switch:visible/92=true}] run function switch:advancements/_pre_macro {id:"92"}
+execute if entity @s[advancements={switch:visible/93=true}] run function switch:advancements/_pre_macro {id:"93"}
+execute if entity @s[advancements={switch:visible/94=true}] run function switch:advancements/_pre_macro {id:"94"}
+execute if entity @s[advancements={switch:visible/95=true}] run function switch:advancements/_pre_macro {id:"95"}
+execute if entity @s[advancements={switch:visible/96=true}] run function switch:advancements/_pre_macro {id:"96"}
+execute if entity @s[advancements={switch:visible/97=true}] run function switch:advancements/_pre_macro {id:"97"}
+execute if entity @s[advancements={switch:visible/98=true}] run function switch:advancements/_pre_macro {id:"98"}
+execute if entity @s[advancements={switch:visible/99=true}] run function switch:advancements/_pre_macro {id:"99"}
+execute if entity @s[advancements={switch:visible/100=true}] run function switch:advancements/_pre_macro {id:"100"}
+execute if entity @s[advancements={switch:visible/101=true}] run function switch:advancements/_pre_macro {id:"101"}
 

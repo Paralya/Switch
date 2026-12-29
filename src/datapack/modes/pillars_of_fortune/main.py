@@ -159,6 +159,7 @@ $execute if score #ring_left {ns}.data matches 1.. rotated ~$(angle_difference) 
 	write_function(f"{path}/process_end", f"""
 execute if score #process_end {ns}.data matches 0 run function {ns}:modes/_common/recap/show
 function {ns}:modes/_common/process_end/winner_by_health
+execute unless score #test_mode {ns}.data matches 1 if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 run advancement grant @a[tag=!detached,gamemode=survival,tag=!{ns}.went_below] only {ns}:visible/97
 
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)
@@ -206,9 +207,16 @@ execute on passengers if entity @s[type=player] run scoreboard players add #ride
 execute if score #riders {ns}.data matches 4.. on passengers if entity @s[type=player] run advancement grant @s only {ns}:visible/88
 """)
 
+	# /crystal_kit
+	write_function(f"{path}/crystal_kit", f"""
+advancement revoke @s only {ns}:pillars_of_fortune/crystal_kit
+execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"{mode}"}} if entity @s[tag=!detached,gamemode=survival] run advancement grant @s only {ns}:visible/100
+""")
+
 	# /start (brace-heavy: plain string, translation ref rewritten)
 	write_function(f"{path}/start", f"""
 execute as @a[tag=!detached] run gamemode survival @s
+tag @a remove {ns}.went_below
 effect give @a[tag=!detached] weakness 5 255 true
 effect give @a[tag=!detached] saturation 5 255 true
 effect give @a[tag=!detached] resistance 5 255 true
@@ -277,6 +285,11 @@ function {ns}:utils/on_death_run_function {{function:"{ns}:utils/classic_death"}
 ## Advancements, before the end of the game stops this function from being called
 execute unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.temp.kills=3..}}] only {ns}:visible/91
 execute unless score #test_mode {ns}.data matches 1 if score #pillars_of_fortune_seconds {ns}.data matches {FIRST_ITEM}..{FIRST_ITEM + 9} run advancement grant @a[tag=!detached,scores={{{ns}.temp.deaths=1..}}] only {ns}:visible/90
+# A pillar ends at y=141: feet at 140 stand one layer below it, while a slab, a boat or a minecart keeps them a little above
+execute if score #pillars_of_fortune_seconds {ns}.data matches 1.. as @a[tag=!detached,gamemode=survival,tag=!{ns}.went_below] at @s if entity @s[y=-1000,dy=1139.05] run tag @s add {ns}.went_below
+
+# Feet at y=314 or more, 5 layers under the highest block of the dimension
+execute unless score #test_mode {ns}.data matches 1 if score #pillars_of_fortune_seconds {ns}.data matches 1.. as @a[tag=!detached,gamemode=survival] at @s unless entity @s[y=-1000,dy=1313] run advancement grant @s only {ns}:visible/98
 
 ## Don't move and make pillars
 execute if score #pillars_of_fortune_seconds {ns}.data matches ..0 as @a[tag=!detached,gamemode=survival,predicate=!{ns}:has_vehicle] at @s run ride @s mount @e[tag={ns}.pillars_of_fortune,sort=nearest,limit=1]

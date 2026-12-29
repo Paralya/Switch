@@ -1,0 +1,8 @@
+{
+	"criteria": {
+		"requirement": {"trigger": "minecraft:player_killed_entity","conditions": {"entity": {"type": "minecraft:entity_properties","entity": "this","predicate": {"entity_type": "minecraft:player","movement": {"fall_distance": {"min": 2}}}},"killing_blow": {"is_direct": false}}}
+	},
+	"rewards": {
+		"function": "switch:modes/one_shot/falling_shot"
+	}
+}

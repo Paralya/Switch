@@ -6,6 +6,7 @@
 
 execute at @e[tag=switch.checkpoint] run forceload remove ~ ~
 execute at @e[tag=switch.effect_block] run forceload remove ~ ~
+execute at @e[type=marker,tag=switch.start_line] run forceload remove ~ ~
 
 # Safe kill karts and checkpoints
 execute as @e[tag=switch.vehicle] run function switch:utils/safe_kill

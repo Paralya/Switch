@@ -27,6 +27,7 @@ execute if score #squads switch.competitive matches 1 run function switch:modes/
 scoreboard objectives add switch.temp.kills playerKillCount {"text":"[Goal: ","color":"#FFA600","extra":[{"score":{"name":"#goal","objective":"switch.data"}}," Kills]"]}
 scoreboard objectives setdisplay sidebar switch.temp.kills
 scoreboard objectives add switch.temp.streak playerKillCount
+scoreboard objectives add switch.temp.since_death minecraft.custom:minecraft.time_since_death
 
 scoreboard players set #remaining_time switch.data 591
 scoreboard players set #one_shot_seconds switch.data -1

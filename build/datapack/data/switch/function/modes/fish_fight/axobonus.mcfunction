@@ -127,3 +127,5 @@ execute if score #random switch.data matches 12 run effect give @s speed 10 0 tr
 # on reset le score d'axolo_killed
 scoreboard players set @s switch.temp.axolotl_killed 0
 
+execute unless score #test_mode switch.data matches 1 run advancement grant @s only switch:visible/95
+

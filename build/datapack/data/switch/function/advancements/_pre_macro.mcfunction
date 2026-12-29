@@ -107,6 +107,16 @@
 #			switch:advancements/update_percentages {id:"89"}
 #			switch:advancements/update_percentages {id:"90"}
 #			switch:advancements/update_percentages {id:"91"}
+#			switch:advancements/update_percentages {id:"92"}
+#			switch:advancements/update_percentages {id:"93"}
+#			switch:advancements/update_percentages {id:"94"}
+#			switch:advancements/update_percentages {id:"95"}
+#			switch:advancements/update_percentages {id:"96"}
+#			switch:advancements/update_percentages {id:"97"}
+#			switch:advancements/update_percentages {id:"98"}
+#			switch:advancements/update_percentages {id:"99"}
+#			switch:advancements/update_percentages {id:"100"}
+#			switch:advancements/update_percentages {id:"101"}
 #
 # @args		id (string)
 #

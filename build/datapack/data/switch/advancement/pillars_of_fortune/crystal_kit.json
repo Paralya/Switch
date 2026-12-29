@@ -1,0 +1,8 @@
+{
+	"criteria": {
+		"requirement": {"trigger": "minecraft:inventory_changed","conditions": {"items": [{"items": "minecraft:end_crystal"},{"items": "minecraft:obsidian"}]}}
+	},
+	"rewards": {
+		"function": "switch:modes/pillars_of_fortune/crystal_kit"
+	}
+}

@@ -119,6 +119,16 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:wither_skeleton_skull"}	75	89	Xiaojuun	medium	Cadeau empoisonné	Mourir à cause du Wither ou de son effet en Pillars of Fortune	Die because of the Wither or its effect in Pillars of Fortune
 {"id": "minecraft:clock"}	56	90	Xiaojuun	easy	Parti trop tôt	Mourir dans les 10 secondes après le premier item en Pillars of Fortune	Die within 10 seconds of the first item in Pillars of Fortune
 {"id": "minecraft:skeleton_skull"}	84	91	Blazy	medium	Chasseur de têtes	Tuer 3 joueurs en une partie de Pillars of Fortune	Kill 3 players in one game of Pillars of Fortune
+{"id": "minecraft:spectral_arrow"}	67	92	Stoupy	medium	Pas besoin d'exploser	Tuer un joueur en le touchant avec la flèche, sans son explosion, en Thunder Spear	Kill a player by hitting them with the arrow, not its explosion, in Thunder Spear
+{"id": "minecraft:ghast_tear"}	86	93	Hamelin	medium	Retour à l'envoyeur	Renvoyer la boule de feu d'un autre joueur en la frappant en Fireblast	Hit another player's fireball back in Fireblast
+{"id": "minecraft:feather"}	82	94	Stoupy	medium	Toujours plus vite	Utiliser 5 dashs en une partie de TNT Run	Use 5 dashes in one game of TNT Run
+{"id": "minecraft:axolotl_bucket"}	86	95	Stoupy	easy	Pauvre bête	Tuer un Axobonus en Fish Fight	Kill an Axobonus in Fish Fight
+{"id": "minecraft:tropical_fish"}	95	96	Stoupy	hard	Arête mortelle	Tuer un joueur à coups de poisson, sans le faire tomber dans le vide, en Fish Fight	Beat a player to death with your fish, without knocking them into the void, in Fish Fight
+{"id": "minecraft:scaffolding"}	91	97	Hamelin	hard	Jamais plus bas	Gagner une partie de Pillars of Fortune sans descendre en dessous de la couche de départ	Win a game of Pillars of Fortune without going below the starting layer
+{"id": "minecraft:lightning_rod"}	90	98	Fusoya	easy	King of the Pillars	Atteindre la couche 314, à 5 blocs de la hauteur maximale, en Pillars of Fortune	Reach layer 314, 5 blocks below the height limit, in Pillars of Fortune
+{"id": "minecraft:target"}	84	99	Fusoya	medium	Tir au pigeon	Tuer d'une flèche un joueur en train de tomber en One Shot	Kill a falling player with an arrow in One Shot
+{"id": "minecraft:respawn_anchor"}	98	100	Artyu et Stoupy	hard	Crystal PvP	Avoir à la fois un End Crystal et de l'obsidienne en Pillars of Fortune	Hold both an End Crystal and obsidian in Pillars of Fortune
+{"id": "minecraft:soul_lantern"}	99	101	Redemoles	medium	Post Mortem	Tuer un joueur moins d'une seconde après être mort en One Shot	Kill a player within a second of your own death in One Shot
 
 """
 

@@ -91,3 +91,11 @@ def write_resources() -> None:
 		"rewards": {"function": f"{ns}:modes/pillars_of_fortune/wither"},
 	}))
 
+	Mem.ctx.data[ns].advancements["pillars_of_fortune/crystal_kit"] = set_json_encoder(Advancement({
+		"criteria": {"requirement": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {"items": [{"items": "minecraft:end_crystal"}, {"items": "minecraft:obsidian"}]},
+		}},
+		"rewards": {"function": f"{ns}:modes/pillars_of_fortune/crystal_kit"},
+	}))
+

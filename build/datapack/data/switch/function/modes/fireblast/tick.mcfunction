@@ -15,6 +15,7 @@ execute as @a[tag=!detached,gamemode=!spectator,scores={switch.right_click=1..},
 execute as @a[tag=!detached,gamemode=!spectator,scores={switch.right_click=1..},nbt={SelectedItem:{components:{}}}] unless score @s switch.temp.cooldown matches 1.. at @s run function switch:modes/fireblast/fireball/right_click
 execute as @e[type=armor_stand,tag=switch.fireball,predicate=!switch:has_vehicle] at @s run function switch:modes/fireblast/explode_tnt
 execute as @a[scores={switch.temp.propelled=1..}] run function switch:modes/fireblast/propel/rise
+execute unless score #test_mode switch.data matches 1 as @e[type=fireball] run function switch:modes/fireblast/fireball/returned
 scoreboard players remove @a[scores={switch.temp.cooldown=1..}] switch.temp.cooldown 1
 execute as @a[tag=!detached,gamemode=!spectator] run function switch:modes/fireblast/xp_bar
 
