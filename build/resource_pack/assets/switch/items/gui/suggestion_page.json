@@ -1,0 +1,7 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "switch:item/gui/suggestion_page"
+	},
+	"oversized_in_gui": true
+}

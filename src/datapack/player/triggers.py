@@ -69,6 +69,7 @@ scoreboard players enable @s {ns}.trigger.night_vision
 scoreboard players enable @s {ns}.trigger.music
 scoreboard players enable @s {ns}.trigger.coupdetat
 scoreboard players enable @s {ns}.trigger.competitive
+scoreboard players enable @s {ns}.trigger.suggestions
 scoreboard players enable @s {ns}.trigger.coupdetat_vote
 """)
 
@@ -128,6 +129,7 @@ execute unless score @s {ns}.trigger.night_vision matches 0 run function {ns}:pl
 execute unless score @s {ns}.trigger.music matches 0 run function {ns}:player/trigger/music/main
 execute unless score @s {ns}.trigger.coupdetat matches 0 run function {ns}:player/trigger/coupdetat/main
 execute unless score @s {ns}.trigger.competitive matches 0 run function {ns}:competitive/trigger
+execute unless score @s {ns}.trigger.suggestions matches 0 run function {ns}:suggestions/trigger
 execute if score @s {ns}.trigger.coupdetat_vote matches 1 run function {ns}:player/trigger/coupdetat/player_vote
 """)
 

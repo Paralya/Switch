@@ -16,6 +16,9 @@ execute if entity @s[tag=switch.layout.dirty] unless score @s switch.layout.cd m
 # A click on a banner of the forming competitive session
 execute if score #state switch.competitive matches 1 unless score #drawing switch.competitive matches 1 run tag @s[tag=!detached] add switch.competitive.moved
 
+# Keep what a lobby player wrote in the suggestion book, or send it once signed
+execute if entity @s[tag=detached,tag=!switch.lobby_setup] if items entity @s hotbar.7 *[custom_data~{switch:{suggestion:true}}] run function switch:suggestions/changed
+
 # Put back a lobby overlay piece taken by the mouse
 execute if entity @s[tag=detached,tag=!switch.lobby_setup] run function switch:player/restore_lobby_gui
 

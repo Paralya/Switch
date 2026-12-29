@@ -23,6 +23,7 @@ scoreboard players set @s switch.trigger.night_vision 0
 scoreboard players set @s switch.trigger.music 0
 scoreboard players set @s switch.trigger.coupdetat 0
 scoreboard players set @s switch.trigger.competitive 0
+scoreboard players set @s switch.trigger.suggestions 0
 scoreboard players set @s switch.trigger.coupdetat_vote 0
 scoreboard players set @s switch.trigger.lang 0
 

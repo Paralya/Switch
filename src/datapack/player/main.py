@@ -5,6 +5,7 @@ from stewbeet import Mem, write_function
 from ...resource_pack.lobby_gui import PARTS as OVERLAY_PARTS
 from ...resource_pack.welcome.effects import WAKE_EFFECT
 from ..sounds.kill import write_kill_sound
+from ..suggestions.main import BOOK_SLOT
 from .game_left import write_game_left
 from .jump_timer import write_jump_timer_functions
 from .jumps import LOBBY_ITEMS
@@ -183,7 +184,7 @@ function {ns}:player/tutorial/start
 	# Each `clear` or `item replace` on a player fires inventory_changed at once: {ns}.lobby_setup keeps this function from running again mid-write
 	in_place: str = " ".join(f'if items entity @s inventory.{part.slot} *[item_model="{ns}:gui/{name}"]' for name, part in OVERLAY_PARTS.items())
 	write_function(f"{path}/restore_lobby_gui", f"""
-execute {in_place} if items entity @s {HINT_SLOT} *[custom_data~{{"{ns}":{{"lobby_hint":true}}}}] run return 0
+execute {in_place} if items entity @s {HINT_SLOT} *[custom_data~{{"{ns}":{{"lobby_hint":true}}}}] if items entity @s {BOOK_SLOT} *[custom_data~{{"{ns}":{{"suggestion":true}}}}] run return 0
 execute unless items entity @s inventory.* *[custom_data~{{"{ns}":{{"jump":true}}}}] run return 0
 
 tag @s add {ns}.lobby_setup
@@ -202,7 +203,7 @@ function {ns}:player/setup_lobby_inventory
 		f'item replace entity @s[scores={{{ns}.lang={lang}}}] {HINT_SLOT} with paper[item_name={{"text":"{name} (","color":"yellow","extra":[{{"keybind":"key.inventory"}},")"]}},lore=[{", ".join(f"""{{"text":"{line}","color":"white","italic":false}}""" for line in lore)}],tooltip_display={{split_lines:false}},custom_data={{"{ns}":{{"lobby_gui":true,"lobby_hint":true}}}}]'
 		for lang, (name, *lore) in enumerate(INVENTORY_HINT)
 	)
-	write_function(f"{path}/setup_lobby_jumps", f"{jump_lines}\n{hint_lines}")
+	write_function(f"{path}/setup_lobby_jumps", f"{jump_lines}\n{hint_lines}\nfunction {ns}:suggestions/give")
 	write_function(f"{ns}:load", f"""
 # Lobby inventories saved by another datapack version get the current jump items
 execute as @a[tag=detached] if items entity @s inventory.* *[custom_data~{{"{ns}":{{"jump":true}}}}] run function {ns}:player/setup_lobby_jumps

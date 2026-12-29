@@ -21,6 +21,7 @@ from .datapack.prestige.main import main as prestige
 from .datapack.root.main import main as root
 from .datapack.shop.main import main as shop
 from .datapack.stats.main import main as stats
+from .datapack.suggestions.main import main as suggestions
 from .datapack.translations.main import main as shared_translations
 from .datapack.utils.main import main as utils
 from .datapack.welcome.main import main as welcome
@@ -49,6 +50,7 @@ def beet_default(ctx: Context) -> None:
 	maps()
 	music()
 	lobby()
+	suggestions()
 	stats()
 	engine()
 	player()

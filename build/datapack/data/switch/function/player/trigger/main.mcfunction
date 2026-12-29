@@ -26,5 +26,6 @@ execute unless score @s switch.trigger.night_vision matches 0 run function switc
 execute unless score @s switch.trigger.music matches 0 run function switch:player/trigger/music/main
 execute unless score @s switch.trigger.coupdetat matches 0 run function switch:player/trigger/coupdetat/main
 execute unless score @s switch.trigger.competitive matches 0 run function switch:competitive/trigger
+execute unless score @s switch.trigger.suggestions matches 0 run function switch:suggestions/trigger
 execute if score @s switch.trigger.coupdetat_vote matches 1 run function switch:player/trigger/coupdetat/player_vote
 

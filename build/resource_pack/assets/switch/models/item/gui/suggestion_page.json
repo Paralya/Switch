@@ -1,0 +1,20 @@
+{
+	"textures": {
+		"layer0": "switch:item/gui/suggestion_page",
+		"particle": "switch:item/gui/suggestion_page"
+	},
+	"elements": [
+		{
+			"from": [-10.25,-15.5,8],
+			"to": [26.25,29.5,8],
+			"faces": {"south": {"uv": [0,0,16,16],"texture": "#layer0"}}
+		}
+	],
+	"display": {
+		"gui": {
+			"translation": [56,-80,0],
+			"scale": [4,4,4]
+		}
+	},
+	"gui_light": "front"
+}

@@ -159,6 +159,11 @@ execute unless data storage switch:main history run data modify storage switch:m
 # and the map's NEXT end-of-game regeneration would start from that layer instead of doing a full pass (bridges below it survive).
 function switch:maps/resume_regeneration
 
+# Suggestion book
+scoreboard objectives add switch.trigger.suggestions trigger
+execute unless data storage switch:suggestions list run data modify storage switch:suggestions list set value []
+execute unless data storage switch:suggestions drafts run data modify storage switch:suggestions drafts set value []
+
 # Practice mode storage (lobby jumps checkpoints)
 execute unless data storage switch:practice players run data modify storage switch:practice players set value []
 
