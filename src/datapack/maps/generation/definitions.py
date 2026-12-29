@@ -132,7 +132,7 @@ def generate_folders_for_survival_maps() -> None:
 	##	102000	(undefined)	: replicate_the_build
 	clone_survival(100, (-8000,  100, -10000), (-7868,  213, -9835),  ("stardust_boss_zone",          "Stardust Boss Zone",                "Jugou2"),                                                          view=(-7901.31,  159.79, -9867.77,  136.51,  15.25))
 	clone_survival(100, (-6000,  100, -10000), (-5868,  228, -9835),  ("stardust_boss_zone_nether",   "Stardust Boss Zone Nether",         "Jugou2"),                                                          view=(-5971.56,  158.24, -9869.22,  211.01,  1.11))
-	clone_survival(100, (-4000,  100, -10000), (-3709,  242, -9686),  ("stardust_pvp_zone",           "Stardust PVP Zone",                 "Cala (Paralya)"),                                                  view=(-3886.09,  176.66, -9798.20,  208.95,  28.43))
+	clone_survival(64,  (-4000,  64, -10000),  (-3709,  242, -9686),  ("stardust_pvp_zone",           "Stardust PVP Zone",                 "Cala (Paralya)"),                                                  view=(-3886.09,  176.66, -9798.20,  208.95,  28.43))
 	clone_survival(100, (-2000,  100, -10000), (-1868,  157, -9822),  ("stardust_prison",             "Stardust Prison",                   "Stoupy, Jugou2"),                                                  view=(-1906.98,  125.28, -9860.18,  152.83,  16.65))
 	clone_survival(100, (0,      100, -10000), (113,    150, -9915),  ("stardust_vip_zone",           "Stardust VIP Zone",                 "Stoupy, Jugou2"),                                                  view=(56.85,     118.73, -9983.20,  29.24,   14.46))
 	##	108000	(undefined)	: empty

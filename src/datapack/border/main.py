@@ -8,7 +8,7 @@ Distances are kept in hundredths of a block in the scores.
 from beet import DamageType, DamageTypeTag
 from stewbeet import Mem, set_json_encoder, write_function
 
-from ...resource_pack.border import SHOWN, write_border
+from ...resource_pack.border import FADE_TICKS, SHOWN, write_border
 from ..maps.generation.shared_memory import map_areas
 
 # Constants
@@ -25,7 +25,10 @@ CLOSED_AT: int = 720
 """ Second of the game by which the wall has stopped, which makes it faster on the largest maps. """
 
 WARNING: int = 30
-""" Seconds between the wall showing up and its first move, when it starts to hurt: on the largest map, players appear outside. """
+""" Seconds between the message to the players and the first move, when the wall shows up and starts to hurt.
+
+A map wider than the first square shows it with the message, as players appear outside.
+"""
 
 DAMAGE: int = 2
 """ Health points lost each second outside. """
@@ -69,8 +72,11 @@ execute unless score #border {ns}.data matches 1 run return 0
 execute if score #process_end {ns}.data matches 1.. run return 0
 scoreboard players remove #border_wait {ns}.data 1
 
-execute if score #border_wait {ns}.data matches {WARNING} run return run function {path}/raise
+execute if score #border_wait {ns}.data matches {WARNING} run function {path}/warn
+execute if score #border_wait {ns}.data matches {WARNING} if score #border_half {ns}.data matches {WIDEST}00.. run function {path}/raise
+execute if score #border_wait {ns}.data matches 0 unless score #border_half {ns}.data matches {WIDEST}00.. run function {path}/raise
 execute if score #border_wait {ns}.data matches 0 run function {path}/closing
+execute if score #border_wait {ns}.data matches -{FADE_TICKS // 20} run function {path}/appeared
 execute if score #border_wait {ns}.data matches ..-1 if score #border_half {ns}.data > #border_last {ns}.data run function {path}/advance
 execute if score #border_wait {ns}.data matches ..0 run function {path}/check with storage {ns}:border zone
 """)
@@ -115,7 +121,11 @@ execute store result score #border_born {ns}.data run time query gametime
 scoreboard players set #border_day {ns}.data 24000
 scoreboard players operation #border_born {ns}.data %= #border_day {ns}.data
 execute as {wall} store result entity @s {tint} int 1 run scoreboard players get #border_born {ns}.data
-
+""")
+	write_function(f"{path}/appeared", f"""
+execute as {wall} run data modify entity @s {tint} set value {SHOWN}
+""")
+	write_function(f"{path}/warn", f"""
 tellraw @a[scores={{{ns}.lang=0}},tag=!detached] [{{"nbt":"ParalyaWarning","storage":"{ns}:main","interpret":true}},{{"text":" La zone se referme dans {WARNING} secondes, rapprochez-vous du centre !","color":"yellow"}}]
 tellraw @a[scores={{{ns}.lang=1}},tag=!detached] [{{"nbt":"ParalyaWarning","storage":"{ns}:main","interpret":true}},{{"text":" The zone closes in {WARNING} seconds, head for the center!","color":"yellow"}}]
 execute as @a[tag=!detached] at @s run playsound minecraft:block.beacon.activate ambient @s ~ ~ ~ 1 0.6
@@ -126,7 +136,6 @@ $execute in {ns}:game run summon item_display $(x) $(y) $(z) {{Tags:["{ns}.borde
 """)
 
 	write_function(f"{path}/closing", f"""
-execute as {wall} run data modify entity @s {tint} set value {SHOWN}
 title @a[tag=!detached] times 5 40 15
 title @a[tag=!detached,scores={{{ns}.lang=0}}] subtitle {{"text":"La zone se referme !","color":"red"}}
 title @a[tag=!detached,scores={{{ns}.lang=1}}] subtitle {{"text":"The zone is closing!","color":"red"}}

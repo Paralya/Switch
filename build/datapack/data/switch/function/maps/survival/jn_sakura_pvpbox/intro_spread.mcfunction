@@ -12,7 +12,9 @@ schedule function switch:maps/survival/jn_sakura_pvpbox/release_camera 195t
 
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
-execute in switch:game positioned -5921.36 118.46 10084.61 rotated 143.55 18.3 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Sakura PVP Box",subtitle:"JustNoob",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
+
+# The title is silent: the intro card still hides it when it appears, and has its own hit
+execute in switch:game positioned -5921.36 118.46 10084.61 rotated 143.55 18.3 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"Sakura PVP Box",subtitle:"JustNoob",sound:"minecraft:intentionally_empty",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
 tag @a[tag=!detached] add switch.in_map_intro
 

@@ -20,6 +20,10 @@ SHOWN: int = 0xFFFFFF
 BORDER_GLSL: str = f"""
 const vec3  BORDER_COLOR = vec3{tuple(bytes.fromhex(PALETTE["blue"][1:]))} / 255.;
 const float BORDER_FADE  = {FADE_TICKS}.;
+
+// Blocks from the viewer up to which the walls are full, then out of sight
+const float BORDER_NEAR  = 4.;
+const float BORDER_FAR   = 16.;
 """ + """
 // Opacity across a stripe and the gap that follows it, two pixels each
 const float BORDER_STRIPE[8] = float[](.94, .88, .73, .35, 0., 0., 0., 0.);
@@ -30,6 +34,9 @@ float borderStripe(float pixel) {
 
 // Stripes that slide along the walls, under a wave of light that climbs them
 vec4 computeBorder() {
+    float near = 1. - smoothstep(BORDER_NEAR, BORDER_FAR, length(vPos));
+    if (near == 0.) discard;
+
     float ticks = GameTime * 24000.;
     vec3 world  = vPos + mod(vec3(CameraBlockPos), 16.) - CameraOffset;
 
@@ -37,9 +44,6 @@ vec4 computeBorder() {
     vec2 pixel    = floor(vec2(world.x + world.z, world.y) * 8.);
     float slide   = pixel.x - pixel.y + floor(ticks / 2.);
     float stripe  = mix(borderStripe(slide), borderStripe(slide + 1.), fract(ticks / 2.));
-
-    // Stripes thinner than the pixels of the screen melt into their mean opacity instead of flickering
-    stripe = mix(stripe, .36, smoothstep(3., 9., fwidth((world.x + world.z - world.y) * 8.)));
 
     float crest   = pow(.5 + .5 * cos(6.2831853 * (pixel.y / 128. - ticks / 64.)), 6.);
     float opacity = max(stripe * (.8 + .25 * crest), .055 + .51 * crest);
@@ -51,7 +55,7 @@ vec4 computeBorder() {
     float fade = born < 24000. ? smoothstep(0., BORDER_FADE, age) : 1.;
     if (fade == 0.) discard;
 
-    return vec4(mix(BORDER_COLOR, vec3(1.), .5 * crest * step(.01, stripe)), min(opacity, 1.) * fade);
+    return vec4(mix(BORDER_COLOR, vec3(1.), .5 * crest * step(.01, stripe)), min(opacity, 1.) * fade * near);
 }
 """
 

@@ -23,5 +23,6 @@ execute if score #killer_id switch.id matches 1.. as @a[tag=!detached,predicate=
 
 function switch:modes/spleef/translations/death
 tag @a remove switch.spleef_killer
+execute if entity @s[gamemode=!spectator,scores={switch.temp.trapped_timer=1..}] unless score @s switch.temp.trapper = @s switch.id run function switch:modes/spleef/trap_kill
 function switch:modes/_common/death_spectator
 

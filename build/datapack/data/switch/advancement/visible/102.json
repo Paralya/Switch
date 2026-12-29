@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:powder_snow_bucket"},
+		"title": {"text": "Sables mouvants","color": "#FFE60A"},
+		"description": {"text": "Have a player die out of your powder snow in Spleef","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/medium"
+	},
+	"parent": "switch:visible/94"
+}

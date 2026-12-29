@@ -67,18 +67,20 @@ stopwatch restart {ns}:intro
 	)))
 
 	# /launch_game/intro/tick
+	# A launch that lags runs several events in one tick: the first sound asked, the title's, is the one to hear
 	ask_sound: dict[str, str] = {
-		name: f"scoreboard players set @a[tag=!detached] {ns}.intro_sound {score}" for score, name in enumerate(INTRO_SOUNDS, 1)
+		name: f"as @a[tag=!detached] unless score @s {ns}.intro_sound matches 1.. run scoreboard players set @s {ns}.intro_sound {score}"
+		for score, name in enumerate(INTRO_SOUNDS, 1)
 	}
 	rule_events: list[tuple[int, str]] = [
-		(tick, f"execute if score #intro_rules {ns}.data matches {index + 1}.. run {ask_sound['rule']}")
+		(tick, f"execute if score #intro_rules {ns}.data matches {index + 1}.. {ask_sound['rule']}")
 		for index, tick in enumerate(RULE_TICKS)
 	]
 	write_timeline("intro", f"{path}/launch_game/intro", sorted([
 		(LAUNCH_TICK, f"execute if score #intro_launch {ns}.data matches 1 run function {ns}:engine/launch_game/launch"),
-		(TITLE_TICK, ask_sound["title"]),
+		(TITLE_TICK, f"execute {ask_sound['title']}"),
 		*rule_events,
-		(REVEAL_TICK, ask_sound["reveal"]),
+		(REVEAL_TICK, f"execute {ask_sound['reveal']}"),
 		(INTRO_TICKS + 20, "\n".join((
 			f"execute as @a run function {ns}:engine/launch_game/intro/remove",
 			f"scoreboard players set #intro_active {ns}.data 0",

@@ -190,7 +190,7 @@ execute if score #rg_stardust_pvp_zone_mod switch.data matches 60 at @s in switc
 execute if score #rg_stardust_pvp_zone_mod switch.data matches 60 at @s run clone from minecraft:overworld -3714 ~ -10000 -3709 ~ -9686 to switch:game -3714 ~0 -10000 strict replace force
 
 scoreboard players add #rg_stardust_pvp_zone_mod switch.data 1
-execute if score #rg_stardust_pvp_zone_mod switch.data matches 61 in switch:game run kill @e[type=item,x=-3854,y=100,z=-9843,distance=..1000]
+execute if score #rg_stardust_pvp_zone_mod switch.data matches 61 in switch:game run kill @e[type=item,x=-3854,y=64,z=-9843,distance=..1000]
 execute if score #rg_stardust_pvp_zone_mod switch.data matches 61 run scoreboard players add #rg_stardust_pvp_zone_y switch.data 1
 execute if score #rg_stardust_pvp_zone_mod switch.data matches 61 run scoreboard players set #rg_stardust_pvp_zone_mod switch.data 0
 

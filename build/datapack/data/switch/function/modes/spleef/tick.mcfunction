@@ -23,6 +23,7 @@ function switch:utils/on_death_run_function {function:"switch:modes/spleef/death
 execute if score #spleef_seconds switch.data matches 30.. as @e[type=marker,tag=switch.spleef_border] at @s run function switch:modes/spleef/border_reduction/progress
 
 ## Snow Powder
+execute as @a[tag=!detached,gamemode=survival,scores={switch.temp.placed_shulker=1..}] at @s anchored eyes positioned ^ ^ ^ run function switch:modes/spleef/powder_mark
 execute as @a[tag=!detached,gamemode=survival,scores={switch.temp.placed_shulker=1..}] at @s run function switch:modes/spleef/replace_shulker
 
 ## End game

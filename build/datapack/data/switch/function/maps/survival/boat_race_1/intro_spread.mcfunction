@@ -12,7 +12,9 @@ schedule function switch:maps/survival/boat_race_1/release_camera 195t
 
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
-execute in switch:game positioned 244.61 205.14 -3944.27 rotated 46.89 33.85 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"FriendsCube Boat Race",subtitle:"Stoupy, TheFRcRaZy, Jugou2",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
+
+# The title is silent: the intro card still hides it when it appears, and has its own hit
+execute in switch:game positioned 244.61 205.14 -3944.27 rotated 46.89 33.85 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"FriendsCube Boat Race",subtitle:"Stoupy, TheFRcRaZy, Jugou2",sound:"minecraft:intentionally_empty",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
 tag @a[tag=!detached] add switch.in_map_intro
 

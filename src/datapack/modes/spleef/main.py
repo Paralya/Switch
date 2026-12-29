@@ -83,7 +83,14 @@ execute if score #killer_id {ns}.id matches 1.. as @a[tag=!detached,predicate={n
 
 function {translations}/death
 tag @a remove {ns}.spleef_killer
+execute if entity @s[gamemode=!spectator,scores={{{ns}.temp.trapped_timer=1..}}] unless score @s {ns}.temp.trapper = @s {ns}.id run function {path}/trap_kill
 function {ns}:modes/_common/death_spectator
+""")
+
+	# /trap_kill (as a player who dies out of the powder snow of another one)
+	write_function(f"{path}/trap_kill", f"""
+scoreboard players operation #player_id {ns}.id = @s {ns}.temp.trapper
+execute unless score #test_mode {ns}.data matches 1 as @a[tag=!detached,predicate={ns}:has_same_id] run advancement grant @s only {ns}:visible/102
 """)
 
 	# /dig_mark (as a player who just mined snow, at their feet: drop a short-lived owner marker)
@@ -102,6 +109,7 @@ scoreboard players set @s {ns}.temp.marker_age 0
 	# /trap_detect (as a player standing in powder snow: mark them trapped and warn them)
 	write_function(f"{path}/trap_detect", f"""
 scoreboard players set @s {ns}.temp.trapped_timer 40
+execute align xyz positioned ~.5 ~.5 ~.5 store result score @s {ns}.temp.trapper run scoreboard players get @n[type=marker,tag={ns}.spleef_powder,distance=...1] {ns}.id
 title @s[scores={{{ns}.lang=0}}] actionbar {{"text":"⚠ Piégé dans de la neige poudreuse !","color":"aqua"}}
 title @s[scores={{{ns}.lang=1}}] actionbar {{"text":"⚠ Stuck in powder snow!","color":"aqua"}}
 """)
@@ -162,6 +170,17 @@ execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached]
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)
 
+	# /powder_mark (as a player who just placed a shulker box, along their sight: drop an owner marker in it)
+	write_function(f"{path}/powder_mark", f"""
+execute if block ~ ~ ~ white_shulker_box run scoreboard players operation #owner_id {ns}.id = @s {ns}.id
+execute if block ~ ~ ~ white_shulker_box align xyz positioned ~.5 ~.5 ~.5 summon marker run return run function {path}/powder_marker
+execute positioned ^ ^ ^.05 if entity @s[distance=..8] run function {path}/powder_mark
+""")
+	write_function(f"{path}/powder_marker", f"""
+tag @s add {ns}.spleef_powder
+scoreboard players operation @s {ns}.id = #owner_id {ns}.id
+""")
+
 	# /replace_shulker
 	write_function(f"{path}/replace_shulker", f"""
 fill ~-8 ~-8 ~-8 ~8 ~8 ~8 powder_snow replace white_shulker_box
@@ -197,6 +216,7 @@ scoreboard objectives add {ns}.temp.placed_shulker minecraft.used:minecraft.whit
 scoreboard objectives add {ns}.temp.mined minecraft.mined:minecraft.snow_block
 scoreboard objectives add {ns}.temp.marker_age dummy
 scoreboard objectives add {ns}.temp.trapped_timer dummy
+scoreboard objectives add {ns}.temp.trapper dummy
 scoreboard players set @a[tag=!detached] {ns}.temp.mined 0
 scoreboard players set @a[tag=!detached] {ns}.temp.trapped_timer 0
 
@@ -211,6 +231,7 @@ scoreboard objectives remove {ns}.temp.placed_shulker
 scoreboard objectives remove {ns}.temp.mined
 scoreboard objectives remove {ns}.temp.marker_age
 scoreboard objectives remove {ns}.temp.trapped_timer
+scoreboard objectives remove {ns}.temp.trapper
 """)
 
 	# /tick
@@ -234,6 +255,7 @@ function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
 execute if score #spleef_seconds {ns}.data matches 30.. as @e[type=marker,tag={ns}.spleef_border] at @s run function {path}/border_reduction/progress
 
 ## Snow Powder
+execute as @a[tag=!detached,gamemode=survival,scores={{{ns}.temp.placed_shulker=1..}}] at @s anchored eyes positioned ^ ^ ^ run function {path}/powder_mark
 execute as @a[tag=!detached,gamemode=survival,scores={{{ns}.temp.placed_shulker=1..}}] at @s run function {path}/replace_shulker
 
 ## End game

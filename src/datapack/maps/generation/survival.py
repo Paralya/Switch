@@ -58,7 +58,9 @@ schedule function {path}/release_camera {MAP_TITLE_TICKS}t
 
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false
-execute in {ns}:game positioned {view[0]} {view[1]} {view[2]} rotated {view[3]} {view[4]} run function #cinemalya:v1/intro {{with:{{selector:"@a[tag=!detached]",display_time:{MAP_TITLE_TICKS},duration:{TRAVEL_TICKS},arc_height:20.0,title:"{name}",subtitle:"{credits}",particle:"minecraft:glow",voice_groups_of:{VOICE_GROUP_SIZE},voice_groups_from:{VOICE_GROUPS_FROM}}}}}
+
+# The title is silent: the intro card still hides it when it appears, and has its own hit
+execute in {ns}:game positioned {view[0]} {view[1]} {view[2]} rotated {view[3]} {view[4]} run function #cinemalya:v1/intro {{with:{{selector:"@a[tag=!detached]",display_time:{MAP_TITLE_TICKS},duration:{TRAVEL_TICKS},arc_height:20.0,title:"{name}",subtitle:"{credits}",sound:"minecraft:intentionally_empty",particle:"minecraft:glow",voice_groups_of:{VOICE_GROUP_SIZE},voice_groups_from:{VOICE_GROUPS_FROM}}}}}
 posteffect add @a[tag=!detached] {ns}:{HOLD_EFFECT}
 tag @a[tag=!detached] add {ns}.in_map_intro
 """)

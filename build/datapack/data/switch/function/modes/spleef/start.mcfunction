@@ -23,6 +23,7 @@ scoreboard objectives add switch.temp.placed_shulker minecraft.used:minecraft.wh
 scoreboard objectives add switch.temp.mined minecraft.mined:minecraft.snow_block
 scoreboard objectives add switch.temp.marker_age dummy
 scoreboard objectives add switch.temp.trapped_timer dummy
+scoreboard objectives add switch.temp.trapper dummy
 scoreboard players set @a[tag=!detached] switch.temp.mined 0
 scoreboard players set @a[tag=!detached] switch.temp.trapped_timer 0
 

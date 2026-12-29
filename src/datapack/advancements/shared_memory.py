@@ -129,6 +129,7 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:target"}	84	99	Fusoya	medium	Tir au pigeon	Tuer d'une flèche un joueur en train de tomber en One Shot	Kill a falling player with an arrow in One Shot
 {"id": "minecraft:respawn_anchor"}	98	100	Artyu et Stoupy	hard	Crystal PvP	Avoir à la fois un End Crystal et de l'obsidienne en Pillars of Fortune	Hold both an End Crystal and obsidian in Pillars of Fortune
 {"id": "minecraft:soul_lantern"}	99	101	Redemoles	medium	Post Mortem	Tuer un joueur moins d'une seconde après être mort en One Shot	Kill a player within a second of your own death in One Shot
+{"id": "minecraft:powder_snow_bucket"}	94	102	Stoupy	medium	Sables mouvants	Faire mourir un joueur piégé dans votre neige poudreuse en Spleef	Have a player die out of your powder snow in Spleef
 
 """
 
