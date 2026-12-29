@@ -33,6 +33,7 @@ scoreboard objectives add {ns}.death deathCount
 scoreboard objectives add {ns}.kill playerKillCount
 scoreboard objectives add {ns}.last_death dummy
 scoreboard objectives add {ns}.next_boom dummy
+scoreboard objectives add {ns}.succes_of dummy
 
 scoreboard objectives add {ns}.trigger.lang trigger
 scoreboard objectives add {ns}.trigger.help trigger

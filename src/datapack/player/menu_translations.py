@@ -88,7 +88,7 @@ $tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"➤ ","color":"yellow","hover_eve
 	percent: str = rf"""{{"nbt":"temp.percent.int","storage":"{ns}:temp","plain":true,"color":"dark_aqua"}},{{"text":",","color":"dark_aqua"}},{{"nbt":"temp.percent.digits","storage":"{ns}:temp","plain":true,"color":"dark_aqua"}}"""
 	hover_fr: str = rf"""{{"action":"show_text","value":[{{"text":"[$(name)]\n","color":"$(color)"}},{{"text":"$(description)\n","color":"white"}},{percent},{{"text":"% de réussite soit $(total) joueurs","color":"aqua"}},{{"text":"\n\n[Proposé par $(auteur)]","color":"gray"}}]}}"""
 	hover_en: str = rf"""{{"action":"show_text","value":[{{"text":"[$(name)]\n","color":"$(color)"}},{{"text":"$(desc_en)\n","color":"white"}},{percent},{{"text":"% success or $(total) players","color":"aqua"}},{{"text":"\n\n[Suggested by $(auteur)]","color":"gray"}}]}}"""
-	done: str = f"@s[advancements={{{ns}:visible/$(id)=true}}]"
+	done: str = f"@a[tag={ns}.succes_shown,advancements={{{ns}:visible/$(id)=true}}]"
 
 	write_function(f"{path}/trigger_succes_line", rf"""
 # French
@@ -111,6 +111,10 @@ $execute unless entity {done} run tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"
 		*(
 			header(category.code, lang, f'{{"text":"{(category.name_fr, category.name_en)[lang]}","color":"{"yellow" if category.storage else "light_purple"}"}}' + (f",{count}" if category.storage else ""))
 			for category in SUCCES_CATEGORIES for lang in (0, 1)
+		),
+		*(
+			f'execute unless entity @s[tag={ns}.succes_shown] run tellraw @s[scores={{{ns}.lang={lang}}}] [{{"text":"{word}","color":"gray"}},{{"selector":"@a[tag={ns}.succes_shown]","color":"yellow"}}]'
+			for lang, word in enumerate(("Joueur : ", "Player: "))
 		),
 	)))
 
@@ -136,7 +140,7 @@ tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"Others:","color":"gray"}},{links(1
 		parts.append('{"text":"Page $(page) / $(pages)","color":"gray"}')
 		if following:
 			parts.append(f'{{"text":" [Page $(next_page) >]","color":"aqua","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set $(next)"}},"hover_event":{{"action":"show_text","value":"{("Page suivante", "Next page")[lang]}"}}}}')
-		parts.append(f'{{"text":" [Menu]","color":"gold","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set 1"}},"hover_event":{{"action":"show_text","value":"{("Revenir au menu", "Back to the menu")[lang]}"}}}}')
+		parts.append(f'{{"text":" [Menu]","color":"gold","click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.succes set 2"}},"hover_event":{{"action":"show_text","value":"{("Revenir au menu", "Back to the menu")[lang]}"}}}}')
 		first: str = "matches 2.." if previous else "matches 1"
 		last: str = f"< #succes_pages {ns}.data" if following else f"= #succes_pages {ns}.data"
 		return f'$execute if score #succes_page {ns}.data {first} if score #succes_page {ns}.data {last} run tellraw @s[scores={{{ns}.lang={lang}}}] [{",".join(parts)}]'

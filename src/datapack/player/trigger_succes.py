@@ -28,11 +28,27 @@ def write_trigger_succes() -> None:
 	""" Write the succes trigger, a view of 18 advancements per page with the player's state of each.
 
 	The trigger value 1 opens the running minigame to its players and the lobby to everyone else, with links to the categories.
+	Value 2 opens the same view on the player already shown, whose id the viewer's score succes_of holds.
 	"""
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:player/trigger/succes"
 
+	# /main (macro: player), called by the server's command /succes <player>
+	write_function(f"{path}/main", f"""
+$execute unless entity $(player) run return run tellraw @s {{"translate":"argument.entity.notfound.player","color":"red"}}
+$scoreboard players operation @s {ns}.succes_of = $(player) {ns}.id
+scoreboard players set @s {ns}.trigger.succes 2
+function {path}/entry
+""")
+
 	write_function(f"{path}/entry", f"""
+# The player whose advancements are shown, the viewer when that player left
+execute if score @s {ns}.trigger.succes matches 1 run scoreboard players operation @s {ns}.succes_of = @s {ns}.id
+scoreboard players operation #player_id {ns}.id = @s {ns}.succes_of
+tag @a remove {ns}.succes_shown
+tag @a[predicate={ns}:has_same_id] add {ns}.succes_shown
+execute unless entity @a[tag={ns}.succes_shown] run tag @s add {ns}.succes_shown
+
 scoreboard players operation #succes_view {ns}.data = @s {ns}.trigger.succes
 scoreboard players set @s {ns}.trigger.succes 0
 scoreboard players operation #succes_category {ns}.data = #succes_view {ns}.data
@@ -93,7 +109,7 @@ function {ns}:player/translations/trigger_succes_pages with storage {ns}:temp su
 	# /collect (macro: id), the live entry carries the percentages
 	write_function(f"{path}/collect", f"""
 $data modify storage {ns}:temp succes.entries append from storage {ns}:advancements all[{{id:$(id)}}]
-$execute if entity @s[advancements={{{ns}:visible/$(id)=true}}] run scoreboard players add #succes_done {ns}.data 1
+$execute if entity @a[tag={ns}.succes_shown,advancements={{{ns}:visible/$(id)=true}}] run scoreboard players add #succes_done {ns}.data 1
 data remove storage {ns}:temp ids[0]
 execute if data storage {ns}:temp ids[0] run function {path}/collect with storage {ns}:temp ids[0]
 """)
