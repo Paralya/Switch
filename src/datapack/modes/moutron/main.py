@@ -2,7 +2,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
-from ..emit import write_modes_calls
+from ..emit import write_modes_calls, write_time_xp_bar
 from .translations import write_translations
 
 
@@ -150,7 +150,6 @@ scoreboard objectives add {ns}.temp.color dummy
 scoreboard objectives add {ns}.temp.kill dummy
 
 scoreboard players set #moutron_seconds {ns}.data -8
-scoreboard players set #moutron_ticks {ns}.data -100
 scoreboard players set #process_end {ns}.data 0
 scoreboard players set #life_time {ns}.data 20
 """)
@@ -248,14 +247,7 @@ execute if score #moutron_seconds {ns}.data matches 600.. run function {path}/pr
 """)
 
 	# /xp_bar
-	write_function(f"{path}/xp_bar", f"""
-# 1000 points = 100%
-scoreboard players operation #points {ns}.data = #moutron_ticks {ns}.data
-function {ns}:modes/_common/xp_bar/points
-
-scoreboard players operation #levels {ns}.data = #moutron_ticks {ns}.data
-function {ns}:modes/_common/xp_bar/levels
-""")
+	write_time_xp_bar(f"{path}/xp_bar", 600, "#moutron_seconds", "#moutron_seconds")
 
 	# /spread_players/_ensure_spread_whity_lab
 	write_function(f"{path}/spread_players/_ensure_spread_whity_lab", """

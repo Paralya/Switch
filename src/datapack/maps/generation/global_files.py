@@ -95,7 +95,12 @@ def generate_intro_spread_file() -> None:
 	"""
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:maps/intro_spread"
-	write_function(path, "# Launch the intro spread for the survival maps")
+	write_function(path, f"""
+data remove storage {ns}:maps intro_spots
+execute as @a[tag=!detached] run function {ns}:maps/intro_spot/remember
+
+# Launch the intro spread for the survival maps
+""")
 	for name in generated_maps:
 		write_function(path, f'execute if data storage {ns}:main {{map:"{name}"}} run function {ns}:maps/survival/{name}/intro_spread')
 
@@ -113,6 +118,43 @@ execute if score #had_bars {ns}.data matches 1 run posteffect add @s {ns}:{OPEN_
 
 	# /check_movement (Cinemalya fires it as each player it sets down, whose body is back on them)
 	write_function(f"{ns}:maps/check_movement", "gamerule minecraft:player_movement_check true", tags=["cinemalya:v1/signals/on_finish"])
+
+
+def generate_intro_spot_files() -> None:
+	""" Generate the functions that put a player who left during the map intro back in the game.
+
+	Cinemalya forgets the gamemode and the destination of a player who disconnects, who would come back as a spectator.
+	"""
+	ns: str = Mem.ctx.project_id
+	path: str = f"{ns}:maps/intro_spot"
+	spot: str = f"{ns}:temp intro_spot"
+	sources: dict[str, str] = {
+		"gamemode": "playerGameType", "x": "Pos[0]", "y": "Pos[1]", "z": "Pos[2]", "yaw": "Rotation[0]", "pitch": "Rotation[1]",
+	}
+
+	# /remember (as a player, before the flight takes them)
+	remembered: str = "\n".join(f"data modify storage {spot}.{key} set from entity @s {source}" for key, source in sources.items())
+	write_function(f"{path}/remember", f"""
+execute store result storage {spot}.id int 1 run scoreboard players get @s {ns}.id
+{remembered}
+function {path}/keep with storage {spot}
+""")
+	write_function(f"{path}/keep", f"$data modify storage {ns}:maps intro_spots.i$(id) set from storage {spot}")
+
+	# /rejoin (from the next login of a player who left during the intro of the running game)
+	gamemodes: str = "\n".join(
+		f"execute if data storage {spot}{{gamemode:{number}}} run gamemode {gamemode} @s"
+		for number, gamemode in enumerate(("survival", "creative", "adventure"))
+	)
+	write_function(f"{path}/rejoin", f"""
+data remove storage {spot}
+execute store result storage {spot}.id int 1 run scoreboard players get @s {ns}.id
+function {path}/take with storage {spot}
+function {path}/teleport with storage {spot}
+{gamemodes}
+""")
+	write_function(f"{path}/take", f"$data modify storage {spot} set from storage {ns}:maps intro_spots.i$(id)")
+	write_function(f"{path}/teleport", f"$execute in {ns}:game run tp @s $(x) $(y) $(z) $(yaw) $(pitch)")
 
 
 def map_pools() -> dict[str, dict[str, list[str]]]:

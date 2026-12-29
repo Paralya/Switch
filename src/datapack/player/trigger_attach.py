@@ -19,6 +19,9 @@ execute if score @s {ns}.lang matches 0.. run function {ns}:player/translations/
 # An operator who attaches everybody leaves a new player in the welcome
 execute unless score @s {ns}.lang matches 0.. run return fail
 
+# A player of the running game would lose their team and items, and the end of the map intro would still put them back in play
+execute if score #engine_state {ns}.data matches 3 unless entity @s[tag=detached] run return fail
+
 execute if score #state {ns}.competitive matches 2.. unless entity @s[team={ns}.tutorial] unless score @s {ns}.competitive.group matches 1.. run return run function {ns}:competitive/spectate
 execute unless entity @s[team={ns}.tutorial] run tag @s remove detached
 execute unless entity @s[team={ns}.tutorial] run team leave @s

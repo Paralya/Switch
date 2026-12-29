@@ -4,6 +4,7 @@ import stouputils as stp
 
 from .definitions import generate_folders_for_survival_maps
 from .global_files import (
+	generate_intro_spot_files,
 	generate_intro_spread_file,
 	generate_load_file,
 	generate_map_usage_file,
@@ -29,6 +30,7 @@ def main() -> None:
 	generate_resume_regeneration_file()
 	generate_spread_one_player_file()
 	generate_intro_spread_file()
+	generate_intro_spot_files()
 	generate_preload_file()
 
 	# For each map, note what modes use it

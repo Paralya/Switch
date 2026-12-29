@@ -100,6 +100,9 @@ execute unless score #squads {ns}.competitive matches 1 run tag @s remove {ns}.w
 # A player who left during a prestige ceremony comes back in the middle of its stage: the rest runs from where they were before it
 execute if entity @s[tag={ns}.prestige.viewer] run return run function {ns}:prestige/ceremony/viewer/rejoin
 
+# Before the effects are taken off, which also takes off the tag
+execute if entity @s[tag={ns}.in_map_intro] if score #engine_state {ns}.data matches 3 if score @s {ns}.last_total_games = total_games {ns}.last_total_games run function {ns}:maps/intro_spot/rejoin
+
 # A post effect is saved with the player, so leaving during a card or a game would bring it back
 function {ns}:engine/launch_game/intro/remove
 function {ns}:engine/role_card/remove

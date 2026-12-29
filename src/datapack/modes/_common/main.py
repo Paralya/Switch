@@ -232,7 +232,8 @@ scoreboard players add #block {ns}.data 1
 
 	# /xp_bar/levels
 	write_function(f"{path}/xp_bar/levels", f"""
-# Set XP levels
+# Set XP levels (/xp set refuses a negative amount, which a countdown before the start holds)
+execute if score #levels {ns}.data matches ..-1 run scoreboard players set #levels {ns}.data 0
 data modify storage {ns}:main temp set value {{selector:"@a[tag=!detached]", xp:0, type:" levels"}}
 execute store result storage {ns}:main temp.xp int 1 run scoreboard players get #levels {ns}.data
 function {ns}:modes/_common/xp_bar/macro with storage {ns}:main temp
