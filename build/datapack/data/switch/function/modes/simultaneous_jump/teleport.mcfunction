@@ -8,7 +8,7 @@
 #
 
 # Utils
-clear @s
+function switch:cosmetics/hats/clear_inventory
 
 # De a coudre
 execute if data storage switch:main {map:"de_a_coudre_1"} run tp @s 4034 162 -5977 90 0

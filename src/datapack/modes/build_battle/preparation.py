@@ -37,7 +37,7 @@ execute if score @s {ns}.temp.theme_vote matches 4 run scoreboard players add #v
 execute if score @s {ns}.temp.theme_vote matches 5 run scoreboard players add #vote_theme_5 {ns}.data 1
 
 # Clear to remove held item
-clear @s
+function {ns}:cosmetics/hats/clear_inventory
 """)
 
 	# /preparation/display_themes
@@ -109,7 +109,7 @@ execute if score @s {ns}.temp.theme_vote matches 4 run data modify block 0 5 0 I
 execute if score @s {ns}.temp.theme_vote matches 5 run data modify block 0 5 0 Items[4].id set value "minecraft:book"
 
 # Place the papers in the inventory
-execute if data entity @s Inventory[5] run clear @s
+execute if data entity @s Inventory[5] run function {ns}:cosmetics/hats/clear_inventory
 execute unless items entity @s inventory.11 * run item replace entity @s inventory.11 from block 0 5 0 container.0
 execute unless items entity @s inventory.12 * run item replace entity @s inventory.12 from block 0 5 0 container.1
 execute unless items entity @s inventory.13 * run item replace entity @s inventory.13 from block 0 5 0 container.2
@@ -191,7 +191,7 @@ execute as @a[tag=!detached] in {ns}:game run function {path}/preparation/displa
 	write_function(f"{path}/preparation/second", f"""
 # XP Bar
 function {path}/xp_bar_preparation
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function {ns}:cosmetics/hats/clear_inventory
 
 # Start the building time when the voting time is over
 execute if score #build_battle_seconds {ns}.data matches 0.. run function {path}/building_time/start

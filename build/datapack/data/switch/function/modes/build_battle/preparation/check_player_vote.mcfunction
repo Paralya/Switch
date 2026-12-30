@@ -30,5 +30,5 @@ execute if score @s switch.temp.theme_vote matches 4 run scoreboard players add 
 execute if score @s switch.temp.theme_vote matches 5 run scoreboard players add #vote_theme_5 switch.data 1
 
 # Clear to remove held item
-clear @s
+function switch:cosmetics/hats/clear_inventory
 

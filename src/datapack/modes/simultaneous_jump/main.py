@@ -126,7 +126,7 @@ scoreboard objectives remove {ns}.temp.streak
 	# /teleport
 	write_function(f"{path}/teleport", f"""
 # Utils
-clear @s
+function {ns}:cosmetics/hats/clear_inventory
 
 # De a coudre
 execute if data storage {ns}:main {{map:"de_a_coudre_1"}} run tp @s 4034 162 -5977 90 0

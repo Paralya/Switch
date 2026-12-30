@@ -297,7 +297,7 @@ execute unless function {path}/core/pick_block run return run function {path}/co
 # Tellraw, Playsound, and Clear all
 function {translations}/core_pick_random_art
 execute as @a[tag=!detached] at @s run playsound entity.villager.ambient ambient @s
-clear @a[tag=!detached,gamemode=adventure]
+execute as @a[tag=!detached,gamemode=adventure] run function {ns}:cosmetics/hats/clear_inventory
 
 # Play random music
 execute store result score #random {ns}.data run random value 1..18

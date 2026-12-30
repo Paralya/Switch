@@ -19,7 +19,7 @@ execute positioned -29999997 24 1603 run fill ~ ~-1 ~ ~6 ~-1 ~6 stone
 execute positioned -29999997 24 1603 run function switch:modes/replicate_the_build/structure/place
 
 execute as @a[scores={switch.alive=1..}] run gamemode survival @s
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function switch:cosmetics/hats/clear_inventory
 kill @e[type=item,distance=0..]
 gamerule minecraft:block_drops true
 execute positioned -29999997 24 1603 run function switch:modes/replicate_the_build/structure/give_player

@@ -11,7 +11,7 @@ scoreboard players set #build_battle_state switch.data 1
 scoreboard players set #remaining_time switch.data 300
 execute as @a[tag=!detached] run attribute @s minecraft:gravity base reset
 execute as @a[tag=!detached] run gamemode creative @s
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function switch:cosmetics/hats/clear_inventory
 
 # The same score holds the vote for more time, where a vote for theme 1 would be a yes
 scoreboard players reset * switch.temp.theme_vote

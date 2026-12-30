@@ -13,7 +13,7 @@ execute unless function switch:modes/block_party/core/pick_block run return run 
 # Tellraw, Playsound, and Clear all
 function switch:modes/block_party/translations/core_pick_random_art
 execute as @a[tag=!detached] at @s run playsound entity.villager.ambient ambient @s
-clear @a[tag=!detached,gamemode=adventure]
+execute as @a[tag=!detached,gamemode=adventure] run function switch:cosmetics/hats/clear_inventory
 
 # Play random music
 execute store result score #random switch.data run random value 1..18

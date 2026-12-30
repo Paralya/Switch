@@ -156,7 +156,7 @@ scoreboard players operation #player_id {ns}.temp.id = @s {ns}.temp.id
 execute if score #build_battle_state {ns}.data matches 0 run gamemode adventure @s
 execute if score #build_battle_state {ns}.data matches 0 run attribute @s minecraft:gravity base set 0.0
 execute if score #build_battle_state {ns}.data matches 1.. run attribute @s minecraft:gravity base reset
-execute if score #build_battle_state {ns}.data matches 1.. if entity @s[gamemode=adventure] run clear @s
+execute if score #build_battle_state {ns}.data matches 1.. if entity @s[gamemode=adventure] run function {ns}:cosmetics/hats/clear_inventory
 
 # Building time
 execute if score #build_battle_state {ns}.data matches 1..2 run gamemode creative @s
@@ -360,7 +360,7 @@ scoreboard players set #build_battle_state {ns}.data 1
 scoreboard players set #remaining_time {ns}.data 300
 execute as @a[tag=!detached] run attribute @s minecraft:gravity base reset
 execute as @a[tag=!detached] run gamemode creative @s
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function {ns}:cosmetics/hats/clear_inventory
 
 # The same score holds the vote for more time, where a vote for theme 1 would be a yes
 scoreboard players reset * {ns}.temp.theme_vote

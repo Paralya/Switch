@@ -36,7 +36,7 @@ scoreboard players set #rtbteam switch.data 0
 execute as @a[scores={switch.alive=1..},sort=random] run function switch:modes/replicate_the_build/start/select_teams
 
 execute as @a[scores={switch.alive=1..}] run gamemode adventure @s
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function switch:cosmetics/hats/clear_inventory
 kill @e[type=item,distance=0..]
 
 # Tirage au sort de la structure

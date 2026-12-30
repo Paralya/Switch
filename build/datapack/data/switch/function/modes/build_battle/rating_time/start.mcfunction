@@ -11,7 +11,7 @@ scoreboard players set #build_battle_state switch.data 2
 scoreboard players set #remaining_time switch.data 2
 schedule function switch:modes/build_battle/rating_time/find_player 1t replace
 execute as @a[tag=!detached] at @s run playsound block.anvil.destroy ambient @s
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function switch:cosmetics/hats/clear_inventory
 
 # Tag every players to be able to rate their build
 scoreboard players set @a[scores={switch.temp.id=0..}] switch.temp.to_rate 1

@@ -70,3 +70,9 @@ execute unless score @s {worn} matches 1.. if items entity @s armor.head * run r
 {wear}
 """)
 
+	# The hat is back within the tick, so nobody sees it blink. Sparing it instead would keep the copies a creative player can make
+	write_function(f"{ns}:cosmetics/hats/clear_inventory", f"""
+clear @s
+execute if entity @s[gamemode=!spectator] run function {ns}:cosmetics/hats/wear
+""")
+

@@ -91,10 +91,10 @@ execute if score #success {ns}.data matches 0 if score #next {ns}.data < #max {n
 	write_function(f"{path}/next_player_teleport", f"""
 scoreboard players set #success {ns}.data 1
 
-clear @s
+gamemode adventure @s
+function {ns}:cosmetics/hats/clear_inventory
 item replace entity @s hotbar.0 with water_bucket[can_place_on={{blocks:["blue_concrete"]}}]
 
-gamemode adventure @s
 scoreboard players set #remaining_time {ns}.data 15
 execute if data storage {ns}:main {{map:"mlg_a_coudre_1"}} run tp @s 6026 206 -1955 90 0
 """)

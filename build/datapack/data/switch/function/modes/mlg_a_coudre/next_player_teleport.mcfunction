@@ -9,10 +9,10 @@
 
 scoreboard players set #success switch.data 1
 
-clear @s
+gamemode adventure @s
+function switch:cosmetics/hats/clear_inventory
 item replace entity @s hotbar.0 with water_bucket[can_place_on={blocks:["blue_concrete"]}]
 
-gamemode adventure @s
 scoreboard players set #remaining_time switch.data 15
 execute if data storage switch:main {map:"mlg_a_coudre_1"} run tp @s 6026 206 -1955 90 0
 

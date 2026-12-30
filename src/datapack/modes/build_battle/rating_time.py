@@ -172,8 +172,7 @@ function {path}/rating_time/set_inventory
 """)
 
 	# /rating_time/set_inventory
-	write_function(f"{path}/rating_time/set_inventory", """
-clear @s
+	write_function(f"{path}/rating_time/set_inventory", f"\nfunction {ns}:cosmetics/hats/clear_inventory" + """
 item replace entity @s weapon.offhand with warped_fungus_on_a_stick[unbreakable={},item_model="minecraft:air",attribute_modifiers=[{id:"block_interaction_range",type:"block_interaction_range",amount:-1024,operation:"add_value",slot:"any",display:{type:"hidden"}}]]
 item replace entity @s hotbar.0 with brown_concrete[item_name={"text":"Super Poop","color":"#8B4513"},attribute_modifiers=[{id:"block_interaction_range",type:"block_interaction_range",amount:-1024,operation:"add_value",slot:"any",display:{type:"hidden"}}]]
 item replace entity @s hotbar.1 with red_concrete[item_name={"text":"Poop","color":"red"},attribute_modifiers=[{id:"block_interaction_range",type:"block_interaction_range",amount:-1024,operation:"add_value",slot:"any",display:{type:"hidden"}}]]
@@ -190,7 +189,7 @@ scoreboard players set #build_battle_state {ns}.data 2
 scoreboard players set #remaining_time {ns}.data 2
 schedule function {path}/rating_time/find_player 1t replace
 execute as @a[tag=!detached] at @s run playsound block.anvil.destroy ambient @s
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function {ns}:cosmetics/hats/clear_inventory
 
 # Tag every players to be able to rate their build
 scoreboard players set @a[scores={{{ns}.temp.id=0..}}] {ns}.temp.to_rate 1

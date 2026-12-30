@@ -98,7 +98,7 @@ scoreboard players set #rtbteam {ns}.data 0
 execute as @a[scores={{{ns}.alive=1..}},sort=random] run function {ns}:modes/replicate_the_build/start/select_teams
 
 execute as @a[scores={{{ns}.alive=1..}}] run gamemode adventure @s
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function {ns}:cosmetics/hats/clear_inventory
 kill @e[type=item,distance=0..]
 
 
@@ -141,7 +141,7 @@ execute positioned -29999997 24 1603 run fill ~ ~-1 ~ ~6 ~-1 ~6 stone
 execute positioned -29999997 24 1603 run function {ns}:modes/replicate_the_build/structure/place
 
 execute as @a[scores={{{ns}.alive=1..}}] run gamemode survival @s
-clear @a[tag=!detached]
+execute as @a[tag=!detached] run function {ns}:cosmetics/hats/clear_inventory
 kill @e[type=item,distance=0..]
 gamerule minecraft:block_drops true
 execute positioned -29999997 24 1603 run function {ns}:modes/replicate_the_build/structure/give_player

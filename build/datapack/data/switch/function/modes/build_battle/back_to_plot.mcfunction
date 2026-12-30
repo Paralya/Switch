@@ -12,7 +12,7 @@ scoreboard players operation #player_id switch.temp.id = @s switch.temp.id
 execute if score #build_battle_state switch.data matches 0 run gamemode adventure @s
 execute if score #build_battle_state switch.data matches 0 run attribute @s minecraft:gravity base set 0.0
 execute if score #build_battle_state switch.data matches 1.. run attribute @s minecraft:gravity base reset
-execute if score #build_battle_state switch.data matches 1.. if entity @s[gamemode=adventure] run clear @s
+execute if score #build_battle_state switch.data matches 1.. if entity @s[gamemode=adventure] run function switch:cosmetics/hats/clear_inventory
 
 # Building time
 execute if score #build_battle_state switch.data matches 1..2 run gamemode creative @s
