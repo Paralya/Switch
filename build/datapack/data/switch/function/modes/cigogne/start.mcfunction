@@ -20,6 +20,7 @@ function switch:utils/set_dynamic_time
 scoreboard players set #do_spreadplayers switch.data 1
 function switch:maps/choose_map_for {id:"cigogne", maps:["cigogne"]}
 function switch:border/start {after:90,last:10}
+scoreboard players operation #border_speed switch.data *= #2 switch.data
 
 gamerule minecraft:natural_health_regeneration false
 gamerule minecraft:keep_inventory true

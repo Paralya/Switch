@@ -84,6 +84,7 @@ function {ns}:utils/set_dynamic_time
 scoreboard players set #do_spreadplayers {ns}.data 1
 function {ns}:maps/choose_map_for {{id:"cigogne", maps:["cigogne"]}}
 function {ns}:border/start {{after:90,last:10}}
+scoreboard players operation #border_speed {ns}.data *= #2 {ns}.data
 
 gamerule minecraft:natural_health_regeneration false
 gamerule minecraft:keep_inventory true
