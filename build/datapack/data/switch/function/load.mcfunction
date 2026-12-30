@@ -98,12 +98,12 @@ data modify storage switch:main Paralya set value [{"text":"[","color":"#12A4B8"
 data modify storage switch:main ParalyaSapphiresFR set value [{"text":"","color":"#2E9BFF"},{"text":"[","color":"#1b1796"},{"text":"Saphirs","color":"#2E9BFF"},{"text":"]","color":"#1b1796"}]
 data modify storage switch:main ParalyaAstuceFR set value [{"text":"[","color":"#1FA83C"},{"text":"ParalyaAstuce","color":"#2EFF8B"},{"text":"]","color":"#1FA83C"}]
 data modify storage switch:main ParalyaPvPOldFR set value {"text":"[PvP 1.8 : Vitesse d'attaque infinie]","color":"#12A4B8"}
-data modify storage switch:main ParalyaPvPNewFR set value {"text":"[PvP 1.9+ : Nouveau PvP]","color":"#1FA83C"}
+data modify storage switch:main ParalyaPvPNewFR set value {"text":"[PvP 1.9+ : Vitesse d'attaque limitée, espacez vos coups]","color":"#1FA83C"}
 
 data modify storage switch:main ParalyaSapphiresEN set value [{"text":"","color":"#2E9BFF"},{"text":"[","color":"#1b1796"},{"text":"Sapphires","color":"#2E9BFF"},{"text":"]","color":"#1b1796"}]
 data modify storage switch:main ParalyaAstuceEN set value [{"text":"[","color":"#1FA83C"},{"text":"ParalyaTip","color":"#2EFF8B"},{"text":"]","color":"#1FA83C"}]
 data modify storage switch:main ParalyaPvPOldEN set value {"text":"[PvP 1.8 : Infinite attack speed]","color":"#12A4B8"}
-data modify storage switch:main ParalyaPvPNewEN set value {"text":"[PvP 1.9+ : New PvP]","color":"#1FA83C"}
+data modify storage switch:main ParalyaPvPNewEN set value {"text":"[PvP 1.9+ : Limited attack speed, time your hits]","color":"#1FA83C"}
 
 # Sapphire icon
 # Example: tellraw @s {"nbt":"SapphireFR","storage":"switch:main","interpret":true}

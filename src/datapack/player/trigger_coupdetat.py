@@ -1,5 +1,15 @@
 # Imports
-from stewbeet import Mem, write_function
+from itertools import chain
+
+from stewbeet import JsonDict, Mem, TextComponent, write_function
+
+from ..competitive.definitions import NO_LIMIT
+from ..competitive.limits import entry_limits
+from ..competitive.texts import LANGS, LIGHT_RED, QUIET, dialog, per_lang
+from ..maps.generation.global_files import map_pools
+from ..modes.catalogue import MODES
+from ..modes.spec import ModeSpec
+from ..shop.shared_memory import icon
 
 
 def write_trigger_coupdetat() -> None:
@@ -22,47 +32,7 @@ function {ns}:player/trigger/coupdetat/launch_vote with storage {ns}:temp input
 """)
 
 	# /trigger/coupdetat/display
-	write_function(f"{path}/trigger/coupdetat/display", f"""
-## For each of the game, print it in order
-function {ns}:player/translations/trigger_coupdetat_display
-
-# Create a list of all minigames (with clickable text)
-scoreboard players set #alternate {ns}.data 0
-data modify storage {ns}:temp tellraw set value []
-data modify storage {ns}:temp copy set from storage {ns}:main minigames
-execute if data storage {ns}:temp copy[0] run function {ns}:player/trigger/coupdetat/display_loop with storage {ns}:temp copy[0]
-
-# Remove the last comma from the tellraw
-data remove storage {ns}:temp tellraw[-1][-1]
-
-# Display the text component
-tellraw @s {{"nbt":"tellraw","storage":"{ns}:temp","interpret":true}}
-""")
-
-	# /trigger/coupdetat/display_loop
-	write_function(f"{path}/trigger/coupdetat/display_loop", f"""
-# Prepare the TextComponent for this minigame
-$data modify storage {ns}:temp text_component set value [{{"text":"X","color":"aqua","hover_event":{{"action":"show_text","value":[]}},"click_event":{{"action":"run_command","command":"/trigger {ns}.trigger.coupdetat set $(index_hundred)"}}}},{{"text":", ","color":"gray"}}]
-
-# Fill the gaps
-$execute if score @s {ns}.lang matches 0 run data modify storage {ns}:temp text_component[0].text set value "$(name_fr)"
-$execute if score @s {ns}.lang matches 1 run data modify storage {ns}:temp text_component[0].text set value "$(name_en)"
-$execute if score @s {ns}.lang matches 0 run data modify storage {ns}:temp text_component[0].hover_event.value set value [{{"text":"Dépensez 100","color":"gray"}},{{"nbt":"SapphireFR","storage":"{ns}:main","interpret":true}},{{"text":" pour lancer un coup d'état vers ","color":"gray"}},{{"text":"$(name_fr)","color":"yellow"}}]
-$execute if score @s {ns}.lang matches 1 run data modify storage {ns}:temp text_component[0].hover_event.value set value [{{"text":"Spend 100","color":"gray"}},{{"nbt":"SapphireEN","storage":"{ns}:main","interpret":true}},{{"text":" to start a coup d'état for ","color":"gray"}},{{"text":"$(name_en)","color":"yellow"}}]
-
-# Alternate colors for better readability
-scoreboard players add #alternate {ns}.data 1
-execute if score #alternate {ns}.data matches 1 run data modify storage {ns}:temp text_component[0].color set value "dark_aqua"
-execute if score #alternate {ns}.data matches 2 run data modify storage {ns}:temp text_component[0].color set value "aqua"
-execute if score #alternate {ns}.data matches 2 run scoreboard players set #alternate {ns}.data 0
-
-# Add the text component to the tellraw
-data modify storage {ns}:temp tellraw append from storage {ns}:temp text_component
-
-# Continue loop
-data remove storage {ns}:temp copy[0]
-execute if data storage {ns}:temp copy[0] run function {ns}:player/trigger/coupdetat/display_loop with storage {ns}:temp copy[0]
-""")
+	write_function(f"{path}/trigger/coupdetat/display", per_lang("dialog show @s TEXT", **{lang: games_dialog(lang) for lang in LANGS}))
 
 	# /trigger/coupdetat/error
 	write_function(f"{path}/trigger/coupdetat/error", f"""
@@ -114,4 +84,40 @@ playsound ui.button.click ambient @s
 # Set to -1 to prevent spamming the message if the player clicks multiple times
 scoreboard players set @s {ns}.trigger.coupdetat_vote -1
 """)
+
+
+def games_dialog(lang: str) -> JsonDict:
+	""" The rules of the coup d'état over a button per game, laid out as the games of a competitive session. A click closes it. """
+	sapphire: JsonDict = icon("sapphire")
+	texts: dict[str, list[TextComponent]] = {
+		"fr": [
+			{"text": "Un vote décide si vous affrontez un boss après la partie en cours.\n", "color": QUIET},
+			{"text": "Victoire : votre mini-jeu est lancé et vous récupérez 50", "color": "green"}, sapphire, "\n",
+			{"text": "Défaite, ou moins de 50% des votes : vous perdez les 100", "color": LIGHT_RED}, sapphire,
+		],
+		"en": [
+			{"text": "A vote decides whether you fight a boss after the current game.\n", "color": QUIET},
+			{"text": "Victory: your minigame is launched and you get 50", "color": "green"}, sapphire, {"text": " back\n", "color": "green"},
+			{"text": "Defeat, or less than 50% of the votes: you lose the 100", "color": LIGHT_RED}, sapphire,
+		],
+	}
+	spend, launch = {"fr": ("Dépensez 100", " pour lancer un coup d'état vers "), "en": ("Spend 100", " to start a coup d'état for ")}[lang]
+	pools: dict[str, dict[str, list[str]]] = map_pools()
+
+	def limits(mode: ModeSpec) -> str:
+		maps: list[str] = list(chain.from_iterable(pools[mode.id].values()))
+		return entry_limits({"min_players": mode.min_players, "max_players": mode.max_players or NO_LIMIT, "maps": maps}, lang)
+
+	buttons: list[JsonDict] = [
+		{
+			"label": mode.display_name(lang), "width": 122,
+			"tooltip": [f"{limits(mode)}\n", spend, sapphire, launch, {"text": mode.display_name(lang), "color": "yellow"}],
+			"action": {"type": "run_command", "command": f"/trigger {Mem.ctx.project_id}.trigger.coupdetat set {index * 100}"},
+		}
+		for index, mode in enumerate(MODES, start=1)
+	]
+	title: str = {"fr": "Coup d'état (prix : 100", "en": "Coup d'état (price: 100"}[lang]
+	return dialog(
+		{"text": title, "extra": [sapphire, ")"]}, [["", *texts[lang]]], buttons, columns=4, back={"label": {"translate": "gui.cancel"}},
+	) | {"after_action": "close"}
 

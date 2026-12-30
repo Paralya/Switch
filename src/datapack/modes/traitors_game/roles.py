@@ -29,6 +29,10 @@ function {ns}:modes/traitors_game/translations/roles_announcement
 # Choose a solitaire alive
 tag @r[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=2..4}}] add {ns}.solitaire
 
+# Their linked marker announces their death
+scoreboard players operation #player_id {ns}.id = @p[tag={ns}.solitaire] {ns}.id
+execute if entity @p[tag={ns}.solitaire] run tag @e[type=marker,predicate={ns}:has_same_id] add {ns}.solitaire
+
 # Tellraw
 function {ns}:modes/traitors_game/translations/roles_choose_solitaire
 attribute @p[tag={ns}.solitaire] max_health base set 24

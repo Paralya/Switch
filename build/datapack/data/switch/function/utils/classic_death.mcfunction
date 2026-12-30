@@ -43,6 +43,9 @@ scoreboard players set #success switch.data 0
 execute if score @s switch.last_death matches ..2 if score @s switch.reconnect = #score switch.reconnect run scoreboard players set #success switch.data 1
 execute if score #success switch.data matches 1 run function switch:utils/death_tp
 execute if score #success switch.data matches 1 if entity @s[y=-1000,dy=936] run scoreboard players set #success switch.data 0
+
+# Once the game is over, whoever is neither at the lobby spawn nor in the void stays in place
+execute if score #process_end switch.data matches 1.. at @s unless predicate switch:is_at_spawn unless entity @s[y=-1000,dy=936] run scoreboard players set #success switch.data 1
 execute unless score #success switch.data matches 1 at @n[type=marker,tag=switch.selected_map] run tp @s ~ ~ ~ ~ ~
 function switch:utils/to_spectator
 

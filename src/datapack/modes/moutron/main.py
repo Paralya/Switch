@@ -30,7 +30,7 @@ execute if entity @s[gamemode=!spectator] at @s as @p[tag={ns}.moutron_killer] r
 execute if entity @s[gamemode=!spectator] run scoreboard players add @s {ns}.stats.deaths 1
 
 ride @s dismount
-execute if entity @s[gamemode=spectator] at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
+execute unless score #process_end {ns}.data matches 1.. if entity @s[gamemode=spectator] at @n[type=marker,tag={ns}.selected_map] run tp @s ~ ~ ~ ~ ~
 gamemode spectator @s
 effect clear @s
 effect give @s night_vision infinite 255 true
