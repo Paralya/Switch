@@ -113,10 +113,10 @@ tellraw @a[scores={{{ns}.lang=1}},tag=!detached] [{{"nbt":"ParalyaWarning","stor
 	# /trigger_coupdetat_player_vote
 	write_function(f"{path}/trigger_coupdetat_player_vote", f"""
 # French
-tellraw @s[scores={{{ns}.lang=0}}] [{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Vous avez décidé de soutenir ce coup d'état ! Attendez la fin du vote pour savoir si vous avez réussi à renverser le gouvernement."}}]
+tellraw @a[scores={{{ns}.lang=0}},tag=!detached] [{{"selector":"@s","color":"green"}},{{"text":" soutient le coup d'état ["}},{{"score":{{"name":"#votes","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"/"}},{{"score":{{"name":"#votes_max","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"], verdict en fin de partie"}}]
 
 # English
-tellraw @s[scores={{{ns}.lang=1}}] [{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" You decided to support this coup d'état ! Wait for the end of the vote to know if you managed to overthrow the government."}}]
+tellraw @a[scores={{{ns}.lang=1}},tag=!detached] [{{"selector":"@s","color":"green"}},{{"text":" supports the coup d'état ["}},{{"score":{{"name":"#votes","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"/"}},{{"score":{{"name":"#votes_max","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"], result after the game"}}]
 """)
 
 	# /trigger_help_

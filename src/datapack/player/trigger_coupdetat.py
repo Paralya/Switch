@@ -77,12 +77,17 @@ scoreboard players set @s {ns}.trigger.coupdetat 0
 
 	# /trigger/coupdetat/player_vote
 	write_function(f"{path}/trigger/coupdetat/player_vote", f"""
-# Display & Actions
-function {ns}:player/translations/trigger_coupdetat_player_vote
-playsound ui.button.click ambient @s
-
-# Set to -1 to prevent spamming the message if the player clicks multiple times
+# A counted vote is at -1, where trigger/enable leaves it locked: a second click announces nothing
 scoreboard players set @s {ns}.trigger.coupdetat_vote -1
+
+# Votes out of the half of the players, rounded up
+execute store result score #votes {ns}.data if entity @a[scores={{{ns}.trigger.coupdetat_vote=-1}},tag=!detached]
+execute store result score #votes_max {ns}.data if entity @a[tag=!detached]
+scoreboard players add #votes_max {ns}.data 1
+scoreboard players operation #votes_max {ns}.data /= #2 {ns}.data
+
+function {ns}:player/translations/trigger_coupdetat_player_vote
+function {ns}:sounds/vote/cast
 """)
 
 

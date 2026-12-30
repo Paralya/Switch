@@ -24,5 +24,5 @@ scoreboard players enable @s switch.trigger.music
 scoreboard players enable @s switch.trigger.coupdetat
 scoreboard players enable @s switch.trigger.competitive
 scoreboard players enable @s switch.trigger.suggestions
-scoreboard players enable @s switch.trigger.coupdetat_vote
+execute unless score @s switch.trigger.coupdetat_vote matches -1..1 run scoreboard players enable @s switch.trigger.coupdetat_vote
 
