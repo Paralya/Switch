@@ -96,6 +96,9 @@ execute if score #build_battle_state {ns}.data matches 0 run kill @e[type=item,d
 execute if score #build_battle_state {ns}.data matches 0 as @a[tag=!detached] if items entity @s inventory.* * run function {path}/preparation/check_player_vote
 execute if score #build_battle_state {ns}.data matches 0 as @a[tag=!detached] in {ns}:build_battle run function {path}/preparation/display_themes
 
+# Count the votes for more time
+execute if score #build_battle_state {ns}.data matches 1 as @a[tag=!detached,scores={{{ns}.temp.theme_vote=1}}] at @s run function {path}/building_time/vote_more_time
+
 # Check players that voted during rating time
 execute if score #build_battle_state {ns}.data matches 2 as @a[tag=!detached,scores={{{ns}.right_click=1..}}] at @s run function {path}/rating_time/right_click
 
@@ -289,7 +292,7 @@ execute positioned ~5 ~1 ~5 run clone ~ ~5 ~ ~38 ~ ~6 ~ ~ ~31 replace force
 ## Real
 # Count the number of players, and the number of players who voted yes
 execute store result score #nb_players {ns}.data if entity @a[tag=!detached]
-execute store result score #nb_yes {ns}.data if entity @a[tag=!detached,scores={{{ns}.temp.theme_vote=1}}]
+execute store result score #nb_yes {ns}.data if entity @a[tag=!detached,scores={{{ns}.temp.theme_vote=-1}}]
 
 # Check if the number of players who voted yes is greater than 75% of the number of players
 scoreboard players set #success {ns}.data 0
@@ -305,6 +308,21 @@ execute if score #success {ns}.data matches 1 as @a[tag=!detached] at @s run pla
 # Else, tell the players that the vote failed
 function {translations}/building_time/check_increase_time
 execute unless score #success {ns}.data matches 1 as @a[tag=!detached] at @s run playsound entity.villager.no ambient @s
+""")
+
+	# /building_time/vote_more_time
+	write_function(f"{path}/building_time/vote_more_time", f"""
+scoreboard players set @s {ns}.temp.theme_vote -1
+
+# Votes out of the 75% needed, rounded up
+execute store result score #votes {ns}.data if entity @a[tag=!detached,scores={{{ns}.temp.theme_vote=-1}}]
+execute store result score #votes_max {ns}.data if entity @a[tag=!detached]
+scoreboard players operation #votes_max {ns}.data *= #3 {ns}.data
+scoreboard players add #votes_max {ns}.data 3
+scoreboard players operation #votes_max {ns}.data /= #4 {ns}.data
+
+function {translations}/building_time/vote_more_time
+function {ns}:sounds/vote/cast
 """)
 
 	# /building_time/second

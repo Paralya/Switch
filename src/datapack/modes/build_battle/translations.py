@@ -41,6 +41,15 @@ execute if score #success {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=
 execute unless score #success {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" There weren't enough votes (less than 75%) to increase construction time...","color":"red"}}]
 """)
 
+	# /building_time/vote_more_time
+	write_function(f"{path}/building_time/vote_more_time", f"""
+# French
+tellraw @a[scores={{{ns}.lang=0}},tag=!detached] [{{"selector":"@s","color":"green"}},{{"text":" veut 2 minutes de plus ["}},{{"score":{{"name":"#votes","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"/"}},{{"score":{{"name":"#votes_max","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"]"}}]
+
+# English
+tellraw @a[scores={{{ns}.lang=1}},tag=!detached] [{{"selector":"@s","color":"green"}},{{"text":" wants 2 more minutes ["}},{{"score":{{"name":"#votes","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"/"}},{{"score":{{"name":"#votes_max","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"]"}}]
+""")
+
 	# /building_time/second
 	write_function(f"{path}/building_time/second", f"""
 # French

@@ -22,6 +22,9 @@ execute if score #build_battle_state switch.data matches 0 run kill @e[type=item
 execute if score #build_battle_state switch.data matches 0 as @a[tag=!detached] if items entity @s inventory.* * run function switch:modes/build_battle/preparation/check_player_vote
 execute if score #build_battle_state switch.data matches 0 as @a[tag=!detached] in switch:build_battle run function switch:modes/build_battle/preparation/display_themes
 
+# Count the votes for more time
+execute if score #build_battle_state switch.data matches 1 as @a[tag=!detached,scores={switch.temp.theme_vote=1}] at @s run function switch:modes/build_battle/building_time/vote_more_time
+
 # Check players that voted during rating time
 execute if score #build_battle_state switch.data matches 2 as @a[tag=!detached,scores={switch.right_click=1..}] at @s run function switch:modes/build_battle/rating_time/right_click
 

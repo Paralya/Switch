@@ -9,7 +9,7 @@
 ## Real
 # Count the number of players, and the number of players who voted yes
 execute store result score #nb_players switch.data if entity @a[tag=!detached]
-execute store result score #nb_yes switch.data if entity @a[tag=!detached,scores={switch.temp.theme_vote=1}]
+execute store result score #nb_yes switch.data if entity @a[tag=!detached,scores={switch.temp.theme_vote=-1}]
 
 # Check if the number of players who voted yes is greater than 75% of the number of players
 scoreboard players set #success switch.data 0
