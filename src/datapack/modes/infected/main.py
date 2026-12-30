@@ -258,6 +258,9 @@ function {ns}:utils/on_death_run_function {{function:"{ns}:modes/infected/death/
 # Ticking function on all players
 execute as @a[tag=!detached] run function {ns}:modes/infected/player_tick
 
+# Answer the players who ask not to be the first infected
+execute as @a[tag=!detached,scores={{{ns}.temp.dont_want_to_be_infected=1}}] at @s run function {ns}:modes/infected/refuse_first_infection
+
 # Prevent drop + kill arrow
 execute as @e[type=item,tag=!{ns}.checked] run function {ns}:modes/infected/no_drop
 kill @e[type=arrow,nbt={{inGround:1b}}]
@@ -268,6 +271,14 @@ execute if score #infected_seconds {ns}.data matches 0.. run function {ns}:modes
 
 # Détection de fin de partie
 execute if score #remaining_time {ns}.data matches ..0 run function {ns}:modes/infected/process_end
+""")
+
+	# /refuse_first_infection
+	write_function(f"{path}/refuse_first_infection", f"""
+scoreboard players set @s {ns}.temp.dont_want_to_be_infected -1
+function {ns}:modes/infected/translations/refuse_first_infection
+execute if score #infected_seconds {ns}.data matches ..9 run function {ns}:sounds/vote/cast
+execute if score #infected_seconds {ns}.data matches 10.. run playsound entity.villager.no ambient @s
 """)
 
 	# /xp_bar

@@ -39,6 +39,17 @@ execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data
 execute if score #process_end {ns}.data matches 1 if score #game_state {ns}.data matches 2 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["\n",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Game over, neither side is the winner as there are no players left alive!"}}]
 """)
 
+	# /refuse_first_infection
+	write_function(f"{path}/refuse_first_infection", f"""
+# French
+execute if score #infected_seconds {ns}.data matches ..9 run tellraw @s[scores={{{ns}.lang=0}}] [{{"text":"C'est noté : vous ne serez pas le premier infecté, sauf si tout le monde refuse !","color":"green"}}]
+execute if score #infected_seconds {ns}.data matches 10.. run tellraw @s[scores={{{ns}.lang=0}}] [{{"text":"Trop tard, le premier infecté est déjà choisi !","color":"red"}}]
+
+# English
+execute if score #infected_seconds {ns}.data matches ..9 run tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"Got it: you won't be the first infected, unless everyone refuses!","color":"green"}}]
+execute if score #infected_seconds {ns}.data matches 10.. run tellraw @s[scores={{{ns}.lang=1}}] [{{"text":"Too late, the first infected is already chosen!","color":"red"}}]
+""")
+
 	# /second_selector
 	write_function(f"{path}/second_selector", rf"""
 # French

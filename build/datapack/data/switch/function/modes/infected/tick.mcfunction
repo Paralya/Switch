@@ -12,6 +12,9 @@ function switch:utils/on_death_run_function {function:"switch:modes/infected/dea
 # Ticking function on all players
 execute as @a[tag=!detached] run function switch:modes/infected/player_tick
 
+# Answer the players who ask not to be the first infected
+execute as @a[tag=!detached,scores={switch.temp.dont_want_to_be_infected=1}] at @s run function switch:modes/infected/refuse_first_infection
+
 # Prevent drop + kill arrow
 execute as @e[type=item,tag=!switch.checked] run function switch:modes/infected/no_drop
 kill @e[type=arrow,nbt={inGround:1b}]
