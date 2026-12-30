@@ -9,6 +9,8 @@
 scoreboard objectives add switch.temp dummy
 scoreboard objectives add switch.temp.old_speed dummy
 scoreboard objectives add switch.temp.compteur dummy
+scoreboard objectives add switch.temp.engine dummy
+scoreboard objectives add switch.temp.walls dummy
 scoreboard objectives add switch.temp.x dummy
 scoreboard objectives add switch.temp.y dummy
 scoreboard objectives add switch.temp.z dummy

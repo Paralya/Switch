@@ -118,6 +118,7 @@
 #			switch:advancements/update_percentages {id:"100"}
 #			switch:advancements/update_percentages {id:"101"}
 #			switch:advancements/update_percentages {id:"102"}
+#			switch:advancements/update_percentages {id:"103"}
 #
 # @args		id (string)
 #

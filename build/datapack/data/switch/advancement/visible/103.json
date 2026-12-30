@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:brick_wall"},
+		"title": {"text": "Se casser la gueule","color": "#FFE60A"},
+		"description": {"text": "Hit 10 walls head-on in one race of Kart Racer","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/medium"
+	},
+	"parent": "switch:visible/20"
+}

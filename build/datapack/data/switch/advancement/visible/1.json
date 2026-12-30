@@ -1,8 +1,8 @@
 {
 	"display": {
-		"icon": {"id": "minecraft:stone","components": {"minecraft:item_model": "switch:life_crystal"}},
-		"title": {"text": "Bénévolat","color": "#FFE60A"},
-		"description": {"text": "Help to build a map or create a mini-game","color": "#00E5FF"},
+		"icon": {"id": "minecraft:player_head","components": {"minecraft:profile": {"name": "Stoupy51"}}},
+		"title": {"text": "Putschiste","color": "#FFE60A"},
+		"description": {"text": "Pull off a coup d'état","color": "#00E5FF"},
 		"frame": "task",
 		"show_toast": true,
 		"announce_to_chat": true,
@@ -15,7 +15,7 @@
 		["requirement"]
 	],
 	"rewards": {
-		"function": "switch:advancements/easy"
+		"function": "switch:advancements/hard"
 	},
-	"parent": "switch:visible/categories/easy"
+	"parent": "switch:visible/66"
 }

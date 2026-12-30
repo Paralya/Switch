@@ -54,6 +54,7 @@ execute if score #process_end {ns}.data matches 1 as @a[tag=!detached] at @s run
 execute if score #process_end {ns}.data matches 1 as @p[tag={ns}.coupdetat] run function {ns}:modes/_coupdetat/translations/process_end
 execute if score #process_end {ns}.data matches 1 if score #detect_end {ns}.data matches 1 run scoreboard players set #add_override {ns}.money 50
 execute if score #process_end {ns}.data matches 1 if score #detect_end {ns}.data matches 1 as @p[tag={ns}.coupdetat] run function {ns}:engine/add_money
+execute if score #process_end {ns}.data matches 1 if score #detect_end {ns}.data matches 1 unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag={ns}.coupdetat] only {ns}:visible/1
 
 execute if score #process_end {ns}.data matches 100 run function {ns}:maps/survival/coupdetat/regenerate
 

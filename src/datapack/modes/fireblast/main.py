@@ -2,7 +2,7 @@
 # Imports
 from stewbeet import Mem, write_function
 
-from ..emit import write_modes_calls
+from ..emit import write_modes_calls, write_no_drop
 from .translations import write_translations
 
 # Constants
@@ -70,6 +70,9 @@ clear @s *[custom_data~{{{ns}:{{power_up:true}}}}]
 gamemode spectator @s
 function {path}/death
 """)
+
+	# /no_drop
+	write_no_drop(f"{path}/no_drop")
 
 	# /place_power_up
 	write_function(f"{path}/place_power_up", f"""
@@ -178,6 +181,9 @@ scoreboard players add #fireblast_ticks {ns}.data 1
 # Death system
 execute as @a[tag=!detached,gamemode=!spectator] at @s if entity @s[y=0,dy=105] run function {path}/death
 function {ns}:utils/on_death_run_function {{function:"{path}/death"}}
+
+# No drop system
+execute as @e[type=item,tag=!{ns}.checked] run function {path}/no_drop
 
 # Fireball
 execute as @a[tag=!detached,gamemode=!spectator,scores={{{ns}.right_click=1..}},nbt={{SelectedItem:{{components:{{}}}}}}] if score @s {ns}.temp.cooldown matches 1.. at @s run function {path}/fireball/no_cooldown

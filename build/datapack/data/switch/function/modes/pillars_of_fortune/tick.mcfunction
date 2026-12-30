@@ -16,8 +16,8 @@ execute unless score #test_mode switch.data matches 1 if score #pillars_of_fortu
 # A pillar ends at y=141: feet at 140 stand one layer below it, while a slab, a boat or a minecart keeps them a little above
 execute if score #pillars_of_fortune_seconds switch.data matches 1.. as @a[tag=!detached,gamemode=survival,tag=!switch.went_below] at @s if entity @s[y=-1000,dy=1139.05] run tag @s add switch.went_below
 
-# Feet at y=314 or more, 5 layers under the highest block of the dimension
-execute unless score #test_mode switch.data matches 1 if score #pillars_of_fortune_seconds switch.data matches 1.. as @a[tag=!detached,gamemode=survival] at @s unless entity @s[y=-1000,dy=1313] run advancement grant @s only switch:visible/98
+# Feet at y=185 or more
+execute unless score #test_mode switch.data matches 1 if score #pillars_of_fortune_seconds switch.data matches 1.. as @a[tag=!detached,gamemode=survival] at @s unless entity @s[y=-1000,dy=1184] run advancement grant @s only switch:visible/98
 
 ## Don't move and make pillars
 execute if score #pillars_of_fortune_seconds switch.data matches ..0 as @a[tag=!detached,gamemode=survival,predicate=!switch:has_vehicle] at @s run ride @s mount @e[tag=switch.pillars_of_fortune,sort=nearest,limit=1]

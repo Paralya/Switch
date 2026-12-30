@@ -234,7 +234,7 @@ function {ns}:advancements/_macro with storage {ns}:main input
 """)
 	write_function(f"{ns}:advancements/_macro", rf"""
 # [
-# 	{{"text": "Aider à la construction d'une map ou la création d'un mini-jeu\n", "color": "aqua"}},
+# 	{{"text": "Réussir un coup d'état\n", "color": "aqua"}},
 # 	{{"nbt": "all.1.percent.int", "storage": "{ns}:advancements", "color":"green"}},
 # 	{{"text":".", "color":"green"}},
 # 	{{"nbt": "all.1.percent.digits", "storage": "{ns}:advancements", "color":"green"}},

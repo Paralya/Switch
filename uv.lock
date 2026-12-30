@@ -613,17 +613,20 @@ wheels = [
 
 [[package]]
 name = "model-resolver"
-version = "1.16.1"
+version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beet" },
     { name = "click" },
+    { name = "nbtlib" },
+    { name = "numpy" },
     { name = "pillow" },
+    { name = "pydantic" },
     { name = "pyopengl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/76/14/116dc2bd98bdff0c208de16d49ad3388500d5574d16ec6aee794f38d5823/model_resolver-1.16.1.tar.gz", hash = "sha256:cd832bef8ef863b657e82a65a511e1d16bd8c01356baa25ac25403cc1e5e9d6f", size = 1276531, upload-time = "2026-10-26T20:13:30.587Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/dc/c8/44f42c256d8218b7ee805e5a9f29b3ae9a13147c99136949a150633751c6/model_resolver-2.1.0.tar.gz", hash = "sha256:e43e9b47b47f9f504b8074dec789223d7ec33a9646a2a6315207a69aeee668e1", size = 1605259, upload-time = "2026-12-28T22:12:08.999Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/07/58/e5e36973862bb155238d9db92e4f812bd6e269adb0f0abe9b9ff6b04cddf/model_resolver-1.16.1-py3-none-any.whl", hash = "sha256:de439e233600f17027c1b479565f34079e9528facf93862b323a4aef5c925aa1", size = 63475, upload-time = "2026-10-26T20:13:29.37Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/85/bb8c68ffd6d6865a785ef441dac4edaa34550e312aa142b9554f3654789b/model_resolver-2.1.0-py3-none-any.whl", hash = "sha256:edb63f3646b914e648d13073e861b54c2749c98d681b8f8bdd5d044d359217d0", size = 115194, upload-time = "2026-12-28T22:12:08.006Z" },
 ]
 
 [[package]]
@@ -1248,7 +1251,7 @@ wheels = [
 
 [[package]]
 name = "stewbeet"
-version = "3.24.1"
+version = "3.26.0"
 source = { directory = "../StewBeet/python_package" }
 dependencies = [
     { name = "beet" },
@@ -1269,7 +1272,7 @@ requires-dist = [
     { name = "bolt", specifier = ">=0.53.0" },
     { name = "lectern", specifier = ">=0.37.0" },
     { name = "mecha", specifier = ">=0.107.0" },
-    { name = "model-resolver", specifier = ">=1.16.1" },
+    { name = "model-resolver", specifier = ">=2.1.0" },
     { name = "mutagen", specifier = ">=1.48.1" },
     { name = "paramiko", specifier = ">=5.1.0" },
     { name = "pyperclip", specifier = ">=1.11.0" },

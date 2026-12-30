@@ -10,6 +10,9 @@ scoreboard players add #fireblast_ticks switch.data 1
 execute as @a[tag=!detached,gamemode=!spectator] at @s if entity @s[y=0,dy=105] run function switch:modes/fireblast/death
 function switch:utils/on_death_run_function {function:"switch:modes/fireblast/death"}
 
+# No drop system
+execute as @e[type=item,tag=!switch.checked] run function switch:modes/fireblast/no_drop
+
 # Fireball
 execute as @a[tag=!detached,gamemode=!spectator,scores={switch.right_click=1..},nbt={SelectedItem:{components:{}}}] if score @s switch.temp.cooldown matches 1.. at @s run function switch:modes/fireblast/fireball/no_cooldown
 execute as @a[tag=!detached,gamemode=!spectator,scores={switch.right_click=1..},nbt={SelectedItem:{components:{}}}] unless score @s switch.temp.cooldown matches 1.. at @s run function switch:modes/fireblast/fireball/right_click

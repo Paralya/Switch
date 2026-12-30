@@ -10,7 +10,7 @@
 #
 
 # [
-# 	{"text": "Aider à la construction d'une map ou la création d'un mini-jeu\n", "color": "#00E5FF"},
+# 	{"text": "Réussir un coup d'état\n", "color": "#00E5FF"},
 # 	{"nbt": "all.1.percent.int", "storage": "switch:advancements", "color":"#2EFF8B"},
 # 	{"text":".", "color":"#2EFF8B"},
 # 	{"nbt": "all.1.percent.digits", "storage": "switch:advancements", "color":"#2EFF8B"},

@@ -30,8 +30,8 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:suspicious_gravel"}	jump_bricks	jump_graviglitch	Stoupy	jump	The GraviGlitch Jump	Finir le jump graviglitch pour la première fois	Finish the graviglitch jump for the first time
 {"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:stardust_fragment"}}	categories/jumps	jump_practice	Stoupy	jump	Practice Mode	Terminer un practice run d'un jump du lobby	Complete one practice run of a lobby jump
 {"id": "minecraft:obsidian"}	jump_practice	jump_obsidian_practice	Stoupy	jump	The Obsidian Practice	Finir le jump obsidienne en Practice Mode	Finish the obsidian jump in Practice Mode
-{"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:life_crystal"}}	categories/easy	1	Stoupy	easy	Bénévolat	Aider à la construction d'une map ou la création d'un mini-jeu	Help to build a map or create a mini-game
-{"id": "minecraft:apple"}	1	2	Stoupy	easy	Fidèle	Jouez un total de 100 parties sur le Switch	Play a total of 100 games on the Switch
+{"id": "minecraft:player_head", "components": {"minecraft:profile": {"name": "Stoupy51"}}}	66	1	Stoupy	hard	Putschiste	Réussir un coup d'état	Pull off a coup d'état
+{"id": "minecraft:apple"}	categories/easy	2	Stoupy	easy	Fidèle	Jouez un total de 100 parties sur le Switch	Play a total of 100 games on the Switch
 {"id": "minecraft:gold_nugget"}	2	3	Stoupy	easy	La moula	Ayez au moins 400 Saphirs dans votre banque	Have at least 400 Sapphires in your bank
 {"id": "minecraft:nether_star"}	3	4	Lawtank	easy	First Victor	Gagnez votre première partie dans n'importe quel mini-jeu	Win your first game in any mini-game
 {"id": "minecraft:sugar"}	7	5	GoldVision	hard	Gros Diabète	Gagner une partie de Traitors Game en étant Gros Traitre	Win a game of Traitors Game by being a Big Traitor
@@ -125,11 +125,12 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:axolotl_bucket"}	86	95	Stoupy	easy	Pauvre bête	Tuer un Axobonus en Fish Fight	Kill an Axobonus in Fish Fight
 {"id": "minecraft:tropical_fish"}	95	96	Stoupy	hard	Arête mortelle	Tuer un joueur à coups de poisson, sans le faire tomber dans le vide, en Fish Fight	Beat a player to death with your fish, without knocking them into the void, in Fish Fight
 {"id": "minecraft:scaffolding"}	91	97	Hamelin	hard	Jamais plus bas	Gagner une partie de Pillars of Fortune sans descendre en dessous de la couche de départ	Win a game of Pillars of Fortune without going below the starting layer
-{"id": "minecraft:lightning_rod"}	90	98	Fusoya	easy	King of the Pillars	Atteindre la couche 314, à 5 blocs de la hauteur maximale, en Pillars of Fortune	Reach layer 314, 5 blocks below the height limit, in Pillars of Fortune
+{"id": "minecraft:lightning_rod"}	90	98	Fusoya	easy	King of the Pillars	Atteindre la couche 185 en Pillars of Fortune	Reach layer 185 in Pillars of Fortune
 {"id": "minecraft:target"}	84	99	Fusoya	medium	Tir au pigeon	Tuer d'une flèche un joueur en train de tomber en One Shot	Kill a falling player with an arrow in One Shot
 {"id": "minecraft:respawn_anchor"}	98	100	Artyu et Stoupy	hard	Crystal PvP	Avoir à la fois un End Crystal et de l'obsidienne en Pillars of Fortune	Hold both an End Crystal and obsidian in Pillars of Fortune
 {"id": "minecraft:soul_lantern"}	99	101	Redemoles	medium	Post Mortem	Tuer un joueur moins d'une seconde après être mort en One Shot	Kill a player within a second of your own death in One Shot
 {"id": "minecraft:powder_snow_bucket"}	94	102	Stoupy	medium	Sables mouvants	Faire mourir un joueur piégé dans votre neige poudreuse en Spleef	Have a player die out of your powder snow in Spleef
+{"id": "minecraft:brick_wall"}	20	103	Sylaaz	medium	Se casser la gueule	Prendre 10 murs de plein fouet dans une course de Kart Racer	Hit 10 walls head-on in one race of Kart Racer
 
 """
 

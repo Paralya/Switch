@@ -3,8 +3,7 @@
 #
 # @executed	as the player & at current position
 #
-# @within	advancement switch:visible/1
-#			advancement switch:visible/2
+# @within	advancement switch:visible/2
 #			advancement switch:visible/3
 #			advancement switch:visible/4
 #			advancement switch:visible/8

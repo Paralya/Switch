@@ -157,6 +157,8 @@ scoreboard players operation #secs {ns}.data %= #60 {ns}.data
 scoreboard objectives add {ns}.temp dummy
 scoreboard objectives add {ns}.temp.old_speed dummy
 scoreboard objectives add {ns}.temp.compteur dummy
+scoreboard objectives add {ns}.temp.engine dummy
+scoreboard objectives add {ns}.temp.walls dummy
 scoreboard objectives add {ns}.temp.x dummy
 scoreboard objectives add {ns}.temp.y dummy
 scoreboard objectives add {ns}.temp.z dummy

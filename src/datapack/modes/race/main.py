@@ -17,6 +17,8 @@ CHECKPOINT_SCAN_RADIUS: int = 20
 check_player_pos reads the position out of the player NBT, the most expensive thing a hot path can do, so it must only run for players who could plausibly pass.
 The widest box in the map tables is 14x5x8 and comparing truncated coordinates adds a block per axis, which puts every winning position within sqrt(15^2 + 6^2 + 9^2) = 18.5 blocks. check_conventions.py enforces the bound.
 """
+WALL_HIT_ENGINE: int = 500
+""" Engine speed, out of 1500, from which a head-on hit counts as a wall for the achievement. """
 
 
 def write_mode():
@@ -199,6 +201,7 @@ execute store result score @s shopping_kart.cruise_control run data get storage 
 execute store result score @s shopping_kart.heading run data get storage {ns}:main copy[0].scores.shopping_kart.heading
 scoreboard players remove @s shopping_kart.old_pos_y 100000
 scoreboard players reset @s {ns}.temp.compteur
+scoreboard players reset @s {ns}.temp.engine
 scoreboard players reset @s {ns}.effects.timer
 """)
 
@@ -242,6 +245,7 @@ scoreboard players set @s shopping_kart.reactor_boost 0
 scoreboard players set @s shopping_kart.cruise_control 0
 scoreboard players remove @s shopping_kart.old_pos_y 100000
 scoreboard players reset @s {ns}.temp.compteur
+scoreboard players reset @s {ns}.temp.engine
 scoreboard players reset @s {ns}.effects.timer
 """)
 
@@ -1051,6 +1055,8 @@ function {ns}:modes/race/stop_cleanup
 scoreboard objectives remove {ns}.temp
 scoreboard objectives remove {ns}.temp.old_speed
 scoreboard objectives remove {ns}.temp.compteur
+scoreboard objectives remove {ns}.temp.engine
+scoreboard objectives remove {ns}.temp.walls
 scoreboard objectives remove {ns}.temp.x
 scoreboard objectives remove {ns}.temp.y
 scoreboard objectives remove {ns}.temp.z
@@ -1256,6 +1262,11 @@ tag @s remove shopping_kart.no_grip
 		), start=1)
 	)
 	write_function(f"{path}/tm_blocks/tick", f"""
+## Walls: a head-on hit drops the engine to 100, and one pushed against a wall never climbs back to {WALL_HIT_ENGINE}
+execute if score @s {ns}.temp.engine matches {WALL_HIT_ENGINE}.. if score @s shopping_kart.engine matches ..250 on passengers if entity @s[type=player] run function {path}/wall_hit
+scoreboard players operation @s {ns}.temp.engine = @s shopping_kart.engine
+
+
 ## Out of map
 execute if block ~ ~-1 ~ barrier if block ~ ~-2 ~ structure_void run function {ns}:modes/race/out_of_map
 
@@ -1285,6 +1296,12 @@ scoreboard players add #votes_max {ns}.data 1
 function {ns}:modes/race/translations/vote_for_change_map
 
 execute if score #votes {ns}.data >= #votes_max {ns}.data run function {ns}:modes/race/restart_game
+""")
+
+	# /wall_hit
+	write_function(f"{path}/wall_hit", f"""
+scoreboard players add @s {ns}.temp.walls 1
+execute if score @s {ns}.temp.walls matches 10 unless score #test_mode {ns}.data matches 1 run advancement grant @s only {ns}:visible/103
 """)
 
 	# /xp_bar

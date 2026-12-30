@@ -31,5 +31,6 @@ execute store result score @s shopping_kart.cruise_control run data get storage 
 execute store result score @s shopping_kart.heading run data get storage switch:main copy[0].scores.shopping_kart.heading
 scoreboard players remove @s shopping_kart.old_pos_y 100000
 scoreboard players reset @s switch.temp.compteur
+scoreboard players reset @s switch.temp.engine
 scoreboard players reset @s switch.effects.timer
 

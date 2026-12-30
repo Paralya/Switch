@@ -14,6 +14,7 @@ execute if score #process_end switch.data matches 1 as @a[tag=!detached] at @s r
 execute if score #process_end switch.data matches 1 as @p[tag=switch.coupdetat] run function switch:modes/_coupdetat/translations/process_end
 execute if score #process_end switch.data matches 1 if score #detect_end switch.data matches 1 run scoreboard players set #add_override switch.money 50
 execute if score #process_end switch.data matches 1 if score #detect_end switch.data matches 1 as @p[tag=switch.coupdetat] run function switch:engine/add_money
+execute if score #process_end switch.data matches 1 if score #detect_end switch.data matches 1 unless score #test_mode switch.data matches 1 run advancement grant @a[tag=switch.coupdetat] only switch:visible/1
 
 execute if score #process_end switch.data matches 100 run function switch:maps/survival/coupdetat/regenerate
 

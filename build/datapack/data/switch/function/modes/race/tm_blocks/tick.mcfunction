@@ -6,6 +6,10 @@
 # @within	switch:modes/race/tick [ at @s ]
 #
 
+## Walls: a head-on hit drops the engine to 100, and one pushed against a wall never climbs back to 500
+execute if score @s switch.temp.engine matches 500.. if score @s shopping_kart.engine matches ..250 on passengers if entity @s[type=player] run function switch:modes/race/wall_hit
+scoreboard players operation @s switch.temp.engine = @s shopping_kart.engine
+
 ## Out of map
 execute if block ~ ~-1 ~ barrier if block ~ ~-2 ~ structure_void run function switch:modes/race/out_of_map
 
