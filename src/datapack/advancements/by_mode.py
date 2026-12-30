@@ -18,8 +18,8 @@ GRANT_PATTERN: re.Pattern[str] = re.compile(r"advancement grant [^\n]*? only [a-
 MODE_FUNCTION: re.Pattern[str] = re.compile(r"^[a-z0-9_]+:modes/([a-z0-9_]+)/")
 """ Captures the mode owning a generated function, ex: "pitchout" in "switch:modes/pitchout/tick". """
 
-LOBBY_ADVANCEMENTS: tuple[str, ...] = ("83",)
-""" Advancements of the lobby besides the jumps, the easter eggs hunt. """
+LOBBY_ADVANCEMENTS: tuple[str, ...] = ("83", "105")
+""" Advancements of the lobby besides the jumps, the easter eggs hunt and the talk with an NPC. """
 
 
 # Functions

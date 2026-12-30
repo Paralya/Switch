@@ -171,6 +171,7 @@ execute if score #game_state {ns}.data matches 2 as @a[tag=!detached,scores={{{n
 execute if score #game_state {ns}.data matches 4 as @a[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=6}}] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 9 as @a[tag=!detached,scores={{{ns}.alive=1..}},tag={ns}.solitaire] at @s run function {ns}:engine/add_win
 execute if score #game_state {ns}.data matches 4 unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.alive=1..,{ns}.temp.role=6}}] only {ns}:visible/5
+execute if score #game_state {ns}.data matches 9 unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.alive=1..}},tag={ns}.solitaire] only {ns}:visible/104
 
 # Cas des égalités
 function {ns}:modes/traitors_game/translations/detect_end

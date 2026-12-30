@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:villager_spawn_egg"},
+		"title": {"text": "Enchanté !","color": "#FFE60A"},
+		"description": {"text": "Interact with an NPC in the lobby","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/easy"
+	},
+	"parent": "switch:visible/categories/easy"
+}

@@ -171,6 +171,7 @@ execute if score @s {ns}.npc.tick < @s {ns}.npc.length run return run scoreboard
 	write_function(f"{path}/begin", f"""
 function {path}/{first.name}/open
 scoreboard players set @s {ns}.npc.tick {-OPEN_TICKS - SPEAK_TICKS - 1}
+advancement grant @s only {ns}:visible/105
 
 playsound entity.villager.ambient ambient @s ~ ~ ~
 playsound entity.breeze.slide ambient @s ~ ~ ~ 0.35 1.5

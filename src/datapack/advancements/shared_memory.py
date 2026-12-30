@@ -131,6 +131,8 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:soul_lantern"}	99	101	Redemoles	medium	Post Mortem	Tuer un joueur moins d'une seconde après être mort en One Shot	Kill a player within a second of your own death in One Shot
 {"id": "minecraft:powder_snow_bucket"}	94	102	Stoupy	medium	Sables mouvants	Faire mourir un joueur piégé dans votre neige poudreuse en Spleef	Have a player die out of your powder snow in Spleef
 {"id": "minecraft:brick_wall"}	20	103	Sylaaz	medium	Se casser la gueule	Prendre 10 murs de plein fouet dans une course de Kart Racer	Hit 10 walls head-on in one race of Kart Racer
+{"id": "minecraft:yellow_candle"}	41	104	Kchouky	hard	Seul contre tous	Gagner une partie de Traitors Game en tant qu'innocent solitaire	Win a game of Traitors Game as the solitary innocent
+{"id": "minecraft:villager_spawn_egg"}	categories/easy	105	Stoupy	easy	Enchanté !	Interagir avec un NPC au lobby	Interact with an NPC in the lobby
 
 """
 
