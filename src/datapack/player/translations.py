@@ -119,6 +119,15 @@ tellraw @a[scores={{{ns}.lang=0}},tag=!detached] [{{"selector":"@s","color":"gre
 tellraw @a[scores={{{ns}.lang=1}},tag=!detached] [{{"selector":"@s","color":"green"}},{{"text":" supports the coup d'état ["}},{{"score":{{"name":"#votes","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"/"}},{{"score":{{"name":"#votes_max","objective":"{ns}.data"}},"color":"aqua"}},{{"text":"], result after the game"}}]
 """)
 
+	# /trigger_coupdetat_too_poor
+	write_function(f"{path}/trigger_coupdetat_too_poor", f"""
+# French
+tellraw @s[scores={{{ns}.lang=0}}] [{{"nbt":"ParalyaError","storage":"{ns}:main","interpret":true}},{{"text":" Un coup d'état coûte 100"}},{{"nbt":"SapphireFR","storage":"{ns}:main","interpret":true}},{{"text":" et vous en avez "}},{{"score":{{"name":"@s","objective":"{ns}.money"}}}},{{"nbt":"SapphireFR","storage":"{ns}:main","interpret":true}}]
+
+# English
+tellraw @s[scores={{{ns}.lang=1}}] [{{"nbt":"ParalyaError","storage":"{ns}:main","interpret":true}},{{"text":" A coup d'état costs 100"}},{{"nbt":"SapphireEN","storage":"{ns}:main","interpret":true}},{{"text":" and you have "}},{{"score":{{"name":"@s","objective":"{ns}.money"}}}},{{"nbt":"SapphireEN","storage":"{ns}:main","interpret":true}}]
+""")
+
 	# /trigger_help_
 	help_fr: tuple[tuple[str, str], ...] = (
 		("/money [<joueur>] : ", "Affiche votre argent ou celui d'un joueur"),
