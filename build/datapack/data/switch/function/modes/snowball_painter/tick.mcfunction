@@ -17,6 +17,7 @@ execute if score #snowball_painter_ticks switch.data matches 0 run give @a[tag=!
 
 # Make a marker ride snowballs that don't have one
 execute as @e[type=snowball,tag=!switch.marker] at @s run function switch:modes/snowball_painter/ride_marker_on_snowball
+execute as @e[type=snowball,tag=switch.marker] run function switch:modes/snowball_painter/impact/remember_motion
 
 # For each marker, check if they still have a vehicle
 execute as @e[type=marker,tag=switch.marker,predicate=!switch:has_vehicle,sort=random] at @s run function switch:modes/snowball_painter/explode_marker

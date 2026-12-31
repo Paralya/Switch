@@ -64,15 +64,38 @@ execute if score #squads {ns}.competitive matches 1 run function {ns}:competitiv
 	# /explode_marker
 	explode = ["", "# Search the player corresponding with the score",
 		f"execute at @a[tag=!detached] if score @s {ns}.temp.color = @p {ns}.temp.color run tag @p add {ns}.temp",
+		"", "# Reach the wall: the marker is where the snowball was one tick before it burst, up to 2 blocks away",
+		f"data modify storage {ns}:temp painter.motion set from entity @s data.motion",
+		*(f"data modify storage {ns}:temp painter.{axis} set from storage {ns}:temp painter.motion[{i}]" for i, axis in enumerate("xyz")),
+		f"scoreboard players set #steps {ns}.data 20",
+		f"function {path}/impact/aim with storage {ns}:temp painter",
 		"", "# Fill the area with the color (3x3x3)",
 		f"scoreboard players operation #new_color {ns}.data = @s {ns}.temp.color", f"function {path}/color/find_block"]
 	offsets: tuple[int, ...] = (1, 0, -1)
 	explode += [
-		f"execute positioned ~{dx} ~{dy} ~{dz} if block ~ ~ ~ #{ns}:snowball_painter run function {path}/color/place with storage {ns}:temp painter"
+		f"execute at @s positioned ~{dx} ~{dy} ~{dz} if block ~ ~ ~ #{ns}:snowball_painter run function {path}/color/place with storage {ns}:temp painter"
 		for dx in offsets for dy in offsets for dz in offsets
 	]
 	explode += ["", "# Remove the temp tag", f"tag @a[tag=!detached,tag={ns}.temp] remove {ns}.temp", "", "# Kill marker", "kill @s"]
 	write_function(f"{path}/explode_marker", "\n".join(explode) + "\n")
+
+	# /impact/aim (macro: x, y, z of the motion; the marker rides 0.25 block above the snowball)
+	write_function(f"{path}/impact/aim", f"""
+$execute positioned ~ ~-0.25 ~ facing ~$(x) ~$(y) ~$(z) run function {path}/impact/advance
+""")
+
+	# /impact/advance (the marker stays where it is when no paintable block is ahead, as after a hit on a player)
+	write_function(f"{path}/impact/advance", f"""
+execute if block ^ ^ ^0.1 #{ns}:snowball_painter run return run tp @s ~ ~ ~
+scoreboard players remove #steps {ns}.data 1
+execute if score #steps {ns}.data matches 1.. positioned ^ ^ ^0.1 run function {path}/impact/advance
+""")
+
+	# /impact/remember_motion
+	write_function(f"{path}/impact/remember_motion", f"""
+data modify storage {ns}:temp painter.motion set from entity @s Motion
+execute on passengers run data modify entity @s data.motion set from storage {ns}:temp painter.motion
+""")
 
 	# /process_end
 	write_function(f"{path}/process_end", f"""
@@ -94,7 +117,7 @@ execute if score #process_end {ns}.data matches 200 run function {ns}:engine/res
 	write_function(f"{path}/ride_marker_on_snowball", f"""
 # Summon marker and make it ride the player
 tag @s add {ns}.temp
-execute summon marker run ride @s mount @e[tag={ns}.temp,limit=1,sort=nearest,distance=..1]
+execute positioned ~ ~0.25 ~ summon marker run ride @s mount @e[tag={ns}.temp,limit=1,sort=nearest,distance=..1]
 tag @s remove {ns}.temp
 
 # Add the tag to the marker
@@ -156,6 +179,7 @@ execute if score #snowball_painter_ticks {ns}.data matches 0 run give @a[tag=!de
 
 # Make a marker ride snowballs that don't have one
 execute as @e[type=snowball,tag=!{ns}.marker] at @s run function {path}/ride_marker_on_snowball
+execute as @e[type=snowball,tag={ns}.marker] run function {path}/impact/remember_motion
 
 # For each marker, check if they still have a vehicle
 execute as @e[type=marker,tag={ns}.marker,predicate=!{ns}:has_vehicle,sort=random] at @s run function {path}/explode_marker

@@ -8,7 +8,7 @@
 
 # Summon marker and make it ride the player
 tag @s add switch.temp
-execute summon marker run ride @s mount @e[tag=switch.temp,limit=1,sort=nearest,distance=..1]
+execute positioned ~ ~0.25 ~ summon marker run ride @s mount @e[tag=switch.temp,limit=1,sort=nearest,distance=..1]
 tag @s remove switch.temp
 
 # Add the tag to the marker
