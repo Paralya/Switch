@@ -104,10 +104,10 @@ STAT_BOARDS: list[StatBoard] = [
 	StatBoard(x=6, y=70.5, z=57, path="all.modes.snowball_painter.played", label="Games played", mode=1, uuid="20180612-2024-2025-2026-113000000002"),
 	StatBoard(x=6, y=70.5, z=60, path="all.modes.snowball_painter.wins", label="Victories", mode=1, uuid="20180612-2024-2025-2026-113000000003"),
 
-	# Coin chaser
-	StatBoard(x=2, y=70.5, z=69.5, path="all.modes.coin_chaser.total_games", label="Coin Chaser", mode=2, uuid="20180612-2024-2025-2026-114000000001"),
-	StatBoard(x=6, y=70.5, z=68, path="all.modes.coin_chaser.played", label="Games played", mode=1, uuid="20180612-2024-2025-2026-114000000002"),
-	StatBoard(x=6, y=70.5, z=71, path="all.modes.coin_chaser.wins", label="Victories", mode=1, uuid="20180612-2024-2025-2026-114000000003"),
+	# Sus Ouistiti
+	StatBoard(x=2, y=70.5, z=69.5, path="all.modes.sus_ouistiti.total_games", label="Sus Ouistiti", mode=2, uuid="20180612-2024-2025-2026-114000000001"),
+	StatBoard(x=6, y=70.5, z=68, path="all.modes.sus_ouistiti.played", label="Games played", mode=1, uuid="20180612-2024-2025-2026-114000000002"),
+	StatBoard(x=6, y=70.5, z=71, path="all.modes.sus_ouistiti.wins", label="Victories", mode=1, uuid="20180612-2024-2025-2026-114000000003"),
 
 	# Bombardement
 	StatBoard(x=2, y=70.5, z=80.5, path="all.modes.bombardement.total_games", label="Bombardement", mode=2, uuid="20180612-2024-2025-2026-115000000001"),

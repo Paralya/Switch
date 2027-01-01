@@ -61,8 +61,8 @@ posteffect remove @s switch:intro/build_battle_fr
 posteffect remove @s switch:intro/build_battle_en
 posteffect remove @s switch:intro/beat_the_kings_fr
 posteffect remove @s switch:intro/beat_the_kings_en
-posteffect remove @s switch:intro/coin_chaser_fr
-posteffect remove @s switch:intro/coin_chaser_en
+posteffect remove @s switch:intro/sus_ouistiti_fr
+posteffect remove @s switch:intro/sus_ouistiti_en
 posteffect remove @s switch:intro/murder_mystery_fr
 posteffect remove @s switch:intro/murder_mystery_en
 posteffect remove @s switch:intro/panic_chase_fr

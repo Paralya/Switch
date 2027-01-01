@@ -73,7 +73,7 @@ def write_modes_calls(
 	""" Write the /calls/* dispatch functions (and the standard /_force_start) for a mode.
 
 	Args:
-		mode:        Mode id, e.g. "coin_chaser".
+		mode:        Mode id, e.g. "spleef".
 		calls:       Which call hooks to generate.
 		context:     Optional execute sub-clause inserted before "run"
 			(e.g. "in switch:build_battle " or "positioned -3750 128 -1750 ").

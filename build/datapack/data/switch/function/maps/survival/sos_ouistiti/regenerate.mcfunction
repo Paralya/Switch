@@ -1,7 +1,8 @@
 
 #> switch:maps/survival/sos_ouistiti/regenerate
 #
-# @within	switch:maps/survival/sos_ouistiti/regenerate 1t [ scheduled ]
+# @within	switch:modes/_common/finish_regeneration
+#			switch:maps/survival/sos_ouistiti/regenerate 1t [ scheduled ]
 #			switch:maps/loop_regenerate_every_maps
 #			switch:maps/regenerate_map
 #			switch:maps/resume_regeneration
@@ -38,8 +39,8 @@ execute if score #rg_sos_ouistiti switch.data matches 531.. in switch:game run f
 execute if score #rg_sos_ouistiti switch.data matches 531.. in minecraft:overworld run forceload remove 12034 -4000 12042 -3957
 execute if score #rg_sos_ouistiti switch.data matches 531.. in switch:game run forceload remove 12034 -4000 12042 -3957
 
-execute if score #rg_sos_ouistiti switch.data matches 531.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"SOS Oustiti","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"26","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
-execute if score #rg_sos_ouistiti switch.data matches 531.. run function switch:engine/log_message/apply {message:"Map `SOS Oustiti` just regenerated!"}
+execute if score #rg_sos_ouistiti switch.data matches 531.. run tellraw @a[tag=convention.debug] ["",{"nbt":"ParalyaWarning","storage":"switch:main","interpret":true},{"text":" Map '","color":"#FFE60A"},{"text":"SOS Ouistiti","color":"#FFA600"},{"text":"' regenerated in ","color":"#FFE60A"},{"text":"26","color":"#FFA600"},{"text":"s","color":"#FFE60A"}]
+execute if score #rg_sos_ouistiti switch.data matches 531.. run function switch:engine/log_message/apply {message:"Map `SOS Ouistiti` just regenerated!"}
 
 execute if score #rg_sos_ouistiti switch.data matches 531.. run scoreboard players reset #rg_sos_ouistiti switch.data
 execute if score #rg_sos_ouistiti switch.data matches 1.. run schedule function switch:maps/survival/sos_ouistiti/regenerate 1t

@@ -1,7 +1,8 @@
 
 #> switch:maps/survival/switch_space/regenerate
 #
-# @within	switch:maps/survival/switch_space/regenerate 1t [ scheduled ]
+# @within	switch:modes/_common/finish_regeneration
+#			switch:maps/survival/switch_space/regenerate 1t [ scheduled ]
 #			switch:maps/loop_regenerate_every_maps
 #			switch:maps/regenerate_map
 #			switch:maps/resume_regeneration

@@ -5,18 +5,15 @@ from stewbeet import Mem, write_function
 from ...kits import Kit, KitItem
 from .._common.main import pvp_arena_kit
 from ..emit import write_modes_calls, write_time_xp_bar
-from .translations import write_translations
 
 
 def write_mode():
 	ns: str = Mem.ctx.project_id
 	mode: str = "castagne"
 	path: str = f"{ns}:modes/{mode}"
-	translations: str = f"{path}/translations"
 
-	# Write /calls/ and /translations/ functions
+	# Write /calls/ functions
 	write_modes_calls(mode, targets={"joined": f"{ns}:utils/classic_death"})
-	write_translations()
 
 	# /calls/entity_hurt_player (non-standard call)
 	write_function(f"{path}/calls/entity_hurt_player", f"""
@@ -84,7 +81,7 @@ function {ns}:border/start {{after:120,last:10}}
 gamerule minecraft:natural_health_regeneration false
 gamerule minecraft:fall_damage false
 
-function {translations}/start
+function {ns}:translations/common/pvp19_start
 
 scoreboard players set #remaining_time {ns}.data 903
 scoreboard players set #castagne_seconds {ns}.data -3
@@ -113,6 +110,12 @@ data remove storage {ns}:temp castagne
 scoreboard players add #castagne_ticks {ns}.data 1
 
 function {ns}:modes/_common/pvp_arena/combat_tick
+
+# Advancement: two kills within 10 seconds
+execute unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.temp.kill=1..,{ns}.temp.cooldown_kill=1..}}] only {ns}:visible/9
+scoreboard players set @a[tag=!detached,scores={{{ns}.temp.kill=1..}}] {ns}.temp.cooldown_kill 200
+scoreboard players remove @a[tag=!detached,scores={{{ns}.temp.kill=1..}}] {ns}.temp.kill 1
+scoreboard players remove @a[tag=!detached,scores={{{ns}.temp.cooldown_kill=1..}}] {ns}.temp.cooldown_kill 1
 
 ## End game
 function {ns}:modes/_common/count_survivors

@@ -32,5 +32,6 @@ execute if score @s switch.layout.kit matches 22 run return run function switch:
 execute if score @s switch.layout.kit matches 23 run return run function switch:modes/spectres_game/give_items/spectre/layout/learn
 execute if score @s switch.layout.kit matches 24 run return run function switch:modes/spectres_game/give_items/visible/layout/learn
 execute if score @s switch.layout.kit matches 25 run return run function switch:modes/spleef/give_items/layout/learn
-execute if score @s switch.layout.kit matches 26 run return run function switch:modes/traitors_game/give_items/layout/learn
+execute if score @s switch.layout.kit matches 26 run return run function switch:modes/sus_ouistiti/give_items/layout/learn
+execute if score @s switch.layout.kit matches 27 run return run function switch:modes/traitors_game/give_items/layout/learn
 

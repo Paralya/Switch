@@ -2,6 +2,7 @@
 # Imports
 from stewbeet import JsonDict, Mem, write_function
 
+from ...modes.definitions import ALIVE
 from ..texts import ATTACHED, LANGS, dumps, tell
 from .definitions import WAITING
 
@@ -14,13 +15,13 @@ def write_results() -> None:
 
 
 def write_survivors() -> None:
-	""" Write squads/count_alive, which sets #remaining_players to the number of groups with a player in survival. """
+	""" Write squads/count_alive, which sets #remaining_players to the number of groups with a player alive. """
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive/squads"
 	waiting: str = f"{ns}.{WAITING}"
 	write_function(f"{path}/count_alive", f"""
 scoreboard players set #remaining_players {ns}.data 0
-tag @a[tag=!detached,gamemode=survival] add {waiting}
+tag @a[tag=!detached,{ALIVE}] add {waiting}
 execute as @a[tag={waiting}] run function {path}/count_group
 """)
 	write_function(f"{path}/count_group", f"""

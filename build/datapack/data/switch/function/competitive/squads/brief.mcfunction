@@ -5,6 +5,7 @@
 #
 # @within	switch:competitive/squads/begin/castagne {fr:"Le dernier groupe en vie gagne",en:"The last group alive wins"} [ as @a[tag=!detached] ]
 #			switch:competitive/squads/begin/pillars_of_fortune {fr:"Le dernier groupe en vie gagne",en:"The last group alive wins"} [ as @a[tag=!detached] ]
+#			switch:competitive/squads/begin/sus_ouistiti {fr:"Le dernier groupe en vie gagne",en:"The last group alive wins"} [ as @a[tag=!detached] ]
 #			switch:competitive/squads/begin/thunder_spear {fr:"Vos kills comptent ensemble",en:"Your kills count together"} [ as @a[tag=!detached] ]
 #			switch:competitive/squads/begin/one_shot {fr:"Vos kills comptent ensemble",en:"Your kills count together"} [ as @a[tag=!detached] ]
 #			switch:competitive/squads/begin/snowball_painter {fr:"Vous peignez de la même couleur",en:"You paint with the same color"} [ as @a[tag=!detached] ]

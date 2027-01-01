@@ -40,7 +40,7 @@ LEARNED_SLOT_WRITE: re.Pattern[str] = re.compile(r"item replace entity \S+ (hotb
 
 FIXED_LAYOUT_MODES: tuple[str, ...] = (
 	"race", "build_battle", "gay_shooter", "murder_mystery", "thunder_spear", "rush_the_flag", "simultaneous_jump",
-	"laser_game", "panic_chase", "mlg_a_coudre", "coin_chaser", "tnt_run", "warden_escape", "infected",
+	"laser_game", "panic_chase", "mlg_a_coudre", "tnt_run", "warden_escape", "infected",
 	"capture_the_flag/teleport_to_spawn", "rush_the_point/teleport_to_spawn",
 )
 """ Mode paths allowed to write learned slots by hand: modes without a learned kit, whose items are all alike or read back by slot, and the class menus that detect_chosen_class reads by slot. """

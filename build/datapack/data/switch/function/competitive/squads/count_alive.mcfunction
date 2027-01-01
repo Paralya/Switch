@@ -5,6 +5,6 @@
 #
 
 scoreboard players set #remaining_players switch.data 0
-tag @a[tag=!detached,gamemode=survival] add switch.competitive.uncounted
+tag @a[tag=!detached,gamemode=!spectator,gamemode=!creative] add switch.competitive.uncounted
 execute as @a[tag=switch.competitive.uncounted] run function switch:competitive/squads/count_group
 

@@ -10,7 +10,6 @@
 #			switch:modes/bombardement/process_end
 #			switch:modes/call_of_duty/process_end
 #			switch:modes/capture_the_flag/process_end
-#			switch:modes/coin_chaser/process_end
 #			switch:modes/creeper_apocalypse/process_end
 #			switch:modes/de_a_coudre/process_end
 #			switch:modes/feed_fast/process_end

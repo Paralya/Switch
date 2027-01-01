@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:stone","components": {"minecraft:item_model": "switch:sapphire_sword"}},
+		"title": {"text": "Coup de saphir","color": "#FFE60A"},
+		"description": {"text": "Kill a player with your sword in Sus Ouistiti","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/easy"
+	},
+	"parent": "switch:visible/107"
+}

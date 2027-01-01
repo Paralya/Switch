@@ -1,7 +1,8 @@
 
 #> switch:maps/survival/leather_boots/regenerate
 #
-# @within	switch:maps/survival/leather_boots/regenerate 1t [ scheduled ]
+# @within	switch:modes/_common/finish_regeneration
+#			switch:maps/survival/leather_boots/regenerate 1t [ scheduled ]
 #			switch:maps/loop_regenerate_every_maps
 #			switch:maps/regenerate_map
 #			switch:maps/resume_regeneration

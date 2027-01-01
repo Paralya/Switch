@@ -11,7 +11,6 @@
 #			switch:modes/capture_the_flag/_force_start {id:"capture_the_flag"}
 #			switch:modes/castagne/_force_start {id:"castagne"}
 #			switch:modes/cigogne/_force_start {id:"cigogne"}
-#			switch:modes/coin_chaser/_force_start {id:"coin_chaser"}
 #			switch:modes/creeper_apocalypse/_force_start {id:"creeper_apocalypse"}
 #			switch:modes/de_a_coudre/_force_start {id:"de_a_coudre"}
 #			switch:modes/feed_fast/_force_start {id:"feed_fast"}
@@ -44,6 +43,7 @@
 #			switch:modes/snowball_painter/_force_start {id:"snowball_painter"}
 #			switch:modes/spectres_game/_force_start {id:"spectres_game"}
 #			switch:modes/spleef/_force_start {id:"spleef"}
+#			switch:modes/sus_ouistiti/_force_start {id:"sus_ouistiti"}
 #			switch:modes/thunder_spear/_force_start {id:"thunder_spear"}
 #			switch:modes/tnt_run/_force_start {id:"tnt_run"}
 #			switch:modes/traitors_game/_force_start {id:"traitors_game"}

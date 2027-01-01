@@ -151,4 +151,9 @@ execute if entity @s[advancements={switch:visible/103=true}] run function switch
 execute if entity @s[advancements={switch:visible/104=true}] run function switch:advancements/_pre_macro {id:"104"}
 execute if entity @s[advancements={switch:visible/105=true}] run function switch:advancements/_pre_macro {id:"105"}
 execute if entity @s[advancements={switch:visible/106=true}] run function switch:advancements/_pre_macro {id:"106"}
+execute if entity @s[advancements={switch:visible/107=true}] run function switch:advancements/_pre_macro {id:"107"}
+execute if entity @s[advancements={switch:visible/108=true}] run function switch:advancements/_pre_macro {id:"108"}
+execute if entity @s[advancements={switch:visible/109=true}] run function switch:advancements/_pre_macro {id:"109"}
+execute if entity @s[advancements={switch:visible/110=true}] run function switch:advancements/_pre_macro {id:"110"}
+execute if entity @s[advancements={switch:visible/111=true}] run function switch:advancements/_pre_macro {id:"111"}
 

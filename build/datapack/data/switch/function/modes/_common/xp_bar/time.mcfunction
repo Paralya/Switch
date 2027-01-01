@@ -7,7 +7,6 @@
 #			switch:modes/build_battle/xp_bar_rating {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/castagne/xp_bar {points_score:"#castagne_seconds",levels_score:"#remaining_time"}
 #			switch:modes/cigogne/xp_bar {points_score:"#cigogne_seconds",levels_score:"#remaining_time"}
-#			switch:modes/coin_chaser/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/creeper_apocalypse/xp_bar {points_score:"#creeper_apocalypse_seconds",levels_score:"#remaining_time"}
 #			switch:modes/de_a_coudre/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_seconds"}
 #			switch:modes/feed_fast/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
@@ -27,6 +26,7 @@
 #			switch:modes/simultaneous_jump/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/snowball_painter/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
 #			switch:modes/spectres_game/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}
+#			switch:modes/sus_ouistiti/xp_bar {points_score:"#sus_ouistiti_seconds",levels_score:"#remaining_time"}
 #			switch:modes/thunder_spear/xp_bar {points_score:"#thunder_spear_seconds",levels_score:"#remaining_time"}
 #			switch:modes/tnt_run/xp_bar {points_score:"#tnt_run_seconds",levels_score:"#tnt_run_seconds"}
 #			switch:modes/traitors_game/xp_bar {points_score:"#remaining_time",levels_score:"#remaining_time"}

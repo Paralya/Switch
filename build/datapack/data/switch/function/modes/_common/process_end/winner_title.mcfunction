@@ -24,6 +24,7 @@ execute if data storage switch:main {current_game:"protect_the_king"} run functi
 execute if data storage switch:main {current_game:"pvpswap"} run function switch:modes/_common/process_end/winner_health
 execute if data storage switch:main {current_game:"sheepwars"} run function switch:modes/_common/process_end/winner_health
 execute if data storage switch:main {current_game:"spectres_game"} run function switch:modes/_common/process_end/winner_health
+execute if data storage switch:main {current_game:"sus_ouistiti"} run function switch:modes/_common/process_end/winner_health
 execute if data storage switch:main {current_game:"traitors_game"} run function switch:modes/_common/process_end/winner_health
 execute if data storage switch:main {current_game:"warden_escape"} run function switch:modes/_common/process_end/winner_health
 title @a[tag=!detached] title {"selector":"@s","color":"#FFE60A","bold":true}

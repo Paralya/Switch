@@ -3,6 +3,7 @@
 #
 # @within	switch:modes/castagne/second
 #			switch:modes/protect_the_king/second
+#			switch:modes/sus_ouistiti/second
 #
 
 # French

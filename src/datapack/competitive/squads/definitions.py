@@ -22,6 +22,7 @@ class SquadGame:
 SQUAD_GAMES: dict[str, SquadGame] = {
 	"castagne": SquadGame(fr="Le dernier groupe en vie gagne", en="The last group alive wins", fights=True),
 	"pillars_of_fortune": SquadGame(fr="Le dernier groupe en vie gagne", en="The last group alive wins", fights=True),
+	"sus_ouistiti": SquadGame(fr="Le dernier groupe en vie gagne", en="The last group alive wins", fights=True),
 	"thunder_spear": SquadGame(fr="Vos kills comptent ensemble", en="Your kills count together", fights=True, shared_score="{ns}.temp.kills"),
 	"one_shot": SquadGame(fr="Vos kills comptent ensemble", en="Your kills count together", fights=True, shared_score="{ns}.temp.kills"),
 	"snowball_painter": SquadGame(fr="Vous peignez de la même couleur", en="You paint with the same color", shared_score="{ns}.temp.points"),

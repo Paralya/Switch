@@ -29,7 +29,7 @@
 #			switch:maps/preload/main {id:"gay_shooter",maps:["gay_shooter"]}
 #			switch:maps/preload/main {id:"build_battle",maps:["build_battle"]}
 #			switch:maps/preload/main {id:"beat_the_kings",maps:["traitor_original", "mushroom_plains", "dark_forest_hills", "zonweeb_highschool", "hider_mansion", "nuketown_no_barrier"]}
-#			switch:maps/preload/main {id:"coin_chaser",maps:["paralya_lobby", "smithed_summit_2024"]}
+#			switch:maps/preload/main {id:"sus_ouistiti",maps:["sos_ouistiti"]}
 #			switch:maps/preload/main {id:"murder_mystery",maps:["ghost_town", "remelta_cluedo", "jn_murder_mystery", "charly_murder_2018", "cluedo_casino", "cluedo_camping"]}
 #			switch:maps/preload/main {id:"panic_chase",maps:["arti_box", "nether_storm", "yeti_in_panic"]}
 #			switch:maps/preload/main {id:"simultaneous_jump",maps:["de_a_coudre_1", "mlg_a_coudre_1"]}

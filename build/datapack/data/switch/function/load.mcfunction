@@ -240,13 +240,14 @@ scoreboard objectives add switch.layout.913bdfe1 dummy {"text":"modes/sheepwars/
 scoreboard objectives add switch.layout.e6323cc4 dummy {"text":"modes/spectres_game/give_items/spectre"}
 scoreboard objectives add switch.layout.164667ad dummy {"text":"modes/spectres_game/give_items/visible"}
 scoreboard objectives add switch.layout.ab8b96f5 dummy {"text":"modes/spleef/give_items"}
+scoreboard objectives add switch.layout.095fbfd3 dummy {"text":"modes/sus_ouistiti/give_items"}
 scoreboard objectives add switch.layout.06d28cdc dummy {"text":"modes/traitors_game/give_items"}
 scoreboard objectives add switch.layout.kit dummy
 scoreboard objectives add switch.layout.cd dummy
 
 # Memories of kits that changed since the last load are dropped with their objective
 data modify storage switch:layout stale set from storage switch:layout objectives
-data modify storage switch:layout objectives set value [{n:"switch.layout.0569732a"},{n:"switch.layout.61ec066f"},{n:"switch.layout.c93e7713"},{n:"switch.layout.86c2d5b1"},{n:"switch.layout.fdcd47b1"},{n:"switch.layout.ac8b5d78"},{n:"switch.layout.57e86795"},{n:"switch.layout.8cfdf8c7"},{n:"switch.layout.7bf7c096"},{n:"switch.layout.e1d238f4"},{n:"switch.layout.ebe0aaeb"},{n:"switch.layout.46ad8ddf"},{n:"switch.layout.9372de32"},{n:"switch.layout.ab484bdb"},{n:"switch.layout.69a808fb"},{n:"switch.layout.853d1d63"},{n:"switch.layout.4788417b"},{n:"switch.layout.fd05a136"},{n:"switch.layout.57cba5f6"},{n:"switch.layout.bde57b32"},{n:"switch.layout.e66ee0af"},{n:"switch.layout.913bdfe1"},{n:"switch.layout.e6323cc4"},{n:"switch.layout.164667ad"},{n:"switch.layout.ab8b96f5"},{n:"switch.layout.06d28cdc"}]
+data modify storage switch:layout objectives set value [{n:"switch.layout.0569732a"},{n:"switch.layout.61ec066f"},{n:"switch.layout.c93e7713"},{n:"switch.layout.86c2d5b1"},{n:"switch.layout.fdcd47b1"},{n:"switch.layout.ac8b5d78"},{n:"switch.layout.57e86795"},{n:"switch.layout.8cfdf8c7"},{n:"switch.layout.7bf7c096"},{n:"switch.layout.e1d238f4"},{n:"switch.layout.ebe0aaeb"},{n:"switch.layout.46ad8ddf"},{n:"switch.layout.9372de32"},{n:"switch.layout.ab484bdb"},{n:"switch.layout.69a808fb"},{n:"switch.layout.853d1d63"},{n:"switch.layout.4788417b"},{n:"switch.layout.fd05a136"},{n:"switch.layout.57cba5f6"},{n:"switch.layout.bde57b32"},{n:"switch.layout.e66ee0af"},{n:"switch.layout.913bdfe1"},{n:"switch.layout.e6323cc4"},{n:"switch.layout.164667ad"},{n:"switch.layout.ab8b96f5"},{n:"switch.layout.095fbfd3"},{n:"switch.layout.06d28cdc"}]
 data remove storage switch:layout stale[{n:"switch.layout.0569732a"}]
 data remove storage switch:layout stale[{n:"switch.layout.61ec066f"}]
 data remove storage switch:layout stale[{n:"switch.layout.c93e7713"}]
@@ -272,6 +273,7 @@ data remove storage switch:layout stale[{n:"switch.layout.913bdfe1"}]
 data remove storage switch:layout stale[{n:"switch.layout.e6323cc4"}]
 data remove storage switch:layout stale[{n:"switch.layout.164667ad"}]
 data remove storage switch:layout stale[{n:"switch.layout.ab8b96f5"}]
+data remove storage switch:layout stale[{n:"switch.layout.095fbfd3"}]
 data remove storage switch:layout stale[{n:"switch.layout.06d28cdc"}]
 execute if data storage switch:layout stale[0] run function switch:player/layout/prune with storage switch:layout stale[0]
 

@@ -14,7 +14,6 @@
 #			switch:modes/capture_the_flag/process_end
 #			switch:modes/castagne/process_end
 #			switch:modes/cigogne/process_end
-#			switch:modes/coin_chaser/process_end
 #			switch:modes/creeper_apocalypse/process_end
 #			switch:modes/de_a_coudre/process_end
 #			switch:modes/feed_fast/process_end
@@ -44,6 +43,7 @@
 #			switch:modes/snowball_painter/process_end
 #			switch:modes/spectres_game/process_end
 #			switch:modes/spleef/process_end
+#			switch:modes/sus_ouistiti/process_end
 #			switch:modes/thunder_spear/process_end
 #			switch:modes/traitors_game/process_end
 #			switch:modes/warden_escape/process_end

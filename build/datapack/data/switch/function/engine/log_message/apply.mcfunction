@@ -78,7 +78,6 @@
 #			switch:maps/survival/leather_boots/regenerate {message:"Map `Where're my leather boots?` just regenerated!"}
 #			switch:maps/survival/ocean_waste/regenerate {message:"Map `Ocean Waste` just regenerated!"}
 #			switch:maps/survival/torg_arena/regenerate {message:"Map `Torg Arena` just regenerated!"}
-#			switch:maps/survival/smithed_summit_2024/regenerate {message:"Map `Smithed Summit 2024` just regenerated!"}
 #			switch:maps/survival/trials_run/regenerate {message:"Map `Trials Run` just regenerated!"}
 #			switch:maps/survival/void_desert/regenerate {message:"Map `Void Desert` just regenerated!"}
 #			switch:maps/survival/warden_escape_statue/regenerate {message:"Map `Warden Escape Statue` just regenerated!"}
@@ -160,7 +159,7 @@
 #			switch:maps/survival/fireblast_bubulle/regenerate {message:"Map `Bubulle` just regenerated!"}
 #			switch:maps/survival/fireblast_cookie/regenerate {message:"Map `Smol Cookie` just regenerated!"}
 #			switch:maps/survival/fireblast_pork/regenerate {message:"Map `Vegan Pork` just regenerated!"}
-#			switch:maps/survival/sos_ouistiti/regenerate {message:"Map `SOS Oustiti` just regenerated!"}
+#			switch:maps/survival/sos_ouistiti/regenerate {message:"Map `SOS Ouistiti` just regenerated!"}
 #
 # @args		message (string)
 #

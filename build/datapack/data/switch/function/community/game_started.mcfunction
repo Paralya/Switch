@@ -41,7 +41,7 @@ scoreboard players operation #world_tour switch.community < #played_snowball_pai
 scoreboard players operation #world_tour switch.community < #played_gay_shooter switch.community
 scoreboard players operation #world_tour switch.community < #played_build_battle switch.community
 scoreboard players operation #world_tour switch.community < #played_beat_the_kings switch.community
-scoreboard players operation #world_tour switch.community < #played_coin_chaser switch.community
+scoreboard players operation #world_tour switch.community < #played_sus_ouistiti switch.community
 scoreboard players operation #world_tour switch.community < #played_murder_mystery switch.community
 scoreboard players operation #world_tour switch.community < #played_panic_chase switch.community
 scoreboard players operation #world_tour switch.community < #played_simultaneous_jump switch.community

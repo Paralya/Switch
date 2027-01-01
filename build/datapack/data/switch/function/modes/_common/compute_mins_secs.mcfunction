@@ -13,6 +13,7 @@
 #			switch:modes/rush_the_point/second_common
 #			switch:modes/sheepwars/second
 #			switch:modes/spectres_game/second
+#			switch:modes/sus_ouistiti/second
 #			switch:modes/traitors_game/second
 #
 

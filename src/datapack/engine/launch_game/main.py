@@ -76,7 +76,7 @@ execute if data storage {ns}:temp copy[0] run function {ns}:engine/launch_game/i
 	# Modes that grant the "you voted for the winning game" advancement (switch:visible/10).
 	vote_win_advancement_modes: tuple[str, ...] = (
 		"feed_fast", "mlg_a_coudre", "de_a_coudre", "thunder_spear",
-		"snowball_painter", "coin_chaser", "shoot_da_sheep", "layers_2_teams",
+		"snowball_painter", "shoot_da_sheep", "layers_2_teams",
 	)
 	vote_win_advancements: str = "\n".join(
 		f'execute unless score #test_mode {ns}.data matches 1 if score #max {ns}.data matches 8.. if data storage {ns}:main {{current_game:"{mode}"}} as @a[tag=!detached] if score @s {ns}.trigger.game_vote = #max_game {ns}.data run advancement grant @s only {ns}:visible/10'

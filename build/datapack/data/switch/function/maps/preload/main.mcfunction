@@ -33,7 +33,7 @@ execute if data storage switch:main {current_game:"snowball_painter"} run functi
 execute if data storage switch:main {current_game:"gay_shooter"} run function switch:maps/list_maps {id:"gay_shooter",maps:["gay_shooter"]}
 execute if data storage switch:main {current_game:"build_battle"} run function switch:maps/list_maps {id:"build_battle",maps:["build_battle"]}
 execute if data storage switch:main {current_game:"beat_the_kings"} run function switch:maps/list_maps {id:"beat_the_kings",maps:["traitor_original", "mushroom_plains", "dark_forest_hills", "zonweeb_highschool", "hider_mansion", "nuketown_no_barrier"]}
-execute if data storage switch:main {current_game:"coin_chaser"} run function switch:maps/list_maps {id:"coin_chaser",maps:["paralya_lobby", "smithed_summit_2024"]}
+execute if data storage switch:main {current_game:"sus_ouistiti"} run function switch:maps/list_maps {id:"sus_ouistiti",maps:["sos_ouistiti"]}
 execute if data storage switch:main {current_game:"murder_mystery"} run function switch:maps/list_maps {id:"murder_mystery",maps:["ghost_town", "remelta_cluedo", "jn_murder_mystery", "charly_murder_2018", "cluedo_casino", "cluedo_camping"]}
 execute if data storage switch:main {current_game:"panic_chase"} run function switch:maps/list_maps {id:"panic_chase",maps:["arti_box", "nether_storm", "yeti_in_panic"]}
 execute if data storage switch:main {current_game:"simultaneous_jump"} run function switch:maps/list_maps {id:"simultaneous_jump",maps:["de_a_coudre_1", "mlg_a_coudre_1"]}

@@ -5,7 +5,7 @@
 #
 # @within	switch:modes/_common/process_end/winner_by_points [ as @a[tag=!...] & at @s ]
 #			switch:modes/_common/process_end/last_survivor [ as @a[tag=!detached,gamemode=adventure] & at @s ]
-#			switch:modes/_common/process_end/winner_by_health [ as @a[tag=!detached,gamemode=survival] & at @s ]
+#			switch:modes/_common/process_end/winner_by_health [ as @a[tag=!detached,gamemode=!spectator] & at @s ]
 #			switch:modes/beat_the_kings/detect_end [ as @a[tag=!detached,scores={switch.alive=1..},team=switch.temp.civil] & at @s ]
 #			switch:modes/beat_the_kings/detect_end [ at @s ]
 #			switch:modes/block_party/process_end [ as @a[tag=!detached,gamemode=!spectator] & at @s ]

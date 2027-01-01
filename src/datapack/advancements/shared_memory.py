@@ -134,7 +134,11 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:yellow_candle"}	41	104	Kchouky	hard	Seul contre tous	Gagner une partie de Traitors Game en tant qu'innocent solitaire	Win a game of Traitors Game as the solitary innocent
 {"id": "minecraft:villager_spawn_egg"}	categories/easy	105	Stoupy	easy	Enchanté !	Interagir avec un NPC au lobby	Interact with an NPC in the lobby
 {"id": "minecraft:light_blue_stained_glass"}	38	106	Stoupy	medium	Merci pour la route	Rouler sur la traînée d'un autre joueur en Moutron	Ride on top of another player's trail in Moutron
+{"id": "minecraft:lava_bucket"}	categories/easy	107	Fhara	easy	Bain de lave	Mourir dans la lave en Sus Ouistiti	Die in the lava in Sus Ouistiti
+{"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:sapphire_sword"}}	107	108	Fhara	easy	Coup de saphir	Tuer un joueur à l'épée en Sus Ouistiti	Kill a player with your sword in Sus Ouistiti
+{"id": "minecraft:firework_rocket"}	108	109	Fhara	hard	Les pieds sur terre	Gagner une partie de Sus Ouistiti sans utiliser de firework	Win a game of Sus Ouistiti without using a firework
 {"id": "minecraft:fishing_rod"}	89	110	Stoupy	medium	Belle prise	Pêcher un joueur à la canne à pêche en Pillars of Fortune	Reel in a player with a fishing rod in Pillars of Fortune
+{"id": "minecraft:golden_helmet"}	108	111	Fhara	medium	King of the Hills	Rester 30 secondes le joueur le plus haut de la map en Sus Ouistiti	Stay the highest player on the map for 30 seconds in Sus Ouistiti
 
 """
 

@@ -14,9 +14,9 @@ RULE_OF_MODE: dict[str, str] = {
 
 	"block_party": "survival", "bombardement": "survival", "castagne": "survival", "cigogne": "survival", "fireblast": "survival",
 	"fish_fight": "survival", "memory_mine": "survival", "mlg_a_coudre": "survival", "moutron": "survival", "pillars_of_fortune": "survival",
-	"pitchout": "survival", "spleef": "survival", "tnt_run": "survival",
+	"pitchout": "survival", "spleef": "survival", "sus_ouistiti": "survival", "tnt_run": "survival",
 
-	"build_battle": "points", "coin_chaser": "points", "de_a_coudre": "points", "feed_fast": "points", "shoot_da_sheep": "points",
+	"build_battle": "points", "de_a_coudre": "points", "feed_fast": "points", "shoot_da_sheep": "points",
 	"simultaneous_jump": "points", "snowball_painter": "points",
 	"one_shot": "kills", "thunder_spear": "kills",
 	"minigolf": "strokes",

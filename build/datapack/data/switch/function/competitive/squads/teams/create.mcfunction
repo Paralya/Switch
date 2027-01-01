@@ -5,6 +5,7 @@
 #
 # @within	switch:competitive/squads/begin/castagne
 #			switch:competitive/squads/begin/pillars_of_fortune
+#			switch:competitive/squads/begin/sus_ouistiti
 #			switch:competitive/squads/begin/thunder_spear
 #			switch:competitive/squads/begin/one_shot
 #

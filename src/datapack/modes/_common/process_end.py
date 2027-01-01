@@ -2,10 +2,13 @@
 # Imports
 from stewbeet import Mem, write_function
 
+from ..definitions import ALIVE
+
 # Constants
 HEALTH_MODES: tuple[str, ...] = (
 	"beat_the_kings", "bombardement", "castagne", "cigogne", "creeper_apocalypse", "fish_fight", "infected", "layers_2_teams", "layers_4_teams",
-	"panic_chase", "pillars_of_fortune", "pitch_creep", "protect_the_king", "pvpswap", "sheepwars", "spectres_game", "traitors_game", "warden_escape",
+	"panic_chase", "pillars_of_fortune", "pitch_creep", "protect_the_king", "pvpswap", "sheepwars", "spectres_game", "sus_ouistiti",
+	"traitors_game", "warden_escape",
 )
 """ Modes won by surviving damage, whose lone winner is announced with the health they have left. """
 
@@ -53,9 +56,9 @@ execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached]
 execute if score #process_end {ns}.data matches 200 run function {ns}:engine/restart
 """)
 
-	# /count_survivors (#remaining_players: the players left in survival, or the groups that have one in a game a competitive session plays in groups)
+	# /count_survivors (#remaining_players: the players left alive, or the groups that have one in a game a competitive session plays in groups)
 	write_function(f"{path}/count_survivors", f"""
-execute store result score #remaining_players {ns}.data if entity @a[tag=!detached,gamemode=survival]
+execute store result score #remaining_players {ns}.data if entity @a[tag=!detached,{ALIVE}]
 execute if score #squads {ns}.competitive matches 1 if score #remaining_players {ns}.data matches 2.. run function {ns}:competitive/squads/count_alive
 """)
 
@@ -64,8 +67,8 @@ execute if score #squads {ns}.competitive matches 1 if score #remaining_players 
 scoreboard players add #process_end {ns}.data 1
 function {ns}:modes/_common/process_end/grace
 
-execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @r[tag=!detached,gamemode=survival] run function {ns}:modes/_common/process_end/hearts
-execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,gamemode=survival] at @s run function {ns}:engine/add_win
+execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @r[tag=!detached,{ALIVE}] run function {ns}:modes/_common/process_end/hearts
+execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,{ALIVE}] at @s run function {ns}:engine/add_win
 execute unless score #squads {ns}.competitive matches 1 run function {ns}:translations/common/process_end_winner_health
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:utils/to_spectator
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
@@ -99,6 +102,17 @@ title @a[tag=!detached] times 10 60 20
 title @a[tag=!detached] subtitle ""
 {health_shown}
 title @a[tag=!detached] title {{"selector":"@s","color":"#FFE60A","bold":true}}
+""")
+
+	# /translations/common/process_end_winner_health
+	write_function(f"{ns}:translations/common/process_end_winner_health", rf"""
+# French
+execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Fin du mini-jeu ! Le vainqueur de la partie est "}},{{"selector":"@a[tag=!detached,{ALIVE}]","color":"yellow"}},{{"text":" avec "}},{hearts_left("fr")},{{"text":" !"}}]
+execute if score #process_end {ns}.data matches 1 unless score #remaining_players {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=0}},tag=!detached] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Temps écoulé ! Il n'y a eu aucun gagnant ;("}}]
+
+# English
+execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" End of mini-game! The winner of the game is "}},{{"selector":"@a[tag=!detached,{ALIVE}]","color":"yellow"}},{{"text":" with "}},{hearts_left("en")},{{"text":"!"}}]
+execute if score #process_end {ns}.data matches 1 unless score #remaining_players {ns}.data matches 1 run tellraw @a[scores={{{ns}.lang=1}},tag=!detached] ["",{{"nbt":"Paralya","storage":"{ns}:main","interpret":true}},{{"text":" Time up! There were no winners ;("}}]
 """)
 
 	# /process_end/winner_health

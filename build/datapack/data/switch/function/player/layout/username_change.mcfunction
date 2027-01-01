@@ -34,5 +34,6 @@ $execute if score $(old_username) switch.layout.913bdfe1 matches 0.. run scorebo
 $execute if score $(old_username) switch.layout.e6323cc4 matches 0.. run scoreboard players operation $(username) switch.layout.e6323cc4 = $(old_username) switch.layout.e6323cc4
 $execute if score $(old_username) switch.layout.164667ad matches 0.. run scoreboard players operation $(username) switch.layout.164667ad = $(old_username) switch.layout.164667ad
 $execute if score $(old_username) switch.layout.ab8b96f5 matches 0.. run scoreboard players operation $(username) switch.layout.ab8b96f5 = $(old_username) switch.layout.ab8b96f5
+$execute if score $(old_username) switch.layout.095fbfd3 matches 0.. run scoreboard players operation $(username) switch.layout.095fbfd3 = $(old_username) switch.layout.095fbfd3
 $execute if score $(old_username) switch.layout.06d28cdc matches 0.. run scoreboard players operation $(username) switch.layout.06d28cdc = $(old_username) switch.layout.06d28cdc
 

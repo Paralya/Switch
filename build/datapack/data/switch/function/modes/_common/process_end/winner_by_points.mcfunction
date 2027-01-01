@@ -1,8 +1,7 @@
 
 #> switch:modes/_common/process_end/winner_by_points
 #
-# @within	switch:modes/coin_chaser/process_end
-#			switch:modes/feed_fast/process_end
+# @within	switch:modes/feed_fast/process_end
 #			switch:modes/shoot_da_sheep/process_end
 #			switch:modes/simultaneous_jump/process_end
 #			switch:modes/snowball_painter/process_end

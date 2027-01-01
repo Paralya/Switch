@@ -28,6 +28,7 @@
 #			switch:modes/spectres_game/give_items/spectre/layout/apply
 #			switch:modes/spectres_game/give_items/visible/layout/apply
 #			switch:modes/spleef/give_items/layout/apply
+#			switch:modes/sus_ouistiti/give_items/layout/apply
 #			switch:modes/traitors_game/give_items/layout/apply
 #
 

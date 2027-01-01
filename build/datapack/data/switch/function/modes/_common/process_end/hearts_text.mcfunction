@@ -1,7 +1,7 @@
 
 #> switch:modes/_common/process_end/hearts_text
 #
-# @executed	as @r[tag=!detached,gamemode=survival]
+# @executed	as @r[tag=!detached,gamemode=!spectator]
 #
 # @within	switch:modes/_common/process_end/hearts with storage switch:temp hearts
 #

@@ -9,7 +9,6 @@
 #			switch:modes/bombardement/tick {function:"switch:modes/bombardement/death"}
 #			switch:modes/capture_the_flag/tick {function:"switch:modes/capture_the_flag/death/player"}
 #			switch:modes/cigogne/tick {function:"switch:utils/classic_death"}
-#			switch:modes/coin_chaser/tick {function:"switch:modes/coin_chaser/respawn"}
 #			switch:modes/creeper_apocalypse/tick {function:"switch:modes/creeper_apocalypse/death"}
 #			switch:modes/de_a_coudre/tick {function:"switch:modes/de_a_coudre/death"}
 #			switch:modes/feed_fast/tick {function:"switch:modes/feed_fast/death"}
@@ -40,6 +39,7 @@
 #			switch:modes/snowball_painter/tick {function:"switch:modes/snowball_painter/death"}
 #			switch:modes/spectres_game/tick {function:"switch:modes/spectres_game/death/player"}
 #			switch:modes/spleef/tick {function:"switch:modes/spleef/death"}
+#			switch:modes/sus_ouistiti/tick {function:"switch:modes/sus_ouistiti/death"}
 #			switch:modes/thunder_spear/tick {function:"switch:modes/thunder_spear/give_and_teleport"}
 #			switch:modes/tnt_run/tick {function:"switch:modes/tnt_run/death"}
 #			switch:modes/traitors_game/tick {function:"switch:modes/traitors_game/death/player"}

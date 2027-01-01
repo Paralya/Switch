@@ -1,7 +1,8 @@
 
 #> switch:maps/survival/warden_escape_statue/regenerate
 #
-# @within	switch:maps/survival/warden_escape_statue/regenerate 1t [ scheduled ]
+# @within	switch:modes/_common/finish_regeneration
+#			switch:maps/survival/warden_escape_statue/regenerate 1t [ scheduled ]
 #			switch:maps/loop_regenerate_every_maps
 #			switch:maps/regenerate_map
 #			switch:maps/resume_regeneration

@@ -22,7 +22,7 @@ def write_mode():
 	# /start
 	write_function(f"{path}/start", f"""
 # Make sure the map if fully regenerated before starting
-execute if score #rg_block_party {ns}.data matches 1.. run function {path}/verify_regeneration
+execute if score #rg_block_party {ns}.data matches 1.. run function {ns}:modes/_common/finish_regeneration {{map:"block_party"}}
 schedule clear {ns}:maps/survival/block_party/regenerate
 
 effect give @a[tag=!detached] resistance infinite 255 true
@@ -170,15 +170,6 @@ execute unless score #x {ns}.data matches 0 run scoreboard players set @s {ns}.t
 execute unless score #z {ns}.data matches 0 run scoreboard players set @s {ns}.temp.time_since_movement 0
 execute store result score @s {ns}.temp.old_x run data get entity @s Pos[0] 10
 execute store result score @s {ns}.temp.old_z run data get entity @s Pos[2] 10
-""")
-
-	# /verify_regeneration
-	write_function(f"{path}/verify_regeneration", f"""
-# Call the regeneration function one time
-function {ns}:maps/survival/block_party/regenerate
-
-# If it's still not finished, continue looping until it is
-execute if score #rg_block_party {ns}.data matches 1.. run function {path}/verify_regeneration
 """)
 
 	# /record_runner_up (executed as a player who just went out)

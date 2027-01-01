@@ -14,7 +14,7 @@ schedule function switch:maps/survival/sos_ouistiti/release_camera 195t
 gamerule minecraft:player_movement_check false
 
 # The title is silent: the intro card still hides it when it appears, and has its own hit
-execute in switch:game positioned 12034.55 149.77 -3986.55 rotated 56.67 43.76 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"SOS Oustiti",subtitle:"Mizanathos (Survisland)",sound:"minecraft:intentionally_empty",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
+execute in switch:game positioned 12034.55 149.77 -3986.55 rotated 56.67 43.76 run function #cinemalya:v1/intro {with:{selector:"@a[tag=!detached]",display_time:195,duration:50,arc_height:20.0,title:"SOS Ouistiti",subtitle:"Mizanathos (Survisland)",sound:"minecraft:intentionally_empty",particle:"minecraft:glow",voice_groups_of:12,voice_groups_from:16}}
 posteffect add @a[tag=!detached] switch:intro/bars
 tag @a[tag=!detached] add switch.in_map_intro
 

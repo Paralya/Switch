@@ -6,15 +6,15 @@
 # @within	switch:lobby/second
 #
 
-execute if score #display_all.modes.coin_chaser.total_games switch.data matches 1 unless entity 20180612-2024-2025-2026-114000000001 run scoreboard players set #display_all.modes.coin_chaser.total_games switch.data 0
-execute if score #display_all.modes.coin_chaser.total_games switch.data matches 1 positioned 2 70.5 69.5 unless entity @a[distance=0.1..24] run kill 20180612-2024-2025-2026-114000000001
-execute unless score #display_all.modes.coin_chaser.total_games switch.data matches 1 positioned 2 70.5 69.5 if entity @a[distance=0.1..24] run function switch:stats/display/summon {path:"all.modes.coin_chaser.total_games",label:"Coin Chaser",uuid:"20180612-2024-2025-2026-114000000001",mode:2}
-execute if score #display_all.modes.coin_chaser.played switch.data matches 1 unless entity 20180612-2024-2025-2026-114000000002 run scoreboard players set #display_all.modes.coin_chaser.played switch.data 0
-execute if score #display_all.modes.coin_chaser.played switch.data matches 1 positioned 6 70.5 68 unless entity @a[distance=0.1..12] run kill 20180612-2024-2025-2026-114000000002
-execute unless score #display_all.modes.coin_chaser.played switch.data matches 1 positioned 6 70.5 68 if entity @a[distance=0.1..12] run function switch:stats/display/summon {path:"all.modes.coin_chaser.played",label:"Games played",uuid:"20180612-2024-2025-2026-114000000002",mode:1}
-execute if score #display_all.modes.coin_chaser.wins switch.data matches 1 unless entity 20180612-2024-2025-2026-114000000003 run scoreboard players set #display_all.modes.coin_chaser.wins switch.data 0
-execute if score #display_all.modes.coin_chaser.wins switch.data matches 1 positioned 6 70.5 71 unless entity @a[distance=0.1..12] run kill 20180612-2024-2025-2026-114000000003
-execute unless score #display_all.modes.coin_chaser.wins switch.data matches 1 positioned 6 70.5 71 if entity @a[distance=0.1..12] run function switch:stats/display/summon {path:"all.modes.coin_chaser.wins",label:"Victories",uuid:"20180612-2024-2025-2026-114000000003",mode:1}
+execute if score #display_all.modes.sus_ouistiti.total_games switch.data matches 1 unless entity 20180612-2024-2025-2026-114000000001 run scoreboard players set #display_all.modes.sus_ouistiti.total_games switch.data 0
+execute if score #display_all.modes.sus_ouistiti.total_games switch.data matches 1 positioned 2 70.5 69.5 unless entity @a[distance=0.1..24] run kill 20180612-2024-2025-2026-114000000001
+execute unless score #display_all.modes.sus_ouistiti.total_games switch.data matches 1 positioned 2 70.5 69.5 if entity @a[distance=0.1..24] run function switch:stats/display/summon {path:"all.modes.sus_ouistiti.total_games",label:"Sus Ouistiti",uuid:"20180612-2024-2025-2026-114000000001",mode:2}
+execute if score #display_all.modes.sus_ouistiti.played switch.data matches 1 unless entity 20180612-2024-2025-2026-114000000002 run scoreboard players set #display_all.modes.sus_ouistiti.played switch.data 0
+execute if score #display_all.modes.sus_ouistiti.played switch.data matches 1 positioned 6 70.5 68 unless entity @a[distance=0.1..12] run kill 20180612-2024-2025-2026-114000000002
+execute unless score #display_all.modes.sus_ouistiti.played switch.data matches 1 positioned 6 70.5 68 if entity @a[distance=0.1..12] run function switch:stats/display/summon {path:"all.modes.sus_ouistiti.played",label:"Games played",uuid:"20180612-2024-2025-2026-114000000002",mode:1}
+execute if score #display_all.modes.sus_ouistiti.wins switch.data matches 1 unless entity 20180612-2024-2025-2026-114000000003 run scoreboard players set #display_all.modes.sus_ouistiti.wins switch.data 0
+execute if score #display_all.modes.sus_ouistiti.wins switch.data matches 1 positioned 6 70.5 71 unless entity @a[distance=0.1..12] run kill 20180612-2024-2025-2026-114000000003
+execute unless score #display_all.modes.sus_ouistiti.wins switch.data matches 1 positioned 6 70.5 71 if entity @a[distance=0.1..12] run function switch:stats/display/summon {path:"all.modes.sus_ouistiti.wins",label:"Victories",uuid:"20180612-2024-2025-2026-114000000003",mode:1}
 execute if score #display_all.modes.bombardement.total_games switch.data matches 1 unless entity 20180612-2024-2025-2026-115000000001 run scoreboard players set #display_all.modes.bombardement.total_games switch.data 0
 execute if score #display_all.modes.bombardement.total_games switch.data matches 1 positioned 2 70.5 80.5 unless entity @a[distance=0.1..24] run kill 20180612-2024-2025-2026-115000000001
 execute unless score #display_all.modes.bombardement.total_games switch.data matches 1 positioned 2 70.5 80.5 if entity @a[distance=0.1..24] run function switch:stats/display/summon {path:"all.modes.bombardement.total_games",label:"Bombardement",uuid:"20180612-2024-2025-2026-115000000001",mode:2}

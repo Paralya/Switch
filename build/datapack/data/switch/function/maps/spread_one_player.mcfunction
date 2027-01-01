@@ -4,8 +4,6 @@
 # @executed	as @e[tag=switch.block_party_mob]
 #
 # @within	switch:modes/block_party/core/pick_random_art [ as @e[tag=switch.block_party_mob] ]
-#			switch:modes/coin_chaser/respawn
-#			switch:modes/coin_chaser/summon_gold [ as @e[type=item,tag=switch.new_coin] ]
 #			switch:modes/creeper_apocalypse/second [ as @e[limit=8] ]
 #			switch:modes/creeper_apocalypse/second [ as @e[limit=48] ]
 #			switch:modes/creeper_apocalypse/second [ as @e[limit=6] ]
@@ -98,7 +96,6 @@ execute if data storage switch:main {map:"floor_is_lava"} run function switch:ma
 execute if data storage switch:main {map:"leather_boots"} run function switch:maps/survival/leather_boots/spread_one_player
 execute if data storage switch:main {map:"ocean_waste"} run function switch:maps/survival/ocean_waste/spread_one_player
 execute if data storage switch:main {map:"torg_arena"} run function switch:maps/survival/torg_arena/spread_one_player
-execute if data storage switch:main {map:"smithed_summit_2024"} run function switch:maps/survival/smithed_summit_2024/spread_one_player
 execute if data storage switch:main {map:"trials_run"} run function switch:maps/survival/trials_run/spread_one_player
 execute if data storage switch:main {map:"void_desert"} run function switch:maps/survival/void_desert/spread_one_player
 execute if data storage switch:main {map:"warden_escape_statue"} run function switch:maps/survival/warden_escape_statue/spread_one_player

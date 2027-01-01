@@ -29,6 +29,9 @@ LANG_GROUP_PRETEXT: dict[str, dict[str, str]] = {
 }
 """ Extra lore labels for a multi-mode group, per language. """
 
+ALIVE: str = "gamemode=!spectator,gamemode=!creative"
+""" Selector arguments of a player still in the game, whether the mode plays in survival or in adventure. """
+
 
 
 # Functions

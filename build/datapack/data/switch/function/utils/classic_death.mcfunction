@@ -34,6 +34,8 @@
 #			switch:modes/shoot_da_sheep/calls/joined
 #			string in switch:modes/shoot_da_sheep/tick
 #			switch:modes/spectres_game/death/player
+#			switch:modes/sus_ouistiti/calls/joined
+#			switch:modes/sus_ouistiti/death
 #			switch:modes/thunder_spear/process_end [ as @a[tag=!detached] ]
 #			switch:modes/warden_escape/death
 #

@@ -485,18 +485,17 @@ MODES: tuple[ModeSpec, ...] = (
 		),
 	),
 	ModeSpec(
-		id="coin_chaser", name_fr="Coin Chaser",
-		min_players=1, max_players=UNLIMITED,
-		estimated_time="1m30s", inspiration="Expiration", suggested_by="Ikinox", developed_by="Stoupy",
+		id="sus_ouistiti", name_fr="Sus Ouistiti",
+		min_players=2, max_players=UNLIMITED,
+		estimated_time="2-8 mins", inspiration="SOS Ouistiti", suggested_by="Mizanathos", developed_by="Stoupy",
 		description=Localized(
-			fr=("Collectez le plus d'or possible", "avec vos élytras !"),
-			en=("Collect the most gold possible", "with your elytra!"),
+			fr=("Battez-vous dans un tronc géant", "pendant que la lave monte !"),
+			en=("Fight inside a giant tree trunk", "while the lava rises!"),
 		),
-		accent="#ffd447",
-		ends_by="clock",
+		accent="#ff7a1a",
 		rules=Localized(
-			fr=("Volez avec vos ailes et votre équipement 3D", "Ramassez le plus d'or possible"),
-			en=("Fly with your wings and your 3D gear", "Collect as much gold as you can"),
+			fr=("Chacun pour soi, la lave monte", "Un kill donne une pomme dorée", "Soyez le dernier en vie"),
+			en=("Free for all, the lava rises", "A kill gives a golden apple", "Be the last one alive"),
 		),
 	),
 	ModeSpec(

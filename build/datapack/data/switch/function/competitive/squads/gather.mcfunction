@@ -4,6 +4,7 @@
 # @executed	as @n[tag=switch.coupdetat] & in switch:game
 #
 # @within	switch:modes/castagne/start
+#			switch:modes/sus_ouistiti/start
 #
 
 tag @a[tag=!detached] add switch.competitive.uncounted

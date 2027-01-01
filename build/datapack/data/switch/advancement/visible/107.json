@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:lava_bucket"},
+		"title": {"text": "Bain de lave","color": "#FFE60A"},
+		"description": {"text": "Die in the lava in Sus Ouistiti","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/easy"
+	},
+	"parent": "switch:visible/categories/easy"
+}

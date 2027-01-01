@@ -140,7 +140,7 @@ scoreboard players add #played_snowball_painter switch.community 0
 scoreboard players add #played_gay_shooter switch.community 0
 scoreboard players add #played_build_battle switch.community 0
 scoreboard players add #played_beat_the_kings switch.community 0
-scoreboard players add #played_coin_chaser switch.community 0
+scoreboard players add #played_sus_ouistiti switch.community 0
 scoreboard players add #played_murder_mystery switch.community 0
 scoreboard players add #played_panic_chase switch.community 0
 scoreboard players add #played_simultaneous_jump switch.community 0

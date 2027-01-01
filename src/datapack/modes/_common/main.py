@@ -4,6 +4,7 @@ from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem
 from ...sounds.victory import write_victory_sounds
+from ..definitions import ALIVE
 from ..emit import badge, firework_style
 from .camps import write_camps
 from .process_end import write_process_end
@@ -435,20 +436,14 @@ execute on vehicle run data modify storage {ns}:main Rotation set from entity @s
 data modify entity @s Rotation[0] set from storage {ns}:main Rotation
 """)
 
-	# /pvp_arena/combat_tick (shared castagne / pvpswap tick body: classic-death detection, glow when isolated, and the kill-streak advancement with its cooldown bookkeeping)
+	# /pvp_arena/combat_tick (shared castagne / pvpswap / sus_ouistiti tick body: classic-death detection and glow when isolated)
 	write_function(f"{path}/pvp_arena/combat_tick", f"""
 ## Death system
 function {ns}:utils/on_death_run_function {{function:"{ns}:utils/classic_death"}}
 
 # Glowing
-execute as @a[tag=!detached,gamemode=survival] at @s unless entity @a[tag=!detached,distance=0.001..25,gamemode=survival] run effect give @s glowing 2 255 true
-execute as @a[tag=!detached,gamemode=survival] at @s if entity @a[tag=!detached,distance=0.001..25,gamemode=survival] run effect clear @s glowing
-
-# Advancement
-execute unless score #test_mode {ns}.data matches 1 run advancement grant @a[tag=!detached,scores={{{ns}.temp.kill=1..,{ns}.temp.cooldown_kill=1..}}] only {ns}:visible/9
-scoreboard players set @a[tag=!detached,scores={{{ns}.temp.kill=1..}}] {ns}.temp.cooldown_kill 200
-scoreboard players remove @a[tag=!detached,scores={{{ns}.temp.kill=1..}}] {ns}.temp.kill 1
-scoreboard players remove @a[tag=!detached,scores={{{ns}.temp.cooldown_kill=1..}}] {ns}.temp.cooldown_kill 1
+execute as @a[tag=!detached,{ALIVE}] at @s unless entity @a[tag=!detached,distance=0.001..25,{ALIVE}] run effect give @s glowing 2 255 true
+execute as @a[tag=!detached,{ALIVE}] at @s if entity @a[tag=!detached,distance=0.001..25,{ALIVE}] run effect clear @s glowing
 """)
 
 	# /pvp_arena/start_common (shared castagne / pvpswap /start middle: buff effects, dynamic time, then arm the spreadplayers flag; callers add their own gamemode/effects before and choose_map_for after)
@@ -460,6 +455,12 @@ function {ns}:utils/set_dynamic_time
 
 ## Téléportation des joueurs
 scoreboard players set #do_spreadplayers {ns}.data 1
+""")
+
+	# /finish_regeneration {map:"..."} (runs what is left of a rebuild at once, so a game never starts on a half restored map)
+	write_function(f"{path}/finish_regeneration", f"""
+$function {ns}:maps/survival/$(map)/regenerate
+$execute if score #rg_$(map) {ns}.data matches 1.. run function {path}/finish_regeneration {{map:"$(map)"}}
 """)
 
 	# /standard_combat_rules (mob griefing on, hidden death messages, no natural regen, kept inventory;

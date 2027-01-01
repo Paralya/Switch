@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:firework_rocket"},
+		"title": {"text": "Les pieds sur terre","color": "#FFE60A"},
+		"description": {"text": "Win a game of Sus Ouistiti without using a firework","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/hard"
+	},
+	"parent": "switch:visible/108"
+}

@@ -7,7 +7,7 @@
 #
 
 # Make sure the map if fully regenerated before starting
-execute if score #rg_block_party switch.data matches 1.. run function switch:modes/block_party/verify_regeneration
+execute if score #rg_block_party switch.data matches 1.. run function switch:modes/_common/finish_regeneration {map:"block_party"}
 schedule clear switch:maps/survival/block_party/regenerate
 
 effect give @a[tag=!detached] resistance infinite 255 true

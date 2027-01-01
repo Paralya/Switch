@@ -26,6 +26,7 @@
 #			string in switch:modes/spectres_game/give_items/spectre/layout/learn
 #			string in switch:modes/spectres_game/give_items/visible/layout/learn
 #			string in switch:modes/spleef/give_items/layout/learn
+#			string in switch:modes/sus_ouistiti/give_items/layout/learn
 #			string in switch:modes/traitors_game/give_items/layout/learn
 #
 

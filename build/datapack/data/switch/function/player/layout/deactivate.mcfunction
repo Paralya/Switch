@@ -36,6 +36,7 @@
 #			switch:modes/spectres_game/give_items/visible
 #			switch:modes/spectres_game/death/revive_visible
 #			switch:modes/spleef/give_items
+#			switch:modes/sus_ouistiti/give_items
 #			switch:modes/traitors_game/death/for_global [ as @a[tag=!detached,predicate=switch:has_same_id] ]
 #			switch:modes/traitors_game/give_items
 #			switch:utils/to_spectator

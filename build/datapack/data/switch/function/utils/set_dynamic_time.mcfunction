@@ -10,7 +10,6 @@
 #			switch:modes/build_battle/start
 #			switch:modes/capture_the_flag/start
 #			switch:modes/cigogne/start
-#			switch:modes/coin_chaser/start
 #			switch:modes/creeper_apocalypse/start
 #			switch:modes/de_a_coudre/start
 #			switch:modes/feed_fast/start

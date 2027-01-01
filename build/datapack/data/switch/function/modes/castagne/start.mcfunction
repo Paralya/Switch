@@ -14,7 +14,7 @@ function switch:border/start {after:120,last:10}
 gamerule minecraft:natural_health_regeneration false
 gamerule minecraft:fall_damage false
 
-function switch:modes/castagne/translations/start
+function switch:translations/common/pvp19_start
 
 scoreboard players set #remaining_time switch.data 903
 scoreboard players set #castagne_seconds switch.data -3
