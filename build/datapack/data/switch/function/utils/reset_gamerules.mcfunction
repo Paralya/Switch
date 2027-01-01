@@ -1,7 +1,8 @@
 
 #> switch:utils/reset_gamerules
 #
-# @within	switch:engine/stop
+# @within	switch:modes/call_of_duty/stop
+#			switch:engine/stop
 #			switch:competitive/points/begin
 #
 

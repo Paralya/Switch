@@ -22,8 +22,10 @@ HATLESS_MODES: tuple[str, ...] = (
 	"beat_the_kings", "capture_the_flag", "laser_game", "pillars_of_fortune", "protect_the_king", "rush_the_flag", "rush_the_point", "traitors_game",
 	"cigogne", "one_shot", "spectres_game",
 	"minigolf",
+	"call_of_duty",
 )
-""" Modes that give a helmet, the ones that make players invisible, then the one whose players ride a ball: a hat there would hide a team, give a player away or look silly. """
+""" Modes that give a helmet, the ones that make players invisible, the one whose players ride a ball, then the shooter where a head is a target:
+a hat there would hide a team, give a player away or look silly. """
 
 
 # Functions

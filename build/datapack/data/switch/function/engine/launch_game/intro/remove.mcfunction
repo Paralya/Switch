@@ -93,6 +93,8 @@ posteffect remove @s switch:intro/pillars_of_fortune_fr
 posteffect remove @s switch:intro/pillars_of_fortune_en
 posteffect remove @s switch:intro/fireblast_fr
 posteffect remove @s switch:intro/fireblast_en
+posteffect remove @s switch:intro/call_of_duty_fr
+posteffect remove @s switch:intro/call_of_duty_en
 posteffect remove @s switch:intro/boat_race_fr
 posteffect remove @s switch:intro/boat_race_en
 

@@ -129,7 +129,7 @@ def generate_intro_spot_files() -> None:
 	path: str = f"{ns}:maps/intro_spot"
 	spot: str = f"{ns}:temp intro_spot"
 	sources: dict[str, str] = {
-		"gamemode": "playerGameType", "x": "Pos[0]", "y": "Pos[1]", "z": "Pos[2]", "yaw": "Rotation[0]", "pitch": "Rotation[1]",
+		"gamemode": "playerGameType", "dimension": "Dimension", "x": "Pos[0]", "y": "Pos[1]", "z": "Pos[2]", "yaw": "Rotation[0]", "pitch": "Rotation[1]",
 	}
 
 	# /remember (as a player, before the flight takes them)
@@ -154,7 +154,7 @@ function {path}/teleport with storage {spot}
 {gamemodes}
 """)
 	write_function(f"{path}/take", f"$data modify storage {spot} set from storage {ns}:maps intro_spots.i$(id)")
-	write_function(f"{path}/teleport", f"$execute in {ns}:game run tp @s $(x) $(y) $(z) $(yaw) $(pitch)")
+	write_function(f"{path}/teleport", "$execute in $(dimension) run tp @s $(x) $(y) $(z) $(yaw) $(pitch)")
 
 
 def map_pools() -> dict[str, dict[str, list[str]]]:

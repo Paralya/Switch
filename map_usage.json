@@ -25,6 +25,7 @@
 		"minigolf": [],
 		"ctf_nether": [],
 		"airdox_fish_fight": [],
+		"sos_oustiti": [],
 		"laser_game": ["laser_game"],
 		"pitchout_1": ["pitchout"],
 		"area_51": ["infected"],
@@ -198,6 +199,7 @@
 		"fish_fight": ["luxio_fish_fight"],
 		"one_shot": ["friends_pvpbox_hills","jn_one_in_the_chamber_1","jn_one_in_the_chamber_2"],
 		"pillars_of_fortune": ["pillars_of_fortune","slimy_ground","eternal_void","floor_is_lava","leather_boots","ocean_waste","void_desert"],
-		"fireblast": ["fireblast_bubulle","fireblast_cookie","fireblast_pork"]
+		"fireblast": ["fireblast_bubulle","fireblast_cookie","fireblast_pork"],
+		"call_of_duty": ["hijacked","highrise","raid","lockdown","city","underground","summit","bayview","studio","takeoff","cargo","launch","village","plaza","strikezone"]
 	}
 ]

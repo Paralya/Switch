@@ -16,5 +16,6 @@ execute if data storage switch:main {current_game:"cigogne"} run return 1
 execute if data storage switch:main {current_game:"one_shot"} run return 1
 execute if data storage switch:main {current_game:"spectres_game"} run return 1
 execute if data storage switch:main {current_game:"minigolf"} run return 1
+execute if data storage switch:main {current_game:"call_of_duty"} run return 1
 return fail
 

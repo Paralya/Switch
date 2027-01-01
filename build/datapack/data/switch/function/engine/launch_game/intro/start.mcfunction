@@ -57,6 +57,7 @@ execute if data storage switch:main {current_game:"fish_fight"} run scoreboard p
 execute if data storage switch:main {current_game:"one_shot"} run scoreboard players set #intro_rules switch.data 2
 execute if data storage switch:main {current_game:"pillars_of_fortune"} run scoreboard players set #intro_rules switch.data 3
 execute if data storage switch:main {current_game:"fireblast"} run scoreboard players set #intro_rules switch.data 3
+execute if data storage switch:main {current_game:"call_of_duty"} run scoreboard players set #intro_rules switch.data 3
 scoreboard players set #intro_launch switch.data 0
 scoreboard players set #intro_step switch.data 0
 scoreboard players set #intro_ticks switch.data 0

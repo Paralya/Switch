@@ -45,6 +45,7 @@
 #			switch:maps/preload/main {id:"one_shot",maps:["friends_pvpbox_hills", "jn_one_in_the_chamber_1", "jn_one_in_the_chamber_2"]}
 #			switch:maps/preload/main {id:"pillars_of_fortune",maps:["pillars_of_fortune", "slimy_ground", "eternal_void", "floor_is_lava", "leather_boots", "ocean_waste", "void_desert"]}
 #			switch:maps/preload/main {id:"fireblast",maps:["fireblast_bubulle", "fireblast_cookie", "fireblast_pork"]}
+#			switch:maps/preload/main {id:"call_of_duty",maps:["hijacked", "highrise", "raid", "lockdown", "city", "underground", "summit", "bayview", "studio", "takeoff", "cargo", "launch", "village", "plaza", "strikezone"]}
 #
 # @args		id (string)
 #			maps (list)

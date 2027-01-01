@@ -12,6 +12,7 @@
 #			switch:modes/boat_race/process_end [ as @a[tag=!detached,scores={switch.alive=-1}] & at @s ]
 #			switch:modes/bombardement/process_end [ as @a[tag=!detached,gamemode=!spectator] & at @s ]
 #			switch:modes/build_battle/rating_time/end_calculation [ as @a[scores={switch.temp.rank=1}] & at @s ]
+#			switch:modes/call_of_duty/process_end [ as @a[tag=!...] & at @s ]
 #			switch:modes/capture_the_flag/process_end [ as @a[tag=!detached,team=switch.temp.red] & at @s ]
 #			switch:modes/capture_the_flag/process_end [ as @a[tag=!detached,team=switch.temp.blue] & at @s ]
 #			switch:modes/creeper_apocalypse/process_end [ as @a[tag=!detached,scores={switch.alive=1..}] & at @s ]

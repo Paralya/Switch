@@ -3,7 +3,8 @@
 #
 # @executed	as @a[sort=random] & at @s
 #
-# @within	switch:modes/capture_the_flag/joined
+# @within	switch:modes/call_of_duty/joined
+#			switch:modes/capture_the_flag/joined
 #			switch:modes/laser_game/joined
 #			switch:modes/rush_the_flag/joined
 #			switch:modes/rush_the_point/joined

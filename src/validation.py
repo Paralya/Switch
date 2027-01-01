@@ -15,6 +15,7 @@ from stewbeet import Mem
 
 from .datapack.maps.generation.shared_memory import generated_maps
 from .datapack.modes import NOT_GENERATED_MODES
+from .datapack.modes.call_of_duty.maps import VIEWS as CALL_OF_DUTY_VIEWS
 from .datapack.modes.catalogue import GROUPS, GROUPS_BY_ID, MODES
 from .datapack.modes.definitions import grouped_modes
 
@@ -25,7 +26,7 @@ MODES_FOLDER: Path = Path(__file__).parent / "datapack" / "modes"
 RESERVED_FOLDERS: frozenset[str] = frozenset({"_common", "_coupdetat"})
 """ Mode folders that are helpers for the engine, never minigames of their own. """
 
-MAPS_OUTSIDE_REGISTRY: frozenset[str] = frozenset({"build_battle"})
+MAPS_OUTSIDE_REGISTRY: frozenset[str] = frozenset({"build_battle", *CALL_OF_DUTY_VIEWS})
 """ Maps whose mode places the players itself: those of the survival map pipeline are the only ones that maps/load can teleport to. """
 
 CHOOSE_MAP_PATTERN: re.Pattern[str] = re.compile(r"choose_map_for\s*\{[^}]*maps:(\[[^\]]*\])")

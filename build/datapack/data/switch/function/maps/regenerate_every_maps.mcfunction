@@ -157,5 +157,6 @@ data modify storage switch:maps to_regenerate.even_old_japan set value 1b
 data modify storage switch:maps to_regenerate.fireblast_bubulle set value 1b
 data modify storage switch:maps to_regenerate.fireblast_cookie set value 1b
 data modify storage switch:maps to_regenerate.fireblast_pork set value 1b
+data modify storage switch:maps to_regenerate.sos_oustiti set value 1b
 schedule function switch:maps/loop_regenerate_every_maps 1t
 

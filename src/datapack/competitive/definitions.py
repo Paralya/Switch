@@ -9,7 +9,7 @@ from ..maps.generation.global_files import map_pools
 from ..modes.catalogue import MODES
 from ..modes.definitions import mode_entry, variant_entry
 from ..modes.spec import ModeSpec
-from .scoring import RULE_OF_MODE
+from .scoring import NOT_IN_SESSIONS, RULE_OF_MODE
 from .squads.definitions import MENTION, SQUAD_GAMES
 
 
@@ -245,6 +245,8 @@ def session_entries() -> list[JsonDict]:
 
 	entries: list[JsonDict] = []
 	for index, mode in enumerate(MODES, start=1):
+		if mode.id in NOT_IN_SESSIONS:
+			continue
 		names: dict[str, str] = {lang: mode.display_name(lang) for lang in ("fr", "en")}
 		if not mode.variants:
 			entries.append(entry(mode, mode_entry(mode, index), mode.id, names, list(pools[mode.id])))

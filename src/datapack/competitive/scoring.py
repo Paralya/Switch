@@ -28,7 +28,10 @@ RULE_OF_MODE: dict[str, str] = {
 	"beat_the_kings": "kings", "gay_shooter": "shooters", "murder_mystery": "murder", "panic_chase": "hunters", "spectres_game": "spectres",
 	"infected": "winners", "traitors_game": "winners",
 }
-""" Mode id -> rule. A mode missing here fails the build. """
+""" Mode id -> rule. A mode missing here and in `NOT_IN_SESSIONS` fails the build. """
+
+NOT_IN_SESSIONS: frozenset[str] = frozenset({"call_of_duty"})
+""" Modes that a competitive session does not offer. """
 
 
 # Classes

@@ -8,6 +8,7 @@
 #			switch:modes/boat_race/start {id:"boat_race", maps:["boat_race_1","boat_race_2"]}
 #			switch:modes/bombardement/start {id:"bombardement", maps:["bombardement"]}
 #			switch:modes/build_battle/start {id:"build_battle", maps:["build_battle"]}
+#			switch:modes/call_of_duty/start {id:"call_of_duty", maps:["hijacked", "highrise", "raid", "lockdown", "city", "underground", "summit", "bayview", "studio", "takeoff", "cargo", "launch", "village", "plaza", "strikezone"]}
 #			switch:modes/capture_the_flag/choose_map_for {id:"capture_the_flag", maps:["operation_pigclaw","ctf_plains_castles","ctf_mountains_castles","ctf_flowers","ctf_forest_castles"]}
 #			switch:modes/castagne/start {id:"castagne", maps:["nuketown_no_barrier","sky_island_tower","floating_island","paralya_lobby","jn_nature_box","adraik_big_ball"]}
 #			switch:modes/cigogne/start {id:"cigogne", maps:["cigogne"]}

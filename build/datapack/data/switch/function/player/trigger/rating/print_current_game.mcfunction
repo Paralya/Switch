@@ -11,6 +11,7 @@
 #			switch:modes/boat_race/process_end [ as @a[tag=!detached] ]
 #			switch:modes/bombardement/process_end [ as @a[tag=!detached] ]
 #			switch:modes/build_battle/process_end [ as @a[tag=!detached] ]
+#			switch:modes/call_of_duty/process_end [ as @a[tag=!detached] ]
 #			switch:modes/capture_the_flag/process_end [ as @a[tag=!detached] ]
 #			switch:modes/coin_chaser/process_end [ as @a[tag=!detached] ]
 #			switch:modes/creeper_apocalypse/process_end [ as @a[tag=!detached] ]

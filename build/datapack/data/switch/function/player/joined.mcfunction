@@ -45,6 +45,9 @@ execute if score @s switch.last_total_games = total_games switch.last_total_game
 # Si ce n'est pas une reconnexion, on reset ses attributs
 execute if score #reconnect switch.data matches 0 run function switch:utils/reset_attributes
 
+# A match of MC Guns System that ended without this player, whose reset would undo what the running game gives them
+execute if score @s mgs.mp.in_game matches 1 unless score #cod_playing switch.data matches 1 run function #mgs:multiplayer/host/leave
+
 # Si le joueur n'a pas joué depuis plus de 600 secondes, on le détache
 scoreboard players operation @s switch.reconnect -= #score switch.reconnect
 execute if score #state switch.competitive matches 1.. if score @s switch.competitive.group matches 1.. run scoreboard players set @s switch.reconnect 0

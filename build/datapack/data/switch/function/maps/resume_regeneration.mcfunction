@@ -159,4 +159,5 @@ execute if score #rg_even_old_japan switch.data matches 1.. run function switch:
 execute if score #rg_fireblast_bubulle switch.data matches 1.. run function switch:maps/survival/fireblast_bubulle/regenerate
 execute if score #rg_fireblast_cookie switch.data matches 1.. run function switch:maps/survival/fireblast_cookie/regenerate
 execute if score #rg_fireblast_pork switch.data matches 1.. run function switch:maps/survival/fireblast_pork/regenerate
+execute if score #rg_sos_oustiti switch.data matches 1.. run function switch:maps/survival/sos_oustiti/regenerate
 

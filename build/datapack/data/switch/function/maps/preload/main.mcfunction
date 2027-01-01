@@ -49,6 +49,7 @@ execute if data storage switch:main {current_game:"fish_fight"} run function swi
 execute if data storage switch:main {current_game:"one_shot"} run function switch:maps/list_maps {id:"one_shot",maps:["friends_pvpbox_hills", "jn_one_in_the_chamber_1", "jn_one_in_the_chamber_2"]}
 execute if data storage switch:main {current_game:"pillars_of_fortune"} run function switch:maps/list_maps {id:"pillars_of_fortune",maps:["pillars_of_fortune", "slimy_ground", "eternal_void", "floor_is_lava", "leather_boots", "ocean_waste", "void_desert"]}
 execute if data storage switch:main {current_game:"fireblast"} run function switch:maps/list_maps {id:"fireblast",maps:["fireblast_bubulle", "fireblast_cookie", "fireblast_pork"]}
+execute if data storage switch:main {current_game:"call_of_duty"} run function switch:maps/list_maps {id:"call_of_duty",maps:["hijacked", "highrise", "raid", "lockdown", "city", "underground", "summit", "bayview", "studio", "takeoff", "cargo", "launch", "village", "plaza", "strikezone"]}
 execute unless data storage switch:temp maps_to_choose run return 0
 function switch:maps/pick
 

@@ -757,6 +757,65 @@ MODES: tuple[ModeSpec, ...] = (
 			en=("Knock the others off the platform", "With explosive fireballs", "Be the last one alive"),
 		),
 	),
+	ModeSpec(
+		id="call_of_duty", name_fr="Call of Duty",
+		min_players=2, max_players=UNLIMITED,
+		estimated_time="5-12 mins", inspiration="Call of Duty", suggested_by="Stoupy", developed_by="Stoupy, TheBradqq",
+		description=Localized(
+			fr=("Affrontez-vous à l'arme à feu", "sur les maps de Call of Duty !"),
+			en=("Fight each other with guns", "on the maps of Call of Duty!"),
+		),
+		accent="#d8c04a",
+		ends_by="clock",
+		rules=Localized(
+			fr=("Choisissez votre classe", "Visez la tête pour éliminer plus vite", "Atteignez le score avant les autres"),
+			en=("Pick your class", "Aim for the head to kill faster", "Reach the score before the others"),
+		),
+		variants=(
+			VariantSpec(
+				id="ffa", name_fr="Chacun pour soi", name_en="Free For All", estimated_time="5-10 mins",
+				description=Localized(
+					fr=("Tous contre tous, le premier", "à 30 éliminations gagne !"),
+					en=("Everyone for themselves, the first", "one to 30 kills wins!"),
+				),
+			),
+			VariantSpec(
+				id="tdm", name_fr="Match à mort par équipe", name_en="Team Deathmatch", min_players=4, estimated_time="5-10 mins",
+				description=Localized(
+					fr=("Rouges contre bleus, la première équipe", "à 50 éliminations gagne !"),
+					en=("Red against blue, the first team", "to 50 kills wins!"),
+				),
+			),
+			VariantSpec(
+				id="dom", name_fr="Domination", min_players=4, estimated_time="6-10 mins",
+				description=Localized(
+					fr=("Capturez et gardez les trois drapeaux,", "la première équipe à 200 points gagne !"),
+					en=("Capture and hold the three flags,", "the first team to 200 points wins!"),
+				),
+			),
+			VariantSpec(
+				id="hp", name_fr="Point stratégique", name_en="Hardpoint", min_players=4, estimated_time="6-10 mins",
+				description=Localized(
+					fr=("Tenez la zone qui change de place,", "la première équipe à 200 points gagne !"),
+					en=("Hold the zone that keeps moving,", "the first team to 200 points wins!"),
+				),
+			),
+			VariantSpec(
+				id="snd", name_fr="Recherche et destruction", name_en="Search and Destroy", min_players=4, estimated_time="5-12 mins",
+				description=Localized(
+					fr=("Posez la bombe ou défendez les sites,", "sans réapparaître avant la manche suivante !"),
+					en=("Plant the bomb or defend the sites,", "with no respawn until the next round!"),
+				),
+			),
+			VariantSpec(
+				id="demo", name_fr="Démolition", name_en="Demolition", min_players=4, estimated_time="5-12 mins",
+				description=Localized(
+					fr=("Détruisez les deux sites ennemis,", "chaque équipe attaque à son tour !"),
+					en=("Destroy both enemy sites,", "each team attacks in turn!"),
+				),
+			),
+		),
+	),
 )
 
 DISABLED_MODES: tuple[ModeSpec, ...] = (

@@ -7,6 +7,7 @@
 #			switch:modes/boat_race/_force_start {id:"boat_race"}
 #			switch:modes/bombardement/_force_start {id:"bombardement"}
 #			switch:modes/build_battle/_force_start {id:"build_battle"}
+#			switch:modes/call_of_duty/_force_start {id:"call_of_duty"}
 #			switch:modes/capture_the_flag/_force_start {id:"capture_the_flag"}
 #			switch:modes/castagne/_force_start {id:"castagne"}
 #			switch:modes/cigogne/_force_start {id:"cigogne"}

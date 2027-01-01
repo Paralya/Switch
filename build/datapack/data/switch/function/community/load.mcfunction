@@ -156,4 +156,5 @@ scoreboard players add #played_fish_fight switch.community 0
 scoreboard players add #played_one_shot switch.community 0
 scoreboard players add #played_pillars_of_fortune switch.community 0
 scoreboard players add #played_fireblast switch.community 0
+scoreboard players add #played_call_of_duty switch.community 0
 

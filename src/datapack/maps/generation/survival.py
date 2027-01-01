@@ -48,22 +48,13 @@ def write_map_intro_spread(namespace: str, view: tuple[float, float, float, floa
 	Args:
 		namespace	(str)	: The map namespace view		(tuple)	: The coordinates and orientation to teleport the players name		(str)	: The display name of the map credits		(str)	: The credits of the map
 	"""
-	# The dimension MUST be explicit: the cinematic spectate entity is summoned in the execution dimension and the players are released at its position when the cinematic ends, so running this from a server context (schedule/tick) would drop every player in the overworld copy.
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:maps/survival/{namespace}"
 	write_function(f"{path}/intro_spread", f"""
 # No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
 execute in {ns}:game run forceload add {camera_column(view)}
 schedule function {path}/release_camera {MAP_TITLE_TICKS}t
-
-# With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
-gamerule minecraft:player_movement_check false
-
-# The title is silent: the intro card still hides it when it appears, and has its own hit
-execute in {ns}:game positioned {view[0]} {view[1]} {view[2]} rotated {view[3]} {view[4]} run function #cinemalya:v1/intro {{with:{{selector:"@a[tag=!detached]",display_time:{MAP_TITLE_TICKS},duration:{TRAVEL_TICKS},arc_height:20.0,title:"{name}",subtitle:"{credits}",sound:"minecraft:intentionally_empty",particle:"minecraft:glow",voice_groups_of:{VOICE_GROUP_SIZE},voice_groups_from:{VOICE_GROUPS_FROM}}}}}
-posteffect add @a[tag=!detached] {ns}:{HOLD_EFFECT}
-tag @a[tag=!detached] add {ns}.in_map_intro
-""")
+{map_flight(view, name, credits, f"{ns}:game")}""")
 
 	# A map being regenerated and a race with a checkpoint there keep the chunk for themselves
 	x, z = (math.floor(each) // 16 * 16 for each in (view[0], view[2]))
@@ -71,6 +62,25 @@ tag @a[tag=!detached] add {ns}.in_map_intro
 execute if score #rg_{namespace} {ns}.data matches 0.. run return 0
 execute in {ns}:game unless entity @e[type=marker,tag={ns}.checkpoint,x={x},y=-64,z={z},dx=15,dy=384,dz=15] run forceload remove {x} {z}
 """)
+
+
+def map_flight(view: tuple[float, float, float, float, float], name: str, credits: str, dimension: str) -> str:
+	""" Commands that show a map to every player of the game, then fly each of them to where they stand.
+
+	Args:
+		view:      Where they discover the map from, (x, y, z, yaw, pitch), in a loaded chunk.
+		dimension: Where the map is: Cinemalya sets the players down in the dimension it runs in.
+	"""
+	ns: str = Mem.ctx.project_id
+	return f"""
+# With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
+gamerule minecraft:player_movement_check false
+
+# The title is silent: the intro card still hides it when it appears, and has its own hit
+execute in {dimension} positioned {view[0]} {view[1]} {view[2]} rotated {view[3]} {view[4]} run function #cinemalya:v1/intro {{with:{{selector:"@a[tag=!detached]",display_time:{MAP_TITLE_TICKS},duration:{TRAVEL_TICKS},arc_height:20.0,title:"{name}",subtitle:"{credits}",sound:"minecraft:intentionally_empty",particle:"minecraft:glow",voice_groups_of:{VOICE_GROUP_SIZE},voice_groups_from:{VOICE_GROUPS_FROM}}}}}
+posteffect add @a[tag=!detached] {ns}:{HOLD_EFFECT}
+tag @a[tag=!detached] add {ns}.in_map_intro
+"""
 
 
 def clone_survival(

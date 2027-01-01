@@ -3,11 +3,13 @@
 #
 # @executed	as @a[tag=!detached]
 #
-# @within	switch:maps/intro_spread [ as @a[tag=!detached] ]
+# @within	switch:modes/call_of_duty/placed [ as @a[tag=!detached] ]
+#			switch:maps/intro_spread [ as @a[tag=!detached] ]
 #
 
 execute store result storage switch:temp intro_spot.id int 1 run scoreboard players get @s switch.id
 data modify storage switch:temp intro_spot.gamemode set from entity @s playerGameType
+data modify storage switch:temp intro_spot.dimension set from entity @s Dimension
 data modify storage switch:temp intro_spot.x set from entity @s Pos[0]
 data modify storage switch:temp intro_spot.y set from entity @s Pos[1]
 data modify storage switch:temp intro_spot.z set from entity @s Pos[2]

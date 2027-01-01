@@ -57,4 +57,5 @@ scoreboard players operation #world_tour switch.community < #played_fish_fight s
 scoreboard players operation #world_tour switch.community < #played_one_shot switch.community
 scoreboard players operation #world_tour switch.community < #played_pillars_of_fortune switch.community
 scoreboard players operation #world_tour switch.community < #played_fireblast switch.community
+scoreboard players operation #world_tour switch.community < #played_call_of_duty switch.community
 

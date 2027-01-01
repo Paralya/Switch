@@ -158,4 +158,5 @@ execute if data storage switch:main {map:"even_old_japan"} run function switch:m
 execute if data storage switch:main {map:"fireblast_bubulle"} run function switch:maps/survival/fireblast_bubulle/main
 execute if data storage switch:main {map:"fireblast_cookie"} run function switch:maps/survival/fireblast_cookie/main
 execute if data storage switch:main {map:"fireblast_pork"} run function switch:maps/survival/fireblast_pork/main
+execute if data storage switch:main {map:"sos_oustiti"} run function switch:maps/survival/sos_oustiti/main
 

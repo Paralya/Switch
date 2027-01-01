@@ -134,6 +134,9 @@ execute if score @s {ns}.last_total_games = total_games {ns}.last_total_games ru
 # Si ce n'est pas une reconnexion, on reset ses attributs
 execute if score #reconnect {ns}.data matches 0 run function {ns}:utils/reset_attributes
 
+# A match of MC Guns System that ended without this player, whose reset would undo what the running game gives them
+execute if score @s mgs.mp.in_game matches 1 unless score #cod_playing {ns}.data matches 1 run function #mgs:multiplayer/host/leave
+
 # Si le joueur n'a pas joué depuis plus de 600 secondes, on le détache
 scoreboard players operation @s {ns}.reconnect -= #score {ns}.reconnect
 execute if score #state {ns}.competitive matches 1.. if score @s {ns}.competitive.group matches 1.. run scoreboard players set @s {ns}.reconnect 0
@@ -150,6 +153,9 @@ scoreboard players operation @s {ns}.reconnect = #score {ns}.reconnect
 
 	# /kill_out_of_map
 	write_function(f"{path}/kill_out_of_map", f"""
+# The maps of MC Guns System have barriers under their floors, and it watches their bounds itself
+execute if dimension mgs:multiplayer run return 0
+
 function {ns}:player/translations/kill_out_of_map
 tp @s ~ ~1 ~
 kill @s

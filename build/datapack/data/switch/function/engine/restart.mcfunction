@@ -10,6 +10,7 @@
 #			switch:modes/boat_race/process_end
 #			switch:modes/bombardement/process_end
 #			switch:modes/build_battle/process_end
+#			switch:modes/call_of_duty/process_end
 #			switch:modes/capture_the_flag/process_end
 #			switch:modes/castagne/process_end
 #			switch:modes/cigogne/process_end
