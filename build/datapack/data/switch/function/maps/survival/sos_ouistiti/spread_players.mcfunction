@@ -1,9 +1,9 @@
 
-#> switch:maps/survival/sos_oustiti/spread_players
+#> switch:maps/survival/sos_ouistiti/spread_players
 #
 # @executed	as @e[type=marker,tag=switch.selected_map] & at @s
 #
-# @within	switch:maps/survival/sos_oustiti/teleport_players
+# @within	switch:maps/survival/sos_ouistiti/teleport_players
 #
 
 execute store success score #spread_found switch.data in switch:game run spreadplayers 12021 -3978 0 21 under 195 false @a[tag=!detached]

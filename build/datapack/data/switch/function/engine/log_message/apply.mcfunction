@@ -160,7 +160,7 @@
 #			switch:maps/survival/fireblast_bubulle/regenerate {message:"Map `Bubulle` just regenerated!"}
 #			switch:maps/survival/fireblast_cookie/regenerate {message:"Map `Smol Cookie` just regenerated!"}
 #			switch:maps/survival/fireblast_pork/regenerate {message:"Map `Vegan Pork` just regenerated!"}
-#			switch:maps/survival/sos_oustiti/regenerate {message:"Map `SOS Oustiti` just regenerated!"}
+#			switch:maps/survival/sos_ouistiti/regenerate {message:"Map `SOS Oustiti` just regenerated!"}
 #
 # @args		message (string)
 #

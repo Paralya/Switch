@@ -1,5 +1,5 @@
 
-#> switch:maps/survival/sos_oustiti/tp_to_coords
+#> switch:maps/survival/sos_ouistiti/tp_to_coords
 #
 # @within	(public)
 #

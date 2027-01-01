@@ -5,7 +5,7 @@
 #			switch:maps/loop_regenerate_every_maps 1t [ scheduled ]
 #
 
-execute if data storage switch:maps to_regenerate{sos_oustiti:1b} run schedule function switch:maps/loop_regenerate_every_maps 1t
+execute if data storage switch:maps to_regenerate{sos_ouistiti:1b} run schedule function switch:maps/loop_regenerate_every_maps 1t
 execute if data storage switch:maps to_regenerate{switch_space:1b} run function switch:maps/survival/switch_space/regenerate
 
 execute unless data storage switch:maps to_regenerate.switch_space if data storage switch:maps to_regenerate{competitive_palace:1b} run function switch:maps/survival/competitive_palace/regenerate
@@ -159,5 +159,5 @@ execute unless data storage switch:maps to_regenerate.pillars_of_fortune if data
 execute unless data storage switch:maps to_regenerate.even_old_japan if data storage switch:maps to_regenerate{fireblast_bubulle:1b} run function switch:maps/survival/fireblast_bubulle/regenerate
 execute unless data storage switch:maps to_regenerate.fireblast_bubulle if data storage switch:maps to_regenerate{fireblast_cookie:1b} run function switch:maps/survival/fireblast_cookie/regenerate
 execute unless data storage switch:maps to_regenerate.fireblast_cookie if data storage switch:maps to_regenerate{fireblast_pork:1b} run function switch:maps/survival/fireblast_pork/regenerate
-execute unless data storage switch:maps to_regenerate.fireblast_pork if data storage switch:maps to_regenerate{sos_oustiti:1b} run function switch:maps/survival/sos_oustiti/regenerate
+execute unless data storage switch:maps to_regenerate.fireblast_pork if data storage switch:maps to_regenerate{sos_ouistiti:1b} run function switch:maps/survival/sos_ouistiti/regenerate
 

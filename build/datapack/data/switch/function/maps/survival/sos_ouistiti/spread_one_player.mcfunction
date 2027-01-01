@@ -1,5 +1,5 @@
 
-#> switch:maps/survival/sos_oustiti/spread_one_player
+#> switch:maps/survival/sos_ouistiti/spread_one_player
 #
 # @executed	as @e[tag=switch.block_party_mob]
 #

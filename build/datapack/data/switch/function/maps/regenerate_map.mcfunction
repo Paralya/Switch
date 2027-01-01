@@ -160,7 +160,7 @@ execute if data storage switch:main {map:"even_old_japan"} run function switch:m
 execute if data storage switch:main {map:"fireblast_bubulle"} run function switch:maps/survival/fireblast_bubulle/regenerate
 execute if data storage switch:main {map:"fireblast_cookie"} run function switch:maps/survival/fireblast_cookie/regenerate
 execute if data storage switch:main {map:"fireblast_pork"} run function switch:maps/survival/fireblast_pork/regenerate
-execute if data storage switch:main {map:"sos_oustiti"} run function switch:maps/survival/sos_oustiti/regenerate
+execute if data storage switch:main {map:"sos_ouistiti"} run function switch:maps/survival/sos_ouistiti/regenerate
 
 # Remove the map from the storage
 data remove storage switch:main map

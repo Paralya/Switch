@@ -1,5 +1,5 @@
 
-#> switch:maps/survival/sos_oustiti/intro_spread
+#> switch:maps/survival/sos_ouistiti/intro_spread
 #
 # @executed	in switch:game
 #
@@ -8,7 +8,7 @@
 
 # No selector finds a camera whose chunk is still loading, so it stays loaded until the flight takes off
 execute in switch:game run forceload add 12034 -3987
-schedule function switch:maps/survival/sos_oustiti/release_camera 195t
+schedule function switch:maps/survival/sos_ouistiti/release_camera 195t
 
 # With the check on, the server takes a body Cinemalya keeps away from its camera for a player moving too quickly
 gamerule minecraft:player_movement_check false

@@ -205,5 +205,5 @@ def generate_folders_for_survival_maps() -> None:
 	clone_survival(100, (12000,  100, -10000), (12075,  156, -9925),  ("fireblast_bubulle",           "Bubulle",                           "Stoupy"),                                                          view=(12021.55,  167.39, -9966.97,  -88.89,  68.41))
 	clone_survival(100, (12000,  100, -8000),  (12075,  156, -7925),  ("fireblast_cookie",            "Smol Cookie",                       "Stoupy"),                                                          view=(12022.16,  153.99, -7964.92,  271.69,  75.49))
 	clone_survival(100, (12000,  100, -6000),  (12075,  156, -5925),  ("fireblast_pork",              "Vegan Pork",                        "Stoupy"),                                                          view=(12047.44,  155.84, -5947.78,  143.50,  67.83))
-	clone_survival(100, (12000,  100, -4000),  (12042, 205, -3957),   ("sos_oustiti",                 "SOS Oustiti",                       "Mizanathos (Survisland)"),                                         view=(12034.55,  149.77, -3986.55,  56.67,   43.76))
+	clone_survival(100, (12000,  100, -4000),  (12042, 205, -3957),   ("sos_ouistiti",                "SOS Oustiti",                       "Mizanathos (Survisland)"),                                         view=(12034.55,  149.77, -3986.55,  56.67,   43.76))
 
