@@ -94,6 +94,13 @@ execute if score @s {ns}.temp.moutron > #life_time {ns}.data run fill ~-0.2 ~ ~-
 execute if score @s {ns}.temp.moutron > #life_time {ns}.data run kill @s
 """)
 
+	# /on_glass (as a rider, in the stained glass block under their sheep)
+	write_function(f"{path}/on_glass", f"""
+# The glass of the map holds no trail marker, as a marker is only summoned inside a sheep
+scoreboard players operation #player_id {ns}.id = @s {ns}.id
+execute align xyz if entity @e[type=marker,tag={ns}.moutron_marker,scores={{{ns}.id=0..}},predicate=!{ns}:has_same_id,dx=0,dy=0,dz=0] run advancement grant @s only {ns}:visible/106
+""")
+
 	# /process_end
 	write_function(f"{path}/process_end", f"""
 scoreboard players add #process_end {ns}.data 1
@@ -223,6 +230,9 @@ execute if score #moutron_seconds {ns}.data matches 0.. as @e[tag=shopping_kart.
 
 # For each marker, increase their score, place a block and remove it after "life_time" ticks
 execute as @e[type=marker,tag={ns}.moutron_marker] at @s run function {path}/marker_tick
+
+# Achievement for riding on top of someone else's trail
+execute if score #moutron_seconds {ns}.data matches 0.. unless score #test_mode {ns}.data matches 1 as @e[tag=shopping_kart.kart] at @s positioned ~ ~-0.1 ~ if block ~ ~ ~ #{ns}:moutron/glass on passengers if entity @s[type=player] run function {path}/on_glass
 
 # Force riding the kart
 execute as @a[tag=!detached,gamemode=adventure] at @s run ride @s mount @n[tag=shopping_kart.kart,predicate=!{ns}:has_player_passenger]

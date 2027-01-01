@@ -11,6 +11,9 @@ execute if score #moutron_seconds switch.data matches 0.. as @e[tag=shopping_kar
 # For each marker, increase their score, place a block and remove it after "life_time" ticks
 execute as @e[type=marker,tag=switch.moutron_marker] at @s run function switch:modes/moutron/marker_tick
 
+# Achievement for riding on top of someone else's trail
+execute if score #moutron_seconds switch.data matches 0.. unless score #test_mode switch.data matches 1 as @e[tag=shopping_kart.kart] at @s positioned ~ ~-0.1 ~ if block ~ ~ ~ #switch:moutron/glass on passengers if entity @s[type=player] run function switch:modes/moutron/on_glass
+
 # Force riding the kart
 execute as @a[tag=!detached,gamemode=adventure] at @s run ride @s mount @n[tag=shopping_kart.kart,predicate=!switch:has_player_passenger]
 

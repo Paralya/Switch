@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:light_blue_stained_glass"},
+		"title": {"text": "Merci pour la route","color": "#FFE60A"},
+		"description": {"text": "Ride on top of another player's trail in Moutron","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/medium"
+	},
+	"parent": "switch:visible/38"
+}
