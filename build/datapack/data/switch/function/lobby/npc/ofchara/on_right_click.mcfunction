@@ -1,9 +1,9 @@
 
 #> switch:lobby/npc/ofchara/on_right_click
 #
-# @executed	as @n[type=interaction,tag=switch.npc]
+# @executed	as @n[type=interaction,tag=switch.npc.ofchara]
 #
-# @within	switch:lobby/npc/ofchara/summon { run: "function switch:lobby/npc/ofchara/on_right_click", executor: "source" } [ as @n[type=interaction,tag=switch.npc] ]
+# @within	switch:lobby/npc/ofchara/summon { run: "function switch:lobby/npc/ofchara/on_right_click", executor: "source" } [ as @n[type=interaction,tag=switch.npc.ofchara] ]
 #
 
 execute if score @s switch.npc.hold matches 1.. run return run scoreboard players set @s switch.npc.hold 6

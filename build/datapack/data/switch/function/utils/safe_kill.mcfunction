@@ -13,6 +13,8 @@
 #			switch:modes/race/process_end [ as @e[tag=switch.checkpoint] ]
 #			switch:modes/race/stop [ as @e[tag=switch.vehicle] ]
 #			switch:modes/race/stop [ as @e[tag=switch.checkpoint] ]
+#			switch:modes/sheepwars/process_end
+#			switch:modes/sheepwars/tick [ as @e[type=!player,tag=!...,predicate=switch:between/100_and_110] ]
 #			switch:modes/shoot_da_sheep/sheep_tick
 #			switch:engine/start_state [ as @e[type=!player,tag=!...] ]
 #			switch:engine/launch_game/launch [ as @e[type=!player,tag=!...] ]

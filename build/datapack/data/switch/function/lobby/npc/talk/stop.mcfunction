@@ -5,6 +5,8 @@
 #
 # @within	switch:lobby/npc/ofchara/talk
 #			switch:lobby/npc/ofchara/closing
+#			switch:lobby/npc/fhara/talk
+#			switch:lobby/npc/fhara/closing
 #
 
 scoreboard players set @s switch.npc.page 0

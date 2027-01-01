@@ -5,6 +5,8 @@
 #
 # @within	switch:lobby/npc/ofchara/question/fr
 #			switch:lobby/npc/ofchara/question/en
+#			switch:lobby/npc/fhara/greeting/fr
+#			switch:lobby/npc/fhara/greeting/en
 #
 
 execute store result score #slot switch.data run data get entity @s SelectedItemSlot

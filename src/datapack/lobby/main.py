@@ -6,6 +6,7 @@ Everything here runs while players wait between two minigames, never during one.
 from stewbeet import Mem, write_function
 
 from .displays import write_displays
+from .npc.definitions import NPCS
 from .npc.main import write_npc
 
 
@@ -14,6 +15,9 @@ def main() -> None:
 	path: str = f"{ns}:lobby"
 	write_npc()
 	write_displays()
+	npc_ticks: str = "\n".join(
+		f"execute if score #players_in_lobby {ns}.data matches 1.. positioned {npc.position} run function {path}/npc/{npc.key}/tick" for npc in NPCS
+	)
 
 	# /tick
 	write_function(f"{path}/tick", f"""
@@ -37,7 +41,7 @@ execute if score #players_in_lobby {ns}.data matches 1.. if block 27 80 102 ligh
 execute if score #players_in_lobby {ns}.data matches 1.. if block 27 80 102 light_weighted_pressure_plate[power=1] run particle minecraft:dust{{color:[1,0,0],scale:1}} 32 78.5 102 1.8 .01 .01 1 5
 
 # NPCs
-execute if score #players_in_lobby {ns}.data matches 1.. positioned -22 69.8 3 run function {ns}:lobby/npc/ofchara/tick
+{npc_ticks}
 function {ns}:lobby/npc/talks
 """)
 

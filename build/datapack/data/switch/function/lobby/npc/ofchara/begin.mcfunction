@@ -1,7 +1,7 @@
 
 #> switch:lobby/npc/ofchara/begin
 #
-# @executed	as @n[type=interaction,tag=switch.npc]
+# @executed	as @n[type=interaction,tag=switch.npc.ofchara]
 #
 # @within	switch:lobby/npc/ofchara/on_right_click
 #

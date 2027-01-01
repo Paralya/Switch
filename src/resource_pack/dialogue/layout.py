@@ -98,11 +98,10 @@ POINTS: tuple[Strip, ...] = tuple(
 	Strip(name="point", first=0xE120 + row, frames=1, x=TEXT_X, y=TEXT_Y + ROW_HEIGHT * row, width=4, height=7) for row in range(ROWS)
 )
 """ The bar behind the choice pointed at and the point before it, on each row. """
-SHARED: tuple[Strip, ...] = (ARROW, *BARS, *POINTS)
 
 BOX: Strip = Strip(name="box", first=0xE200, frames=1, x=-3, y=-30, width=256, height=110)
 """ The box with its character and its name, and room around it to twist when it opens: the game draws no character over 256 pixels. """
 FACE: Strip = Strip(name="face", first=0xE210, frames=3, x=5, y=8, width=46, height=46)
-OWN: tuple[Strip, ...] = (BOX, FACE)
-""" Those each character of the lobby has a version of, in a font of their own. """
+STRIPS: tuple[Strip, ...] = (BOX, FACE, ARROW, *BARS, *POINTS)
+""" Each character of the lobby has a version of them, in a font of their own. """
 

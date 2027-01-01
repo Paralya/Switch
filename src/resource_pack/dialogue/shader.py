@@ -20,7 +20,7 @@ from .layout import (
 	TURN_TICKS,
 	Motion,
 )
-from .panel import HEAT, INSIDE_ALPHA, LINE_ALPHA, SKY_ALPHA, Meteor, dust, meteors, turn_meteors
+from .panel import HEAT_ALPHA, INSIDE_ALPHA, LINE_ALPHA, SKY_ALPHA, Meteor, dust, meteors, turn_meteors
 
 
 # Functions
@@ -82,12 +82,15 @@ const vec2 FACE_INSIDE = {vec(*FACE_INSIDE)};
 const int SKY = {SKY_ALPHA};
 const int LINE = {LINE_ALPHA};
 const int INSIDE = {INSIDE_ALPHA};
-{array("HEAT", [(red / 255, green / 255, blue / 255) for red, green, blue in HEAT])}
+const int PALETTE = {HEAT_ALPHA};
 {array("ORBITS", [(orbit.radius, orbit.phase, orbit.grains, orbit.steps) for orbit in dust()])}
 {meteor_arrays("METEOR", meteors())}
 {meteor_arrays("TURN", turn_meteors())}
 """ + """
 const float TAU = 6.28318531;
+
+// The colours of the border, which the picture of a box holds in its first pixels.
+vec3 HEAT[4];
 
 // The light of the border, from 0 to 1.
 vec3 heat(float level) {
@@ -161,6 +164,7 @@ vec2 twist(vec2 place, float opened) {
 vec4 dialogue_box(int motion, float time, float age) {
     vec2 place = glyphCorner * BOX_CANVAS;
     ivec2 page = ivec2(round(texCoord0 * 256.0 - place));
+    for (int i = 0; i < 4; i++) HEAT[i] = texelFetch(Sampler0, page + ivec2(i, 0), 0).rgb;
     if (motion == OPEN) place = twist(place, smoothstep(0.0, OPEN_TICKS, age));
     if (motion == CLOSE) place = twist(place, 1.0 - smoothstep(0.0, CLOSE_TICKS, age));
     if (any(lessThan(place, vec2(0.0))) || any(greaterThanEqual(place, BOX_CANVAS))) return vec4(0.0);
@@ -168,6 +172,7 @@ vec4 dialogue_box(int motion, float time, float age) {
     vec4 texel = texelFetch(Sampler0, page + ivec2(place), 0);
     ivec2 pixel = ivec2(place) - BOX_CORNER;
     int kind = int(texel.a * 255.0 + 0.5);
+    if (kind == PALETTE) return vec4(0.0);
     if (kind == SKY) return vec4(sky(texel.rgb, pixel, time, motion == TURN, age), 1.0);
     if (kind != LINE && kind != INSIDE) return texel;
 

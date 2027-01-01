@@ -1,7 +1,7 @@
 
 #> switch:lobby/npc/ofchara/thinking/open
 #
-# @executed	as @n[type=interaction,tag=switch.npc]
+# @executed	as @n[type=interaction,tag=switch.npc.ofchara]
 #
 # @within	switch:lobby/npc/ofchara/begin
 #

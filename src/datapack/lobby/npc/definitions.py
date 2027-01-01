@@ -1,6 +1,6 @@
 """ Who stands in the lobby, and what they say: a page of a dialogue leads to the next one, or to the one of the choice of the player.
 
-A new character is a skin in assets/textures/npc, an Npc of NPCS, and a body in main.py.
+A new character is a skin in assets/textures/npc and an Npc of NPCS.
 """
 # Imports
 from dataclasses import dataclass
@@ -32,11 +32,20 @@ class Page:
 class Npc:
 	name: str
 	position: str
+	yaw: float
+	pose: str
+	""" SNBT of the limbs, the head being turned to the players. """
+	color: int
+	""" Of the leather armor. """
+	held: str
+	""" SNBT of the items in hand, by slot. """
 	blink: dict[tuple[int, int], str]
 	mouth: dict[tuple[int, int], str]
 	""" Pixels of the face, out of 8 x 8, that change when the eyes are closed or the mouth is open. """
 	pages: tuple[Page, ...]
 	""" The dialogue opens on the first one. """
+	tinted: bool = False
+	""" Whether the dialogue box takes the colour of the armor. """
 
 	@property
 	def key(self) -> str:
@@ -52,6 +61,10 @@ NPCS: tuple[Npc, ...] = (
 	Npc(
 		name="OfChara",
 		position="-22 69.8 3",
+		yaw=90.0,
+		pose="LeftLeg:[314f,8f,0f],RightLeg:[311f,4f,0f],LeftArm:[269f,60f,0f],RightArm:[344f,27f,25f]",
+		color=3145472,
+		held='mainhand:{id:"amethyst_block",count:1}',
 		blink={
 			(1, 5): "#EFC8B2", (2, 5): "#EFC8B2", (5, 5): "#EFC8B2", (6, 5): "#EFC8B2",
 			(1, 6): "#D09A84", (2, 6): "#D09A84", (5, 6): "#D09A84", (6, 6): "#D09A84",
@@ -103,6 +116,44 @@ NPCS: tuple[Npc, ...] = (
 				),
 			),
 		),
+	),
+	Npc(
+		name="Fhara",
+		position="2.49 70.26 23.07",
+		yaw=9.47522,
+		pose="LeftLeg:[332f,8f,352f],RightLeg:[326f,6f,0f],LeftArm:[344f,356f,0f],RightArm:[13f,352f,149f],Body:[0f,4f,0f]",
+		color=13607145,
+		held='offhand:{id:"blue_orchid",count:1}',
+		blink={
+			(1, 4): "#A5A5A5", (2, 4): "#A5A5A5", (5, 4): "#A5A5A5", (6, 4): "#A5A5A5",
+			(1, 5): "#777777", (2, 5): "#777777", (5, 5): "#777777", (6, 5): "#777777",
+		},
+		mouth={(3, 7): "#8A3030", (4, 7): "#8A3030"},
+		pages=(
+			Page(
+				name="greeting",
+				texts=((("Je vous jure le jeu il est bien !", WHITE),), (("I swear, this game is really good!", WHITE),)),
+				choices=(
+					Choice(texts=("Quels sont tes 3 modes favoris ?", "What are your 3 favorite modes?"), leads_to="favorites"),
+					Choice(texts=("Tu conseilles quoi dans le /shop ?", "What do you recommend in /shop?"), leads_to="advice"),
+				),
+			),
+			Page(
+				name="favorites",
+				texts=(
+					(("Pillars of Fortune", GOLD), (", ", WHITE), ("Block Party", GOLD), (" et ", WHITE), ("Moutron", GOLD), (" !", WHITE)),
+					(("Pillars of Fortune", GOLD), (", ", WHITE), ("Block Party", GOLD), (" and ", WHITE), ("Moutron", GOLD), ("!", WHITE)),
+				),
+			),
+			Page(
+				name="advice",
+				texts=(
+					(("Rien n'est plus utile que ", WHITE), ("le rat", GOLD), (" !", WHITE)),
+					(("Nothing is more useful than ", WHITE), ("the rat", GOLD), ("!", WHITE)),
+				),
+			),
+		),
+		tinted=True,
 	),
 )
 

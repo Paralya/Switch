@@ -1,4 +1,4 @@
-""" Fonts of the dialogue box of the lobby: the pictures all characters share, those of each one, and the default font lowered to each row of text. """
+""" Fonts of the dialogue box of the lobby: the pictures of each character, the moves of the pen, and the default font lowered to each row of text. """
 # Imports
 import stouputils as stp
 from beet import Font, Texture
@@ -16,24 +16,21 @@ from .layout import (
 	BOX_ASCENT,
 	FACE,
 	FACE_INSIDE,
-	OWN,
 	POINTS,
 	ROW_HEIGHT,
 	ROWS,
-	SHARED,
 	SPACES,
 	STILL,
+	STRIPS,
 	TALK,
 	TEXT_Y,
 	Strip,
 )
-from .panel import EDGE, HEAT, arrow, bar, panel, point
+from .panel import HEAT_ALPHA, NIGHT, Theme, arrow, bar, panel, point
 
 type Point = tuple[int, int]
 
 # Constants
-FACE_BACK: str = "#12386E"
-NAME_COLOR: str = "#E2FBFF"
 SCALE: int = 5
 """ Pixels of the box in one of a skin. """
 
@@ -41,14 +38,9 @@ SCALE: int = 5
 # Functions
 def write_dialogue_box(glyphs: dict[str, Glyph]) -> None:
 	ns: str = Mem.ctx.project_id
-	pictures: dict[str, list[Image.Image]] = {
-		ARROW.name: [arrow()],
-		BARS[0].name: [bar()],
-		POINTS[0].name: [point()],
-	}
-	write_font("marks", SHARED, pictures)
+	write_font("spaces", (), {})
 	for npc in NPCS:
-		write_font(npc.key, OWN, draw_npc(npc, glyphs))
+		write_font(npc.key, STRIPS, draw_npc(npc, glyphs, Theme.tinted(npc.color) if npc.tinted else NIGHT))
 
 	vanilla: Font = Vanilla(ctx=Mem.ctx).mount("assets/minecraft/font").assets.fonts["minecraft:include/default"]
 	letters: list[JsonDict] = [provider for provider in vanilla.data["providers"] if provider["type"] == "bitmap"]
@@ -84,19 +76,27 @@ def sheet(strip: Strip, frames: list[Image.Image]) -> Image.Image:
 	return image
 
 
-def draw_npc(npc: Npc, glyphs: dict[str, Glyph]) -> dict[str, list[Image.Image]]:
+def draw_npc(npc: Npc, glyphs: dict[str, Glyph], theme: Theme) -> dict[str, list[Image.Image]]:
 	skin: Image.Image = Image.open(f"{stp.get_root_path(__file__, go_up=3)}/assets/textures/npc/{npc.key}.png").convert("RGBA")
 	head: Image.Image = skin.crop((8, 8, 16, 16))
 	head.alpha_composite(skin.crop((40, 8, 48, 16)))
-	faces: dict[int, Image.Image] = {STILL: face(head, {}), BLINK: face(head, npc.blink), TALK: face(head, npc.mouth)}
+	faces: dict[int, Image.Image] = {STILL: face(head, {}, theme), BLINK: face(head, npc.blink, theme), TALK: face(head, npc.mouth, theme)}
 
 	box: Image.Image = Image.new("RGBA", (BOX.width, BOX.height))
-	for picture, x, y in ((panel(), 0, 0), (faces[STILL], FACE.x, FACE.y), (name_tab(npc.name, glyphs), 4, -6)):
+	for picture, x, y in ((panel(theme), 0, 0), (faces[STILL], FACE.x, FACE.y), (name_tab(npc.name, glyphs, theme), 4, -6)):
 		box.alpha_composite(picture, (x - BOX.x, y - BOX.y))
-	return {BOX.name: [box], FACE.name: [faces[frame] for frame in range(FACE.frames)]}
+	for index, color in enumerate(theme.heat):
+		box.putpixel((index, 0), (*color, HEAT_ALPHA))
+	return {
+		BOX.name: [box],
+		FACE.name: [faces[frame] for frame in range(FACE.frames)],
+		ARROW.name: [arrow(theme)],
+		BARS[0].name: [bar(theme)],
+		POINTS[0].name: [point(theme)],
+	}
 
 
-def face(head: Image.Image, changed: dict[Point, str]) -> Image.Image:
+def face(head: Image.Image, changed: dict[Point, str], theme: Theme) -> Image.Image:
 	""" A head in its frame. """
 	head = head.copy()
 	for place, color in changed.items():
@@ -104,27 +104,27 @@ def face(head: Image.Image, changed: dict[Point, str]) -> Image.Image:
 
 	image: Image.Image = Image.new("RGBA", (FACE.width, FACE.height))
 	draw = ImageDraw.Draw(image)
-	draw.rounded_rectangle((0, 0, FACE.width - 1, FACE.height - 1), 2, fill=EDGE)
-	draw.rectangle((1, 1, FACE.width - 2, FACE.height - 2), fill=HEAT[1])
-	draw.rectangle((2, 2, FACE.width - 3, FACE.height - 3), fill=HEAT[2])
+	draw.rounded_rectangle((0, 0, FACE.width - 1, FACE.height - 1), 2, fill=theme.edge)
+	draw.rectangle((1, 1, FACE.width - 2, FACE.height - 2), fill=theme.heat[1])
+	draw.rectangle((2, 2, FACE.width - 3, FACE.height - 3), fill=theme.heat[2])
 
-	inside: Image.Image = Image.new("RGBA", (8 * SCALE, 8 * SCALE), FACE_BACK)
+	inside: Image.Image = Image.new("RGBA", (8 * SCALE, 8 * SCALE), theme.back)
 	inside.alpha_composite(head.resize(inside.size, Image.Resampling.NEAREST))
 	image.paste(inside, (FACE_INSIDE[0], FACE_INSIDE[0]))
 	return image
 
 
-def name_tab(name: str, glyphs: dict[str, Glyph]) -> Image.Image:
+def name_tab(name: str, glyphs: dict[str, Glyph], theme: Theme) -> Image.Image:
 	right: int = sum(glyphs[char].advance for char in name) + 11
 	image: Image.Image = Image.new("RGBA", (right + 1, 15))
 	draw = ImageDraw.Draw(image)
-	draw.rounded_rectangle((0, 0, right, 14), 1, fill=EDGE)
-	draw.rectangle((1, 1, right - 1, 13), fill=HEAT[2])
-	draw.rectangle((2, 2, right - 2, 12), fill=FACE_BACK)
+	draw.rounded_rectangle((0, 0, right, 14), 1, fill=theme.edge)
+	draw.rectangle((1, 1, right - 1, 13), fill=theme.heat[2])
+	draw.rectangle((2, 2, right - 2, 12), fill=theme.back)
 
 	x: int = 6
 	for glyph in map(glyphs.__getitem__, name):
-		image.paste(ImageColor.getrgb(NAME_COLOR), (x, 11 - glyph.ascent), glyph.image)
+		image.paste(theme.name, (x, 11 - glyph.ascent), glyph.image)
 		x += glyph.advance
 	return image
 

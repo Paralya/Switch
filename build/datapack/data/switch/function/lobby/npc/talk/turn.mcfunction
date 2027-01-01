@@ -1,7 +1,7 @@
 
 #> switch:lobby/npc/talk/turn
 #
-# @executed	as @n[type=interaction,tag=switch.npc]
+# @executed	as @n[type=interaction,tag=switch.npc.ofchara]
 #
 # @within	switch:lobby/npc/ofchara/thinking/open
 #			switch:lobby/npc/ofchara/which_kit/open
@@ -9,6 +9,9 @@
 #			switch:lobby/npc/ofchara/favorite/open
 #			switch:lobby/npc/ofchara/worst/open
 #			switch:lobby/npc/ofchara/shop/open
+#			switch:lobby/npc/fhara/greeting/open
+#			switch:lobby/npc/fhara/favorites/open
+#			switch:lobby/npc/fhara/advice/open
 #
 
 function switch:lobby/npc/talk/start

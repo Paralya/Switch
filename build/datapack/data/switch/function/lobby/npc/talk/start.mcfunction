@@ -4,6 +4,7 @@
 # @executed	positioned -22 69.8 3 & as @a[scores={switch.npc.page=1..7}]
 #
 # @within	switch:lobby/npc/ofchara/close
+#			switch:lobby/npc/fhara/close
 #			switch:lobby/npc/talk/turn
 #
 

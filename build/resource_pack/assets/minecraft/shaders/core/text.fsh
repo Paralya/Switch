@@ -76,7 +76,7 @@ const vec2 FACE_INSIDE = vec2(3.0000, 43.0000);
 const int SKY = 254;
 const int LINE = 252;
 const int INSIDE = 251;
-const vec3[] HEAT = vec3[](vec3(0.0706, 0.2275, 0.4784), vec3(0.1804, 0.6078, 1.0000), vec3(0.0000, 0.8980, 1.0000), vec3(0.8471, 0.9843, 1.0000));
+const int PALETTE = 250;
 const vec4[] ORBITS = vec4[](vec4(69.0788, 1.1696, 4.0000, 2.0000), vec4(91.7242, 5.6442, 4.0000, 1.0000), vec4(28.5664, 1.0645, 2.0000, 3.0000), vec4(120.2988, 1.4955, 5.0000, 1.0000), vec4(31.7604, 2.4106, 2.0000, 3.0000), vec4(99.0861, 1.2878, 2.0000, 1.0000), vec4(43.7759, 4.8543, 5.0000, 5.0000), vec4(116.6062, 5.0863, 5.0000, 1.0000), vec4(41.1452, 0.3443, 2.0000, 2.0000), vec4(60.1545, 1.4874, 5.0000, 2.0000), vec4(98.0408, 0.0243, 2.0000, 1.0000), vec4(101.0225, 1.2758, 3.0000, 1.0000));
 const vec4[] METEOR_PATHS = vec4[](vec4(240.0000, 24.0000, 1.8938, 0.0000), vec4(194.0000, 14.0000, 2.1065, 7.0000), vec4(224.0000, 25.0000, 1.5306, 22.0000), vec4(222.0000, 32.0000, 2.4861, 36.0000), vec4(208.0000, 15.0000, 2.4513, 45.0000), vec4(224.0000, 17.0000, 2.0332, 55.0000), vec4(94.0000, 21.0000, 1.8087, 65.0000), vec4(206.0000, 9.0000, 1.9677, 75.0000), vec4(214.0000, 31.0000, 1.9595, 82.0000), vec4(229.0000, 35.0000, 1.5731, 95.0000), vec4(186.0000, 29.0000, 2.5383, 105.0000), vec4(215.0000, 20.0000, 1.8912, 118.0000), vec4(201.0000, 10.0000, 1.9267, 130.0000), vec4(222.0000, 36.0000, 1.8108, 142.0000), vec4(234.0000, 16.0000, 1.5020, 149.0000));
 const vec3[] METEOR_LOOKS = vec3[](vec3(6.0000, 11.0000, 0.9217), vec3(6.0000, 10.0000, 0.6042), vec3(6.0000, 10.0000, 0.9416), vec3(4.0000, 9.0000, 0.8315), vec3(7.0000, 13.0000, 0.8689), vec3(6.0000, 13.0000, 0.7018), vec3(4.0000, 10.0000, 0.8961), vec3(5.0000, 13.0000, 0.7547), vec3(4.0000, 11.0000, 0.7898), vec3(5.0000, 12.0000, 0.8814), vec3(7.0000, 9.0000, 0.7390), vec3(5.0000, 9.0000, 0.8514), vec3(4.0000, 10.0000, 0.7250), vec3(6.0000, 11.0000, 0.6455), vec3(6.0000, 13.0000, 0.7058));
@@ -84,6 +84,9 @@ const vec4[] TURN_PATHS = vec4[](vec4(211.0000, 12.0000, 1.9070, 0.0000), vec4(1
 const vec3[] TURN_LOOKS = vec3[](vec3(7.0000, 13.0000, 0.6262), vec3(5.0000, 12.0000, 0.8164), vec3(5.0000, 13.0000, 0.7560));
 
 const float TAU = 6.28318531;
+
+// The colours of the border, which the picture of a box holds in its first pixels.
+vec3 HEAT[4];
 
 // The light of the border, from 0 to 1.
 vec3 heat(float level) {
@@ -157,6 +160,7 @@ vec2 twist(vec2 place, float opened) {
 vec4 dialogue_box(int motion, float time, float age) {
     vec2 place = glyphCorner * BOX_CANVAS;
     ivec2 page = ivec2(round(texCoord0 * 256.0 - place));
+    for (int i = 0; i < 4; i++) HEAT[i] = texelFetch(Sampler0, page + ivec2(i, 0), 0).rgb;
     if (motion == OPEN) place = twist(place, smoothstep(0.0, OPEN_TICKS, age));
     if (motion == CLOSE) place = twist(place, 1.0 - smoothstep(0.0, CLOSE_TICKS, age));
     if (any(lessThan(place, vec2(0.0))) || any(greaterThanEqual(place, BOX_CANVAS))) return vec4(0.0);
@@ -164,6 +168,7 @@ vec4 dialogue_box(int motion, float time, float age) {
     vec4 texel = texelFetch(Sampler0, page + ivec2(place), 0);
     ivec2 pixel = ivec2(place) - BOX_CORNER;
     int kind = int(texel.a * 255.0 + 0.5);
+    if (kind == PALETTE) return vec4(0.0);
     if (kind == SKY) return vec4(sky(texel.rgb, pixel, time, motion == TURN, age), 1.0);
     if (kind != LINE && kind != INSIDE) return texel;
 

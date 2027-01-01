@@ -239,11 +239,11 @@ def written(npc: Npc, page: Page, rows: list[Row], lang: int) -> list[str]:
 	ns: str = Mem.ctx.project_id
 	box: list[JsonDict] = [*still_box(npc), *text_rows(rows, sum(map(len, rows)))]
 	if not page.choices:
-		return [actionbar(*box, picture("marks", ARROW, motion=Motion.BOB))]
+		return [actionbar(*box, picture(npc.key, ARROW, motion=Motion.BOB))]
 	return [
 		*([f"function {ns}:lobby/npc/talk/choose"] if len(page.choices) > 1 else []),
 		*(
-			f"execute if score @s {ns}.npc.choice matches {pointed} run {actionbar(*box, *choice_rows(page, lang, pointed))}"
+			f"execute if score @s {ns}.npc.choice matches {pointed} run {actionbar(*box, *choice_rows(npc, page, lang, pointed))}"
 			for pointed in range(len(page.choices))
 		),
 	]

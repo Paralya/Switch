@@ -64,14 +64,14 @@ def row_text(number: int, x: int, row: Row) -> list[JsonDict]:
 	]
 
 
-def choice_rows(page: Page, lang: int, pointed: int) -> list[JsonDict]:
+def choice_rows(npc: Npc, page: Page, lang: int, pointed: int) -> list[JsonDict]:
 	""" The choices on the last rows, the one pointed at on a bar of light. """
 	pieces: list[JsonDict] = []
 	for index, choice in enumerate(page.choices):
 		row, text = ROWS - len(page.choices) + index, choice.texts[lang]
 		assert text_width(text) <= ROW_WIDTHS[0] - CHOICE_INDENT, f"'{text}' is too long for a choice"
 		if index == pointed:
-			pieces.extend((picture("marks", BARS[row]), picture("marks", POINTS[row], motion=Motion.NUDGE)))
+			pieces.extend((picture(npc.key, BARS[row]), picture(npc.key, POINTS[row], motion=Motion.NUDGE)))
 		pieces.extend(row_text(row, TEXT_X + CHOICE_INDENT, [(letter, WHITE if index == pointed else GRAY) for letter in text]))
 	return pieces
 
@@ -90,7 +90,7 @@ def stored(font: str, key: str) -> JsonDict:
 
 
 def spaces(pixels: int) -> JsonDict:
-	return drawn("marks") | {"text": move(pixels)}
+	return drawn("spaces") | {"text": move(pixels)}
 
 
 def drawn(font: str) -> JsonDict:
