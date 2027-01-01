@@ -148,7 +148,7 @@ data modify entity @s Health set value 16.0f
 scoreboard players add #process_end {ns}.data 1
 function {ns}:modes/_common/process_end/grace
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run gamemode spectator @s
-execute if score #process_end {ns}.data matches 1 run execute as @e[type=!player,type=!marker,tag=!global.ignore.kill] run function sheepwars:sheeps/final/disappear
+execute if score #process_end {ns}.data matches 1 run execute as @e[type=!player,type=!marker,tag=!detached,tag=!global.ignore.kill] run function {ns}:utils/safe_kill
 execute if score #process_end {ns}.data matches 1 run function {ns}:maps/regenerate_map
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:player/trigger/rating/print_current_game
 
@@ -393,7 +393,7 @@ kill @e[type=item,distance=0..,nbt=!{{Item:{{components:{{"minecraft:custom_data
 execute if score #sheepwars_seconds {ns}.data matches 1.. run effect give @a[tag=!detached,predicate=!{ns}:has_full_food] saturation 1 0 true
 
 # Kill too low entities
-execute as @e[type=!player,type=!lightning_bolt,tag=!global.ignore.kill,predicate={ns}:between/100_and_110] run function sheepwars:sheeps/final/disappear
+execute as @e[type=!player,type=!lightning_bolt,tag=!detached,tag=!global.ignore.kill,predicate={ns}:between/100_and_110] run function {ns}:utils/safe_kill
 
 # New sheeps detection
 execute as @e[type=sheep,tag=!{ns}.checked] run function {ns}:modes/sheepwars/on_new_sheeps

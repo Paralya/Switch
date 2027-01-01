@@ -19,7 +19,7 @@ kill @e[type=item,distance=0..,nbt=!{Item:{components:{"minecraft:custom_data":{
 execute if score #sheepwars_seconds switch.data matches 1.. run effect give @a[tag=!detached,predicate=!switch:has_full_food] saturation 1 0 true
 
 # Kill too low entities
-execute as @e[type=!player,type=!lightning_bolt,tag=!global.ignore.kill,predicate=switch:between/100_and_110] run function sheepwars:sheeps/final/disappear
+execute as @e[type=!player,type=!lightning_bolt,tag=!detached,tag=!global.ignore.kill,predicate=switch:between/100_and_110] run function switch:utils/safe_kill
 
 # New sheeps detection
 execute as @e[type=sheep,tag=!switch.checked] run function switch:modes/sheepwars/on_new_sheeps
