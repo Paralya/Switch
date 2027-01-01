@@ -9,6 +9,8 @@
 #
 
 execute unless score #squads switch.competitive matches 1 run tag @s remove switch.watcher
+# engine/stop only reaches the players online: a winner who had left would take the title of a later game
+tag @s remove switch.end_winner
 # A player who left during a prestige ceremony comes back in the middle of its stage: the rest runs from where they were before it
 execute if entity @s[tag=switch.prestige.viewer] run return run function switch:prestige/ceremony/viewer/rejoin
 
