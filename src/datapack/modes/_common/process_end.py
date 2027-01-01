@@ -64,7 +64,7 @@ execute if score #squads {ns}.competitive matches 1 if score #remaining_players 
 scoreboard players add #process_end {ns}.data 1
 function {ns}:modes/_common/process_end/grace
 
-execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 store result score #health {ns}.data run data get entity @r[gamemode=survival] Health
+execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @r[tag=!detached,gamemode=survival] run function {ns}:modes/_common/process_end/hearts
 execute if score #process_end {ns}.data matches 1 if score #remaining_players {ns}.data matches 1 as @a[tag=!detached,gamemode=survival] at @s run function {ns}:engine/add_win
 execute unless score #squads {ns}.competitive matches 1 run function {ns}:translations/common/process_end_winner_health
 execute if score #process_end {ns}.data = #end_at {ns}.data as @a[tag=!detached] run function {ns}:utils/to_spectator
@@ -103,8 +103,41 @@ title @a[tag=!detached] title {{"selector":"@s","color":"#FFE60A","bold":true}}
 
 	# /process_end/winner_health
 	write_function(f"{path}/process_end/winner_health", f"""
-execute store result score #health {ns}.data run data get entity @s Health
-title @a[tag=!detached,scores={{{ns}.lang=0}}] subtitle ["",{{"score":{{"name":"#health","objective":"{ns}.data"}},"color":"#FFE60A"}},{{"text":" points de vie restants"}}]
-title @a[tag=!detached,scores={{{ns}.lang=1}}] subtitle ["",{{"score":{{"name":"#health","objective":"{ns}.data"}},"color":"#FFE60A"}},{{"text":" health points left"}}]
+function {path}/process_end/hearts
+title @a[tag=!detached,scores={{{ns}.lang=0}}] subtitle {hearts_left("fr")}
+title @a[tag=!detached,scores={{{ns}.lang=1}}] subtitle {hearts_left("en")}
 """)
+
+	# /process_end/hearts (as the winner: writes what `hearts_left` shows, in tenths of a heart, never 0 as the winner is alive)
+	write_function(f"{path}/process_end/hearts", f"""
+execute store result score #hearts {ns}.data run data get entity @s Health 5
+execute if score #hearts {ns}.data matches ..0 run scoreboard players set #hearts {ns}.data 1
+
+data modify storage {ns}:temp hearts set value {{fr_unit:" coeurs restants",en_unit:" hearts left"}}
+execute if score #hearts {ns}.data matches ..19 run data modify storage {ns}:temp hearts.fr_unit set value " coeur restant"
+execute if score #hearts {ns}.data matches 10 run data modify storage {ns}:temp hearts.en_unit set value " heart left"
+
+scoreboard players operation #tenths {ns}.data = #hearts {ns}.data
+scoreboard players operation #tenths {ns}.data %= #10 {ns}.data
+execute store result storage {ns}:temp hearts.tenths int 1 run scoreboard players get #tenths {ns}.data
+execute store result storage {ns}:temp hearts.whole int 1 run scoreboard players operation #hearts {ns}.data /= #10 {ns}.data
+function {path}/process_end/hearts_text with storage {ns}:temp hearts
+""")
+
+	# /process_end/hearts_text
+	write_function(f"{path}/process_end/hearts_text", f"""
+$data modify storage {ns}:temp hearts merge value {{fr:"$(whole)",en:"$(whole)"}}
+$execute unless score #tenths {ns}.data matches 0 run data modify storage {ns}:temp hearts merge value {{fr:"$(whole),$(tenths)",en:"$(whole).$(tenths)"}}
+""")
+
+
+def hearts_left(lang: str) -> str:
+	""" The text component of the hearts `process_end/hearts` counted, such as `4,5 coeurs restants` or `4.5 hearts left`.
+
+	Args:
+		lang: "fr" or "en"
+	"""
+	# Without `interpret`, the game shows a stored text between quotes
+	storage: str = f'"storage":"{Mem.ctx.project_id}:temp","interpret":true'
+	return f'["",{{"nbt":"hearts.{lang}",{storage},"color":"#FFE60A"}},{{"nbt":"hearts.{lang}_unit",{storage}}}]'
 

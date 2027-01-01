@@ -125,7 +125,7 @@ MODES: tuple[ModeSpec, ...] = (
 	),
 	ModeSpec(
 		id="spectres_game", name_fr="Spectres Game",
-		min_players=2, max_players=UNLIMITED,
+		min_players=5, max_players=UNLIMITED,
 		estimated_time="4-10 mins", inspiration="Expiration", suggested_by="Luxio", developed_by="Stoupy",
 		description=Localized(
 			fr=(
@@ -524,7 +524,7 @@ MODES: tuple[ModeSpec, ...] = (
 	),
 	ModeSpec(
 		id="panic_chase", name_fr="Panic Chase",
-		min_players=4, max_players=UNLIMITED,
+		min_players=6, max_players=UNLIMITED,
 		estimated_time="1-2 mins", inspiration="Le chat et la souris", suggested_by="Arti", developed_by="Stoupy",
 		description=Localized(
 			fr=("Survivez aux chasseurs dans", "une petite arène fermée !"),
