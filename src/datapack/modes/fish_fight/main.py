@@ -408,7 +408,8 @@ effect give @a[tag=!detached,gamemode=!spectator,predicate=!{ns}:has_full_food] 
 # Détection si un joueur/axolotl est en mer
 execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @a[tag=!detached,gamemode=survival,scores={{{ns}.alive=1..,{ns}.temp.cooldown=1..}}] at @s if entity @s[y=20,dy=105] run function {ns}:modes/fish_fight/tp_airdox
 
-execute as @a[scores={{{ns}.alive=1..,{ns}.temp.cooldown=1..}},predicate={ns}:touches_water] run function {ns}:maps/spread_one_player
+# The camera of the map intro flies players through the waterlogged barriers of the axolotl
+execute as @a[gamemode=!spectator,scores={{{ns}.alive=1..,{ns}.temp.cooldown=1..}},predicate={ns}:touches_water] run function {ns}:maps/spread_one_player
 function {ns}:utils/on_death_run_function {{function:"{ns}:modes/fish_fight/death"}}
 # axolot si map airdox
 execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @e[type=axolotl] at @s if entity @s[y=20,dy=105] run function {ns}:modes/fish_fight/tp_airdox
@@ -420,7 +421,7 @@ execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @a[tag=!detache
 execute if data storage {ns}:main {{map:"airdox_fish_fight"}} as @a[tag=!detached,gamemode=survival,scores={{{ns}.temp.deathCooldown=60..}}] run function {ns}:modes/fish_fight/death
 
 
-execute as @a[scores={{{ns}.alive=1..,{ns}.temp.cooldown=..0}},predicate={ns}:touches_water,sort=random] run function {ns}:modes/fish_fight/death
+execute as @a[gamemode=!spectator,scores={{{ns}.alive=1..,{ns}.temp.cooldown=..0}},predicate={ns}:touches_water,sort=random] run function {ns}:modes/fish_fight/death
 execute as @e[type=axolotl,predicate={ns}:touches_water] run function {ns}:maps/spread_one_player
 
 

@@ -30,7 +30,7 @@ execute if score #stolen switch.competitive matches ..1 run data modify storage 
 data modify storage switch:competitive temp.deed.unit set from storage switch:competitive temp.unit
 function switch:competitive/history/note
 function switch:competitive/objects/use_up with storage switch:competitive temp.deed
-execute as @a[tag=!detached] run function switch:competitive/objects/proclaim/theft
+function switch:competitive/objects/proclaim/theft
 tellraw @a[tag=!detached,scores={switch.lang=0}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", {"text": "耨","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0}, " ", {"nbt": "temp.actor.label_fr", "storage": "switch:competitive", "interpret": true}, " prend ", {"score": {"name": "#stolen", "objective": "switch.competitive"}, "color": "#FFE60A"}, " ", {"nbt": "temp.unit", "storage": "switch:competitive", "interpret": true}, " à ", {"nbt": "temp.aimed.label_fr", "storage": "switch:competitive", "interpret": true}]
 tellraw @a[tag=!detached,scores={switch.lang=1}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", {"text": "耨","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0}, " ", {"nbt": "temp.actor.label_en", "storage": "switch:competitive", "interpret": true}, " takes ", {"score": {"name": "#stolen", "objective": "switch.competitive"}, "color": "#FFE60A"}, " ", {"nbt": "temp.unit", "storage": "switch:competitive", "interpret": true}, " from ", {"nbt": "temp.aimed.label_en", "storage": "switch:competitive", "interpret": true}]
 execute as @a[tag=!detached] at @s run playsound entity.witch.celebrate ambient @s ~ ~ ~ 0.7 1.1

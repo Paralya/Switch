@@ -7,6 +7,7 @@
 #			switch:competitive/banners/leave
 #			switch:competitive/banners/enter
 #			switch:competitive/request/welcome
+#			switch:competitive/launch
 #
 
 execute unless score #state switch.competitive matches 1 run return 0

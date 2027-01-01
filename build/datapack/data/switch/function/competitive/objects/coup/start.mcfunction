@@ -30,7 +30,7 @@ data modify storage switch:competitive temp.deed.en set from storage switch:comp
 data modify storage switch:competitive temp.deed.target_color set from storage switch:competitive temp.aimed.color
 function switch:competitive/history/note
 function switch:competitive/objects/use_up with storage switch:competitive temp.deed
-execute as @a[tag=!detached] run function switch:competitive/objects/proclaim/coup
+function switch:competitive/objects/proclaim/coup
 tellraw @a[tag=!detached,scores={switch.lang=0}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", {"text": "耣","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0}, " ", {"selector": "@s", "color": "#FFE60A"}, " lance un coup d'État pour ", {"nbt": "coup.display_name_fr", "storage": "switch:competitive", "interpret": true}]
 tellraw @a[tag=!detached,scores={switch.lang=1}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", {"text": "耣","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0}, " ", {"selector": "@s", "color": "#FFE60A"}, " starts a coup d'état for ", {"nbt": "coup.display_name_en", "storage": "switch:competitive", "interpret": true}]
 function switch:competitive/history/refund

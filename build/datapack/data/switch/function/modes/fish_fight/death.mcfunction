@@ -6,7 +6,7 @@
 # @within	switch:modes/fish_fight/joined
 #			string in switch:modes/fish_fight/tick
 #			switch:modes/fish_fight/tick [ as @a[tag=!detached,gamemode=survival,scores={switch.temp.deathCooldown=60..}] ]
-#			switch:modes/fish_fight/tick [ as @a[scores={switch.alive=1..,switch.temp.cooldown=..0},predicate=switch:touches_water,sort=random] ]
+#			switch:modes/fish_fight/tick [ as @a[gamemode=!spectator,scores={switch.alive=1..,switch.temp.cooldown=..0},predicate=switch:touches_water,sort=random] ]
 #
 
 function switch:modes/fish_fight/translations/death

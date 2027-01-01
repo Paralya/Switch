@@ -4,7 +4,7 @@ from stewbeet import JsonDict, Mem, TextComponent, write_function
 
 from ..history import note, sentence
 from ..shop.common import guard
-from ..texts import ATTACHED, LANGS, message, per_lang, refusal, tell
+from ..texts import ATTACHED, dumps, message, per_lang, refusal, tell, with_scores
 from .definitions import OBJECT_SCORES, Thing
 
 # Constants
@@ -93,18 +93,19 @@ def group_name(where: str, lang: str) -> JsonDict:
 
 
 def proclaim(thing: Thing, title: tuple[str, str], fr: list[TextComponent], en: list[TextComponent]) -> str:
-	""" Commands that tell everyone a thing was used, on the screen and in the chat.
+	""" Commands that tell everyone a thing was used, on the screen and in the chat, run by the player who used it, the `@s` of the texts.
 
 	Args:
 		title: The large word, in French then in English.
 	"""
 	ns: str = Mem.ctx.project_id
 	path: str = f"{ns}:competitive/objects/proclaim/{thing.key}"
-	titles: dict[str, JsonDict] = {lang: {"text": word, "color": thing.color, "bold": True} for lang, word in zip(LANGS, title, strict=True)}
-	write_function(path, f"""
-title @s times 4 50 14
-{per_lang("title @s subtitle TEXT", fr=["", *fr], en=["", *en])}
-{per_lang("title @s title TEXT", **titles)}
+	write_function(path, f"title {ATTACHED} times 4 50 14")
+	for score, (word, text) in enumerate(zip(title, (fr, en), strict=True)):
+		readers: str = with_scores(ATTACHED, f"{ns}.lang={score}")
+		write_function(path, f"""
+title {readers} subtitle {dumps(['', *text])}
+title {readers} title {dumps({'text': word, 'color': thing.color, 'bold': True})}
 """)
-	return f"execute as {ATTACHED} run function {path}\n{tell(ATTACHED, [thing.picture, ' ', *fr], [thing.picture, ' ', *en])}"
+	return f"function {path}\n{tell(ATTACHED, [thing.picture, ' ', *fr], [thing.picture, ' ', *en])}"
 

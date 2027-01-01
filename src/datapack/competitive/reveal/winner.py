@@ -33,7 +33,7 @@ from .rows import LIT, STILL
 from .shots import pull_back
 
 # Constants
-NAME_SCALES: tuple[tuple[str, float], ...] = (("..8", 10), ("9..13", 7), ("14..", 5))
+NAME_SCALES: tuple[tuple[str, float], ...] = (("..8", 10), ("9..13", 7), ("14..18", 5), ("19..", 4))
 """ Of the name of the winner, for its number of letters: each fills the board. """
 TITLE_SCALE: float = 2.6
 """ Of the words over it. """

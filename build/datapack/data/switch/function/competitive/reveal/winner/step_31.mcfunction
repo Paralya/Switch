@@ -4,6 +4,6 @@
 # @within	switch:competitive/reveal/winner/tick
 #
 
-execute if score #letters switch.competitive matches ..8 run data merge entity @e[tag=switch.reveal.winner,limit=1] {start_interpolation:0,interpolation_duration:2,transformation:{translation:[0f,-1.367f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[10.5153f,10.5153f,1f]}}
+execute if score #letters switch.competitive matches 19.. run data merge entity @e[tag=switch.reveal.winner,limit=1] {start_interpolation:0,interpolation_duration:2,transformation:{translation:[0f,-0.4595f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[3.5344f,3.5344f,1f]}}
 scoreboard players add #reveal_winner_step switch.data 1
 

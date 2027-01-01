@@ -15,7 +15,8 @@ effect give @a[tag=!detached,gamemode=!spectator,predicate=!switch:has_full_food
 # Détection si un joueur/axolotl est en mer
 execute if data storage switch:main {map:"airdox_fish_fight"} as @a[tag=!detached,gamemode=survival,scores={switch.alive=1..,switch.temp.cooldown=1..}] at @s if entity @s[y=20,dy=105] run function switch:modes/fish_fight/tp_airdox
 
-execute as @a[scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water] run function switch:maps/spread_one_player
+# The camera of the map intro flies players through the waterlogged barriers of the axolotl
+execute as @a[gamemode=!spectator,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water] run function switch:maps/spread_one_player
 function switch:utils/on_death_run_function {function:"switch:modes/fish_fight/death"}
 # axolot si map airdox
 execute if data storage switch:main {map:"airdox_fish_fight"} as @e[type=axolotl] at @s if entity @s[y=20,dy=105] run function switch:modes/fish_fight/tp_airdox
@@ -25,7 +26,7 @@ execute if data storage switch:main {map:"airdox_fish_fight"} as @a[tag=!detache
 
 execute if data storage switch:main {map:"airdox_fish_fight"} as @a[tag=!detached,gamemode=survival,scores={switch.temp.deathCooldown=60..}] run function switch:modes/fish_fight/death
 
-execute as @a[scores={switch.alive=1..,switch.temp.cooldown=..0},predicate=switch:touches_water,sort=random] run function switch:modes/fish_fight/death
+execute as @a[gamemode=!spectator,scores={switch.alive=1..,switch.temp.cooldown=..0},predicate=switch:touches_water,sort=random] run function switch:modes/fish_fight/death
 execute as @e[type=axolotl,predicate=switch:touches_water] run function switch:maps/spread_one_player
 
 # Détection si un joueur tue un axolotl

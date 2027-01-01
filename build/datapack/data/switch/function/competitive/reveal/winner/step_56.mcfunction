@@ -4,6 +4,7 @@
 # @within	switch:competitive/reveal/winner/tick
 #
 
-execute in switch:game run summon firework_rocket -7.5 106 -2033 {Tags:["global.ignore.kill"],Life:0,LifeTime:17,FireworksItem:{id:"minecraft:firework_rocket",components:{"minecraft:fireworks":{flight_duration:1,explosions:[{shape:"large_ball",colors:[I;9236540],fade_colors:[I;16777215],has_trail:true,has_twinkle:true}]}}}}
+execute as @a[tag=!detached] at @s run playsound minecraft:block.note_block.bell ambient @s ~ ~ ~ 0.8 0.749
+execute as @a[tag=!detached] at @s run playsound minecraft:block.note_block.harp ambient @s ~ ~ ~ 0.8 0.749
 scoreboard players add #reveal_winner_step switch.data 1
 

@@ -10,11 +10,11 @@ scoreboard players add #pitchout_ticks switch.data 1
 # Prevent item drops
 execute as @e[type=item,tag=!switch.checked] run function switch:modes/pitchout/no_drop
 
-# Teleport players back to spawn if they fall in water and have cooldown
-execute as @a[tag=!detached,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water] run function switch:modes/pitchout/in_water_with_cooldown
+# Teleport players back to spawn if they fall in water and have cooldown (the camera of the map intro may cross some)
+execute as @a[tag=!detached,gamemode=!spectator,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water] run function switch:modes/pitchout/in_water_with_cooldown
 
 # Kill players who fall in water (if no cooldown)
-execute as @a[tag=!detached,scores={switch.alive=1..,switch.temp.cooldown=..0},predicate=switch:touches_water,sort=random] run function switch:modes/pitchout/death
+execute as @a[tag=!detached,gamemode=!spectator,scores={switch.alive=1..,switch.temp.cooldown=..0},predicate=switch:touches_water,sort=random] run function switch:modes/pitchout/death
 
 # Display colored particles above players based on lives remaining and player name
 # 4 lives (blue)

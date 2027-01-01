@@ -1,7 +1,7 @@
 
 #> switch:modes/pitchout/map_halloween/teleport_players
 #
-# @executed	as @a[tag=!detached,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water]
+# @executed	as @a[tag=!detached,gamemode=!spectator,scores={switch.alive=1..,switch.temp.cooldown=1..},predicate=switch:touches_water]
 #
 # @within	switch:modes/pitchout/in_water_with_cooldown
 #			switch:modes/pitchout/map_halloween/tp_give

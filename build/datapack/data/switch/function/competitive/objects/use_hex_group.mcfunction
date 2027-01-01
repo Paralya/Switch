@@ -21,7 +21,7 @@ data modify storage switch:competitive temp.deed.en set from storage switch:comp
 data modify storage switch:competitive temp.deed.target_color set from storage switch:competitive temp.aimed.color
 function switch:competitive/history/note
 function switch:competitive/objects/use_up with storage switch:competitive temp.deed
-execute as @a[tag=!detached] run function switch:competitive/objects/proclaim/hex
+function switch:competitive/objects/proclaim/hex
 tellraw @a[tag=!detached,scores={switch.lang=0}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", {"text": "耦","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0}, " ", {"nbt": "temp.actor.label_fr", "storage": "switch:competitive", "interpret": true}, " maudit ", {"nbt": "temp.aimed.label_fr", "storage": "switch:competitive", "interpret": true}, " pour 3 parties"]
 tellraw @a[tag=!detached,scores={switch.lang=1}] ["", {"nbt": "Paralya", "storage": "switch:main", "interpret": true}, " ", {"text": "耦","font": "switch:renders",  "color": "#FFFFFF", "shadow_color": 0}, " ", {"nbt": "temp.actor.label_en", "storage": "switch:competitive", "interpret": true}, " curses ", {"nbt": "temp.aimed.label_en", "storage": "switch:competitive", "interpret": true}, " for 3 games"]
 execute as @a[tag=!detached] at @s run playsound entity.evoker.prepare_wololo ambient @s ~ ~ ~ 0.8 0.6

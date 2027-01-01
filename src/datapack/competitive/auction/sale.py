@@ -36,15 +36,16 @@ UNSOLD_TICKS: int = 60
 """ An object nobody wants leaves for its shrine, for this long, then the players go back to the vote. """
 
 HAMMER_SIZE: float = 3.2
-RAISED: tuple[float, float, float] = (35, 2.6, 2.4)
-STRUCK: tuple[float, float, float] = (138, 1, 0.6)
-LIFTED: tuple[float, float, float] = (60, 2.6, 2.2)
+RAISED: tuple[float, float, float] = (-55, 2.6, 2.4)
+STRUCK: tuple[float, float, float] = (45, 0.76, 0.95)
+LIFTED: tuple[float, float, float] = (-30, 2.6, 2.2)
 """ (degrees, x, y) of the hammer before it strikes, as it does, then as it goes away. """
 
 
 # Functions
 def hammer_pose(degrees: float, x: float, y: float, size: float = HAMMER_SIZE) -> str:
-	""" The hammer, whose head points up at 45 degrees and down to its left at 135. It turns to face each player, who all see it strike sideways.
+	""" The hammer, whose head points up at -45 degrees and to its left at 45, as a display shows the picture of an item mirrored.
+	It turns to face each player, who all see it strike sideways.
 
 	Args:
 		x: Blocks from the middle of the stand to the one of the hammer, toward the right of the screen.

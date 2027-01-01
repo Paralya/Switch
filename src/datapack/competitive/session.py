@@ -75,6 +75,8 @@ dialog clear @s
 	# Alone in their groups, the players have nothing to choose
 	write_function(f"{path}/launch", f"""
 execute unless score #state {ns}.competitive matches 1 run return fail
+function {path}/group/trim
+function {path}/banners/refresh
 data modify storage {ns}:competitive temp.names set value []
 execute if score #size {ns}.competitive matches 2.. as {ATTACHED} unless score @s {ns}.competitive.group matches 1.. run function {path}/group/name_undecided
 execute if data storage {ns}:competitive temp.names[0] run return run function {path}/dialog/launch/main

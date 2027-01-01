@@ -4,6 +4,7 @@
 # @executed	as @a[tag=switch.competitive.moved] & at @s
 #
 # @within	switch:competitive/group/leave with storage switch:competitive temp
+#			switch:competitive/group/trim_group with storage switch:competitive temp.members[-1]
 #			switch:competitive/group/remove_by_host with storage switch:competitive temp
 #
 # @args		id (unknown)

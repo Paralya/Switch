@@ -98,6 +98,17 @@ function {path}/count_macro with {store} temp
 """)
 	write_function(f"{path}/count_macro", f"$execute store result score #members {ns}.competitive if data {store} members[{{group:$(group)}}]")
 
+	# /group/trim (the host may have lowered the size once groups were formed: the last players to enter leave those too big)
+	write_function(f"{path}/trim", "\n".join(f"function {path}/trim_group {{group:{group}}}" for group in range(1, MAX_GROUPS + 1)))
+	write_function(f"{path}/trim_group", f"""
+data modify {store} temp.members set value []
+$data modify {store} temp.members append from {store} members[{{group:$(group)}}]
+execute store result score #members {ns}.competitive if data {store} temp.members[]
+execute unless score #members {ns}.competitive > #size {ns}.competitive run return 0
+function {path}/remove_member with {store} temp.members[-1]
+$function {path}/trim_group {{group:$(group)}}
+""")
+
 	# /group/find_open and /group/find_empty (#group: the first group with room, or the first free number, 0 when there is none)
 	write_function(f"{path}/find_open", f"scoreboard players set #group {ns}.competitive 0\n" + "\n".join(
 		f"execute if score #group {ns}.competitive matches 0 store result score #members {ns}.competitive if data {store} members[{{group:{group}}}]\n"
