@@ -1,7 +1,7 @@
 
-#> switch:v2.0.2/load/check_dependencies
+#> switch:v2.1.0/load/check_dependencies
 #
-# @within	switch:v2.0.2/load/secondary
+# @within	switch:v2.1.0/load/secondary
 #
 
 ## Check if Switch is loadable (dependencies)
