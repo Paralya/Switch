@@ -32,6 +32,8 @@ function switch:shop/initialize_shop_scores
 function switch:player/username_change/check
 
 # Update advancements just in case
+function switch:modes/infected/advancements/maxed_upgrades
+function switch:modes/sheepwars/advancements/maxed_upgrades
 execute if entity @s[advancements={switch:tutorial=true,switch:a_switch=false}] run function switch:player/tutorial/grant_root
 function switch:advancements/update_percentages
 function switch:community/grant

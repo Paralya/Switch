@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:stone","components": {"minecraft:item_model": "switch:adamantium_sword"}},
+		"title": {"text": "Armé jusqu'aux dents","color": "#FFE60A"},
+		"description": {"text": "Fully upgrade your sword or your armor in the Infected shop","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/hard"
+	},
+	"parent": "switch:visible/74"
+}

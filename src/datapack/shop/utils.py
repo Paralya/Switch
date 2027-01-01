@@ -195,6 +195,8 @@ execute if score @s {ns}.tutorial matches 4 if score @s {ns}.money < #money_befo
 
 # If the player bought something, update the stats
 execute if score #success {ns}.data matches 1.. run function {ns}:stats/util_update_player
+execute if score #success {ns}.data matches 1.. run function {ns}:modes/infected/advancements/maxed_upgrades
+execute if score #success {ns}.data matches 1.. run function {ns}:modes/sheepwars/advancements/maxed_upgrades
 
 # Reset the shop trigger score to 0
 scoreboard players set @s {ns}.trigger.shop 0

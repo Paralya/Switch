@@ -56,6 +56,8 @@ execute if score @s switch.tutorial matches 4 if score @s switch.money < #money_
 
 # If the player bought something, update the stats
 execute if score #success switch.data matches 1.. run function switch:stats/util_update_player
+execute if score #success switch.data matches 1.. run function switch:modes/infected/advancements/maxed_upgrades
+execute if score #success switch.data matches 1.. run function switch:modes/sheepwars/advancements/maxed_upgrades
 
 # Reset the shop trigger score to 0
 scoreboard players set @s switch.trigger.shop 0

@@ -297,6 +297,12 @@ execute if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{c
 $damage @s $(damage) player_attack
 """)
 
+	# /advancements/maxed_upgrades (at each purchase, and at each login for what was bought before these achievements)
+	write_function(f"{path}/advancements/maxed_upgrades", "\n".join(
+		f"execute if score @s {ns}.infected.{upgrade} matches {len(SHOP[upgrade]['upgrades'])}.. run advancement grant @s only {ns}:visible/{achievement}"
+		for upgrade, achievement in (("sword", 113), ("armor", 113), ("zombie_speed", 114))
+	))
+
 	# /advancements/inventory_changed
 	write_function(f"{path}/advancements/inventory_changed", f"""
 advancement revoke @s only {ns}:infected/inventory_changed

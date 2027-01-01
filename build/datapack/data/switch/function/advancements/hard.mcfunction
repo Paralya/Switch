@@ -41,6 +41,8 @@
 #			advancement switch:visible/100
 #			advancement switch:visible/104
 #			advancement switch:visible/109
+#			advancement switch:visible/113
+#			advancement switch:visible/114
 #
 
 scoreboard players set #add_override switch.money 100

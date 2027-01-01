@@ -1,7 +1,7 @@
 """ Which minigame each advancement belongs to, derived from where the datapack grants it.
 
 Nothing declares the link.
-An advancement belongs to every mode whose own functions grant it, so moving a grant from one mode to another moves the advancement with it, with nothing to update.
+An advancement belongs to every mode whose own functions grant it, or call a function of modes/_common that does, so moving a grant from one mode to another moves the advancement with it, with nothing to update.
 """
 # Imports
 import re
@@ -17,6 +17,9 @@ GRANT_PATTERN: re.Pattern[str] = re.compile(r"advancement grant [^\n]*? only [a-
 
 MODE_FUNCTION: re.Pattern[str] = re.compile(r"^[a-z0-9_]+:modes/([a-z0-9_]+)/")
 """ Captures the mode owning a generated function, ex: "pitchout" in "switch:modes/pitchout/tick". """
+
+SHARED_CALL: re.Pattern[str] = re.compile(r"\bfunction ([a-z0-9_]+:modes/_common/[a-z0-9_/]+)")
+""" Captures a function several modes share, ex: "switch:modes/_common/flag/score_fireworks". """
 
 LOBBY_ADVANCEMENTS: tuple[str, ...] = ("83", "105")
 """ Advancements of the lobby besides the jumps, the easter eggs hunt and the talk with an NPC. """
@@ -36,10 +39,12 @@ def granted_by_mode() -> dict[str, list[str]]:
 	playable: frozenset[str] = frozenset(mode.id for mode in MODES)
 
 	granted: dict[str, set[str]] = {}
-	for path, function in Mem.ctx.data.functions.items():
+	functions = Mem.ctx.data.functions
+	for path, function in functions.items():
 		owner: re.Match[str] | None = MODE_FUNCTION.match(path)
 		if owner is not None and owner.group(1) in playable:
-			granted.setdefault(owner.group(1), set()).update(GRANT_PATTERN.findall(function.text))
+			shared: list[str] = [functions[name].text for name in SHARED_CALL.findall(function.text) if name in functions]
+			granted.setdefault(owner.group(1), set()).update(GRANT_PATTERN.findall("\n".join((function.text, *shared))))
 
 	return {mode: sorted(ids, key=lambda id: order.get(id, len(order)))
 		for mode, ids in sorted(granted.items()) if ids}

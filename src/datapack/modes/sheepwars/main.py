@@ -4,6 +4,7 @@ from stewbeet import Mem, write_function
 
 from ...kits import Kit, KitItem, ScoreCount
 from ..emit import write_modes_calls
+from .shop import SHOP
 from .translations import write_translations
 
 
@@ -41,6 +42,12 @@ execute if score #engine_state {ns}.data matches 3 unless score #test_mode {ns}.
 advancement revoke @s only {ns}:sheepwars/lightning_strike
 execute if score #engine_state {ns}.data matches 3 unless score #test_mode {ns}.data matches 1 if data storage {ns}:main {{current_game:"sheepwars"}} if entity @e[type=lightning_bolt,distance=..3] run advancement grant @s[scores={{{ns}.last_death=..2}}] only {ns}:visible/19
 """)
+
+	# /advancements/maxed_upgrades (at each purchase, and at each login for what was bought before this achievement)
+	write_function(f"{path}/advancements/maxed_upgrades", "\n".join(
+		f"execute if score @s {ns}.sheepwars.{kit} matches {len(data['upgrades'])}.. run advancement grant @s only {ns}:visible/112"
+		for kit, data in SHOP.items() if data
+	))
 
 	# /detect_end
 	write_function(f"{path}/detect_end", f"""

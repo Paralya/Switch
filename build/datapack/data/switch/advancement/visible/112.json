@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:shears"},
+		"title": {"text": "Ça vaut la laine","color": "#FFE60A"},
+		"description": {"text": "Fully upgrade a kit in the SheepWars shop","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/medium"
+	},
+	"parent": "switch:visible/46"
+}

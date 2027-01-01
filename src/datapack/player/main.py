@@ -121,6 +121,8 @@ function {ns}:shop/initialize_shop_scores
 function {ns}:player/username_change/check
 
 # Update advancements just in case
+function {ns}:modes/infected/advancements/maxed_upgrades
+function {ns}:modes/sheepwars/advancements/maxed_upgrades
 execute if entity @s[advancements={{{ns}:tutorial=true,{ns}:a_switch=false}}] run function {ns}:player/tutorial/grant_root
 function {ns}:advancements/update_percentages
 function {ns}:community/grant

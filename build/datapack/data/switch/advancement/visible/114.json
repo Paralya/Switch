@@ -1,0 +1,21 @@
+{
+	"display": {
+		"icon": {"id": "minecraft:sugar"},
+		"title": {"text": "28 jours plus tard","color": "#FFE60A"},
+		"description": {"text": "Fully upgrade your zombie speed in the Infected shop","color": "#00E5FF"},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"requirement": {"trigger": "minecraft:impossible"}
+	},
+	"requirements": [
+		["requirement"]
+	],
+	"rewards": {
+		"function": "switch:advancements/hard"
+	},
+	"parent": "switch:visible/113"
+}

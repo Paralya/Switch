@@ -139,6 +139,9 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:firework_rocket"}	108	109	Fhara	hard	Les pieds sur terre	Gagner une partie de Sus Ouistiti sans utiliser de firework	Win a game of Sus Ouistiti without using a firework
 {"id": "minecraft:fishing_rod"}	89	110	Stoupy	medium	Belle prise	Pêcher un joueur à la canne à pêche en Pillars of Fortune	Reel in a player with a fishing rod in Pillars of Fortune
 {"id": "minecraft:golden_helmet"}	108	111	Fhara	medium	King of the Hills	Rester 30 secondes le joueur le plus haut de la map en Sus Ouistiti	Stay the highest player on the map for 30 seconds in Sus Ouistiti
+{"id": "minecraft:shears"}	46	112	Stoupy	medium	Ça vaut la laine	Améliorer un kit au maximum dans la boutique de SheepWars	Fully upgrade a kit in the SheepWars shop
+{"id": "minecraft:stone", "components": {"minecraft:item_model": "{ns}:adamantium_sword"}}	74	113	Stoupy	hard	Armé jusqu'aux dents	Améliorer son épée ou son armure au maximum dans la boutique d'Infected	Fully upgrade your sword or your armor in the Infected shop
+{"id": "minecraft:sugar"}	113	114	Stoupy	hard	28 jours plus tard	Améliorer sa vitesse en zombie au maximum dans la boutique d'Infected	Fully upgrade your zombie speed in the Infected shop
 
 """
 
