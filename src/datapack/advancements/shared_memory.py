@@ -134,6 +134,7 @@ GOOGLE_SHEET: str = """
 {"id": "minecraft:yellow_candle"}	41	104	Kchouky	hard	Seul contre tous	Gagner une partie de Traitors Game en tant qu'innocent solitaire	Win a game of Traitors Game as the solitary innocent
 {"id": "minecraft:villager_spawn_egg"}	categories/easy	105	Stoupy	easy	Enchanté !	Interagir avec un NPC au lobby	Interact with an NPC in the lobby
 {"id": "minecraft:light_blue_stained_glass"}	38	106	Stoupy	medium	Merci pour la route	Rouler sur la traînée d'un autre joueur en Moutron	Ride on top of another player's trail in Moutron
+{"id": "minecraft:fishing_rod"}	89	110	Stoupy	medium	Belle prise	Pêcher un joueur à la canne à pêche en Pillars of Fortune	Reel in a player with a fishing rod in Pillars of Fortune
 
 """
 

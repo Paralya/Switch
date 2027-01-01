@@ -99,3 +99,12 @@ def write_resources() -> None:
 		"rewards": {"function": f"{ns}:modes/pillars_of_fortune/crystal_kit"},
 	}))
 
+	# Fires when the rod is reeled in with the player still on the hook
+	Mem.ctx.data[ns].advancements["pillars_of_fortune/hooked_player"] = set_json_encoder(Advancement({
+		"criteria": {"requirement": {
+			"trigger": "minecraft:fishing_rod_hooked",
+			"conditions": {"entity": entity_properties({"entity_type": "minecraft:player"})},
+		}},
+		"rewards": {"function": f"{ns}:modes/pillars_of_fortune/hooked_player"},
+	}))
+

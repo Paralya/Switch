@@ -207,10 +207,11 @@ execute on passengers if entity @s[type=player] run scoreboard players add #ride
 execute if score #riders {ns}.data matches 4.. on passengers if entity @s[type=player] run advancement grant @s only {ns}:visible/88
 """)
 
-	# /crystal_kit
-	write_function(f"{path}/crystal_kit", f"""
-advancement revoke @s only {ns}:pillars_of_fortune/crystal_kit
-execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"{mode}"}} if entity @s[tag=!detached,gamemode=survival] run advancement grant @s only {ns}:visible/100
+	# /crystal_kit and /hooked_player (rewards of the advancements of the same name)
+	for name, achievement in (("crystal_kit", 100), ("hooked_player", 110)):
+		write_function(f"{path}/{name}", f"""
+advancement revoke @s only {ns}:{mode}/{name}
+execute unless score #test_mode {ns}.data matches 1 if score #engine_state {ns}.data matches 3 if data storage {ns}:main {{current_game:"{mode}"}} if entity @s[tag=!detached,gamemode=survival] run advancement grant @s only {ns}:visible/{achievement}
 """)
 
 	# /start (brace-heavy: plain string, translation ref rewritten)
