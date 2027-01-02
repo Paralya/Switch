@@ -14,7 +14,7 @@ execute if score #dependency_error switch.data matches 0 unless score #common_si
 execute if score #dependency_error switch.data matches 0 if score #common_signals.major load.status matches 0 unless score #common_signals.minor load.status matches 2.. run scoreboard players set #dependency_error switch.data 1
 execute if score #dependency_error switch.data matches 0 if score #common_signals.major load.status matches 0 if score #common_signals.minor load.status matches 2 unless score #common_signals.patch load.status matches 3.. run scoreboard players set #dependency_error switch.data 1
 execute if score #dependency_error switch.data matches 0 unless score #cinemalya.major load.status matches 1.. run scoreboard players set #dependency_error switch.data 1
-execute if score #dependency_error switch.data matches 0 if score #cinemalya.major load.status matches 1 unless score #cinemalya.minor load.status matches 3.. run scoreboard players set #dependency_error switch.data 1
+execute if score #dependency_error switch.data matches 0 if score #cinemalya.major load.status matches 1 unless score #cinemalya.minor load.status matches 4.. run scoreboard players set #dependency_error switch.data 1
 execute if score #dependency_error switch.data matches 0 unless score $bs.interaction.major load.status matches 4.. run scoreboard players set #dependency_error switch.data 1
 execute if score #dependency_error switch.data matches 0 if score $bs.interaction.major load.status matches 4 unless score $bs.interaction.minor load.status matches 3.. run scoreboard players set #dependency_error switch.data 1
 execute if score #dependency_error switch.data matches 0 unless score $bs.random.major load.status matches 4.. run scoreboard players set #dependency_error switch.data 1
@@ -32,6 +32,5 @@ execute if score #dependency_error switch.data matches 0 unless score #shopping_
 execute if score #dependency_error switch.data matches 0 if score #shopping_kart.major load.status matches 1 unless score #shopping_kart.minor load.status matches 6.. run scoreboard players set #dependency_error switch.data 1
 execute if score #dependency_error switch.data matches 0 if score #shopping_kart.major load.status matches 1 if score #shopping_kart.minor load.status matches 6 unless score #shopping_kart.patch load.status matches 5.. run scoreboard players set #dependency_error switch.data 1
 execute if score #dependency_error switch.data matches 0 unless score #mgs.major load.status matches 5.. run scoreboard players set #dependency_error switch.data 1
-execute if score #dependency_error switch.data matches 0 if score #mgs.major load.status matches 5 unless score #mgs.minor load.status matches 9.. run scoreboard players set #dependency_error switch.data 1
-execute if score #dependency_error switch.data matches 0 if score #mgs.major load.status matches 5 if score #mgs.minor load.status matches 9 unless score #mgs.patch load.status matches 1.. run scoreboard players set #dependency_error switch.data 1
+execute if score #dependency_error switch.data matches 0 if score #mgs.major load.status matches 5 unless score #mgs.minor load.status matches 10.. run scoreboard players set #dependency_error switch.data 1
 
